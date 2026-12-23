@@ -37,6 +37,15 @@ add_executable(superjx_tests_midi
 target_link_libraries(superjx_tests_midi PRIVATE superjx_midi superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
+add_executable(superjx_tests_editor
+    editor/ChangeTests.cpp
+    editor/EditorSessionTests.cpp
+    editor/EncoderTests.cpp
+    editor/SessionCoreTests.cpp
+    editor/SoundMessages.cpp)
+target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
 if(SUPERJX_BUILD_PLUGIN)
     # Code of juce_audio_devices for the tests of the device adapter, compiled without our strict warnings
     add_library(superjx_juce_audio_devices STATIC)

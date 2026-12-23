@@ -231,7 +231,7 @@ TASK-MID-001|20-35|Done|Add simulated ports
 TASK-MID-002|36-52|Done|Implement the paced queue
 TASK-MID-003|53-69|Done|Run the sending thread
 TASK-MID-004|70-86|Done|Connect the system devices
-TASK-MID-005|87-113|Not Started|Exchange changes with the synthesizer
+TASK-MID-005|87-113|Done|Exchange changes with the synthesizer
 TASK-MID-006|114-129|Not Started|Add the starting sound
 TASK-TON-001|130-148|Not Started|Edit both Tones
 TASK-PAT-001|149-165|Not Started|Edit the Patch parameters

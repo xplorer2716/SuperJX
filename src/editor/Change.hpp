@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#pragma once
+
+#include "jx10/SysEx.hpp"
+
+#include <cstddef>
+#include <vector>
+
+namespace superjx::editor
+{
+
+/// Part of the sound being edited.
+enum class Target
+{
+    toneA,
+    toneB,
+    patch
+};
+
+inline constexpr std::size_t targetCount = 3;
+
+/// One value of the sound: its SysEx number in its target, whether a parameter, a character of a name or an undescribed byte.
+struct ParameterId
+{
+    Target target = Target::toneA;
+    int number = 0;
+
+    bool operator==(const ParameterId&) const = default;
+};
+
+/// Who changed a value.
+enum class Origin
+{
+    user,
+    host,
+    synth,
+    project
+};
+
+/// What an observer is told after a change; the new values are read in the session.
+struct SoundChange
+{
+    Target target = Target::toneA;
+    Origin origin = Origin::user;
+    /// Values set by the change, those that became unknown included; empty if only the program number changed.
+    std::vector<int> numbers;
+
+    bool operator==(const SoundChange&) const = default;
+};
+
+/// Level of the JX-10 memory that holds a target.
+[[nodiscard]] jx10::Level levelOf(Target target) noexcept;
+
+/// Where the messages for a target go, on a channel from 0 to 15.
+[[nodiscard]] jx10::Address addressOf(Target target, int channel) noexcept;
+
+/// Target of a received message.
+[[nodiscard]] Target targetOf(const jx10::Address& address) noexcept;
+
+} // namespace superjx::editor

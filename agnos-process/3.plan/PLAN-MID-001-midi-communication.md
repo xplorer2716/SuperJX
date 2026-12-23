@@ -86,7 +86,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-005: Exchange changes with the synthesizer
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Editing session of the `editor` layer: values changed by one thread only, choice between the SysEx and NRPN encoders, application of the received messages, rule between a received value and a value to send.
 - **Requirement refs**: RQ-MID-001 to RQ-MID-004, RQ-MID-006 to RQ-MID-010, RQ-MID-012, RQ-MID-013, RQ-TON-001
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-007)
@@ -108,8 +108,8 @@ This plan implements the tasks in the format specified below.
   - Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason.
 - **Dependencies**: TASK-SYX-002, TASK-MID-003
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware.
+- **Verification**: Clean copy of the commit: 91 tests of the `core` preset pass, 0 skipped, 43 of them for the session, one or more for each criterion; the `plugin` preset passed too (104 tests, before the last correction of the tests). Reviewed twice by agents that did not write it: one defect found and corrected (an older received value replaced a newer one of the user), then none in the code; the faults put in on purpose are detected, except a thread that cannot start, which is not simulated, and the input closed after the state, detected in one run out of two.
+- **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware. A change with the origin `synth` is refused. The inbox holds 4096 messages; beyond, the oldest is lost and the whole sound becomes unconfirmed. A Patch change that waits when NRPN is chosen leaves as SysEx with its newest value. After a program change of the Patch, the program numbers of the Tones keep their last value.
 
 ### TASK-MID-006: Add the starting sound
 - **Tier**: L
