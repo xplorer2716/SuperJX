@@ -83,6 +83,7 @@ if(SUPERJX_BUILD_PLUGIN)
     add_subdirectory(src/midi_juce)
     add_subdirectory(src/plugin)
 endif()
+add_subdirectory(tools/hardware_check)
 
 if(SUPERJX_BUILD_TESTS)
     add_subdirectory(tests)

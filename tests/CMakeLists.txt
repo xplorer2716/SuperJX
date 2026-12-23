@@ -73,6 +73,19 @@ add_executable(superjx_tests_editor
 target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
+# Steps of the check on a real JX-10, with simulated ports (RQ-MID-012)
+add_executable(superjx_tests_hardware_check
+    editor/SoundMessages.cpp
+    hardware_check/CheckBench.cpp
+    hardware_check/DescribeTests.cpp
+    hardware_check/HardwareCheckTests.cpp
+    hardware_check/JournalTests.cpp
+    hardware_check/StreamTerminalTests.cpp)
+target_include_directories(superjx_tests_hardware_check PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(superjx_tests_hardware_check PRIVATE
+    superjx_hardware_check_steps superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_hardware_check PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
 if(SUPERJX_BUILD_PLUGIN)
     # Code of juce_audio_devices for the tests of the device adapter, compiled without our strict warnings
     add_library(superjx_juce_audio_devices STATIC)

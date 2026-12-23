@@ -6,7 +6,7 @@ the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has
 for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
-TASK-MID-006, TASK-TON-001, TASK-PAT-001).
+TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window.
 
 ## References
 - **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
@@ -163,3 +163,20 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Clean copy of the commit: 108 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 122 pass; editor tests in random order: 25 runs, 0 failure. Reviewed by a second agent: no defect in the code; 9 of its 10 faults detected, and the last one (`33H` and `34H` before the APR message) since a test was corrected.
 - **Assumptions**: A name leaves as one IPR message for each character. The sending of a Patch does not confirm it. A whole Patch asked for with NRPN or without an output is refused, not kept for later.
+
+### TASK-MID-007: Write the hardware check program
+- **Tier**: M
+- **Status**: Done
+- **Description**: Console program for the owner's tests on a real JX-10, neither distributed nor part of the plugin, that uses the layers of the editor: it lists the ports, moves the LPF cutoff of Tone A by SysEx then by NRPN, asks the owner what is heard, shows what the JX-10 sends, and writes everything in a report file.
+- **Requirement refs**: RQ-MID-001, RQ-MID-002, RQ-MID-003, RQ-MID-007, RQ-MID-008, RQ-MID-010, RQ-BLD-004
+- **ADR refs**: ADR-MID-001 (DEC-MID-002, DEC-MID-007), ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**:
+  - Given simulated ports and scripted answers, When the whole check runs, Then only messages of one parameter change leave: no APR, bulk dump, program change nor name.
+  - Given the SysEx step, When it runs, Then the cutoff of Tone A goes to the announced values by IPR messages on the chosen control channel, sent by the editing session.
+  - Given the answer "no sound change" at the NRPN step, When the check goes on, Then it tries controller 38, then the two other channels with controllers 6 and 38, and stops at the first one that is heard.
+  - Given a message received at any time, When it arrives, Then the report has its time, its bytes and its meaning if it is an IPR or APR message; and the messages received just after a sending are marked as a possible repetition.
+  - Given a port that cannot be opened or that disappears, When it happens, Then the program says so and ends without blocking, with its report written.
+- **Dependencies**: TASK-MID-004, TASK-MID-005
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 204 of 204 tests pass; `core` preset on a clean copy: 162 of 162; 0 skipped; 20 new scenarios, one or more for each criterion. 9 faults put in on purpose, all detected. Code read by a second agent: no defect, no other message than the cutoff changes. The program lists the ports of the computer and stops on `q`. Not tried: a real port, a real console window, macOS.
+- **Assumptions**: No default channel, since no document gives the control channel. Values 0, 127 and 64, for 1.5 s each. "Possible repetition": received at most 500 ms after a sending. A message that has not left after 10 s is a port failure, and any port failure ends the check. Controllers 6 and 38 may move DCO 2 Wave or Env 1 Sustain (FACT-NRS-008, FACT-NRS-038): the program tells the owner to judge the cutoff only.

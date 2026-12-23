@@ -47,6 +47,28 @@ Use the `plugin` preset instead of `core` when you change the plugin itself.
 Both commands must pass before you open a pull request. Compiler warnings are errors, and the tests check that no layer
 includes a higher one. No MIDI device is needed.
 
+### Check with a real JX-10
+
+A console program checks the MIDI exchange with a real JX-10. It is for developers only and is not distributed. It moves the
+LPF cutoff by SysEx then by NRPN, asks you what you hear, and shows what the JX-10 sends.
+
+```bash
+cmake --preset plugin
+cmake --build --preset plugin --target superjx_hardware_check
+```
+
+Close the programs that use the MIDI ports, then run it from the root of the project, on Windows:
+
+```powershell
+.\build\plugin\tools\hardware_check\superjx_hardware_check_artefacts\Release\superjx_hardware_check.exe
+```
+
+- Do not press WRITE on the JX-10 during the check: the changes are temporary until then. Choose the Patch again at the end to
+  restore its sound.
+- Type `q` to stop, at any question.
+- The report is the file `superjx-hardware-check-<date>-<time>.txt` of the current folder. It is written as the check goes on,
+  even if the check is interrupted.
+
 ## Workflow
 
 1. **Discuss first** for anything larger than a small fix: open or comment on an issue
