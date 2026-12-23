@@ -6,8 +6,8 @@ Each section names its files. All files are 1024 x 681 pixels, except `jx-10-dis
 `jx-10-back1.jpg` (4753 x 1242).
 
 ## Origin and rights
-`jx-10-display.jpg` and `jx-10-back1.jpg`, added by the owner of the project on 2026-12-23, carry no mark: their author and
-licence are not known. All the others carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two
+`jx-10-display.jpg` and `jx-10-back1.jpg` belong to the owner of the project (stated on 2026-12-23): what follows is about the
+others only. They carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two
 Roland brochures. Their author agreed to their use here (owner of the project, 2026-12-23), in a repository that stays private. They are
 deleted once the design system is validated. They stay in the history of Git after that: it must be rewritten before any
 publication of the repository. They are documentation to look at: no part of them is to be copied into SuperJX.

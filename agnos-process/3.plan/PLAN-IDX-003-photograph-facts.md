@@ -40,4 +40,4 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-IDX-009
 - **Assignee**: AI
 - **Verification**: 7 new facts, FACT-PHO-057 to FACT-PHO-063; none retired; 5 earlier descriptions changed in their text (FACT-PHO-005 to FACT-PHO-008, FACT-PHO-012), 20 others in their line numbers only; second run byte-identical. Both searches give the new descriptions. Tests of both skills: 49 of 49 passed, 0 skipped. The response time test (RQ-IDX-011) failed twice while the machine was at 100 % load, with the earlier index as slow as the new one, then passed on a calm machine.
-- **Assumptions**: FACT-PHO-012 now says that unlit segments are visible on a lit display; the design system, which says the opposite, is not changed by this task. Author and licence of both photographs not known.
+- **Assumptions**: FACT-PHO-012 now says that unlit segments are visible on a lit display; the design system, which says the opposite, is not changed by this task. Both photographs belong to the owner of the project.
