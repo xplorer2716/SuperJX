@@ -37,7 +37,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-002: Check the token values
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Tests of the contrast ratios, of the sums of the grid and of the smallest pointer targets, and search for raw visual values in the sources of the user interface.
 - **Requirement refs**: RQ-DSN-010, RQ-DSN-011, RQ-DSN-012, RQ-BLD-003
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-006)
@@ -47,8 +47,8 @@ This plan implements the tasks in the format specified below.
   - Given a source text with `juce::Colour (0xff15181b)` or `withHeight (11.0f)`, When it is searched, Then each is reported with its file and line; and the sources of `src/plugin` give no report.
 - **Dependencies**: TASK-DSN-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 140 tests of the `core` preset passed, 0 skipped, in a clean copy too. The 17 pairs of section 6 reach their minimum and equal their "Computed" value, also when computed again by a second agent in Python; a pair at 4:1 is reported with its name and ratio. Sums: 1440 and 848; displays 552, 176 and 216 wide. Both examples of raw values are reported with file and line; `src/plugin` gives no report, but holds no drawing code yet. Faults put in the tokens, the table and `Processor.cpp` are detected. Review by another agent: 2 defects in the search and 3 lesser remarks, all corrected, each with a test.
+- **Assumptions**: Pointer targets: the controls of section 2.3 and the small displays that can be clicked, whole; not the space of a light, an envelope or one line of the connection state (23 units). A new row in section 6 asks for a new number of pairs in the test. The search follows the list of section 8: it does not see a font size given to `setFont` or `FontOptions`, `drawLine`, `expanded`, nor a number stored in a variable first.
 
 ### TASK-DSN-003: Embed the typeface
 - **Tier**: M

@@ -14,10 +14,17 @@ target_compile_definitions(superjx_tests_structure PRIVATE
 target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
-add_executable(superjx_tests_design design/TokensTests.cpp)
+add_executable(superjx_tests_design
+    design/Contrast.cpp
+    design/ContrastTests.cpp
+    design/LayoutTests.cpp
+    design/RawValues.cpp
+    design/RawValuesTests.cpp
+    design/TokensTests.cpp)
 target_compile_definitions(superjx_tests_design PRIVATE
     SUPERJX_DESIGN_DOCUMENT="${PROJECT_SOURCE_DIR}/agnos-process/1.requirements/FTR-DSN-001-design-system.md"
-    SUPERJX_TOKEN_HEADER="${SUPERJX_TOKEN_HEADER}")
+    SUPERJX_TOKEN_HEADER="${SUPERJX_TOKEN_HEADER}"
+    SUPERJX_PLUGIN_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src/plugin")
 target_link_libraries(superjx_tests_design PRIVATE superjx_design superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_design PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 

@@ -209,7 +209,7 @@ DEC-PRM-003|21-24||Permanent text identifier for each parameter
 DEC-PRM-004|25-28||Two value kinds in the descriptions
 DEC-PRM-005|29-32||Displayed scale in the range descriptions
 DEC-PRM-006|33-36||Starting value in each description
-@agnos-process/3.plan/CHECKPOINT-2026-12-23-MID-END.md
+@agnos-process/3.plan/CHECKPOINT-2026-12-23-DSN.md
 @agnos-process/3.plan/PLAN-BLD-001-project-foundation.md
 PLAN-BLD-001|1-97||Project foundation
 TASK-BLD-001|31-44|Done|Create the project skeleton
@@ -220,7 +220,7 @@ TASK-SYX-002|87-97|Done|Convert whole Tones and Patches
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-166||Design system tokens with drawn components
 TASK-DSN-001|21-37|Done|Generate the token header
-TASK-DSN-002|38-52|Not Started|Check the token values
+TASK-DSN-002|38-52|Done|Check the token values
 TASK-DSN-003|53-67|Not Started|Embed the typeface
 TASK-DSN-004|68-83|Not Started|Draw the standard controls
 TASK-DSN-005|84-101|Not Started|Draw the fluorescent display

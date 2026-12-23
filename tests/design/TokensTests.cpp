@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include "DocumentText.hpp"
 #include "design/TokenTable.hpp"
 #include "design/Tokens.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
-#include <fstream>
 #include <iterator>
 #include <map>
 #include <regex>
@@ -12,6 +12,8 @@
 #include <type_traits>
 
 using superjx::design::Colour;
+using superjx::tests::between;
+using superjx::tests::textOf;
 
 namespace
 {
@@ -22,23 +24,6 @@ struct Documented
     std::map<std::string, Colour> colours;
     std::map<std::string, float> numbers;
 };
-
-/// Whole text of a file (RQ-DSN-001).
-std::string textOf(const char* path)
-{
-    std::ifstream stream(path, std::ios::binary);
-    return {std::istreambuf_iterator<char>(stream), {}};
-}
-
-/// Lines from a heading to another one, so that the tables of other sections are not read (RQ-DSN-001).
-std::string between(const std::string& text, const std::string& first, const std::string& last)
-{
-    const auto start = text.find("\n" + first);
-    const auto end = text.find("\n" + last);
-    REQUIRE(start != std::string::npos);
-    REQUIRE(end != std::string::npos);
-    return text.substr(start, end - start);
-}
 
 /// Colour written as six hexadecimal digits (RQ-DSN-001).
 Colour colourOf(const std::string& digits)
