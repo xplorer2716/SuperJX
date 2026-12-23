@@ -52,7 +52,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-003: Embed the typeface
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Arimo from the Google Fonts repository, at the revision of DEC-DSN-009, included in the plugin with its licence, and given explicitly to the text styles of section 2.2, with their weight.
 - **Requirement refs**: RQ-DSN-009, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-009)
@@ -62,8 +62,8 @@ This plan implements the tasks in the format specified below.
   - Given the list of dependencies, When it is read, Then the typeface is in it with its revision and its licence OFL-1.1, and the licence text is in the repository.
 - **Dependencies**: TASK-DSN-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 160 tests of the `plugin` preset passed, and 142 of the `core` preset in a clean copy, 0 skipped. Each style: typeface, em size, weight, no fallback; strong wider than regular. All the captions and step names fit: above a control at 8, on a key from 6.5 to 8. Widths computed again by a second agent with another tool: equal. Both files identical to those of the revision (typeface SHA-256 `e43898b1...e0ca`). A wrong revision, licence or a missing row is detected. Review by another agent: no defect in the code; one missing test and one sentence of `DEPENDENCIES.md` corrected. Not verified on macOS nor in a Debug build.
+- **Assumptions**: Sizes are em sizes, as in the mockup. Width of a cell read from the mockup: a key loses the light, `space.tight` and a gap of 2 units that has no token yet. The letter spacing of 0.2 of the mockup is not applied: `TRIANGLE` (40.89 for 41) and `RANGE` (28.89 for 29) would no longer fit at 8. The licence text is built in with the typeface, but not yet shown to the user. The revision is checked as a text, not against the content of the file.
 
 ### TASK-DSN-004: Draw the standard controls
 - **Tier**: L

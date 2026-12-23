@@ -221,7 +221,7 @@ TASK-SYX-002|87-97|Done|Convert whole Tones and Patches
 PLAN-DSN-001|1-166||Design system tokens with drawn components
 TASK-DSN-001|21-37|Done|Generate the token header
 TASK-DSN-002|38-52|Done|Check the token values
-TASK-DSN-003|53-67|Not Started|Embed the typeface
+TASK-DSN-003|53-67|Done|Embed the typeface
 TASK-DSN-004|68-83|Not Started|Draw the standard controls
 TASK-DSN-005|84-101|Not Started|Draw the fluorescent display
 TASK-DSN-006|102-120|Not Started|Draw the section components

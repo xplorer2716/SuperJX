@@ -97,4 +97,20 @@ if(SUPERJX_BUILD_PLUGIN)
     target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
     target_link_libraries(superjx_tests_plugin PRIVATE SuperJX superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+    # User interface of the plugin, tested through the same library
+    add_executable(superjx_tests_ui
+        ui/FontsTests.cpp)
+    target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
+    target_compile_definitions(superjx_tests_ui PRIVATE
+        $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
+        SUPERJX_ARIMO_PATH="${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}")
+    target_link_libraries(superjx_tests_ui PRIVATE
+        superjx_design
+        superjx_fontdata
+        superjx_jx10
+        SuperJX
+        superjx_warnings
+        Catch2::Catch2WithMain)
+    catch_discover_tests(superjx_tests_ui PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 endif()
