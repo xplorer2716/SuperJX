@@ -1,68 +1,51 @@
-<!-- AI: Initialize this file by following .template/INIT.md. Replace every {{PLACEHOLDER}}, follow and delete every "AI:" comment, keep "OPTIONAL:" sections only if the user confirms they apply. -->
+# SuperJX
 
-# {{PROJECT_NAME}}
+> VST3 and standalone editor/librarian for the Roland JX-10 with Vecoven 3.x ROM.
 
-<!-- OPTIONAL: Badges. Ask the user which ones they want (CI status, license, latest release, package version). Only add badges for services that actually exist for this repository. -->
+SuperJX edits Tones A (Upper) and B (Lower) side by side, edits Patches and manages a
+sound library for the Roland JX-10. It talks to the synthesizer over MIDI (SysEx or NRPN)
+and targets Windows and macOS. The stock ROM, ROM 4.x, Kiwi-SJX and the MKS-70 are out of
+scope for the first version.
 
-> {{PROJECT_TAGLINE}}
-
-{{PROJECT_DESCRIPTION}}
-
-**Status:** {{PROJECT_STATUS}}
-
-<!-- OPTIONAL: Features. Ask: "What are the 3–6 key features a new user should know about?" Remove the section if the project is too early to list any. -->
-## Features
-
-- {{FEATURE_1}}
-- {{FEATURE_2}}
-- {{FEATURE_3}}
+**Status:** Experimental
 
 ## Getting started
 
 ### Prerequisites
 
-{{PREREQUISITES}}
+TODO: list the required tools and versions (C++ compiler, JUCE, build system).
 
 ### Installation
 
 ```bash
-{{INSTALL_COMMAND}}
+TODO: install command
 ```
 
 ### Usage
 
-<!-- AI: Ask for the smallest example that shows the project working (command line, code snippet, or screenshot). Use the correct language for the code fence. -->
-
 ```bash
-{{USAGE_EXAMPLE}}
+# TODO: minimal usage example
 ```
-
-<!-- OPTIONAL: Configuration. Ask: "Does the project read configuration (env variables, config file, CLI flags)?" If yes, document each option in a table (name, description, default). -->
-## Configuration
-
-| Option | Description | Default |
-|---|---|---|
-| `{{OPTION_NAME}}` | {{OPTION_DESCRIPTION}} | `{{OPTION_DEFAULT}}` |
 
 ## Development
 
 ```bash
 # Build
-{{BUILD_COMMAND}}
+TODO: build command
 
 # Run the tests
-{{TEST_COMMAND}}
+TODO: test command
 
 # Lint / format
-{{LINT_COMMAND}}
+TODO: lint command
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow.
 
-<!-- OPTIONAL: Roadmap. Ask if there is a public roadmap (milestones, project board, or a short list). Link to it rather than duplicating it. -->
 ## Roadmap
 
-{{ROADMAP}}
+1. Reliable A/B Tone editor.
+2. Sound library and backup.
 
 ## Contributing
 
@@ -80,9 +63,4 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the {{LICENSE_NAME}} license. See [LICENSE](LICENSE) for details.
-
-<!-- OPTIONAL: Acknowledgements. Ask whether there are people, projects or funders to credit. -->
-## Acknowledgements
-
-{{ACKNOWLEDGEMENTS}}
+Distributed under the AGPL-3.0 license. See [LICENSE](LICENSE) for details.

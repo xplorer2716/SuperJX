@@ -3,50 +3,30 @@
 Guidance for AI coding agents working in this repository.
 `CLAUDE.md` imports this file, so keep project instructions here.
 
-<!-- AI: TEMPLATE INITIALIZATION — delete this whole section (up to the next horizontal rule) once initialization is complete. -->
-## ⚠️ Template initialization (pending)
-
-This repository was created from a template and is **not initialized yet**.
-
-Before doing any other task, check whether placeholders remain:
-
-```bash
-grep -rnE '\{\{[A-Z0-9_]+\}\}|<!-- (AI|OPTIONAL):|# AI:' --exclude-dir=.git --exclude-dir=.template .
-```
-
-If the command returns results, tell the user the project is not initialized and
-offer to run the initialization by following [`.template/INIT.md`](.template/INIT.md):
-infer what you can from the repository, **ask the user** the remaining questions in
-small batches, never invent values, then fill in the files.
-
----
-
 ## Project overview
 
-- **Name:** {{PROJECT_NAME}}
-- **Purpose:** {{PROJECT_TAGLINE}}
-- **Stack:** {{LANGUAGE_STACK}}
-- **Status:** {{PROJECT_STATUS}}
-
-<!-- AI: Describe the repository layout (main directories and what they contain) once code exists. Ask the user or read the tree; do not guess. -->
+- **Name:** SuperJX
+- **Purpose:** VST3 and standalone editor/librarian for the Roland JX-10 with Vecoven 3.x ROM.
+- **Stack:** C++ / JUCE
+- **Status:** Experimental
 
 ## Commands
 
 | Task | Command |
 |---|---|
-| Install | `{{INSTALL_COMMAND}}` |
-| Build | `{{BUILD_COMMAND}}` |
-| Test | `{{TEST_COMMAND}}` |
-| Lint / format | `{{LINT_COMMAND}}` |
+| Install | `TODO: install command` |
+| Build | `TODO: build command` |
+| Test | `TODO: test command` |
+| Lint / format | `TODO: lint command` |
 
 Run the test and lint commands before proposing a commit.
 
 ## Conventions
 
-- Default branch: `{{DEFAULT_BRANCH}}`
-- Branch naming: {{BRANCH_NAMING}}
-- Commit messages: {{COMMIT_CONVENTION}}
-- Versioning: {{VERSIONING}} — record user-facing changes in `CHANGELOG.md` under `[Unreleased]`.
+- Default branch: `dev` (pull request target); `main` only holds releases
+- Branch naming: `type/short-description`
+- Commit messages: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+- Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — record user-facing changes in `CHANGELOG.md` under `[Unreleased]`.
 
 ## Working with issues and pull requests
 
