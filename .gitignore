@@ -73,3 +73,6 @@ agnos-process/_sessionstate/session.yaml
 __pycache__/
 .claude/skills/facts-index/.venv/
 agnos-process/0.facts/_index/cache/
+
+# Temporary photographs of the JX-10, described in their README.md (RQ-IDX-001, TASK-IDX-009)
+agnos-process/0.facts/images/*.jpg
