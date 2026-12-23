@@ -91,7 +91,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the window at 100 %, When its width is doubled, Then its height, texts and strokes are doubled and no control moves relative to the others.
-  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings are identical to the pixel.
+  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings, without the glow of their neighbours, are identical to the pixel.
 - **Dependencies**: RQ-DSN-003
 
 ### RQ-DSN-009: Typeface independent of the system
@@ -496,6 +496,7 @@ Deviations from the JX-10, all intended:
 | `material.highlight` | 0.50 | Strength of the lit upper edges of the caps |
 | `material.lip` | 0.55 | Strength of the lit edge below and on the right of a frame |
 | `material.lightGlow` | 0.38 | Strength of the halo of a light |
+| `material.reflection` | 0.028 | Strength of the reflection on the glass of the main display; value of the mockup |
 
 The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23); grain and gradients keep their
 strength.
@@ -505,6 +506,7 @@ strength.
 - **Keys and caps**: diagonal gradient of the three `surface.key` tokens, lit upper edge, dark lower edge (FACT-PHO-017).
 - **Main display**: four bevels in different blacks, two strips in the grey of the panel, a recessed glass with a faint
   reflection (FACT-PHO-013).
+- **Reflection of the main glass**: slanted band from 0.60 to 0.86 of the width of the glass at its top, 0.48 to 0.74 at its bottom.
 - **Small displays**: flat glass with a thin dark edge and a thin lit line below. No bevel, no shadow around, no reflection.
 
 ## 3. Component Interaction States

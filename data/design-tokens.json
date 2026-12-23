@@ -85,7 +85,8 @@
     "ratio.shadow": {"type": "number", "value": 0.32},
     "ratio.highlight": {"type": "number", "value": 0.5},
     "ratio.lip": {"type": "number", "value": 0.55},
-    "ratio.lightGlow": {"type": "number", "value": 0.38}
+    "ratio.lightGlow": {"type": "number", "value": 0.38},
+    "ratio.reflection": {"type": "number", "value": 0.028}
   },
   "semantic": {
     "surface.panelLight": {"ref": "colour.metal.500"},
@@ -193,7 +194,8 @@
     "material.shadow": {"ref": "ratio.shadow", "note": "Lighter than on the photographs (owner, 2026-12-23)"},
     "material.highlight": {"ref": "ratio.highlight", "note": "Lighter than on the photographs (owner, 2026-12-23)"},
     "material.lip": {"ref": "ratio.lip"},
-    "material.lightGlow": {"ref": "ratio.lightGlow"}
+    "material.lightGlow": {"ref": "ratio.lightGlow"},
+    "material.reflection": {"ref": "ratio.reflection", "note": "Strength used in the mockup (RQ-DSN-013)"}
   },
   "component": {
     "slider.slot": {"ref": "surface.groove"},

@@ -5,9 +5,11 @@ each task is in its plan; the decisions of the owner are in the requirements and
 
 ## Next
 1. PLAN-DSN-001: the tasks that are not done, in the order of its overview.
-2. An ADR on the window, before the plan for FTR-GUI-001. No user interface uses the editing session yet.
-3. Approval of ADR-DAW-001 (Proposed), then a prototype in at least two hosts, before the plan for FTR-DAW-001.
-4. FTR-STA-001 stays without a plan: the owner does not want its implementation yet.
+2. A test on the JX-10 of the owner, before the window (decided by the owner on 2026-12-23): one parameter change sent by
+   SysEx, then by NRPN, through real MIDI ports. It needs a small way to send them, still to be written.
+3. An ADR on the window, before the plan for FTR-GUI-001. No user interface uses the editing session yet.
+4. Approval of ADR-DAW-001 (Proposed), then a prototype in at least two hosts, before the plan for FTR-DAW-001.
+5. FTR-STA-001 stays without a plan: the owner does not want its implementation yet.
 
 ## Checks on the hardware
 The requirements mark theirs "Hardware" or "to be validated on the hardware". In addition:

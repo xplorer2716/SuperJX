@@ -1,7 +1,7 @@
 # Dependencies
 
 Third-party software used by SuperJX, whose own licence is AGPL-3.0-or-later. The versions of the first two tables are
-checked by a test against the build file.
+checked by a test against the build file, except that of LED-Segment-ASCII, whose table is part of the source code.
 
 ## Distributed with SuperJX
 
@@ -9,6 +9,7 @@ checked by a test against the build file.
 |---|---|---|---|
 | JUCE | 9.0.7 | AGPL-3.0-only (or commercial, not used here) | Plugin, standalone program, JSON reading |
 | Arimo | 903d46673260c1f4c7f7ef67f5190fb03eab5042 | OFL-1.1 | Typeface of the user interface, included in the program |
+| LED-Segment-ASCII | revision 497bffc | MIT | Table of segments of the fluorescent display, copied into `src/plugin/ui/SegmentShapes.cpp` with its notice |
 
 Arimo is the file `Arimo[wght].ttf` of the folder `ofl/arimo` of <https://github.com/google/fonts>, at the revision above,
 kept unchanged in `third_party/arimo` with its licence text, `OFL.txt`. Both files are built into the program with

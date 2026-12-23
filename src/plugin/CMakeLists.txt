@@ -19,7 +19,11 @@ juce_add_plugin(SuperJX
 
 set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
-    ui/Fonts.cpp)
+    ui/CharacterPainter.cpp
+    ui/DisplayLayout.cpp
+    ui/Fonts.cpp
+    ui/SegmentDisplay.cpp
+    ui/SegmentShapes.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")
 

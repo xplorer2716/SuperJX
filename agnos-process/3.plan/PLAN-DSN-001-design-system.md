@@ -6,7 +6,7 @@ with these constants. The result is seen on a sheet of components, exported as i
 is not part of it: no component is connected to the editing session yet, and the plugin keeps its plain JUCE window.
 
 Order: TASK-DSN-008 (values of the display) and TASK-DSN-009 (appearance of the JX-10), then TASK-DSN-001, since it fixes the names used by all the others; then
-TASK-DSN-002, TASK-DSN-003 and TASK-DSN-005 in parallel; then TASK-DSN-004 and TASK-DSN-006; TASK-DSN-007 last. The user
+TASK-DSN-002, TASK-DSN-003 and TASK-DSN-005 in parallel; then TASK-DSN-010, which corrects TASK-DSN-005; then TASK-DSN-004 and TASK-DSN-006; TASK-DSN-007 last. The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
@@ -83,7 +83,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-005: Draw the fluorescent display
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Component that draws lines of characters as slanted segments, lit and unlit, with their glow, from the table of 16-segment masks and the three separate shapes of DEC-DSN-008; raised frame with its bevels and strips for the main display, flat glass for the small ones. Name entry is left to the editor window.
 - **Requirement refs**: RQ-DSN-007, RQ-DSN-013, RQ-DSN-014, RQ-GUI-010, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-008)
@@ -91,13 +91,13 @@ This plan implements the tasks in the format specified below.
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
   - Given the 95 characters from `20H` to `7EH`, When their shapes are compared, Then the space alone is empty and no two are the same.
   - Given the scale doubled, When the display is drawn, Then the segment thickness and the glow radius are doubled, to within one pixel.
-  - Given a scale of 137 %, When a character appears twice on a line, Then both drawings are identical to the pixel.
+  - Given a scale of 137 %, When a character appears twice on a line, Then both drawings, without the glow of their neighbours, are identical to the pixel (wording agreed by the owner on 2026-12-23).
   - Given the main display, a Tone name and the connection state, When they are drawn, Then each has the size of section 2.7, and the main display alone has a bevel, strips, a cast shadow and a reflection.
   - Given the pointer over a Tone name or the connection state, When it is drawn, Then its edge uses `text.primary`.
 - **Dependencies**: TASK-DSN-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 179 tests of the `plugin` preset passed, and 142 of the `core` preset in a clean copy, 0 skipped. All the segments of the 64 cells visible when unlit; 95 shapes different on the drawn images; thickness and glow doubled within one pixel; an isolated character identical at every scale from 75 to 200 %; sizes 552 x 84, 176 x 28 and 216 x 54, relief on the main display only; hover edge. Redraw of the main display at 200 %: about 2 ms for 100 ms allowed (RQ-GUI-016). Images compared with the mockup. Review by another agent: no defect in the drawing; 13 of its 32 faults were not detected, tests added for them. Not verified in a real window nor on macOS.
+- **Assumptions**: Table of D. Madison in its original version, since the copy of Xplorer gives one shape to `0` and `O`. Token `material.reflection` added, agreed by the owner. Shadow around the frame drawn by the panel, on request. Unavailable display: characters in `text.disabled`, without glow. A character outside `20H` to `7EH` leaves its cell unlit.
 
 ### TASK-DSN-006: Draw the section components
 - **Tier**: M
@@ -164,3 +164,20 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Script on the mockup: 71 sliders, no external reference, the 28 global colours and the names equal to section 2.1; all the ratios of section 6 computed again and equal; no unknown token name in the requirements, decisions and plans. The mockup is built from the 44 Tone and 33 Patch descriptions, 2 of them merged: 31 controls. Render checked by eye. Review by another agent: 11 remarks, all corrected. No test: no code of SuperJX.
 - **Assumptions**: The dial follows the last parameter changed in the window, not the values received. Sizes of a few texts of the mockup rounded to the type tokens. Values at the ends of a slider are read on the main display.
+
+### TASK-DSN-010: Adopt the JX-10 character cell
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Cell of fourteen segments and a point, as on the display of the JX-10, in place of sixteen segments, with the shapes seen on the photographs; decision, requirements, list of dependencies and mockup brought in line with it. Asked by the owner on 2026-12-23.
+- **Requirement refs**: RQ-DSN-007, RQ-DSN-008, RQ-DSN-013, RQ-GUI-010, RQ-BLD-006
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, amended)
+- **Acceptance Criteria**:
+  - Given an empty display, When it is drawn, Then each cell shows fourteen segments, of which one for the top, one for the bottom and two for the middle, and its point at the bottom right, all unlit.
+  - Given the characters of FACT-PHO-009 and FACT-PHO-057, When they are drawn, Then their lit segments are those that these facts describe, except `0`, which has a slash (RQ-GUI-010).
+  - Given the 95 characters from `20H` to `7EH`, When their shapes are compared, Then the space alone is empty and no two are the same.
+  - Given a name in capitals and digits, When it is drawn beside the photograph `jx-10-display.jpg`, Then the owner accepts its shapes, those that no photograph shows included.
+  - Given the mockup, When it is built again, Then its displays use the same table as the code.
+- **Dependencies**: TASK-DSN-005, TASK-IDX-010
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
