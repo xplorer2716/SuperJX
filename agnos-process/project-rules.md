@@ -23,3 +23,19 @@ Rules of this project, added to the AGNOS process.
   `common::midi` or `xpl`, nor include paths of these names.
 - **Reused code cites its origin** (`FACT-XPC-NNN`) and the SuperJX requirement it fulfils; Xplorer's own `RQ-`, `ADR-`
   and `DEC-` identifiers are not copied.
+
+## Checks before a task is done (RQ-BLD-001, RQ-SYX-010, TASK-PRC-001)
+
+- **Test a clean copy.** Before the commit of a task that changes code, tests or build files, stage its files, export
+  them with `git checkout-index -a --prefix=<empty folder>/`, then configure, build and test the `core` preset there.
+  Only this shows a file that is missing from Git, such as one excluded by `.gitignore`. The sources already downloaded
+  can be reused: `-DFETCHCONTENT_SOURCE_DIR_JUCE=<path>` and `-DFETCHCONTENT_SOURCE_DIR_CATCH2=<path>`.
+- **Compare a requirement with the real files.** A requirement on a message, file or value is compared with the files of
+  `0.facts/` that hold it, all of them, before it is presented. A gap between a manual and the files is written in the
+  `Rationale`. Without a real file, the requirement says that it is to be validated on the hardware.
+
+## Windows environment (RQ-BLD-001, TASK-PRC-001)
+
+- **Slash options in Git Bash**: an argument or variable that starts with `/` becomes a path. Write `-MP4`, not `/MP4`.
+- **Folder names**: never name a source or test folder `build`, which `.gitignore` excludes everywhere.
+- **Current folder**: a `cd` stays in effect for the next commands. Use a subshell, `( cd <folder> && ... )`.
