@@ -1,0 +1,78 @@
+{"sha256": "dafb69772cef1f67e1bcb5a2edbd810cf639738d03ee68de8b7a819354e0d64c", "tool": "tesseract v5.5.0.20241111, eng, 300 dpi", "ocr": true}
+=== page 1 ===
+SPECIFICATION
+
+PG-800:Synthesizer Programmer
+
+DCO-1 and DCO-2
+Range(2°, 4', 8°, 16)
+Wavaform{ A, L0, ru, )
+Tune{ =1 oct)
+Frequency Modulation{LFO, ENV)
+Dynamics Selector
+Envelope Mode
+
+DCO-2
+Cross Modulation
+Fine Tune
+
+Mixer
+DCO-1, DCO-2 Lavel
+Envelope Modulation
+Dynamics Selector
+Envalope Mode
+
+VCF
+HPF(High-pass Filter)
+Cutoff Frequency
+Resonance
+LFO Modulation
+Envelope Modulation
+Key Follow
+Dynamics Selector
+Envelope Mode
+
+VCA
+Mode(ENV 2, Gate)
+Levet
+Dynamics Selector
+
+www.ftg.co.uk
+
+‘86-6-A3.65
+
+ENV
+Attack Time
+Decay Time
+Sustain Level
+Release Time
+Kay Follow
+
+LFO
+Waveform (., ., RND)
+Delay Time
+Rate
+
+Chorus
+Mode Selector
+
+Function
+Manual Button
+Write Button
+
+Rear Panel
+DIN Connactor (6P)
+
+Dimensions
+2685(W) x215(0) x 27(Himm./
+10-7/16" x8-7/16"x1-1/16"
+
+Waight
+680g./1Ib 8oz
+
+Accessories
+
+DIN Cord (BP)
+Carrying Case
+
+I=Roland

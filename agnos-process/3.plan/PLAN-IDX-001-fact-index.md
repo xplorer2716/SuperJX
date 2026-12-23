@@ -45,7 +45,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-IDX-003: Extract document text facts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Extractors for text PDF, HTML, scanned PDF and photographs, with version-controlled intermediate text and parallel OCR.
 - **Requirement refs**: RQ-IDX-001, RQ-IDX-003, RQ-IDX-004, RQ-IDX-009
 - **ADR refs**: ADR-IDX-001 (DEC-IDX-005, DEC-IDX-006)
@@ -55,7 +55,7 @@ This plan implements the tasks in the format specified below.
   - Given a manual page with headings, When extracted, Then each section is a separate fact.
 - **Dependencies**: TASK-IDX-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: `test_documents.py`: 14 tests OK, 0 skipped, covering the 3 criteria; full run: 14 texts stored, 86 s with OCR, 0.8 s without conversion. The photograph test was moved to the specification page with the approval of the user: the first page holds "PG-800" only as a logo.
 - **Assumptions**: None
 
 ### TASK-IDX-004: Build fact search

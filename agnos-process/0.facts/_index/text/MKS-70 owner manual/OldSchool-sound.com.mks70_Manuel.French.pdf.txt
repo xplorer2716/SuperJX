@@ -1,0 +1,4155 @@
+{"sha256": "4610e1bc7872ea4b14874f549a9cadcfb9de40daf26291a5354c5aa64b3deece", "tool": "tesseract v5.5.0.20241111, fra, 300 dpi", "ocr": true}
+=== page 1 ===
+|EæRoland |
+
+MPI POLYTPHONIC SYNTHESIZEn
+SUPEAH JX
+
+MiSAe
+
+Guide de l’utilisateur
+
+DEDSCTOSL SOURD
+
+WWW 0ldschool-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+æRoland sUPEA JX
+
+F
+5U
+Îl'J
+lU
+{Û
+
+—h
+
+Oii
+4
+Ê“
+gO
+=== page 2 ===
+Le MKS-70 est un module sonore polyphonique à 12
+voix entièrement programmable qui peut couvrir
+jusqu’à 88 touches. Pour l’exploiter de la meilleure
+façon possible, l’on est prié de lire attentivement ce
+mode d'emploi.
+
+f B
+Le symbole de la flèche en forme d'éclair, à l'in-
+CAUTION térieur d'un triangle équilatéral, avertit l'utilisateur
+A A de la présence de “tensions dangereuses” non
+isolées à l'intérieur du coffret de l'appareil qui
+peuvent constituer un danger réel d'électrocution
+r 10 E 1 mt 9 tN 1
+e d m rc v Le point d'exclamation à l'intérieur d'un triangle
+Pn crr es T e hecne r cu q équilatéral avertit l'utilisateur de la présence
+À d'importantes instructions d'exploitation et d'entre-
+tien (dépannage) dans le mode d'emploi accom-
+pagnant cet appareil
+AVERTISSEMENT SUR LA POSSIBILITE D'INCENDIE. D'ELECTROCUTION ET
+D'AUTRES DANGERS POUR L'UTILISATEUR
+PRECAUTIONS IMPORTANTES
+AVERTISSEMENT 8. Protéger le produit de la poussière.
+A l'usage de produits électriques, il faut 9. Ali cet app t surlàsource
+observer des pri for écifiée dans le mode d‘amptm l'accompag-
+dont les suivantes: nant ou indiquée sur l'appareil.
+1. Lire toutes les instructions avant d'utiliser le 10. Débrancher le cordon d'alimentation au niveau
+produit. de la prise murale si le produit reste inutilisé
+2. Pour réduire les risques d'accident, surveiller de pendant une période prolongée.
+près les enfants lorsque le produit est à leur 11 Ne pas marcher sur le cordon d'alimentation
+portée 12 Débrancher le cordon d'alimentation en tirant
+3 Ne pas utiliser ce produit à proximité deau — sur sa fiche et non sur le cordon proprement dit.
+par exemple, près d'une baignoire, d'un lavabo 13 Lors d'une installation avec d'autres instru-
+ou évier, dans un garage humide, ou encore ments, suivre la procédure décrite dans le mode
+près d'une piscine, etc d'emploi
+4. Utiliser ce produit uniquement avec le support 14. Faire attention à ce qu'aucun objet, liquide ou
+recommandé par le fabricant solide, ne pénètre à l'intérieur du coffret par des
+5. Cet appareil, soit seul ou combiné avec un orifices.
+amplificateur et un casque d'écoute ou des 15. Appeler un technicien compétent pour réparer
+haut-parleurs, est capable de produire des ce produit dans les cas suivants:
+niveaux d'er ger le A: Le cordon d'alimentation ou la fiche est
+sens de l'ouie. endommagé.
+Ne pas utilisr cet appareil pendant une période B:  Desobjets, liquides ou solides, ont pénétré
+prolongée à un niveau sonore élevé ou â l'intérieur de l'appareil
+désagréable. C: Le produit à été exposé à la pluie.
+Consulter un oto-rhino-laryngologiste si des D: Le produit ne fonctionne pas normalement
+problèmes auditifs ou un bourdonnement ou sa performance est différente.
+surviennent. E: Onalaissé tombé l'appareil par-terre, ou le
+6 Ne pas installer cet appareil dans un endroit où coftret est endommagé.
+son aération serait insuffisante 16. Ne pas effectuer soi-même de réparations qui
+7. Ne pas installer l'appareil près de sources de ne sont pas décrites dans le mode d'emploi de
+chaleur, telles que radiateurs ou autres équipe- l'appareil, Faire vérifier cet appareil uniquement
+ments générateurs de chaleur par un technicien compétent.
+\ _
+Interférence avec la réception radiodiffusée et télévisée
+‘Aver — Cet appareil a été testé et considéré conforme aux caractéristiques de la classe B des appareils électroniques, du sous-
+
+pitre J du 15 du règk 1t FCC. L'« i 1d'un
+avec la réception radiodiffusée et télévisée ”
+
+il qui n’a pas été certifié ou vérifié risque de causer des interférences
+
+L'appareil décrit dans ce mode d'emploi génère et fait usage
+d'énergie de fréquence radio. Si cet appareil n'est pas
+cor installé, c'est-à-dire confor aux inst-
+ructions du fabricant, il peut causer des intertérences avec la
+réception d'émissions radio et de télévision.
+
+Cet appareil a été testé est considéré conforme aux
+caractéristiques de la classe B des appareils électroniques, du
+sous-chapitre J du paragraphe 15 du règlement FCC. réglement
+conçu pour fournir une protection suffisante contre de telles
+interférences dans des zones résidentielles
+
+Cependant, il n'est pas possible de guarantir que des parasites
+n'apparaîtront pas dans une installation particulière. Si cet
+appareil interfère avec la réception des émissions radio et de
+télévision, ces interférences peuvent être dépistées lors de la mise
+sous tension et hors tension de rwml L'utilisateur est
+é à faire disp les par la.méthode
+suivante:
+« Débrancher les autres appareils et leurs câbles d'entrée/sortie,
+un à la fois. Si l'interférence s'arrête, elle est causée soit par
+l'autre appareil, soit par son câble d'entrée/sortie.
+
+$$$ Not For Resale $$$
+
+Ces des câbles d'entrée/
+sortie Nmaa désignés par Roland. Pour des appareils de
+tabrication Roland, il est possible d'obtenir le câble correctement
+blindé par le concessionnaire Roland. Pour des appareils qui ne
+sont pas de fabrication Roland, lon est prié de se renseigner
+auprès du fabri ou du @.
+
+WWW .0ldschool-sound.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+Si cet appareil intefère malgré lou1 avec la récephon des
+15 radio et de ,l ester é à faire
+disparaître les interférences par l'une des méthodes suivantes:
+* Réorienter l'antenne de la radio ou du téléviseur jusqu'à
+disparition de l'interférence.
+* Replacer cet appareil en tenant compte de ls radio ou du
+téléviseur.
+* Eloigner cet appareil de la radio ou du téléviseur.
+* Brancher cet appareil sur une autre prise, de sorte que
+l'appareil incriminé et le récepteur soient raccordés sur des
+circuits différents. (C'est-à-dire qu'il faut s'assurer que
+l'appareil et le récepteur en question soient raccordés à des
+circuits contrôlés par de différents disjoncteurs ou fusibles.)
+Considérer l'installation d'une antenne extérieure (de toiture)
+avec une entrée de câble coaxial présente entre l'antenne et le
+téléviseur.
+
+Si nécessaire, faire appel à un concessionnaire ou à un technicien
+expérimenté en radio/télévision pour de plus amples renseigne-
+ments. De plus, l'utilisateur peut consultr une brochure spéciale,
+éditée par la Commission Fédérale des Communications, et
+intitulée "How to Identify and Resolve Radio-TV Interference
+Problems”
+
+On peut se procurer cette brochure en écrivant à l'adresse
+suivante:
+
+U.S. Government Printing Office, Washington, DC., 20402, Stock
+No. 004-000-00345-4
+
+Prière de lire le volume séparé intitulé “MIDI” avant de passer à la lecture de ce mode d'emploi.
+
+Copyright © 1986 par Roland Corporation
+
+Tous droits réservés. Toute reproduction d'un extrait de cet ouvrage par un procédé
+
+quelconque est interdite sans autorisation écrite de ROLAND CORPORATION.
+=== page 3 ===
+TABLE DES MATIERES
+
+Description des panneaux .............…..... 3
+Remarques importantes ..................... 4
+CONnexions 1Ts se s Tn es diemaa r e en 6
+[1] Aperçu du MKS-70 ...........22222200 0. 8
+EXDIONSNON rrrrimmerctrennentenennçennmestsnens 10
+
+1. Les trois modes d'exploitation du MKS-70 . 10
+
+2. Mode de reproduction .............…....…. 11
+
+a. Réglage de canal MIDI .............…. 11
+
+b. Sélection de parcelle ................. 13
+
+c. Mode d'exploitation de clavier .......…. 14
+
+d. Edifion:rapide 35s sai e neinemame 18
+
+e. Affichage de fonction ...........…...... 20
+
+f. Syntonisation ... 20
+
+S MOCS COOMON. … romaccmmeneemenceaenssan 21
+
+& Editon d6 100 Ss 21
+
+b: Edition d6© parcelle Lc 29
+
+c. Désignation ...............….….….……0auss 36
+
+d. Réglage des fonctions MIDI .........…. 37
+
+4 Mode-CÉCTItUrÉ 2s sC Es 40
+
+@ ECMUre GOTON pisrereseuadaeeereenee 42
+
+b Ecriture.de parcelle sm sr 42
+
+c. Ecriture des fonctions MIDI .........…. 43
+
+d. Sauvegarde et chargement ..........…. 43
+
+5. Exclusivité du système ...….….….….….….….….………..… 44
+MOUSIQUE OONF Lc cucauaernamanenaaes 46 BLDECERSME- SSD
+WWW.OldsChOO|-soUuNnd.com
+SPOCHICHHONS c ccccameneme nn en ns 53 Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 4 ===
+CONNEXIONS
+
+LEL OUTPUT T
+A B TOTAL LEVEL
+L R E MIX
+(MONO) (MONO)
+
+THAU our N
+
+STEREO-
+
+Connecteurs MIDI Prises de sortie en parallèle | Sélecteur de niveau de sortie
+
+Prise de sortie de mixage
+
+® Raccorder le connecteur MIDI OUT du
+transmetteur au connecteur MIDI IN du MKS-70
+à l’aide du câble MIDI fourni.
+
+@ Relier la prise de sortie du MKS-70 à la prise
+
+d'entrée de l'amplificateur à l'aide du câble audio mts MC“hIO ol ec d| ; C_£Œy
+
+fourni. $$$ Not For Resale $$$
+=== page 5 ===
+e Connecteurs MIDI
+
+IN Pour raccorder le dispositif MIDI qui
+commande le MKS-70, tel que clavier MIDI,
+contrôleur de guitare MIDI, ordinateur, etc.
+
+OUT | Ce connecteur permet d'envoyer à partir du
+MKS-70 le message d'exclusivité ou de
+changement de programme.
+
+L'’exacte copie du message alimenté dans le
+THRU
+
+connecteur MIDI IN ressort par ce
+connecteur.
+
+e Prises de sortie
+
+utisée(s Sortie
+e Sortie monaurale de mixage du ton A et du ton B
+ad Sortie stéréo de mixage du ton ÀA et du ton B
+bc b: Sortie monaurale du ton A c: Sortie monaurale du ton B
+ab Sortie stéréo du ton A
+cd Sortie stéréo du ton B
+î3 a b: Sortie stéréo du ton A c d: Sortie stéréo du ton B
+
+* Lorsque le mode d'exploitation de clavier est réglé sur WHOLE (voir en
+page 14) et si l'on raccorde un amplificateur à b et c, une distribution
+inégale des sons sera provoquée, mais ceci ne résulte pas d'une
+problème de fonctionnement de l'appareil.
+
+e Sélecteur de niveau de sortie
+
+Ce sélecteur permet de choisir le niveau de sortie selon le type
+d'amplificateur raccordé à la prise de sortie de mixage.
+
+* Ce sélecteur n'agit pas sur la prise de sortie en parallèle.
+
+BEDSCSOBLSOURD
+WwWWwW.0Oldschool-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+=== page 6 ===
+[T] Aperçu du MKS-70
+
+Pour exploiter les fonctions du MKS-70 de la
+meilleure façon possible, prière de lire les
+explications suivantes avant de passer à “EXPLOI-
+TATION”.
+
+Le MKS-70 est un module sonore MIDI qui peut être
+commandé par les messages MIDI envoyés d'un
+dispositif externe sur le canal MIDI sélectionné.
+
+Œ Structure sonore du MKS-70
+
+Le MKS-70 possède deux sections: le bloc À et le
+bloc B. Chaque bloc consiste de six modules
+sonores et chaque module sonore contient deux
+oscillateurs commandés numériquement (DCO), un
+fitre commandé par tension (VCF), un amplificateur
+commandé par tension (VCA) et deux générateurs
+d'enveloppe. Ainsi, l'on peut considérer chaque bloc
+comme un synthétiseur polyphonique à six voix.
+
+Deux différents canaux de réception MIDI (canal À
+et canal B) sont affectés aux blocs correspondants.
+
+BEDSCSOOL SOURD
+
+WWW.OldsChOO|-sound.com
+Free manuals for Free Vintage addicts ! Creative use onty
+$$$ Not For Resale $$$
+
+& Structure de la mémoire du MKS-70
+
+e Tons
+
+Le MKS-70 peut stocker 100 différents sons (tons)
+allant du numéro 1 à 100 dans la mémoire interne et
+la cartouche mémoire. I| est possible de récrire 50
+tons, alors que les autres 50 tons sont non volatiles.
+
+Un ton est affecté à chaque bloc et différents
+paramètres forment un ton. A l'aide du pro-
+grammateur PG-800 optionnel, il sera possible
+d'éditer plus facilement les paramètres.
+
+e Parcelles
+
+Le MKS-70 peut sauvegarder jusqu'à 64 différentes
+combinaisons d'un ton ou de tons et diverses
+fonctions de contrôle de performance dans la
+mémoire interne et la cartouche mémoire. Cette
+combinaison s'appelle ici une parcelle. En autres
+termes, une parcelle consiste d’un ton ou d'une paire
+de tons et des fonctions de contrôle de performance
+que nous appellerons facteurs dans ce présent
+mode d'emploi. Normalement, pour changer de son
+lors d’un spectacle en direct, il suffit de changer de
+paramètre.
+
+e MIDI
+
+Le MKS-70 possède différentes fonctions MIDI qui
+déterminent la façon dont l'appareil est commandé
+par le dispositif de contrôle externe. Il est possible de
+sauvegarder le réglage des fonctions MIDI dans la
+mémoire interne et la cartouche mémoire.
+=== page 7 ===
+Structure de la mémoire du MKS-70
+
+Mémoire
+Syntonisa-
+Parcelles A1 à H8 Tons 1 à 50 Tons 51 à 100 MIDI tion
+globale
+*F
+æ
+
++
+
+cu C Cn u _N
+
+V V n
+Syntonisa-
+
+Parcelle Ton À Ton B MIDI tion
+globale
+
+Temporary Memory
+
+f
+
+Edition
+
+Sélectionner INTERNAL (mémoire interne) ou CART- lL Appel
+RIDGE (cartouche) avec la touche r
+
+m= Î Ecriture
+:  Placer l'interru i
+: pteur de protection sur OFF
+BEDSCSOBE S OURD
+WWW.0OldsChool-sound.com
+Free manuals for Free Vintage addicts !
+
+use only
+
+$$$ Not For Resale $$$
+=== page 8 ===
+[2] EXPLOITATION
+
+1. Les trois modes d’exploitation du
+MKS-70
+
+Le MKS-70 possède trois modes d'exploitation: le
+mode de reproduction, le mode d’'édition et le mode
+d’écriture.
+
+e Mode de reproduction
+
+En mode de reproduction, il est possible d’appeler la
+parcelle de son choix et de la reproduire. Ce mode
+permet aussi d'effectuer l'édition rapide (p.e. la
+sélection du ton, la sélection du clavier, etc.).
+
+e Mode d’édition
+
+Le mode d’'édition permet de modifier les facteurs de
+parcelle, les paramètres de ton et les fonctions MIDI.
+En mode d'édition, il est possible de nommer les
+parcelles et tons. Les données éditées n'écrasent
+pas automatiquement les données précédentes, à
+moins que l’on n’effectue la procédure d'écriture
+appropriée. Les données éditées seront effacées à la
+mise hors tension de l'appareil.
+
+e Mode d’écriture
+
+Le mode d'écriture permet de sauvegarder les
+données éditées dans la mémoire interne ou sur la
+cartouche mémoire.
+
+BSEDSCCOBESEURD
+WWW.0OldsChOO|-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 9 ===
+2 Mode de reproduction
+
+» Mettre tout d'abord le MKS-70 sous tension, puis
+l’unité de transmission MIDI et finalement,
+l’amplificateur.
+
+A la mise sous tension du MKS-70, l'affichage
+répond de la façon suivante:
+
+E E E S ROLAND MKS-70 #H—
+
+* Lorsque l'indication ci-dessus est présente, le
+circuit d’assourdissement est opérationnel, c’est
+pourquoi, aucun son n’est obtenu.
+
+Quelques secondes plus tard, l'indication du mode
+fondamental de reproduction est affiché:
+
+L I-A1 ELECTRIC PIANO ! 39 83,l
+
+© ® © © ©
+
+Cette indication représente:
+Zone de mémorisation de la voix
+
+l: Mémoire interne du MKS-70
+C: Cartouche mémoire
+
+® Numéro de parcelle
+
+Une parcelle est représentée par la combinaison
+d'une lettre de A à H et d'un numéro de 1 à 8, tel que
+A3, H1, etc.
+
+© Nom de parcelle
+
+@ Numéro de ton du ton A
+
+© Numéro de ton du ton B
+
+Ceci est l’affchage d'Un mode normal de
+reproduction.
+
+DD QŒ— UŒÈ)
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+a. Réglage de canal MIDI
+
+Avec le MKS-70, il est nécessaire de régler différents
+canaux MIDI (canal À et canal B) pour les tons A et
+B.
+
+Marche à suivre
+
+La façon dont il faut régler les canaux MIDI sur le
+MKS-70 diffère selon le type de dispositif MIDI
+raccordé.
+
+Voici ci-dessous quelques exemples de réglage de
+canal MIDI:
+
+e Dispositif de contrôle pourvu d’un seul canal de
+transmission MIDI
+(p.e. Alpha JUNO, JX-8P, Piano Roland)
+
+MKS-70 î
+
+MIDI IN
+
+MKS-70 A = Canal 1
+B = Canal 1
+
+CLAVIER Canal 1 MIDI OUT
+
+@ JUNO etc.
+
+e Dispositif de contrôle pourvu de plus d’un canal
+de transmission MIDI
+(p.e. MKB-1000-300-200, JX-10)
+
+MKS-70 A = Canal 1 MKS-70
+B = Canal 2
+MIDI IN
+CLAVIER MIDI OUT
+Supérieur = Canal 1
+Inférieur = Canal 2 MKB-1000 etc.
+
+e Dispositif de contrôle avec mode Mono MIDI
+(Guitare + GK-1 + GM-70)
+
+MKS-70 A = Canal 1 MKS-70
+B = Canal 7 MIDI IN
+MIDI OUT
+Convertisseur MIDI
+A = Canal 1 GM-70 etc.
+B = Canal 7
+Guitare + GK-1
+Guitare de la série G
+=== page 10 ===
+Réalage du canal MIDI A
+© Appuyer sur la touche MIDI
+
+Le témoin sur la touche MIDI s'allume, ce qui
+indique que l'appareil se trouve en mode d'édition de
+fonction MIDI.
+
+@ Appuyer sur la touche 1, puis 2 du groupe des
+touches numériques/de mémoire de parcelle @.
+
+“21” apparaît à l'endroit souligné de l'affichage. Ceci
+est le numéro de fonction MIDI. Le numéro présent à
+l'extrème droit de l’affichage est le numéro de canal
+MIDI.
+
+Îÿl—Al 21 CHANNEL ÀA 1
+
+@ Sélectionner le canal MIDI souhaité à l'aide du
+bouton Alpha.
+
+Réglage du canal MIDI B
+
+@ Appuyer sur la touche 3, puis 1 du groupe des
+touches numériques/de mémoire de parcelle @.
+
+l 1-A1 31l CHANNEL B 2 l
+
+@ A l'aide du bouton Alpha, sélectionner le canal
+MIDI souhaité.
+
+» Le canal MIDI choisi sera effacé à la mise hors
+tension de l’appareil. Si l’on souhaite sauvegarder
+le réglage de canal, suivre la procédure “Ecriture
+des fonctions MIDI” en page 43.
+
+Lorsque le signal MIDI est envoyé sur le canal
+sélectionné, l'indicateur de message MIDI clignote,
+
+MIDI MESSAGE
+
+se
+
+Connexion à un contrôleur de guitare
+MIDI (mode Mono)
+
+Le MKS-70 possède le mode Mono qui s'avère
+particulièrement utile avec un contrôleur de guitare.
+En mode Mono, le MKS-70 reçoit le signal de
+chaque corde séparément pour chaque module.
+Ceci crée un son de guitare très réaliste.
+
+Lorsque que le MKS-70 est réglé en mode Mono, ou
+
+si la commande de mode Mono est reçue,
+l'indicateur de mode Mono s'allume.
+
+MONO
+
+<n 1/
+
+CEUN ®
+
+Lorsque le mode Mono est sélectionné, les canaux
+sont affectés aux cordes de la façon indiquée ci-
+dessous.
+
+1ère corde canal (n)
+
+2ème corde canal (n + 1)
+
+3ème corde canal (n + 2)
+
+4ème corde canal (n + 3)
+
+5ème corde canal (n + 4)
+
+6ème corde canal (n + 5)
+
+*n représente le numéro de canal MIDI actuelle-
+ment sélectionné.
+
+Quand le mode d'exploitation de clavier “A WHOLE”
+est sélectionné, ou si une parcelle de “B WHOLE"” est
+utilisée, les canaux jusqu'à n + 11 sont disponibles.
+
+Les cordes d'un numéro de canal supérieur à 17
+seront ignorées.
+
+» Sile MKS-70 reçoit la commande de sélectionner
+un certain numéro de canal, il sera prioritaire.
+
+Les numéros de canaux affectés aux six cordes du
+canal À forment le groupe de canaux À, et ceux du
+canal B le groupe de canaux B.
+
+S BEDSCCOBL SOURD
+
+WWW_.0OldsChool-sound.com
+Vintage addicts ! Creative
+
+Free manuals for Free
+
+use only
+
+$$$ Not For Resale $$$
+=== page 11 ===
+Comment passer en mode Mono
+® Appuyer sur la touche MIDI.
+
+@ Appuyer deux fois sur la touche 1 du groupe de
+touches numériques/de mémoire de parcelle @.
+
+@ Faire tourner le bouton Alpha jusqu'à apparition
+de l'indication suivante à l'affichage.
+
+l I-AL 11 MODE OMNI OFF MONOÎ
+
+L'indicateur de mode Mono MIDI s’allume.
+
+*Le mode Mono MIDI ne permet pas de
+sélectionner un son différent individuellement
+pour chaque note, car chaque canal n’'est pas
+complètement indépendant l’un de l’autre.
+
+Référence
+E Au sujet du mode d’audition
+
+Le mode d'audition du MKS-70 permet d’entendre le
+son sans jouer l'instrument raccorder.
+
+@ S'assurer que le MKS-70 est en mode de
+reproduction, et actionner la touche Shift tout en
+maintenant la touche Enter enfoncée.
+
+Les touches Enter et Shift s'allument.
+
+@ Maintenant, le son de la parcelle sélectionnée
+sera audible à la pression des touches
+numériques/de parcelle de mémoire de 1 à 8.
+Si l'on appuie sur la touche », le dijapason sera
+augmenté d'une octave et si l'on appuie sur la sur
+la touche <, l’on descendra d'une octave.
+
+* Le son créé n'est pas affecté par la dynamique.
+
+@ Appuyer sur la touche Enter et la touche Shift
+pour repasser en mode normal.
+
+BEDSCSOBESEURD
+WWW.0OldsChOOI-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+b. Sélection de parcelle
+
+Pendant un concert en direct, il est recommandé au
+musicien de régler le MKS-70 en mode de
+reproduction et de sélectionner les parcelles de la
+mémoire interne ou de la cartouche mémoire.
+
+Comment changer de parcelle
+@ En actionnant la touche CART, choisir si l'on
+
+souhaite utiliser les parcelles présentes dans la
+mémoire interne ou sur la cartouche mémoire.
+
+S ]OFF n
+cf —— Mémoire interne
+
+| ON ‘
+—— Cartouche mémoire
+
+Dans ce cas, la parcelle précédente est toujours en
+vigueur.
+
+@ Appeler la parcelle de son choix en actionnant la
+touche de mémoire de paramètre appropriée.
+
+Maintenant, la nouvelle parcelle est prête à être
+utilisée.
+
+I-AI
+
+——> I-B1
+
+El f
+
+|
+
+B2
+
+;
+
+I-B2
+
+Comme indiqué par l’affichage, la cartouche
+mémoire n’est pas encore sélectionnée.
+
+— Cc-B1
+=== page 12 ===
+c. Mode d’exploitation de clavier
+
+1) Les six modes d'expioiiation de
+clavier du MKS-70
+
+Le mode d'exploitation de clavier détermine
+comment les deux blocs de son sont affectés.
+
+e Double (DUAL)
+
+Le mode double transforme le MKS-70 en un
+synthétiseur polyphonique à six voix qui rend les
+tons A et B simultanément audibles. Chaque ton
+peut être alimenté séparément aux sorties en
+parallèle, ce qui donne l’'impression que l'on joue
+simultanément sur deux synthétiseurs.
+
+e Sélection de voix au toucher (T.VOICE)
+
+Avec ce mode, c'est soit le ton A, soit le ton B, qui
+sera audible selon la manière avec laquelle l'on joue
+sur le clavier. Si la force de pression des touches du
+clavier dépasse un certain niveau (niveau de seuil),
+le ton À sera choisi et lorqu'on joue plus doucement,
+le ton B sera choisi. En d'autres termes, lorsque le
+niveau est réglé plus haut, il faudra jouer plus
+fortement sur les touches pour obtenir le ton A.
+Naturellement, au sein du niveau déterminé, il est
+possible d'obtenir des effets de dynamique.
+
+Le niveau de seuil détermine le point de division
+supérieur (voir en page 30). Ainsi, pour changer le
+niveau de seuil, il suffit de déplacer le niveau de
+division supérieur.
+
+T.VOICE
+Sélection de voix au toucher
+
+Niveau de seuil
+
+——
+Vélocité de touche
+
+BEDSCSOSE S OURD
+WWW.0OldsChOO|I-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+e Fondu croisé (FADE)
+
+Ce mode est une sorte de mode double. Comme
+indiqué dans l'illustration ci-dessous, l'intensité
+sonore du ton A diminue au fur et à mesure
+qu'augmente la force de pression des touches, et
+l'intensité sonore du ton B diminue lorsque la
+pression devient plus faible. Ce mode permet donc
+de changer l'équilibrage de volume des tons A et B
+selon la manière de jouer. || n’est pas possible
+d'obtenir cet effet si l'on utilise les tons dont tous les
+effets de dynamique ont été désactivés.
+
+X-FADE
+Fondu croisé
+
+Ton B Ton C
+
+—-—
+Vélocité de touche
+
+e Clavier entier A (A WHOLE)
+
+En mode de clavier A entier, les deux blocs de sons
+auront la tonalité A, le synthétiseur devenant
+polyphonique à 12 voix.
+
+e Clavier entier B (B WHOLE)
+
+En mode de clavier B entier, les deux blocs de sons
+auront la tonalité B, le synthétiseur devenant
+polyphonique à 12 voix.
+=== page 13 ===
+e Clavier divisé (SPLIT)
+
+Il y a deux sortes de modes de division de clavier
+selon si les canaux À et B sont réglés sur le même
+numéro de canal MIDI ou sur des numéros
+différents.
+
+SPLIT !: Les canaux A et B sont réglés sur le même
+numéro de canal MIDI.
+
+Le système de division du MKS-70 permet de
+déterminer le numéro de touche le plus bas en
+suivant la procédure de sélection du “Point de
+division supérieur” (dans la section “Point de
+division en page 30), et le numéro de touche le plus
+haut avec le “Point de division inférieur”. Le ton A
+sera audible lorsqu’un signal plus élevé que le
+numéro de touche le plus bas que l'on déterminé est
+reçu, et le ton B sera audible lorsqu'un signal plus
+bas que le numéro de touche le plus élevé est reçu.
+
+Le mode de division | est efficace lorsque le MKS-70
+est utilisé avec un dispositif de contrôle MIDI qui
+possède un seul canal MIDI. Ici, régler le canal MIDI
+des canaux À et B de MKS-70 au même numéro que
+celui de dispositif de contrôle MIDI.
+
+Exemple)
+POINT DE DIVISION — POINT DE DIVISION
+INFERIEUR (B2) SUPERIEUR (C3)
+4
+TON B TON A
+Exemple)
+
+POINT DE DIVISION POINT DE DIVISION
+SUPERIEUR (C3) = INFERIEUR (C4)
+
+Elolookoobobbibi
+
+TON A
+
+TON B | |
+Mélange du ton A et du ton B
+
+SPLIT Il: Les canaux A et B sont réglés sur des
+numéros de canal MIDI différents.
+
+Les informations sur les touches de clavierenvoyées
+sur le canal A rendront le ton A audible alors que
+celles envoyées sur le canal B, rendront audible le
+ton B.
+
+Le mode de division !! est efficace lorsque le MKS-70
+est utilisé avec un dispositif de contrôle MIDI qui
+possède plus qu'un seul canal MIDI.
+
+BEDSCSSSE SOUUD
+WWW.OldschO0|-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 14 ===
+2) Mode d'exploitation de clavier et
+canal de réception MiDi
+
+Tableau 1
+MODE CANAL DE RECEPTION 1(F
+D'EXPLOITATION TON $
+DE CLAVIER MODE POLY MIDI MODE MONO MIDI Ë€
+-
+DUAL TONA | __ CANAL A GROUPE DE CANAUX A îb P
+T.VOICE TON E [s P O— o(r
+X-FADE (CANAL B)* (CANAL B)* ëîæ #
+A WHOLE TON A CANAL A GROUPE DE CANAUX A ïâg Ft
+B WHOLE TON B CANAL B GROUPE DE CANAUX B EÈ9_ Æ
+m
+[
+, | TONA CANAL À GROUPE DE CANAUX A $22 (
+se TONB |eROuPE DE CANAUXB| GROUPE DE CANAUX B gä
+ï TON A CANAL A GROUPE DE CANAUX A £ %
+TON B CANAL B GROUPE DE CANAUX B Ë-3 &
+* Uniquement les messages de changement de
+programme sont reçus sur le canal B.
+(DUAL) (T.VOICE) (X-FADE) (A WHOLE)
+MODE POLY MODE POLY
+BLOC A BLOCK B BLOC A BLOC B
+TON TON TON A TON A
+OOOOOO OOOOOO OOOOOO OOOOOO
+4 | u â
+|l !
+CANAL A CANAL B CANAL À CANAL B
+MODE MONO MODE MONO
+BLOC A BLOC B BLOC A BLOC B
+TON TON TON A TON À
+"LE9777? | 1L2L2PE PRPPPP LPPPP
+! }
+: 1
+: 1
+! Ï l LI
+! |
+cL- e
+Canal À de base Canal B de base
+GROUPE DE CANAUX A GROUPE DE CANAUX B GROUPE DE CANAUX À GROUPE DE CANAUX B
+
+* Les lignes pointillées représentent les messages
+de changement de programme.
+=== page 15 ===
+(B WHOLE)
+
+MODE POLY
+BLOC A BLOC B
+TON B TON B
+OOOOOO OOOOOO
+4 4
+CANAL A CANAL B
+MODE MONO
+BLOC A BLOC B
+TON A TON B
+222299 22299
+ﬁﬂîlL"—|
+GROUPE DE GROUPE DE
+CANAUX A CANAUX B
+
+(MODE POLY)
+MODE POLY
+BLOC A BLOC B
+TON A TON A
+OOOOOO OOOOOO
+4
+CANAL A CANAL B
+MODE MONO
+BLOC A BLOC B
+TON A TON A
+QPRP YPL
+GROUPE DE GROUPE DE
+CANAUX A CANAUX B
+=== page 16 ===
+d. Edition rapide
+
+Les trois facteurs suivants peuvent être édités même
+lors d'un concert en direct par |a simple pression des
+touches appropriées sans qu'il soit nécessaire de
+passer en mode d'édition.
+
+Ceci s’appelle le mode d'édition rapide.
+
+Sélection du mode d'exploitation de clavier
+Sélection du numéro de ton
+Mise en/hors service de l'effet de poursuite
+
+» Les données, toutefois, ne resteront pas
+
+mémorisées à moins que l'on ne suive la
+démarche d'écriture expliquées en page 41.
+
+BEDSC LS OUDD
+
+WWW.0Oldschool-sound.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+1) Mode d’exploitation de clavier
+
+® Appuyer sur la touche Shift.
+
+Le témoin correspondant s'allume et les touches de
+mémoire de parcelle A à F sont maintenant
+opérationnelles pour la sélecton du mode
+d'exploitation de clavier souhaité.
+
+Touche "SHIFT"
+
+@ Appuyer sur la touche appropriée pour
+sélectionner le mode d'exploitation de clavier de
+son choix.
+
+Les touches correspondent aux modes d'exploita-
+tion de clavier comme indiqué ci-dessous:
+
+—— A WHOLE — DUAL
+B E
+
+—— B WHOLE — T. VOICE
+c F
+
+——" SPLIT —— X-FADE
+
+L'affichage indique le mode d'exploitation de clavier
+sélectionné.
+
+[ I-A1 ELECTRIC PIANO | “"DUAL..
+
+Deux secondes plus tard environ, l'affichage
+repasse à l’indication du mode de reproduction
+normal.
+
+@ Appuyer à nouveau sur la touche Shift.
+
+Le témoin s'éteint.
+=== page 17 ===
+2) Sélection du numéro de touche
+
+S’'assurer que le MKS-70 se trouve en mode de
+reproduction.
+
+@ Appuyer sur la touche » ou < pour sélectionner
+le ton À ou le ton B.
+
+Le chiffre se déplace en bas à gauche du numéro de
+ton que l'on désire changer.
+
+> _— 23 12,}
+< = 235; F2 |
+
+®
+
+@ Appuyer sur la touche Shift.
+Le témoin de la touche Shift s'allume, et les touches
+
+numériques de O à 9 sont maintenant opération-
+nelles pour la sélection du numéro de ton.
+
+Touche "SHIFT"
+
+ñ
+
+@ Appuyer sur la touche appropriées pour
+sélectionner le numéro de ton de son choix.
+
+@ Appuyer sur la touche Enter.
+
+[=l
+d
+
+@ Appuyer à nouveau sur la touche Shift.
+
+Le témoin s'éteint.
+
+3) Effect de poursuite
+
+La fonction d'effect de poursuite à la reproduction
+permet de reproduire un des deux tons en le
+décalant légèrement par rapport à l'autre ou de
+répéter la reproduction.
+
+» La poussée de la touche Chase met en/hors
+service la fonction d’effet de poursuite.
+
+Quand le facteur de parcelle “54 CHASE PLAY" (voir
+en page 34) de la parcelle sélectionnée est placé sur
+OFF, la fonction d'effet de poursuite sera mise
+en/hors service à la poussée de la touche Chase
+(témoin de cette touche allumé). Au contraire,
+quand ce facteur est réglé sur ON, la poussée de
+cette même touche désactivera cet effet (témoin
+
+éteint).
+
+Touche "CHASE" |
+
+» Conment régler la séquence des tons ou du
+temps de retard de deux tons est expliqué en
+page 34 sous “Edition de parcelle”.
+
+lDŒŒ%— ŒUŒË)
+T= sc…£: -SOUNd.com
+
+Free manuals for Free addicts ! Creative use only
+$$$ Not For Resale $$$
+=== page 18 ===
+e. Affichage de fonction
+
+En mode de reproduction, l’attichage du MKS-70
+indique les trois informations suivantes:
+
+Canal MIDI
+
+Les numéros des canaux MIDI A et/ou B et les
+canaux de contrôle sont indiqués.
+
+MIDI CH B ++#+ A #* CNT ##
+
+Nom de ton
+
+Les noms des tons utilisés dans la parcelle
+actuellement sélectionnée sont indiqués.
+
+Mode d’exploitation du clavier
+
+Le mode d'exploitation de clavier en cours
+d'utilisation est indiqué.
+
+Si le mode de clavier divisé Split ! (voir en page 15)
+est sélectionné, le point de division sélectionné est
+indiqué.
+
+SPLIT LO-#*#+# UP-w*w
+
+» La poussée de la touche PARAM permet
+d'appeler les indications ci-dessus dans l’ordre.
+
+f.  Syntonisation
+
+® Appuyer sur la touche TUNE.
+
+l MASTER TUNE A= Hz
+
+@ En faisant tourner le bouton Alpha, accorder le
+MKS-70 à l'instrument raccordé.
+
+* Le diapason est indiqué à l’affichage de A = 437 à
+446Hz en incréments de 1Hz, mais il change de
+façon beaucoup plus précise.
+
+» Il est possible de changer la hauteur du ton à
+l’aide des touches numériques/de mémoire de
+parcelle, en sélectionnant seulement le chiffre le
+plus bas de la valeur.
+
+@ Régler l'interrupteur de protection du MKS-70
+sur la position OFF, puis appuyer sur la touche
+WRITE.
+
+l WRITE TUNE 41
+
+@ Appuyer sur la touche Enter.
+
+L'affichage devient comme ci-dessous, indiquant
+que l'opération de syntonisation est achevée.
+
+‘ WRITTEN TUNE
+
+@ Remettre l’interrupteur de protection sur la
+position ON.
+
+RDECE
+
+BOL-SOURD
+
+Wwww.oldsc
+
+Nhool-sound.com
+Free manuals for Free Vintage
+
+addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 19 ===
+3. Mode d’édition
+
+Le mode d’édition permet de rappeler et d'éditer les
+données écrites dans la mémoire interne ou sur la
+cartouche mémoire.
+
+La poussée de la touche EDIT (PATCH, TONE ou
+MIDI) fera allumer le témoin correspondant, et
+l'affichage indique le nom du facteur de parcelle,
+paramètre de ton ou de la fonction MIDI et la valeur
+correspondante. Ceci est le mode d'édition.
+
+Touche "PATCH"
+
+—— Mode d'édition de mémoire de parcelle
+/
+
+Touche "TONE"
+
+—— Mode d'édition de ton
+
+Touche "MIDI"
+
+-— Mode d'édition MIDI
+
+Touche "PATCH"
+ex) E
+
+l I-A1 11 A / B BALANCE so
+
+Valeur
+Î u= Nom de facteur
+Numéro de facteur
+
+Une nouvelle poussée sur la touche Edit permet de
+repasser au mode de reproduction.
+
+» Les données éditées ne resteront en mémoire
+que si la procédure d'’écriture appropriée,
+expliquée en page 41, est suivie. La parcelle ou le
+ton édité est effacé lorsqu’une différente parcelle
+ou ton est appelé et le facteur MIDI est effacé à la
+mise hors tension de l’'appareil.
+
+a. Edition de ton
+
+Un ton est constitué de divers paramètres de ton
+c'est-à-dire qu'un ton peut être modifié lorsqu'on
+change la valeur ou le réglage des paramètres.
+
+Il y a deux méthodes d’édition de ton:
+
+(1) Appeler la parcelle à éditer et tout en écoutant le
+son, éditer les tons A et B qui forment la parcelle
+en question.
+
+Le ton ÀA ou le ton B peut être sélectionné à l'aide des
+touches » et <.
+
+(2) Appeler le ton A ou le ton B et éditer un seul ton
+tout en écoutant le son résultant.
+
+Appeler le ton à éditer en mode d'exploitation de
+clavier A Whole ou B Whole. Même dans un autre
+mode, il est possible d'éditer un ton en réduisant
+l'intensité sonore de l’autre ton (voir en page 29).
+
+LÜŒŒ— UŒB
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+=== page 20 ===
+TABLE DES PARAMETRES
+
+DCO (oscillateur commandé numéri-
+
+quement)
+
+Le DCO est un oscillateur commandé
+numériquement qui contrôle la hauteur du ton
+
+SEDSCS SE SD
+WWW.0ldschool-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+sonore des synthétiseurs. Grâce au système de
+commande numérique, une stabilité supérieure
+de la hauteur de ton est obtenue, en
+comparaison avec les oscillateurs comman-
+dés par tension (VCO). Le MKS-70 possède
+
+et génère les formes d'ondes qui sont la source deux DCO.
+Paramètre Valeur des .
+Numéro | Affichage données FONCEON Programmeteur
+/'| /‘| w ’: '| ( 1 :? 'IÎ'I r J :"|E '_".l ! | Ceci permet de changer la plage de la hauteur
+d L LI É - de ton du DCO en incréments exacts d'une
+: octave, de 2' à 16’ (2', 4', 8', 16" RANGE
+Plage du DCO-1 E L{ " | 8" est la valeur standard. ;
+— 4 ‘nr‘r‘;:: |'j|'7nH“i c 1 A
+cà jpetul PVLIE TS w
+Plage du DCO-2 465 "
+sA THT 4 VUI Ïl__ 71 ! T| Ceci est pour choisir la forme d'onde de sortie
+… ALOLI 1 ; JJ lN ! | de l'oscillateur commandé numériquement. WAVE
+ver FORM
+Forme d'onde du DCO-1 7111 S
+! SAWT: Æ (dent de scie) C
+',_J '_"_l l‘: F ;": I_': L :_‘_‘ Er:l llÎlll. !‘:l—|' PULS: Ln (onde d'impulsion) F
+& PS SQUR: u (onde rectangulaire)
+‘ -, — ; .
+Forme d'onde du DCO-2 (NV17 7 5,| NOIS: W (bruit
+!
+4 4 I: 'l" 'l"ll 5 T B. 'I'ÎE + 4 '._J Ceci change la fréquence (hauteur de son) de
+== - — | l'oscillateur, par incréments de demi-tons.
+Syntonlsation du DCO-1 E S e Plage variable: +12 (+1 octave) TUNE
+Is nons T IIN10i — u ©
+É4 BLUE à UEl S
+! -1OCT +1 OCT
+J
+Synionisation du DCO-2 ; - 4;
+ï
+4141 HO 4 1 Cn ! Lorsque la sortie de l'oscillateur à basse
+L 4L t L 1 ! fréquence (LFO) module l'oscillateur com- n
+mandé numériquement (DCO), ce paramètre %
+Profondeur LFO du DCO-1 sert à régler la profondeur de la modulation.
+Pour l'effet de vibrato, sélectionner “SINE” avec
+>s P ,-— cn © | la forme d'onde du LFO. ï
+L. A n .1 ts =}
+°
+Profondeur LFO du DCO-2
+P U - r ie d’
+1 - :Ù Lr: : 'I 1 :_ 'u v' ; / QL Lorsque la sortie d'enveloppe (ENV) module le ENV
+
+Profondeur d’enveloppe du DCO-1
+
+pn se
+.UL_LJI
+
+E R
+f
+
+l:| 4 ‘
+
+[
+v
+
+Profondeur d’enveloppe du DCO-2
+
+vesaulseusdesceambsmears Eicursboouedecmesl
+=N
+
+DCO, ce paramètre sert à ajuster la profondeur
+de modulation.
+=== page 21 ===
+BEDSCSOBE S OURD
+WWW.0OldsChOO|-sound.com
+Free manuals intage addicts ! Creative use only
+
+for Free Vi
+$$$ Not For Resale $$$
+
+Paramètre Valeur des
+Numéro Ï Affichage données
+
+Fonction
+
+Programmateur
+
+w TT KM / KAI
+| SÉ GRR | l3 E f A IL
+
+Intermodulation
+
+u
+x
+
+L.
+
+\_.
+__
+vs
+
+eX MOD: DCO-1 et DCO-2 s'influencent l'un
+l'autre et affectent la hauteur de ton,
+les données harmoniques et la
+forme d'onde.
+eSNC 2: SYNC 1 et X MOD fonctionnent
+ensemble.
+eSNC 1: La hauteur de ton est déterminée
+par DCO-1, et les données harmo-
+niques le sont par DCO-2. La forme
+d'onde est déterminée par la
+synchronisation du DCO-2 avec le
+DCO-1.
+eOFF: Chaque oscillateur, DCO-1 et DCO-2,
+possède différentes hauteur de ton et
+forme d'onde.
+
+CROSS
+MOD
+
+ds JS SS d
+
+DRS }5 5 MA08 L E 59
+
+C e QUE /
+
+— —‘
+
+——
+
+—
+Li l
+cy
+
+—
+r——
+_
+
+=-
+m el
+
+—
+
+|
+|
+
+—
+—
+
+Syntonisation fine du DCO-2
+
+LJ
+L—
+
+La fréquence (hauteur de ton) du DCO-2 peut
+être ajustée avec ce paramètre.
+e Plage variable…—50%
+
+FINE TUNE
+
+Q
+
++
+
+L
+UE |
+
+A
+
+=1 à nn T wn
+# Ü 210 A #IN
+
+DR
+'—
+
+p
+
+Gamme dynamique du DCO
+
+—2
+
+—
+û
+
++----_-_----_-_-J_-_-_. ROPE) UE
+
+Lorsque la hauteur de ton du DCO est
+commandée par la fonction d'enveloppe (ENV),
+et que la quantité d'enveloppe est contrôlée par
+la pression de la touche (= dynamique), ce
+paramètre permet d'ajuster la sensibilité de la
+touche à la pression (voir Remarque 1).
+
+DYNAMICS
+
+1E )
+Ls p
+Datur
+
+Î'.'l._.l nn m:
+
+E 2Ll '
+
+t
+
+Mode d'enveloppe du DCO
+
+E E OE
+
+Ceci sélectionne la polarité de la courbe
+d'enveloppe. Normalement, /M est utilisé. en
+mode \ , les motifs ADSR seront tous
+inversés.
+
+ü-1:ENV1 Æ
+
+y-1:ENV1 V
+
+A-2:ENV2 M
+
+u2 :ENV2 V
+
+MODE
+
+252
+N
+
+{ Remarque 1
+
+Selon la position du sélecteur de gamme dynamique,
+l'aitération de la coloration de tonalité diffère de la façon
+suivante.
+
+24
+
+/ DYNAMICS
+1 34
+OFF
+
+|-—12
+
+Altération de la
+
+coloration de tonalité
+
+Intensité de la pression de touche de clavier
+
+Remarque 2
+
+Continuation de l'enveloppe par pression de touche
+
+Clavier
+
+D @(1/4jC A
+
+L @ (W2)
+® (1)
+
+-nu
+
+KEY
+
+à R |1 E éh
+ï
+
+OFF: Toutes les touches possèdent la même durée
+
+d'enveloppe.
+
+@®: La touche la plus haute À possède exactement la moitié
+
+de la durée d'enveloppe de la touche la plus
+
+basse D.
+
+@: La touche B possède une durée d'enveloppe exactement
+de moitié de celle de la touche la plus basse D.
+
+@©::La touche C possède une durée d'enveloppe exactement
+de moitié de celle de la touche la plus basse D.
+=== page 22 ===
+BEDSCCOBE SOURD
+
+æww.<ä_chool-soynd.com
+
+C'est ici que s'effectue la commande d’équili-
+brage de volume entre DCO-1 ET DCO-2.
+
+Paramètre Valeur des - ë
+l Aﬁichage données onction Programmateur
+LJ 4 KATVWV HO 4 1 Ceci ajuste le niveau du DCO-1
+t 1 PLN LU . t !
+Niveau du DCO-1 E cd
+ﬁ| — ! %
+LU M TV n mao 8 Niveau du DCO-2
+1C ut A UL 14 ‘ S
+Niveau du DCO-2 5
+! m °
+12 P Kh T w On : 1_1 1_1| Lorsque le niveau de DCO-2 est commandé par
+13 tL 0 CGIFW ‘ l'enveloppe, la quantité de signal d'enveloppe y
+‘: est ici ajustée.
+Profondeur d’enveloppe du DCO-2 |
+|
+LU 14 u TNuvnrn 0 ': 3 Lorsque le niveau: du DCO—2estcommandé par DYNAMICS
+Faa tL A L t IN U ! = la profondeur d'enveloppe et ensuite par la
+J = dynamique, ce paramètre permet d’'ajuster la =
+mique du DCO-2 ! |_' - | sensibilité de la touche à la pression (voir .
+AAERS CJIN ! UFF | Remarque 1). w
+LI MTVW MU TO | _ 4| Normalement, Æ est utilisé, eten mode V , le
+LS TL TILIME 1 ! | motif ADSR sera inversé.
+; MODE
+” 2 } - A
+Mode d’enveloppe du DCO-2 POLIU 1 O- ENV I A IH
+! vs
+l n.sS y-1:EN V1 V 2 p)
+! L| a-2:ENV2 /M
+£ —| u2 :ENV2 V
+! E
+!
+; P ; celles de fréquence élevée. En d’'autres termes,
+VCF (Filtre commandé par tension) il s'agit d'un filtre passe-bas conventionnel. Le
+Le signal de sortie va au mixeur, puis passe par contrôle du point de coupure et de la
+le filtre commandé par tension (VCF) pour y résonnance permet de changer la forme
+être filtré. Chaque VCF permet le passage des d'onde, causant ainsi l'altération de la
+harmoniques de basse fréquence et coupe coloration de tonalité.
+Paramètre Valeur des
+ion
+l Aﬂichage dc Fonctio Programmateur
+A — — p — - | Le filtre passe-haut (HPF) est un filtre qui permet le passage HPF
+‘--, 1 ,'-,‘ ,‘--' ,'-- ,'-- ,—Ç' ,'-- Ü _'_' des harmoniques de haute fréquence et en empêche le
+= = c' | passage des harmoniques de basse fréquence. Au fur et à :
+4 | mesure qu'augmente la valeur, le point de coupure _:
+Fréquenœ de coupure ,..', augmente, éliminant ainsi les harmoniques de basse °
+du filtre passe-haut Ü | fréquence.
+RAge ; A In ce Es e E es . ç c| Ceci permet de changer le point de coupure du CUTOFF
+E V ikf ° ÉF EUN — _I| filtre contrôlé par tension. Au fur et à mesure FREQ
+
+Fréquence de coupure
+
+NN
+
+que diminue la valeur, la fréquence de coupure
+diminue, et la forme d'onde devient approxima-
+tivement une onde sinusoïdale, puis |le son
+disparaîtra.
+=== page 23 ===
+BEDSCSOSESOURD
+
+www,0ldschool!-sound.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+Paramètre
+
+Afﬂchage
+
+Valeur des
+
+données
+
+Fonction
+
+Programmateur
+
+T
+Ls
+__
+
+_-
+Li
+ps
+—'—
+=-
+ï
+p
+
+cc 1
+=F v
+
+Profondeur d’enveloppe
+
+O AI G
+=J V L !
+
+Continuation avec touche
+
+Ceci accentue le point de coupure. Au fur et à
+mesure qu'augmente la valeur, le son produit
+deviendra de plus en plus étrange, plus
+électronique en nature.
+
+‘
+‘
+-
+—
+| ‘
+,,
+st
+
+Ceci commande le point de coupure avec la
+forme d'onde sélectionnée avec l'oscillateur à
+basse fréquence (LFO). Le fait d'augmenter la
+valeur approfondit la modulation.
+
+Ceci commande le point de coupure du filtre commandé par
+tension pour chaque note avec la courbe d'enveloppe,
+déterminée à la section du générateur d'enveloppe (ENV).
+Au fur et à mesure qu'augmente la valeur, la coloration de la
+tonalité d'une note change fortement.
+
+s=
+c3
+—
+-J
+
+Ceci commande le point de coupure par la
+position de la touche (= hauteur de ton). A
+100%, les inconsistances des harmoniques,
+causées par une modification de la hauteur de
+ton sont empêchées.
+
+Valeur du paramètre 83 (= bouton “8” sur le
+programmateur) = 100%
+
+|
+= f v
+
+dh cc d d e d
+
+Gamme dynamique
+
+Lorsque le filtre contrôlé par tension est
+commandé par l'enveloppe et la pression de la
+touche, ce paramètre détermine la sensibilité de
+la touche à la pression (voir Remarque 1).
+
+DYNAMICS
+
+î
+
+LI
+Co
+
+l Tc
+HRS A
+
+rÀ
+
+=-
+p
+—
+\
+e
+
+Mode d’enveloppe
+
+[n m 0m 0 0 0 e u c 0 c 0 u c e e ds e c e Ü u u e e e u “ ‘ e e ‘ “
+
+U G u
+
+Ceci permet de choisir la polarité de la courbe
+d'enveloppe qui commande le filtre commandé
+par tension. Normalement, / est utilisé. En
+mode \" , le motif ADSR sera inversé.
+ü-1:ENV1 Æ
+
+y=-1:ENV1 V
+
+A2:EN2 A
+
+u«2:ENV2 V
+
+MODE
+
+$282
+N
+
+VCA (Amplificateur commandé par
+
+tension)
+
+Une fois filtré par le filte commandé par
+tension, le signal passe par l'amplificateur
+commandé par tension (VCA) où le volume
+(amplitude) du son est contrôlé.
+
+Paramètre
+
+Affichage
+
+Valeur des
+données
+
+Fonction
+
+Programmateur
+
+Niveau du VCA
+
+Der e
+
+—J
+
+e
+cI
+
+Ceci est pour ajuster le niveau d'intensité
+sonore, et peut être utilisé efficacement en
+mode d'écriture. Si réglé trop haut, le son risque
+d'être distordu.
+
+LEVEL
+
+L
+=== page 24 ===
+Paramètre
+
+Fonction
+
+Programmateur
+
+Numèro | Affichage
+E T0 MAOITCO Ceci permet de choisir si l'on souhaite MODE
+G… HL tL UL commander l'amplificateur avec le signal en =
+provenance de ENV-2 (m) ou de la porte, EN}3E
+Mode VCA GATE (41). GATE
+&3 7 105 T v N10 Ce paramètre détermine la sensibilité de la
+ps W LI M IIUOI touche à la pression (effet dynamique) (voir
+; Remarque 1) DYNAMICS
+Gamme dynamique du VCA
+.
+4 E
+uc b
+Ls
+L- LA C ur r7 m = OFF: l'effet de chorus est désactivé
+DE HUR I L 2: _ un effet de chorus expansif est obtenu. x
+1: un effet de chorus profond est obtenu.
+Mode Chorus |
+
+BEDSCSOOE SOURD
+
+WWW.0OldsChOO|I-sound.com
+Free manuals for Free Vintage addicts
+
+LFO (Oscillateur à basse fréquence)
+
+$$$ Not For Resale $$$
+
+! Creative use onlty
+
+Cet oscillateur génère une fréquence extrême-
+ment basse, permettant donc de produire un
+effet de vibrato ou de “grognement” en réglant
+l'oscillateur commandé numériquement ou le
+fiitre commandé par tension.
+
+Fonction
+
+Programmateur
+
+Paramètre
+[Number Affichage
+T 4 ËU £ 4f 1S
+l ! E E 12 uf
+
+Ceci permet de sélectionner la forme d’onde de
+sortie de l'oscillateur à basse fréquence.
+
+SINE: v (Onde sinusoïdale)
+SQUA: n (Onde rectangulaire)
+RAND: — Onde aléatoire
+
+WAVE
+FORM
+
+Ceci permet de régler la durée nécessaire pour
+que commence la modulation de l’oscillateur à
+basse fréquence.
+
+1 £ CV CI Æ
+E C EJ d905 Es 7
+Temps de retard
+193 1F0 RATE
+es Es C1 SI à E
+
+Vitesse
+
+Ceci détermine la vitesse (fréquence) de
+l'oscillateur à basse fréquence.
+=== page 25 ===
+ENV (Générateur d'’enveloppe)
+
+Ceci permet la génération de la tension de
+contrôle (enveloppe) qui commande l'oscilla-
+
+teur, le filtre et l'amplificateur, provoquant ainsi
+une modification de la hauteur du ton, de la
+coloration de la tonalité et du volume de chaque
+note.
+
+Temps d'attaque de ENV-1
+
+Temps d’attaque de ENV-2
+
+U I K14 À TLE L "
+5 A Loiuw ! dl t. €4
+!
+q
+Temps de décroissance de ENV-1 E
+B
+!
+& Cn C nN EF Rfj
+_ CQoruv UE 11
+
+Temps de décroissance de ENV-2
+
+11/ A D R e
+w 1 JL 7
+
+E Ë
+
+Niveau de soutien de ENV-1
+
+“
+r
+—
+_
+
+C
+
+Niveau de soutien de ENV-2
+
+tension atteigne son maximum à partir du
+moment où la touche est actionnée.
+
+BEDSCSOBE-SOURD
+www.,0ldschool!-sound.com
+Free manuals for Free addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+Paramètre Valeur des :
+- Fonction Programmateur
+Numéro| Affichage données
+,'3 1 E ,n 'c L / æ'| ;'.‘|t T T Ceci détermine le temps nécessaire pour que la ATTACK
+
+L
+
+Ceci détermine le temps nécessaire pour que la
+
+la tension à la fin de la décroissance. C'est
+pourquoi, si positionné au maximum, le réglage
+de temps de décroissance n’a aucun effet.
+
+; ; É ; H DECAY
+tension baisse du niveau maximum au niveau
+de soutien. »
+s
+0
+| Ceci détermine le niveau de soutien atteint par SUSTAIN
+
+L
+
+°.
+
+— —— == == mn e e cm e D u0 m m û e ds ce c ce f u c u m ds c u f m se sc e 0 e es = S
+
+E|o s__: '|: 'n J '|, / /|| :_çv £ '|_ £3ec1_ déterm;ne le temps néçessavre pour que la RELEASE
+ension atteigne zéro à partir du moment où la
+touche est relâchée. »
+Temps de libération de ENV-1
+s
+CHis — k 17 79 rr N es
+2s = EU# ZE S E L
+0
+Temps de libération de ENV-2
+L'.: 5 (S N .'" 1 ;.\/ ;.'.' Ÿ =3 Ceci change le temps nécessaire pour qu'une
+- courbe d'enveloppe soit complétée (= durée KEY
+u _ d'enveloppe). A la position OFF, tous les FOLLOW
+Continuation par touche de ENV-1 ; - | registres (diapasons) possèderont la même ;.
+— durée d'enveloppe. Au fur et à mesure 2.
+10 1 5 Ch 79 11C V ! 4 qu'augmente la valeur, la durée d'enveloppe o;F
+HH OENFLOPML I 1 ! | des touches plus hautes en sera réduite (voir
+“ Remarque 2).
+Continuation par touche de ENV-2 | Ü EF
+1
+=== page 26 ===
+L'opéraiton d’édition d’un ton peut être facilitée et
+accélérée à l’usage du programmateur optionnel
+PG-800, mais même à défaut, il est possible de
+l'effectuer simplement en appelant chaque para-
+mètre par le numéro de paramètre approprié et en
+changeant la valeur.
+
+1) Edition sans programmateur
+
+@ Appuyer sur la touche TONE appartenant au
+groupe de touches d'édition.
+
+@ Appuyer sur la touche appropriée du groupe de
+
+touches numériques/de mémoire de parcelle @
+pour désigner le numéro du paramètre à éditer.
+
+TOUCHE "TONE"
+
+hcnmœ supérieur —
+
+Chiffre inférieur
+
+@ Tout en surveillant le son, changer la valeur du
+paramètre.
+
+Valeur
+
+@ Pour éditer d'autres paramètres, répéter les
+démarches © et © autant de fois que nécessaire.
+
+» Pour appeler le paramètre, il est possible d’utiliser
+le bouton Alpaha au lieu des touches numériques
+©. Appuyer sur la touche TONE, puis sur la
+touche PARAM, et faire tourner le bouton Alpha
+jusqu’à ce que le paramètre souhaité apparaisse
+à l’affichage. Ensuite, actionner la touche VALUE
+du groupe des touches d'édition et changer la
+valeur à l’aide du bouton Alpha.
+
+@ Lorsque l'opération d'éditon est achevée,
+actionner la touche TONE pour revenir en mode
+de reproduction.
+
+2) Edition avec le programmateur PG-
+800
+
+L'opération d'édition est facilitée à l'usage du
+programmateur PG-800.
+
+@ Comme indiqué ci-dessous, installer le pro-
+grammateur et le MKS-70 en faisant appel au
+câble DIN à 60 broches fourni avec le PG-800.
+
+BEDSCSOBE SOURD
+
+PROGRAMMATEUR
+
+$$$ Not For Resale $$$
+
+D000 D000*
+dâ 2000 £
+
+@ Tout en actionnant les réglages et sélecteurs sur
+le panneau de commande du programmateur,
+éditer le ton comme souhaité.
+
+Ici, il est possible de faire passer le MKS-70 en mode
+d’édition en actionnant la touche TONE, ce qui fait
+apparaître à l'affichage le nom et la valeur du
+paramètre en cours d'utilisation.
+
+Même si le sélecteur ou le curseur de réglage sur le
+programmateur n’est que légèrement déplacé, la
+valeur du paramètre correspondant est changée. En
+d'autres termes, la valeur du paramètre reste intacte
+si la position du sélecteur ou curseur reste
+inchangée.
+
+Le MKS-70 possède un mode manuel où les
+réglages du panneau du programmateur déter-
+minent le ton. C'est-à-dire, le ton écrit dans la
+mémoire n’a aucun rapport avec la synthèse de ton
+effectuée. Pour faire passer le MKS-70 en mode
+manuel, simplement appuyer sur la touche Manual
+sur le programmateur.
+
+* Le programmateur ne fonctionne pas si le MKS-70
+est réglé en mode d'écriture ou en mode de vidage
+de données en vrac (voir en page 45).
+
+www.0Oldschool!-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+=== page 27 ===
+» Si la touche WRITE sur le programmateur est
+accidentellement actionnée pendant l’édition de
+ton, le ton supérieur écrasera automatiquement
+le ton précédemment écrit. Pour éviter ceci,
+s'assurer de régler l’interrupteur de protection sur
+la position PROTECT (voir en page 40).
+
+3) Rappel de ton
+
+La fonction de “rappel de ton” peut être utilisée
+pendant l’édition de ton. Pendant que l'on édite un
+ton, il se peut que l'on désire appeler le ton original,
+qui est intact, pour le comparer avec celui que l'on
+vient d’éditer.
+
+MARCHE A SUIVRE
+@ Appuyer sur latouche » si leton À est édité et sur
+
+la touche < s'il s'agit du ton B et leton original est
+immédiatement appelé.
+
+l ETE E E RECALL *. 1
+
+@ Appuyer de nouveau sur la même touche
+actionnée pour la démarche () pour repasser au
+ton édité.
+
+*1| est bien sûr impossible d’'éditer le ton que l'on
+vient d’appeler.
+
+DEDSCTODLSOURD
+
+ww.oldschool-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+b. Edition de parcelle
+1) Facteurs de parcelle
+
+e Ton
+
+l 1-A1 31 A TONE NUMBER “… ]
+
+l 41 B TONE NUMBER …. J
+1 à 100
+
+Ces facteurs déterminent les numéros de ton des
+tons À et B.
+
+* Un facteur de ton comprend le numéro de ton,
+mais ne comprend pas le contenu (paramètres) du
+ton.
+
+l 11 A/B BALANCE L
+
+00 à 99
+
+Ce facteur détermine l'équilibrage d'intensité sonore
+du ton À et du ton B. Lorsque la valeur est réglée aux
+alentours de 50, le volume des deux tons est au
+maximum et, au fur et à mesure qu'augmente la
+valeur, le volume du ton B diminue alors que le
+volume du ton A reste au maximum. En d'autres
+termes, lorsque la valeur présente à l'affichage est
+99, seul le ton A sera audible, Lorsque la valeur est
+inférieure à 50, l'effet contraire sera obtenu.
+
+l 32 A CHROMATIC SHIFT … ]
+[ 42 B CHROMATIC SHIFT “… l
+—24 à 00 à +24
+
+Ces facteurs permettent de changer le diapason
+individuellement pour le ton A et le ton B en
+incréments de demi-tons sur une gamme de 4
+octaves; 2 octaves supérieures et deux inférieures.
+Si une note au-delà de AO à C8 est jouée, elle sera
+substituée par celle dans l'octave supérieure ou
+inférieure dans cette gamme.
+=== page 28 ===
+e Mode d’exploitation de clavier
+
+17 KEY MODE ++——
+
+DUAL
+T-VOICE
+X-FADE
+
+A WHOLE
+B WHOLE
+SPLIT
+
+» Voir en page 14.
+
+Î 12 DUAL DETUNE “…
+
+—50 à 00 à +50
+
+Lorsque le mode d'exploitation de clavier est réglé
+sur DUAL, ce facteur permet de désaccorder le ton
+B du ton À. À une valeur “+”, la hauteur du ton B est
+augmentée et à une valeur “—", elle est diminuée.
+
+lÛÊŒ— QUŒB
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+e Point de division
+
+l 13  UPPER SPLIT POINT —«—J
+l 14  LOWER SPLIT POINT …
+AO à C8
+
+Ces facteurs déterminent le point de division
+supérieur et le point de division inférieur en mode
+Split | (voir en page 15).
+
+Le point de division supérieur détermine le numéro
+de touche le plus bas et le point de division inférieur,
+le numéro de touche le plus haut. Un signal
+dépassant le point de division supérieur activera le
+ton À et un signal en-dessous du point de division
+inférieur, le ton B. La valeur est indiquée avec
+l'octave et ie nom de la note, la note ia pius basse
+étant AO et la plus haute, CB et le do moyen, C4
+(l’indication “+” représente le no.).
+
+» Le point de division peut aussi être réglé en
+envoyant le message d’activation de note à partir
+du dispositif de contrôle MIDI, et aussi à l’aide du
+bouton Alpha sur la MKS-70. Appeler le facteur
+approprié, puis jouer la note correspondante sur
+le clavier tout en maintenant enfoncée la touche
+C du groupe de touches de mémoire de parcelle
+=== page 29 ===
+e Affectation du clavier
+
+Le MKS-70 possède six modules pour le ton A et six
+autres modules pour le ton B, ce qui est en tout 12
+modules. Les facteurs suivants déterminent com-
+ment affecter ces modules aux touches sollicitées
+du clavier.
+
+En mode Mono MIDI, ces facteurs sont inappli-
+cables.
+
+l 83 A KEY ASSIGN —— l
+
+{ 43 B KEY ASSIGN “… l
+
+POLY 1
+POLY 2
+UNISON 1
+UNISON 2
+MONO 1
+MONO 2
+
+POLY 1
+
+Ce mode convertit le MKS-70 en un synthétiseur
+polyphonique à 6 voix, en affectant un module du
+synthétiseur à chaque touche frappée. Ceci
+convient aux sonorités dont la courbe d'enveloppe
+est similaire à celle du piano ou de la guitare, et est
+donc choisi pour une performance normale.
+
+POLY 2
+
+Ce mode est très similaire au mode POLY 1 ci-
+dessus en n'affectant qu'une voix du synthétiseur à
+chaque touche frappée. Néanmoins, le même
+module affecté à la touche que l'on vient d'actionner
+est affecté à la note que l'on jouera ensuite. Ainsi ce
+mode convient particulièrement bien à A une
+performance utilisant l’effet de portamento.
+
+UNISON 1
+
+Avec ce mode, deux modules sonores sont affectés
+à chaque touche pour créer une sonorité plus riche
+que celle obtenue en mode POLY. Chacun des tons
+A et B devient polyphonique à trois voix.
+
+UNISON 2
+
+Ce mode est similaire au mode UNISON 1, sauf
+qu'un des deux modules est d'une octave inférieur à
+l'autre, ce qui crée un son encore plus “épais” que
+celui obtenu avec UNISON 1.
+
+MONO 1
+
+Ce mode convertit les tons A et B en un synthétiseur
+à voix unique qui affecte un module à chaque
+touche. Lorsqu'on frappe plus qu'une touche à la
+fois, la dernière note jouée est prioritaire.
+
+MONO 2
+
+Ce mode convertit les tons A et B en un synthétiseur
+monophonique qui affecte tous les six modules à
+une touche frappée. Lorsqu'on frappe plus qu’une
+touche à la fois, la dernière note jouée est prioritaire.
+
+Modes d’exploitation de clavier et modes d'’affecta-
+tion de clavier
+
+(DUAL)
+
+— Chacun des tons A et B est reproduit dans le
+mode d'affectation de clavier individuel.
+
+(TOUCH VOICE SELECT)
+
+— L'affectation de clavier déterminée avec “43 B
+KEY ASSIGN" est ignorée, et les tons A et B sont
+reproduits dans le mode d'affectation de clavier
+sélectionné avec “33 A KEY ASSIGN"”.
+
+(CROSS FADE)
+
+— L'affectation de clavier déterminée avec “43 B
+KEY ASSIGN” est ignorée, et les tons A et B sont
+reproduits dans le mode d'affectation de clavier
+sélectionné avec “33 A KEY ASSIGN".
+
+(A WHOLE)
+
+— L'affectation de clavier déterminée avec “33 B
+KEY ASSIGN" est ignorée, et les tons A et B sont
+reproduits dans le mode d'affectation de clavier
+POLY 1 lorsque “37 A KEY ASSIGN" est mis hors
+service, et reproduits dans le mode d'affectation
+de clavier POLY 2 lorsque le Portamento est
+activé.
+
+DEDSCTOBESOURD
+
+ww.oldschool!-sound.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 30 ===
+(B WHOLE)
+
+— L'affectation de clavier déterminée avec “43 B
+KEY ASSIGN"” est ignorée, et les tons A et B sont
+reproduits dans le mode d'affectation de clavier
+POLY 1 lorsque “47 B PORTAMENTO" est mis
+hors service, et reproduits dans le mode
+d'affectation de clavier POLY 2 lorsque le
+Portamento est activé.
+
+(SPLIT)
+
+— Chacun des tons À et B sont reproduits dans ie
+mode d'affectation de clavier individuel.
+
+| 34 A UNISON DETUNE “… |
+
+ä
+44 B UNISON DETUNE … J
+
+—50 à 00 à +50
+
+Lorsque l’affectation de clavier est UNISON 1 ou
+UNISON 2, ce facteur peut désaccorder un des deux
+modules. “+” augmente la hauteur de ton et “—” la
+diminue.
+
+e Volume global
+
+18 TOTAL VOLUME ++
+
+00 à 99
+
+Ce facteur permet de déterminer l'intensité sonore
+individuellement pour chaque parcelle. Ceci s'avère
+utile pour réduire la différence de volume entre les
+parcelles.
+
+WWW.0OldsChool-sound.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+e Après-toucher
+
+L'après-toucher est le changement qui résulte
+lorsqu'on augmente la pression des touches après
+les avoir frappées d'une manière normale. Le MKS-
+70 possède trois effets d'après-toucher: le vibrato, la
+brillance et le volume. || est ici possible de
+sélectionner la sensibilité de chaque effet d'après-
+toucher. Si désiré, l'on peut obtenir simultanément
+les trois effets d'après-toucher.
+
+‘ 21 AFTER TOUCH VIB “
+
+L’après-toucher provoque ici l'effet de vibrato. À 00,
+aucun effet n'est obtenu, et l'effet s'approfondii au
+fur et à mesure qu’augmente la valeur.
+
+22 AFTER TOUCH BRI L
+
+00 à 99
+
+L'après-toucher provoque ici l’effet de brillance. A
+00, aucun effet n'est obtenu, et l'effet s'approfondit
+au fur et à mesure qu'augmente la valeur.
+
+l 23 AFTER TOUCH VOL LES ]
+
+L’après-toucher provoque ici une modification du
+volume. À 00, aucun effet n'est obtenu, et l'effet
+s'approfondit au fur et à mesure qu'augmente la
+valeur.
+=== page 31 ===
+e Soutien
+
+l 35 A HOLD “… '
+
+Îÿ 45 B HOLD * l
+CON
+OFF
+
+Lorsque le MKS-70 reçoit le message de soutien par
+le connecteur MIDI IN, ces facteurs permettent de
+mettre en/hors service l’effet de soutien indivi-
+duellement pour le ton A et le ton B.
+
+e Modulation
+l 36 A LFO MOD DEPTH * J
+L 46 B LFO MOD DEPTH L l
+
+00 à 99
+
+Lorsque le MKS-70 reçoit le message de modulation
+par le connecteur MIDI IN, ces facteurs permettent
+de déterminer la profondeur de l’effet de vibraton
+individuellement pour le ton À et le ton B. À 00,
+aucun effet n’est obtenu, et l'effet s'approfondit au
+fur et à mesure qu’augmente la valeur.
+
+ŒE—3- ŒUŒÛ
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+e Portamento
+
+l 37 A PORTAMENTO -
+
+Lÿ 47 B PORTAMENTO L E l
+ON
+OFF
+
+Lorsque le MKS-70 reçoit le message de portamento
+par le connecteur MIDI IN, ces facteurs permettent
+de mettre en/hors service l'effet de portamento
+individuellement pour le ton A et le ton B.
+
+l 15 PORTAMENTO TIME E ]
+
+00 à 99
+
+Ce facteur contrôle la durée de portamento. La
+durée de portamento se prolonge au fur et à mesure
+qu'augmente la valeur. ‘
+
+e Modification de hauteur de ton
+
+l 38 A BENDER … l
+
+L4, 48 B BENDER “‘4J
+TON
+OFF
+
+Lorsque le MKS-70 reçoit le message de
+modification de hauteur de ton par le connecteur
+MIDI IN, ces facteurs permettent de mettre en/hors
+service les fonctions de changement de hauteur de
+ton individuellement pour le ton ÀA et le ton B.
+=== page 32 ===
+16 BEND RANGE LS ]
+
+2-3-4-7-12
+
+e Amplitude de modification de hauteur
+de ton
+
+Lorsque le MKS-70 reçoit le message de
+modification de hauteur de ton par le connecteur
+MIDI IN, ce facteur détermine l'effet maximum de
+modification de hauteur. Les valeurs représentent
+des demi-tons; 2 est la 2ème majeure, 3 est la 3ème
+mineure, 4 est la 3ème majeure, 7 la 5ème partaite et
+12, une octave. À l'usage du système de guitare
+MIDI, 12 peut être la valeur optimale. Aussi, s'assurer
+de choisir le même réglage d'amplitude de
+modification de hauteur que celui du MKS-70 pour
+le système de guitare.
+
+* Le JX-10 ne fonctionne pas correctement avec une
+cartouche du MKS-70 dont la valeur 12 est choisie
+comme amplitude d'effet de hauteur. ! en est ainsi
+car l’'amplitude de modification de hauteur de JX-
+10 est inférieure à une octave, c'est pourquoi il est
+recommandé de choisir une autre valeur.
+
+e Effet de poursuite
+
+La fonction d'effet de poursuite permet de
+reproduire un des deux tons en le décalant
+légèrement à l'autre ton ou de répéter la
+reproduction du son. Cette fonction est donc
+disponible uniquement avec le mode Dual. Selon le
+temps de retard et le ton utilisé, les effets créés
+diffèrent: effet de type retard, effet de type son sur
+son, etc. 1
+
+51 CHASE PLAY LEVEL ü*:l
+
+Ce facteur détermine le niveau de son retardé (=ton
+B)
+
+BEDSCSOBESOURD
+WwWwW.,0OldsCchool-sound.com
+Free manuals for Free Vintage addicts ! Creative use onty
+
+$$$ Not For Resale $$$
+
+l 52 CHASE PLAY MODE ”— J
+
+A-B-A—
+A-B—
+A-B
+
+Ce facteur détermine l’ordre de reproduction du son
+retardé.
+
+A-B-A-: Dans ce mode, le ton ÀA est tout d'abord
+reproduit, puis le ton B, puis le ton À, ton
+B, ton ÀA etc.
+
+A-B-: Dans ce mode, le ton A est tout d’abord
+reproduit, puis le ton B est reproduit de
+façon répétée.
+
+A-B: Dans ce mode, le ton A est tout d'abord
+reproduit, puis le ton B. C'est tout.
+
+53 CHASE PLAY TIME LE
+
+01 à 99
+
+Temps d'effet de poursuite
+
+Ce facteur détermine le temps entre le premier (ton
+A) et le second (ton B) sons. Le temps augmente au
+fur et à mesure qu'augmente la valeur.
+
+l 54 CHASE PLAY SWITCH cttÎ
+
+ON
+OFF
+
+Ce facteur met en/hors service la fonction d'effet de
+poursuite. Si la parcelle de l'effet de poursuite en
+service est sélectionnée ici, la touche chase
+s'allume, activant de ce fait la fonction d'effet de
+poursuite.
+=== page 33 ===
+Table de facteurs de parcelle
+
+11
+
+A/B BALANCE
+
+12
+
+DUAL DETUNE
+
+13
+
+UPPER SPLIT POINT
+
+14
+
+LOWER SPLIT POINT
+
+15
+
+PORTAMENTO TIME
+
+16
+
+BEND RANGE
+
+17
+
+KEY MODE
+
+18
+
+TOTAL VOLUME
+
+21
+
+AFTER TOUCH VIB
+
+22
+
+AFTER TOUCH BRI
+
+23
+
+AFTER TOUCH VOL
+
+31
+
+A TONE NUMBER
+
+41
+
+BTONE NUMBER
+
+32
+
+A CHROMATIC SHIFT
+
+42
+
+B CHROMATIC SHIFT
+
+33
+
+AKEY ASSIGN
+
+BKEY ASSIGN
+
+A UNISON DETUNE
+
+B UNISON DETUNE
+
+35
+
+A HOLD
+
+45
+
+BHOLD
+
+36
+
+A LFO MOD DEPTH
+
+46
+
+B LFO MOD DETPH
+
+37
+
+A PORTAMENTO
+
+47
+
+B PORTAMENTO
+
+A BENDER
+
+B BENDER
+
+51
+
+CHASE PLAY LEVEL
+
+52
+
+CHASE PLAY MODE
+
+53
+
+CHASE PLAY TIME
+
+CHASE PLAY SWITCH
+
+lÛŒŒ E%— QUŒÈ)
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+2) Comment éditer les facteurs de
+parcelle
+
+® Appuyer sur la touche PATCH du groupe de
+
+touches d'édition.
+
+@ A l'aide des touches numériques/de mémoire de
+parcelle (1 à 8), affecter le numéro du facteur à
+éditer.
+
+TOUCHE "PATCH"
+
+J“ÛChiﬁre supérieur—
+
+Chiffre inférieur
+
+@ Tout en faisant tourner le bouton Alpha, changer
+la valeur du facteur.
+
+O -
+
+@ Pour éditer d'autres facteurs, répeter les
+démarches ® et © autant de fois que nécessaire.
+
+Valeur
+
+» Pour sélectionner le facteur à éditer, il est
+possible d’utiliser le bouton Alpha au lieu des
+touches numériques/de mémoire de parcelle.
+Appuyer sur la touche PATCH, puis sur la touche
+PARAM, et faire tourner le bouton Alpha jusqu'à
+ce que le facteur souhaité apparaisse à
+l’affichage. Ensuite, actionner la touche VALUE
+du groupe des touches d’édition et changer la
+valeur à l’aide du bouton Alpha.
+
+@ Lorsque l'opération d'éditon est achevée,
+actionner la touche PATCH pour revenir en
+mode de reproduction.
+
+ÀA ce stade, le numéro de parcelle clignote, indiquant
+que la parcelle est maintenant éditée mais pas
+encore écrite en mémoire.
+=== page 34 ===
+c. Désignation
+
+Pour donner un nom à un ton, jusqu'à 10 lettres sont
+disponibles et à une parcelle, 18 lettres.
+
+® S'assurer que le MKS-70 se trouve en mode
+d'édition.
+
+* Pour nommer un ton, sélectionner le ton A ou le
+ton B à renommer à l'aide des touches p ou 4.
+
+* Le MKS-70 se trouve en mode d'édition si la touche
+TONE ou PATCH est allumée.
+
+@ Appuyer sur la touche NAME.
+
+Nommer des parcelles
+
+[ I-A1 ELECTRIC PIANO 1 l
+
+Nommer des tons
+l I-A1! TONE-A 39 HARMO | l
+
+@ Déplacer le curseur sur la lettre à changer à l'aide
+de la touche » ou <, puis écrire la lettre avec le
+bouton Alpha ou les touches numériques/de
+mémoire de parcelle.
+
+oldischool- sound com
+
+m…fœm… ! Creative use only
+$$$ Not For Resale $$$
+
+Les lettres disponibles sont les suivantes:
+
+Lettres alphabétiques
+
+Numéros et signes
+ESPACE « A s 0
+
+A 8 c b € La G L
+
+@ Lorsque l’opération de désignation est achevée,
+suivre la démarche d'écriture appropriée, qui
+varie selon que l'on écrit un ton ou une parcelle
+(voir en page 41).
+
+* Si l'on ne réussit pas à écrire le ton ou la parcelle
+souhaitée, le nom sera automatiquement effacé.
+
+* Prière de ne pas suivre la procédure de désignation
+pendant l'édition car les données éditées seront
+écrasées.
+=== page 35 ===
+d. Réglage des fonctions MIDI
+1) Fonctions MIDI
+
+e Mode
+
+l 11 MODE HH HH HH l
+
+OMNI OFF POLY
+OMNI OFF MONO
+
+Cette fonction sélectionne un des deux modes MIDI:
+POLY ou MONO. Il est recommandé de choisir
+normalement le mode POLY, et de sélectionner le
+mode MONO lorsqu'un contrôleur de guitare est
+utilisé.
+
+* Le MKS-70 est toujours en mode OMNI OFF.
+
+e Canal
+| 21 CHANNEL ÀA .
+[ 81 CHANNEL B .… l
+1 à 16
+Cette fonction sélectionne le canal À ou B.
+[ 12 CONTROL CHANNEL …
+1 à 16
+
+Il est recommandé de sélectionner le numéro de
+canal de contrôle MIDI dans les cas suivants:
+
+(1)Pour changer de parcelle avec le message de
+changement de programme.
+
+(2) Pour transférer l’exclusivité de système
+
+e Réception de messages de changement
+de programme
+
+Ce facteur permet de déterminer comment faire
+fonctionner les messages de changement de
+programme.
+
+I 13 PATCH PROG CHANGE ….
+
+ON
+OFF
+
+Lorsque cette fonction est en service, le message de
+changement de programme envoyé sur le canal de
+contrôle sert à changer les numéros de parcelle sur
+le MKS-70.
+
+Les numéros de parcelle sur le MKS-70 correspon-
+dent aux numéros de changement de programme
+de la façon suivante.
+
+Numéro de changement Numéro de parcelle
+de programme reçu sélectionné
+1 1 A1
+1
+64 1 H8
+65 C A1
+128 C A
+
+lÛQŒ— ŒUŒÛ
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 36 ===
+ÎÏ 22 A PROG CHANGE … }
+
+l 32 B PROG CHANGE …
+ON
+OFF
+
+Lorsque la fonction 22 est en service, le message de
+changement de programme envoyé sur le canal A
+permet de changer le ton À. Si c'est la fonction 32 qui
+est en service, la mémoire de changement de
+programme envoyé sur le canal B change le ton B.
+
+Les numéros de ton sur le MKS-70 correspondent
+aux numéros de changement de programme de la
+façon suivante:
+
+Numéro de changement Numéro de ton
+de programme reçu sélectionné
+! 1
+50 50
+100 100
+
+* Si la fonction de canal de contrôle est mise en
+service soit pour le canal A, soit pour le canal B, le
+message de changement de programme envoyé
+sur ce canal permettra de changer de parcelle.
+
+BEDSCTOBE S OURD
+WWW.OldSCNHOO!-sSOUNd.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+e Après-toucher
+
+l 23 A AFTER TOUCH “… J
+
+l 33 B AFTER TOUCH …
+ON
+OFF
+
+Cette fonction permet de choisir si l'on souhaite
+recevoir ou ignorer le message d'après-toucher.
+
+e Volume MIDI
+
+l 24 A MIDI VOLUME …
+
+[ 34 B MIDI VOLUME …. l
+ON
+OFF
+
+Cette fonction permet de choisir si l'on souhaite
+recevoir ou ignorer le message de volume MIDI.
+
+e Exclusivité de système
+
+[ÿ 14 SISTEM EXCLUSIVE “… ]
+
+ON
+OFF
+
+Cette fonction permet de choisir si l'on souhaite
+recevoir ou ignorer le message d'exclusivité de
+système.
+
+» Pour des explications plus détailés concernant
+l'exclusivité de système, se reporter à la page 44.
+=== page 37 ===
+2) Réglage des fonctions MIDI
+
+® Appuyer sur la touche MIDI du groupe des
+
+Table des fonctions MIDI touches d'édition
+
+11 | MODE @ A l'aide des touches numériques/de mémoire de
+
+parcelle (1 à 4), affecter le numéro de la fonction
+12 | CONTROL CHANNEL ;
+
+O MIDI à éditer.
+
+13 | PATCH PROG CHANGE
+
+TOUCHE "MIDI"
+14 | SYSTEM EXCLUSIVE PE 1 P] 3 4
+
+—
+21 | CHANNEL A 31 | CHANNEL B JH)
+22 | APROG CHANGE 32 | BPROG CHANGE
+Chiffre supérieur — Chiffre inférieur
+
+23 | A AFTER TOUCH 33 | BAFTER TOUCH
+24 | A MIDI VOLUME 34 | B MIDI VOLUME
+
+@ Tout en faisant tourner le bouton Alpha, changer
+la valeur de la fonction MIDI.
+
+CF
+Valeur
+
+@ Pour éditer d'autres fonctions MIDI, répéter les
+démarches @ et @ autant de fois que nécessaire.
+
+» Pour sélectionner la fonction à éditer, il est
+possible d'utiliser le bouton Alpha au lieu des
+touches numériques/de mémoire de parcelle.
+Appuyer sur la touche MIDI, puis sur la touche
+PARAM, et faire tourner le bouton Alpha jusqu’à
+
+WWW.OldSChHOO!-sOUNd.com ce que la fonction MIDI souhaitée a
+pparaisse à
+Pree manuals for "“ŒF‘”…’…““““’ l'affichage. Ensuite, actionner la touche VALUE
+$ss ‘or Resale $$$ du groupe des touches d'édition et changer la
+
+valeur à l’aide du bouton Alpha.
+
+@ Lorsque l’opération d’édition est achevée,
+actionner la touche PATCH pour revenir en
+mode de reproduction.
+
+Les données éditées seront retenues en mémoire
+jusqu'à la mise hors tension de l’appareil.
+=== page 38 ===
+4. Mode d'écriture
+
+Le mode d'écriture permet de stocker les données
+dans la mémoire interne ou sur la cartouche
+mémoire.
+
+e Interrupteur de protection
+
+Pour écrire les données dans la mémoire interne,
+placer l'interrupteur de protection du MKS-70 sur la
+position OFF. Pour mémoriser sur la cartouche de
+mémoire, placer l’interrupteur de protection de la
+cartouche sur la position OFF.
+
+Position ON de l'interrupteur de protection
+
+Normalement, placer l'interrupteur de protection sur
+la position ON pour éviter d'effacer accidentelle-
+ment les données en mémoire. Avec l'interrupteur
+de protection sur ON, si l'on actionne la touche
+WRITE, l'affichage répond de la façon suivante, sans
+que les données soient écrites.
+
+MEMORY PROTECTED
+
+Position OFF de l’interrupteur de protection
+
+I| faut choisir la position OFF lorsque les données
+sont mémorisées. !! est recommandé de replacer
+immédiatement cet interrupteur sur la position ON
+après avoir complété l’opération d'écriture.
+
+LÛŒŒE%- QUŒÛ
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+e Cartouche mémoire
+
+I1 est possible de sauvegarder les parcelles (A1 à
+H8), les tons (1 à 50) et les fonctions MIDI dans la
+cartouche mémoire.
+
+Avant de connecter ou déconnecter la cartouche,
+s'assurer de placer l’interrupteur de protection de la
+cartouche sur la position ON.
+
+Comme indiqué dans l'illustration, charger cor-
+rectement la cartouche dans le MKS-70 en orientant
+la face avec l'interrupteur de protection vers le haut.
+
+MEMORY CARTRIDGE
+
+Interrupteur de protection
+sur ON
+
+Cartouche de mémoire du JX-8P
+
+La cartouche mémoire du JX-8P “M-16C” peut être
+utilisée comme banque de mémoire de tons pour le
+MKS-70. Le JX-8P possède uniquement 32 tons
+dont les numéros de mémoire sont 1 à 32, ce qui
+provoque donc l’'affichage suivant si un numéro
+supérieur à 32 est sélectionné:
+
+l SELECT NO. 1-32 j
+
+I| faut donc choisir un autre numéro de mémoire.
+=== page 39 ===
+Cartouche de mémoire du JX-10
+
+Il est aussi possible d'utiliser avec le MKS-70 la
+cartouche mémoire du JX-10 pour les données de
+voix (pas les données de séquenceur). Toutefois, les
+fonctions MIDI du JX-10 ne peuvent pas être
+transférées vers le MKS-70. Aussi, le fait d'écrire des
+fonctions MIDI sur le MKS-70 n’efface pas les
+fonctions MIDI sur le JX-10.
+
+Les facteurs de parcelle “61-68 MIDI SEND” ne
+peuvent pas être utilisées sur le MKS-70.
+
+Les cartouches mémoire d'un autre type ne peuvent
+pas être utilisées avec le MKS-70.
+
+Si l’on utilise un type de cartouche différent de l’un
+des deux mentionnés ci-dessus, le message d'erreur
+suivant sera affiché.
+
+l MISMATCH I
+
+Si l’on souhaite effacer les données précédentes
+écrites sur la cartouche et y récrire les données du
+MKS-70, suivre deux fois la démarche d’écriture. La
+première fois, la même indication sera présente à
+l’affichage et la seconde fois, l’écriture sera
+exécutée.
+
+Si une cartouche flambant neuve est utilisée, le
+même message d'erreur apparaît à l'affichage.
+Suivre la même démarche que ci-dessus.
+
+Free manuals for Free Vintage
+
+E  Procédure d’écriture
+
+Il est possible de passer normalement en mode
+d'écriture à partir du mode d'édition comme il est
+probable que vous souhaitiez sauvegarder les
+données éditées. Pour passer en mode d'écriture à
+partir du mode de reproduction, simplement
+appuyer sur la touche d'édition appropriée avant
+d'actionner la touche WRITE.
+
+» Le fait d’appuyer sur la touche WRITE en mode
+de reproduction fera apparaître le message
+suivant :
+
+WRITE MODE
+
+Maintenant, appuyer sur la touche d'édition
+appropriée (le témoin correspondant s’allume).
+
+PBEDSCL S SUDD
+WWW .0ldschool-sound.com
+addicts ! Creative use only
+$$$ Not For Resale $$$
+=== page 40 ===
+a. Ecriture de ton
+
+Il est possible d'écrire les numéros de tons de 1 à 50,
+mais les tons de 51 à 100 sont non volatiles. Ce fait
+s'applique aussi pour la sauvegarde des tons sur une
+cartouche mémoire.
+
+Si l’on sélectionne un des numéro de ton de 51 à 100,
+l'affichage répond de la façon suivante:
+
+L SELECT NO. 1-50 l
+
+Choisir un numéro de ton approprié.
+
+@ Placer l'interrupteur de protection de la mémoire
+de destination (soit le MKS-70, soit la cartouche)
+sur la position OFF.
+
+@ Appuyer sur la touche WRITE.
+
+l WRITE TONE TO CART 39 OK? l
+
+Le numéro du ton en cours d’utilisation est indiqué
+par un trait de soulignement.
+
+Pour écrire le ton dans un autre numéro de ton:
+
+@ Sélectionner la mémoire de destination (soit le
+MKS-70, soit la cartouche) en actionnant la
+touche de cartouche. Ensuite, à l'aide des
+touches numériques/de mémoire de parcelle de
+0 à 9, choisir le numéro de ton où l'on souhaite
+mémoriser le ton.
+
+@ Appuyer sur la touche ENTER.
+
+Pour écrire le ton dans le numéro de ton
+actuellement affiché:
+
+l WRITTEN TONE l
+
+@ Appuyer sur la touche ENTER.
+
+L'affichage indique que l'opération d'écriture est
+achevée, puis repasse à l'indication du mode de
+reproduction.
+
+b Ecriture de parcelle
+
+® Placer l'interrupteur de protection de la mémoire
+de destination (soit le MKS-70, soit la cartouche)
+sur la position OFF.
+
+@ Appuyer sur la touche WRITE.
+
+l WRITE PATCH TO CART A1 OK?
+
+Le numéro de la parcelle en cours d'utilisation est
+indiqué par un trait de soulignement.
+
+Pour écrire la parcelle dans un autre numéro de
+parcelle :
+
+@ Sélectionner la mémoire de destination (soit le
+MKS-70, soit la cartouche) en actionant latouche
+de cartouche. Ensuite, à l'aide des touches
+numériques/de mémoire de parcelle de 0 à 9,
+choisir le numéro de parcelle où l'on souhaite
+mémoriser la parcelle.
+
+@ Appuyer sur la touche ENTER.
+
+Pour écrire la parcelle dans le numéro de parcelle
+actuellement affiché:
+
+@ Appuyer sur la touche ENTER.
+
+l WRITTEN PATCH ]
+
+L'affichage indique que l'opération d'écriture est
+achevée, puis repasse à l'indication du mode de
+reproduction.
+
+*Lorsque l’opération d'écriture est achevée,
+
+s’assurer de replacer l’interrupteur de protection
+sur la position ON.
+
+£ÛŒŒE—3— QUŒË)
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 41 ===
+c. Ecriture des fonctions MIDI
+
+@ Placer l'interrupteur de protection du MKS-70 sur
+la position OFF.
+
+@ Appuyer sur la touche WRITE.
+@ Appuyer sur la touche ENTER.
+
+@ Replacer l’interrupteur. de protection sur la
+position ON.
+
+* Les fonctions MIDI ne peuvent être transférées
+immédiatement sur la cartouche, mais peuvent
+l'être à partir de la mémoire interne du MKS-70.
+
+BEDSC SE S OURD
+WWW.0ldsChOO!-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+
+d. Sauvegarde et chargement
+
+I| est possible de transférer l’entièreté des données,
+les 64 parcelles, 50 tons et les fonctions MIDI de la
+mémoire interne à la cartouche mémoire (=
+sauvegarde) ou vice versa (= chargement).
+
+Il est recommandé de passer en mode de
+sauvegarde ou de chargement à partir du mode de
+reproduction.
+
+e Sauvegarde
+
+Sauvegarder c'est transférer les données de la
+mémoire du MKS-70 sur la cartouche mémoire.
+
+® Placer l'interrupteur de protection du MKS-70 sur
+la position ON.
+
+@ Placer l'interrupteur de protection de la
+cartouche mémoire sur la position OFF.
+
+@ Appuyer sur la touche WRITE.
+
+l WRITE MODE
+
+@ Faire tourner le bouton Alpha jusqu'à ce que
+l'affichage indique:
+
+l COPY INTERNALMEMORY TO CARTRIDGE
+
+@ Appuyer sur la touche ENTER.
+
+Lorsque l’opération de sauvegarde est achevée,
+l'affichage repasse à l'indicaton du mode de
+reproduction.
+
+® Replacer l'înterrupteur de protection de la
+cartouche mémoire sur la position ON.
+=== page 42 ===
+e Chargement
+
+Charger c'est transférer les données de la mémoire
+de la cartouche mémoire dans la mémoire interne
+du MKS-70.
+
+® S'assurer de placer l'interrupteur de protection
+de la cartouche sur la position ON.
+
+@ Placer l'interrupteur de protection du MKS-70 sur
+la position OFF.
+
+@ Appuyer sur la touche WRITE.
+
+[ WRITE MODE Î
+
+@ Faire tourner le bouton Alpha jusqu'a ce que
+l'affichage indique:
+
+l COPY CARTRIDGE TO INTERNALMEMORY 1
+
+@ Appuyer sur la touche ENTER.
+
+Lorsque l'opération de chargement est achevée,
+l'affichage repasse à l'indicaton du mode de
+reproduction.
+
+@ Replacer l'interrupteur de protection du MKS-70
+sur la position ON.
+
+DD ŒŒ — QUŒÛ
+
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+5. Exclusivité du système
+
+A l’aide de l'exclusivité de système MIDI, les
+données de parcelle et de ton présentes dans la
+mémoire interne du MKS-70 peuvent être trans-
+mises vers un dispositif de réception. Toutefois, le
+dispositif de réception doit posséder la fonction de
+recevoir les données. Dans ce cas, nous utilisons le
+MKS-70 comme dispositif de réception.
+
+Pour transmettre et recevoir l’exclusivité  du
+système, suivre tout d’abord les démarches ci-
+dessous.
+
+@ Faire correspondre les numéros des canaux de
+contrôle MIDI des deux MKS-70.
+
+@ Mettre en service (ON) la fonction MIDI “14
+SYSTEM EXCLUSIVE"” des deux MKS-70.
+
+Maintenant, effectuer les démarches suivantes, et le
+MKS-70 transmetteur enverra les données corres-
+pondantes, et le MKS-70 récepteur les recevra et les
+éditera donc. (Le vidage des données en vrac
+expliqué plus tard remplacera les données
+précédentes dans la mémoire du récepteur.)
+
+Sélection de parcelles avec l’exclusivité de système
+
+e Ceci ne comprend pas la sélection de parcelles
+avec le message de changement de programme.
+
+L’entièreté des données des parcelles sélectionnées
+est transmise:
+
+Numéro de parcelle
+
+Nom de parcelle
+
+Valeurs de tous les facteurs de parcelle
+
+Valeurs de tous les paramètres du ton À utilisé dans
+la parcelle sélectionnée.
+
+Valeurs de tous les paramètres du ton B utilisé dans
+la parcelle sélectionnée.
+
+Si le MKS-70 récepteur est réglé en mode de
+reproduction, l'affichage fait clignoter le numéro de
+parcelle et les numéros de ton des parcelles
+sélectionnées au lieu de faire apparaître l'indication
+normale de parcelle.
+
+[ I-A1 ELECTRIC PIANO 1 39 83Î]
+
+Clignote Clignote Clignote
+=== page 43 ===
+Sélection de tons avec l’exclusivité de système
+
+e Cecine comprend pas la sélection de tons avec le
+message de changement de programme.
+
+L’entièreté des données des tons sélectionnés est
+transmise:
+
+Numéro de ton
+Nom de ton
+Valeurs des paramètres de ton
+
+Si le récepteur est réglé en mode de reproduction,
+l’affchage fait clignoter le numéro de ton
+sélectionné.
+
+l I-A1 ELECTRIC PIANO 1l 39. 83 ]
+
+Clignote
+
+Edition de facteurs de parcelle ou de paramètres de
+ton avec l'exclusivité de système
+
+Les valeurs éditées des facteurs de parcelle ou de
+paramètres de ton sont transférées.
+
+Si le récepteur est réglé en mode de reproduction,
+l'affichage fait clignoter le numéro de parcelle ou
+le(s) numéro(s) de ton sélectionné(s).
+
+e Vidage des données en vrac
+
+Vider des données en vrac c'est transférer toutes les
+64 parcelles et les 50 tons stockés dans la mémoire
+interne du dispositif de réception.
+
+* En mode de vidage des données en vrac, il est
+impossible de mettre le MKS-70 en mode de
+reproduction.
+
+SLEDSCSOBE SOURD,
+
+WWwW.0ldschool|-sound.com
+hœ…fwﬁœ……!…mo«u
+$$$ Not For Resale $$$
+
+(Comment vider la mémoire en vrac)
+
+Régler l'interrupteur de protection du récepteur sur
+la position OFF, puis exécuter la procédure suivante
+sur le dispositif de transmission.
+
+® Appuyer sur la touche MIDI.
+
+Le témoin de la touche MIDI s'allume.
+
+@ Appuyer sur la touche WRITE.
+
+L'affichage répond de la façon suivante:
+
+l WRITE MIDI
+
+@ Faire tourner le bouton Alpha jusqu'à ce que
+l'affichage indique:
+
+! MIDI BULK DUMP
+
+@ Appuyer sur la touche ENTER.
+
+Maintenant, l’opération de vidage des données en
+vrac est exécutée, et l'affichage répond de la façon
+suivante:
+
+MIDI BULK LOAD
+
+-
+
+* Pendant que l'indication ci-dessus apparaît sur
+l'affichage, il est impossible de mettre le MKS-70
+en mode de reproduction.
+
+* Replacer l'interrupteur de protection du récepteur
+sur la position ON.
+=== page 44 ===
+[3] MESSAGES D’ERREUR
+
+1) l MEMORY PROTECTED
+
+Lorsque ce message apparaît à l’affichage,
+l'interrupteur de protection de la mémoire de
+destination est placé sur la position ON (en mode
+d'écriture).
+
+Placer l'interrupteur de protection en question sur la
+position OFF et répéter l’opération d'écriture.
+
+2) INSERT CARTRIDGE
+
+La cartouche n'est pas insérée correctement.
+
+Charger correctement la cartouche dans le MKS-70
+et répéter la procédure.
+
+3) MISMATCH
+
+La cartouche connectée ne convient pas à ce que
+l'on souhaite faire. Changer de cartouche.
+
+Toutefois, si l'on souhaite effacer les données
+précédentes et écrire sur cette cartouche, suivre
+deux fois la même procédure d’écriture. La première
+fois, la même indication “MISMATCH” reste
+présente et la seconde fois, l’opération d’écriture est
+exécutée.
+
+Lorsqu'une cartouche flambant neuve est utilisée, le
+même message d'erreur apparaît. Faire exactement
+comme décrit dans le paragraphe ci-dessus.
+
+4) NOT M-64C
+
+Ceci apparaît lorsqu’on essaye d'écrire des données
+de parcelle, ton ou MIDI sur une cartouche M-16C.
+La remplacer par la cartouche M-64C.
+
+5) SELECT NO. 1-50
+
+Ceci apparaît lorsqu'’on essaye d'écrire un numéro
+de ton de 51 à 100 que peut être édité mais ne peut
+pas être récrit. Sélectionner un numéro de ton de 1 à
+50.
+
+6) SELECT NO. 1-32
+
+Lorsqu'on essaye d'appeler un ton dont le numéro
+n’est pas de 1 à 32, de la cartouche de mémoire du
+JX-8P, ce message d'erreur apparaît à l'affichage.
+Sélectionner un numéro de 1 à 32.
+
+7) MEMORY ERR
+
+Les données ne sont pas correctement écrites en
+mémoire. si ce message d'erreur apparaît fré-
+quemment, contacter le concessionnaire Roland le
+plus proche.
+
+lÛŒŒ° ŒUŒB
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
+=== page 45 ===
+Module sonore à 12 voix
+
+MODELE MKS-70 Implantation MIDI P
+
+DONNEES TRANSMISES 3.2 Paramètre de parcelle individuel (IPR)
+Lorsque le facteur de mémoire de parcelle est changé.
+
+Description
+
+----------------------------- Byte Description
+1100 nnnn Oppp PPPP Program Change @ -=====--= _"""""-----e0>>=seeseeeseee nn
+Ppppppp = O - 127 (O - 99) a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+Remarques: Les ges de g de prog (No. de ton) sont transmis sur le canal c 0011 O110 Operation code = IPR (individual parameter)
+A et/ou le canal B selon le mode dexploitauon de clavier. d 0000 nnnn Unit # = control channel, nnnn = O - 15
+Les messages de changement de programme (No. de ton) sont transmis sur le where nnnn + Ll = channel #
+CANAL DE CONTROLE. e 0010 0100 Format type ( JX-10 )
+a.  Sur le CANAL A OU LE CANAL B: f 0011 0000 Level 2 Patch
+Le No. de ton est transmis silinterrupteurde la fonction correspondante est sur ON. g 0000 0001 Group #
+pppppp = 0 - 99 : No. de ton 1 - h 00pp pppp Parameter # ( O - 51 )
+b. Sur p CANAL DE CONTROLE: OV EVEVNVY: | Nague- (O ="127, 0
+Le No. de parcelle est transmis si l'interrupteur de la fonction correspondante est sur ; Ë h and i ( repeatedly )
+ON. J UL11-0H11 End of System Exclusive
+PPpPpppp = 0 - 63 : mémoire interne, parcelle A1 - HB
+64 - 127 : cartouche de mémoire, parcelle A1 - H8 Remarques:
+Paramelre
+2. DONNEES DE RECEPTION RECONNUES Function Value
+Status Second Thicd Description 0-17 PATCH NAME 1..18 In ASCII
+-------------------------------------------------------- 18 U/L BALANCE 0 - 127
+1000 nnnn Okkk kkkk Ovvv vvev Note OFF, velocity ignored 19  DUAL DETUNE 0 - 127
+1001 nnpn Okkk kkkk 0000 0000 Note OFF 20  UPPER SPLIT POINT 21 - 108
+Kkkkkkk = O - 127 (21 - 108) *i 21  LOWER SPLIT POINT 21 - 108
+22  PORTAMENTO TIME 0 - 127
+1001 nnnn Okkk kkkk Ovvv vvvv Note ON 23  BEND RANGE Oanaaaaa 0,32,64,96
+Kkkkkkk = O - 127 (21 - 108) *i 52  BEND RANGE Obbbbbbb 0,1
+vvvvvvv = l - 127 BEND RANGE = bbbbbbbaaaaaaa
+O = 2 Semi Tones
+1011 nnnn 0000 0001 Ovvv vvvy Modulation 32 = 3 Semi Tones
+vvvvvvv = 0 - 127 64 = 4 Semi Tones
+96 = 7 Semi Tones
+1011 nnnn 0000 0101 Ovvy vvvy Portamento time 128 =12 Semi Tones
+vvvvvvy = O - 127 160 =12 Semi Tones
+192 =12 Semi Tqnes
+1011 nnnn 0000 O111 Ovvv vvvy Volume *2 224 =12 Semi Tones
+vvvvvvv = O - 127 24  KEY MODE 000000aa 0 - 3
+51 KEY MODE 000000bb 0 - 2
+1011 nnnn 0100 0000 o1ixx xxxx Hold 1 ON KEY MODE = bbaa O = DUAL
+1011 nnnn 0100 0000 0Oxx xxxx Hold 2 OFF 1 =  SPLIT
+2 = A WHOLE
+1011 nnnn 0100 0001 O1xx xxxx Portamento ON 3 = B WHOLE
+1011 nnnn 0100 0001 OOxx xxxx Portamento OFF 4 = X - FADE
+8 = T - VOICE
+1100 nnnn Oppp pppp Program Change 25 TOTAL VOLUME 0 - 127
+PPPPPPPp = O - 127 (0 - 99) *2,%3 26  AFTER TOUCH VIBRATO 0 - 127
+27  AFTER TOUCH BRILLIANCE. O - 127
+1101 nnnn Ovvy vvvy Channel After Touch *2 28 AFTER TOUCH VOLUME 0 -
+vvvvvvv = O - 127 29  UPPER TONE NUMBER 0 -
+30  LPPER CHROMATIC SHIFT O - - (+24) semi tones
+1110 nnon Ovvv vvvy Ovvy vvvvy Pitch Bender Change *2 104 - (-24) - (-1) semi tones
+31 / UPPER KEY ASSIGN 0 = Poly-l
+1011 nnan 0111 1110 000m mmmm Mono ON 12 l = Unison-l
+1011 nnan 0111 1111 0000 0000 Poly ON 12 2 = Mono-l
+1011 nnnn 0111 1011 0000 0000 ALL NOTES OFF 4 = Poly-2
+5 = Unison-2
+Remarques: 6 = Mono-2
+Tous les le No. de p: (changement de programme) sont 32  UPPER UNISON DETUNE 0 =- 127
+reçus du CANAL À et/ou du CANAL B selon le mode d'exploitation de clavier. 33  UPPER HOLD 0 = OFF
+1 = ON
+*1 Les numéros de notes non compris entre 21 et 108 sont transposés à l'octave la plus 34  UPPER LFO MOD DEPTH O - 127
+proche à l'intérieur de cet intervalle. 35 UPPER PORTAMENTO O = OFF
+*2  Données reconnues si l'interrupteur de la fonction correspondante est sur ON. ; 1 = ON
+‘3 a _ Sur le CANAL A OU LE CANAL B 36  UPPER BENDER 0 = ORF
+Reçu comme No. de ton si l'interrupteur de la fonction correspondante est sur ON. 35 urz 1 = ON
+=0. . ë T nde
+PPPpppp = 0 - 89 : No. de ton 1 - 100 38 LOWER TONE NUMBER o - 99
+Sur le CANAL DE CONTROLE: 39  LOWER CHROMATIC SHIFT — O - 24 = O - (+24) semi tones
+Reçu comme No. de parcelle si l'interrupteur de la fonction correspondante est sur 104 -127 = (-24) - (-1) semi tones
+ON. 10  LOWER KEY ASSIGN 0 = Poly-l
+PPPPPPP = O - 63 : mémoire interne, parcelle A1 - H8 ê 3 gnisor;—l
+64 - 127 : cartouche de mémoire, parcelle A1 - H8 = ono-
+4 = Poly-2
+5 = Unison-2
+3. MESSAGES D'EXCLUSIVITE TRANSMIS 6 = Mono-2
+- 41  LOWER UNISON DETUNE 0 - 127
+3.1 Lorsque la ‘banque de parcelles' ou le ‘noméro de parcelle’ est changé, les 42  LOWER HOLD 0 = OFF
+ï ivi ' 1.1 t 3.1.2. APR) sont envoyés en 1 = ON
+$ess:âË: d'exclusivité suivants (3.1.1 PRG e ) y 4 \LOvERSLEO"MOD DEPTH u E sr
+qu 5 44  LOWER PORTAMENTO 0 = OFF
+3.1.1 Numéro de programme (PRG) 1 = ON
+45  LOWER BENDER 0 = OFF
+Byte Description 1 = ON
+----------------------------------------- 46 Undefined
+a 1111 0000 Exclusive status 47  CHASE LEVEL 0 - 127
+b 0100 0001 Roland ID # 48 CHASE MODE 0 = A-B
+c 0011 0100 Operation code = PGR (program number) 1 = A-B-B-
+d 0000 nnnn Unit # = control channel, nnnn = O - 15 2 = A-B-a-
+where nnnn + ! = channel # 49 CHASE TIME t - 127
+e 0010 0100 Format type ( JX-1lO ) 50 CHASE PLAY 0 = OFF
+£ 0011 0000 Level 2 Patch 1 = ON
+
+æ 0000 0001 Group #
+
+h 0000 0000 PG# indicates the patch number
+i OOpp pppp Patch number
+
+j 0000 0000 NoP
+
+k 1111 O111 End of System Exclusive
+
+3.1.2 Tous les paramêtres de parcelle (APR)
+
+Byte Description
+a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+c 0011 O101 Operation code = APR (all parameters)
+d 0000 nnnn Unit # = control channel, nnnn = O - 15
+
+where nnnn + 1 = channel # WWW.
+
+aovmone | Rs Qe t v d0 Oldischool- sound com
+f 0011 0000 | Level 2 Patch Free manuals for Free Vintage addicts ! Creative use only
+g 0000 0001 Group #
+h Ovvv vvvv — Value ( O - 127 ) $$$ Not For Resale $$$
+
+- In sequence (51 byte total)
+â 1111 O111 End of System Exclusive
+=== page 46 ===
+33
+
+Lorsque le ‘numéro de ton' est changé, les messages
+
+d'exclusivité suivants (3.1.1 PGR et 3.1.2. APR) sont envoyés en
+
+séquence.
+
+3.3.1 Numéro de programme (PGR)
+
+By
+
+aoce
+e
+[=
+_
+-
+
+0000
+Ottt
+0000
+1111
+
+xoEHT RMO
+
+te
+
+Description
+
+Exclusive status
+
+Roland ID #
+
+Operation code = PGR (program number)
+Unit # = control channel, nnnn = 0 -
+where nnnn + | = charnnel #
+
+Format type ( JX-10 )
+Level 1 Tone
+Group # FF4 01 Tone A
+
+FF4 10 Tone B
+PG# indicates the tone number
+Tone number
+NOP
+End of System Exclusive
+
+3.3.2 Tous les paramètres de parcelle (APR)
+
+Byte Description
+a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+c 0011 O101 Operation code = APR (all parameters)
+d 0000 nnnn Unit # = control channel, nnnn = O -
+where nnnn + 1 = channel #
+e 0010 0100 Format type ( JX-10 )
+f 0010 0000 Level # = 1
+= 0000 00gg Group # £ = 01 Tone A
+ge = 10 Tone B
+h Ovvv vvvy Value ( O - 127 )
+: In sequence (59 byte total)
+i 1111 O111 End of System Exclusive
+
+3.4 Paramètre de parcelle individuel (IPR)
+Lorsque le facteur de mémoire de parcelle est changé.
+
+Byte Description
+a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+c 0011 O110 Operation code = IPR (individual parameter)
+d 0000 nnnn Unit # = control channel, nnnn = 0 - 15
+where nnnn + 1 = channel #
+e 0010 0100 Format type ( JX-10 )
+f 0010 0000 Level # = l
+g 0000 00gg Group # & = 01 Tone A
+@ = 10 Tone B
+h 00pp pppp Parameter # ( O - 58 )
+i Ovvv vvvy Value ( O - 127 )
+h and i ( repeatedly )
+j 1111 OL11 End of System Exclusive
+Remarques:
+Paramètre
+# Function Value
+0-9 NAME-O..9 In ASCII
+10 Undefined
+11  DCO-! RANGE 0 - 31 = 16"
+32 - 63 = 8'
+64 - 95 = 4'
+96 - 127 = 2'
+12  DCO-1 WAVEFORM 0 - 31 = Noise
+32 - 63 = Sawtooth Wave
+64 - 95 = Pulse Wave
+96 - 127 = Square Wave
+13 DCO-1 TUNE 0 - 127 ( -1 oct -- +1 oct )
+14 DCO-1 LFO MOD DEPTH 0 - 127
+15 DCO-1 ENV MOD DEPTH O - 127
+16  DCO-2 RANGE 0 - 31 = 16"
+32 - 63 = 8'
+64 - 95 = 4'
+96 - 127 = 2"
+17  DCO-2 WAVEFORM 0 - 31 = Noise
+32 - 63 = Savtooth Wave
+64 - 95 = Pulse Wave
+96 - 127 = Square Wave
+18 DCO-2 CROSSMOD 0 - 31 = OFF
+32 - 63 = SYNC 1
+64 - 95 = SYNC 2
+96 - 127 = XMOD (cross modulation)
+19 DCO-2 TUNE 0 - 127 ( -1 oct -- +1 oct
+20  DCO-2 FINE TUNE 0 - 127 ( -50 cent -- +50 cent )
+21 DCO-2 LFO MOD DEPTH 0 - 127
+22  DCO-1 ENV MOD DEPTH O - 127
+
+15
+
+15
+
+WWW.0ldschool-sound.com
+Vintage
+
+Free manuals for Free
+
+$$$ Not For Resale $$$
+
+addicts ! Creative use onlty
+
+23 Undefined
+
+24  Undefined
+
+25 Undefined
+
+26 DCO DYNAMICS
+
+27  DCO ENV MODE
+
+28 MIXER DCO-!
+
+29 MIXER DCO-2
+
+30 MIXER ENV MOD DEPTH
+31 MIXER DYNAMICS
+
+32 MIXER ENV MODE
+
+33 HPF CUTOFF FREQ
+
+34  VCF CUTOFF FREQ
+
+35 VCF RESONANCE
+
+36 VCF LFO MOD DEPTH
+37  VCF ENV MOD DEPTH
+38 VCF KEY FOLLOW
+
+39 VCF DYNAMICS
+
+40 VCF ENV MODE
+
+41  VCA LEVEL
+
+42  VCA DYNAMICS
+
+43  CHORUS
+
+44  LFO WAVEFORM
+
+45 LFO DELAY TIME
+
+46 LFO RATE
+
+47 ENV-1 ATTACK TIME
+18 ENV-1 DECAY TIME
+49  ENV-1 SUSTAIN LEVEL
+50 ENV-1 RELEASE TIME
+31 ENV-1 KEY FOLIOW
+52  ENV-2 ATTACK TIME
+53 ENV-2 DECAY TIME
+54  ENV-2 SUSTAIN LEVEL
+55  ENV-2 RELEASE TIME
+56  ENV-2 KEY FOLLOW
+57 Undefined
+
+58 VCA ENV MODE
+
+3.5 Vidage des données en vrac (BLD)
+
+* Comment passer en mode 'BULK DUMP*:
+1. Appuyer sur les touches MIDI et WRITE.
+
+CRAOCOUE 111
+
+nuna uu nn n # #
+
+OFF
+[4
+
+ENV-2
+ENV-2
+ENV-1
+ENV-1
+
+Inverted
+Norma!
+Inverted
+Normal
+
+OFF
+
+ENV-2
+ENV-Z
+ENV-1
+ENV-1
+
+Inverted
+Normal
+Inverted
+Normal
+
+ss—o
+
+OFF
+
+1
+
+2
+
+3
+ENV-2
+ENV-2
+ENV-1
+ENV-1
+
+Inverted
+Normal
+Inverted
+Normal
+
+OFF
+1
+2
+3
+OFF
+1
+2
+Random
+Square Wave
+Triangle Wave
+
+s-
+“
+
+OFF
+1
+2
+3
+Gate
+ENV-2 Normal
+
+2. Sélectionner BULK DUMP à l'aide du bouton Alpha, puis appuyer sur la touche
+
+BLD ( bulk dump }
+
+nnnn = 0 - 15
+
+ENTER.
+3.5.1 Vidage des données en vrac (PATCH)
+Byte Description
+a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+c 0OOt1 O111 Operation code =
+d 0000 nnnn Unit # = control channel,
+where nnnn + | = channel #
+e 0010 0100 Format type ( JX-10 )
+f 0011 0000 Level # = 2 Patch
+g 0000 0001 Group #
+h 0000 0000 PG# indicates the Patch number
+i OOpp pppp Patch number ( 0 - 63 )
+j 0000 vvvv Value ( O - 15 )
+in sequence ( 96 bytes total )
+k t111 O111 End of System Exclusive
+Remarques:
+
+Le vidage des données en vrac (PATCH) est disponible uniquement pour les
+parcelles de la mémoire interne A1 à H8 (pppppp = 0 - 63 uniquement)
+
+(pppppp = 0 - 63 uniquement)
+=== page 47 ===
+3.5.2 Vidage des données en vrac (TONE)
+
+uniquement)
+3.5.3 Séquence du vidage des données en vrac
+1: Le message de vidage des données en vrac (PATCH) est répété 64
+fois.
+2: Le message de vidage des données en vrac (TONE) est répété 50 fois.
+
+Byte Description
+
+a 1111 0000 Exclusive status îâ
+
+b 0100 0001 Roland ID #
+c 0011 O111 Operation code = BLD ( bulk dump 1 $
+d 0000 nnnn Unit # = control channel, nnun = ù - 13 â
+where nnnn + | = channel # ;
+e 0010 0100 Format type ( JX-10 1 »0
+f 0010 0000 Level # = 1 Tone $=
+g 0000 0001 Group # ä Q
+h 0000 0000 PG# indicates the Tone v
+i OOtt tttt — Tone number { O - 49 } Z <0
+Jj Ovvv vvvy Value ( O - 127 } -.,ÊÏ
+; in sequence ( 59 bytes total ) ﬁêO
+k 1111 O111 End of System Exclusive (e)
+Remarques: Ê T
+Le vidage des données en vrac (TONE) est disponible uniquement “n
+pour les tons de la mémoire interne A1 à H8 (tttttt = 1 - 50 â __8
+>
+Q
+Q
+â%
+
+MESSAGES D'EXCLUSIVITE DU SYSTEME
+
+Tous les messages d'exclusivité sont décrits dans la section 3.
+=== page 48 ===
+Module sonore à 12 voix
+
+BEDSCSOOE SOURD
+
+WWW.,0OldsChOO!-sOUNd.com
+Creative use only
+
+Free manuals for Free Vintage addicts !
+
+$$$ Not For Resale $$$
+
+Date: 6 septembre 1986
+
+MODELE MKS-70 Carte d’implantation MIDI Version: 1.00
+Transmis Reconnu Remarques
+Fonction .......
+Canal Implicite x 1—16 mémorisé
+fondamental _ changé x —16
+Implicite x Mode 3,4 mémorisé
+Mode Messages x POLY, MONO
+Altéré 3k k 3k K K 6 6 K k 3k k K K K x
+Numéro x 0—127
+de note Voix réelle 3 d 3k f >k 54e e K e K 6 K k K 21108
+Vélocité Note jouée x O v=1-127
+Note non jouée x x
+Après- Touche x x
+toucher Canal x *
+Modification de hauteur x & 2/3/4/7/12 demi-ton avec définition de 8 bits
+1 p @ Modulation
+5| % O Temps de portamento
+7| X * Volume
+A r 64 | x @ Soutien 1
+Ëe Î:Ë\Ïrôîe 65 | * © Interrupteur de portamento
+Changement * O—99 (0-127) * O-99 (0—127) %*
+de programme — No réel 0-99 (0-127) 0-99 (0-127)
+Exclusivité du Système * *
+, Pos. de mélodie x x
+Système ; sjodi
+commum Sél. de mélodie p x
+Accord x x
+Système en Horloge x x
+temps réel Commandes x x
+Local marche/arrêt x x
+Mess. Toutes les notes non jouées x © (123—127)
+Aux. Sensilibité active x x
+Réinitialisation x x
+
+Notes: % - Possibilité de régler sur O ou Xmanuellementetde mémoriser.
+* * Comme No. de ton: 0-99 (100-127 ignoré si reçu)
+Comme No. de parcelle: 0-127
+Voir les remarques d'implantation pour plus de
+détails.
+Mode 1 OMNI ON. POLY Mode 2 OMNI ON, MONO O : Oui
+Mode 3 OMNI OFF. POLY Mode 4 OMNI OFF MONO
+
+x : Non
+=== page 49 ===
+TABLE D’EXPLOITATION DU MKS-70
+
+Mode de reproduction
+
+Changement de parcelle Edition rapide
+
+1. Changement de mode
+d’exploitation du clavier
+
+2. Changement des numéros
+
+de ton
+
+EJ -CTETTFT] E-CITITT
+
+3. Mise en/hors
+
+service de l’effet
+
+de poursuite
+[=
+
+Affichage des fonctions
+
+[=
+
+Mode d’édition
+
+Edition de parcelle
+
+-EF FFUT ,
+2—|Ë»®—Œ»@—
+
+Edition de ton
+
+t É-OE-EPPTIET
+
+O
+
+[
+
+E-080-H-0-E-
+
+-
+F
+O-F
+
+Edition MIDI
+
+2—E—@—Ë»@—
+
+Syntonisa-
+tion globale
+
+=] - ©
+
+Désignation de parcelle
+©
+
+@ mn ©
+
+ÉJ-=J-01-Ü
+
+Désignation de ton
+
+/:\
+A .
+
+H- O6- - GE-E
+
+BEDSC SE SSD
+WWW.0ldsChOO!-sound.com
+Free manuals for Free Vintage addicts ! Creative use only
+$$$ Not For Resale $$$
+
+‘
+o '
+=} [ wure | @p | canr
+
+< SIF EFTTF
+
+1* 1*
+
+Mode d’écriture
+Ecriture de parcelle Ecriture de ton Ecriture MIDI Syntonisa-
+tion globale
+d’écriture
+
+=i+ 5
+
+Copie
+Sauvegarde
+
+F
+lË L ® Lconv INTERNALMEMORY TO CARTRIDGE ' -
+
+Chargement
+
+Vidage des données en vrac
+
+GSS
+E] L ® COPY CARTRIDGE TOINTERNALAVIEMORYI -
+
+La —
+
+FN
+F] — [= + (O [L ereuucome
+=== page 50 ===
+SPECIFICATIONS
+
+MKS-70: Module de synthétiseur polyphonique à 12 voix (24 oscillateurs commandés
+
+numériquement)
+
+Mémoire
+a. Parcelle
+Mémoire interne: 64
+(Cartouche de mémoire): 64
+b. Ton
+Préréglé: 50
+(cartouche de mémoire):.50
+
+Edition
+
+Facteurs de parcelle
+Paramètres de ton
+Fonctions MIDI
+Syntonisation globale
+Nom
+
+Panneau avant
+
+Touches numériques/de mémoire de parcelle (A-H,
+
+1-8)
+
+Touches d'édition (PATCH, TONE, MIDI, PARAM,
+
+VALUE, NAME)
+
+Touche d'affichage de fonction
+Touches A/B
+
+Touche d'’effet de poursuite
+Touche d'écriture
+
+Touches numériques
+
+Touche d'introduction
+
+Touche de syntonisation globale
+Réglage de volume
+
+Bouton Alpha
+
+Interrupteur de protection
+Interrupteur d’alimentation
+Connecteur de programmateur
+Prise de casque d’écoute
+Panneau d'affichage fluorescent à 32 chiffres
+
+Paneau arrière
+
+Prise de sortie de mixage
+Interrupteur de niveau de sortie
+Prise de sortie en parallèle x 4
+Connecteur MIDI x 3
+
+Dimensions: 480 (l) x 400 (p) x 88 (h) mm
+18-7/8 x 15-3/4 x 3-7/16 pouces
+
+Poids: 7,6 kg/ 70 livres 10 onces
+Consommation: 32 W
+
+Accessoires
+
+Cordon de connexion x 2
+
+Câble MIDI x 2
+
+Cartouche de mémoire M-64C x 1
+Carte d'édition
+
+Guide de l’utilisateur
+
+Guide “MIDI”
+
+OPTIONS
+
+Programmateur PG-800
+Cartouche de mémoire M-64C
+Sac de transport
+
+(loose keafed sheets)
+
+BEDSCSOBLSOURD
+
+WWW.0ldsChOO!-sOoUuNnd.com
+
+Free manuals for Free Vintage addicts ! Creative use only
+
+$$$ Not For Resale $$$
