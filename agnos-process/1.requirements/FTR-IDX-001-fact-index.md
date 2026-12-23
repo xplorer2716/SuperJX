@@ -102,6 +102,38 @@ re-reading the documents, and cite its identifiers (`FACT-<TRI>-<NNN>`) in proce
 - **Acceptance Criteria**: Given a fact from the MKS-70 manual, When it is displayed, Then the OCR mark is visible.
 - **Dependencies**: RQ-IDX-004
 
+### RQ-IDX-012: Markdown item extraction
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a source file is a Markdown document, the generator SHALL create one fact per titled section and one fact per list item that starts with an artifact identifier, each with its line range.
+- **Rationale**: The process documents of a comparable project hold one requirement or decision per section or list item.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the Xplorer requirement file RQ-FMW, When the generator runs, Then RQ-FMW-040 is one fact that holds its whole text.
+  - Given a code block that holds a line starting with `#`, When the generator runs, Then that line is not a title.
+- **Dependencies**: RQ-IDX-001, RQ-IDX-003
+
+### RQ-IDX-013: C++ symbol extraction
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a source file is C++ code, the generator SHALL create one fact per type, function, field, constant, alias, enumeration value and test scenario declared in it, using tree-sitter.
+- **Rationale**: The Xplorer editor has the same C++ and JUCE stack as this project; an agent must reach one function or one test without loading the file.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given `AbstractControllerWorker.cpp`, When the generator runs, Then `AbstractController::workerThreadProc` is a fact with its body and line range.
+  - Given `AbstractControllerTests.cpp`, When the generator runs, Then each `SCENARIO` is a fact titled by its description.
+  - Given the C# facts of the earlier index, When the generator runs, Then they are unchanged.
+- **Dependencies**: RQ-IDX-005
+
+### RQ-IDX-014: Origin of copied projects
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: Each project copied into `agnos-process/0.facts/` from a repository SHALL hold a file that gives its address, commit, licence and copy rule.
+- **Rationale**: The index must be reproducible, and the copy must respect the licence and be updatable.
+- **Priority**: Must
+- **Acceptance Criteria**: Given the Xplorer copy, When its origin file is read, Then it gives the address, the commit, the licence and the list of the excluded parts.
+- **Dependencies**: RQ-IDX-010
+
 ---
 
 ## Non-Functional Requirements

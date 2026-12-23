@@ -5,15 +5,14 @@ from .convert import HEADING_MARKS, HTML_SUFFIXES, IMAGE_SUFFIXES, pages_of
 from .inventory import extract as inventory
 from .inventory import file_fact
 from .model import Draft
+from .texts import decode, parts, slug
 
 SECTION_KIND = "section"
 ROW_KIND = "row"
 TEXT_KIND = "text"
-PART_LENGTH = 1800
-TEXT_SUFFIX = ".txt"
+TEXT_SUFFIXES = {".txt", ".yaml", ".inc"}
 SMALL_TABLE_ROWS = 3
 CONTINUED = " (continued)"
-SLUG_LENGTH = 60
 WORD = re.compile(r"[^\W_]{2,}")
 TITLE_LENGTH = 70
 LETTERS = re.compile(r"[^\W\d_]{3}")
@@ -25,27 +24,9 @@ HEADING_PREFIX = re.compile("^(?:" + "|".join(HEADING_MARKS) + ")")
 COLUMN_GAP = re.compile(r"\s{2,}")
 
 
-def _slug(title):
-    """Stable form of a title for a fact key (DEC-IDX-004)."""
-    return re.sub(r"\W+", "-", title.lower()).strip("-")[:SLUG_LENGTH]
-
-
 def _compact(line):
     """Reduces layout spacing: two spaces separate columns (RQ-IDX-001)."""
     return COLUMN_GAP.sub("  ", line.strip())
-
-
-def _parts(lines):
-    """Groups lines into texts of limited length, cut between lines (RQ-IDX-001)."""
-    part, length = [], 0
-    for line in lines:
-        if part and length + len(line) > PART_LENGTH:
-            yield "\n".join(part)
-            part, length = [], 0
-        part.append(line)
-        length += len(line) + 1
-    if part:
-        yield "\n".join(part)
 
 
 def _heading(line, ocr):
@@ -99,9 +80,9 @@ def _section_facts(pages, ocr):
     for number, title, lines in _sections(pages, ocr):
         if ocr and not any(map(LETTERS.search, lines)):
             continue
-        key, position = f"p{number}/{_slug(title)}", f"page {number}"
+        key, position = f"p{number}/{slug(title)}", f"page {number}"
         shown = title or _first_words(lines, number)
-        facts += [Draft(key, position, SECTION_KIND, shown, text, ocr) for text in _parts(lines)]
+        facts += [Draft(key, position, SECTION_KIND, shown, text, ocr) for text in parts(lines)]
         if not ocr:
             facts += [Draft(f"{key}/{code}", position, ROW_KIND, f"{shown.removesuffix(CONTINUED)} > {code} {name}", text)
                       for code, name, text in _hex_rows(lines)]
@@ -130,7 +111,7 @@ def _line_facts(pages, ocr):
             cells = COLUMN_GAP.split(line.strip())
             if len(cells) > 1 and cells[1][0].isdigit():
                 text = "\n".join([*header, _compact(line)])
-                facts.append(Draft(f"p{number}/{_slug(cells[0])}", f"page {number}", ROW_KIND, cells[0], text, ocr))
+                facts.append(Draft(f"p{number}/{slug(cells[0])}", f"page {number}", ROW_KIND, cells[0], text, ocr))
             elif not facts:
                 header.append(_compact(line))
     return facts
@@ -171,20 +152,15 @@ def _html_facts(pages):
             group = first or group
             values = list(filter(None, others))
             title = " ".join(filter(None, [group, *values[:1]]))
-            facts.append(Draft(f"t{tables}/{_slug(title)}", f"table {tables} row {number}", ROW_KIND, title,
+            facts.append(Draft(f"t{tables}/{slug(title)}", f"table {tables} row {number}", ROW_KIND, title,
                                " | ".join(filter(None, [group, *values]))))
     return facts
 
 
 def _plain_facts(file):
     """Content of a text file with its line ranges (RQ-IDX-003)."""
-    data = file.path.read_bytes()
-    try:
-        text = data.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        text = data.decode("cp1252", errors="replace")
     facts, first = [], 1
-    for part in _parts(text.replace("\r\n", "\n").rstrip().split("\n")):
+    for part in parts(decode(file.path.read_bytes()).rstrip().split("\n")):
         last = first + part.count("\n")
         facts.append(Draft(f"part{len(facts) + 1}", f"lines {first}-{last}", TEXT_KIND, file.path.name, part))
         first = last + 1
@@ -194,7 +170,7 @@ def _plain_facts(file):
 def extract(file):
     """One fact for the file, then those of its content (RQ-IDX-001)."""
     suffix = file.path.suffix.lower()
-    if suffix == TEXT_SUFFIX:
+    if suffix in TEXT_SUFFIXES:
         return [file_fact(file), *_plain_facts(file)]
     if suffix in IMAGE_SUFFIXES and not file.source.ocr:
         return inventory(file)

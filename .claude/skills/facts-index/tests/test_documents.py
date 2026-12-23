@@ -146,6 +146,13 @@ class DocumentTest(unittest.TestCase):
         self.assertIn("NRPN TONES A+B", fact.text)
         self.assertRegex(fact.text, r"LPF Cutoff\s+23\s+17\s+23\s+17\s+151\s+97\s+279\s+117")
 
+    def test_configuration_and_generated_tables_are_plain_text(self):
+        """RQ-IDX-001: Given a YAML file and a generated table, When extracted, Then their text is a fact."""
+        for name in ("design-tokens.yaml", "font.inc"):
+            with self.subTest(name):
+                facts = documents.extract(self.file(name, data=b"glow: 3\nbloom: 0.5\n"))
+                self.assertEqual([fact.text for fact in facts[1:]], ["glow: 3\nbloom: 0.5"])
+
     def test_plain_text_file_has_line_range(self):
         """RQ-IDX-003: Given a text file, When extracted, Then its fact gives its lines."""
         fact = documents.extract(self.file("a.txt", data="Été\r\nsecond".encode("cp1252")))[1]

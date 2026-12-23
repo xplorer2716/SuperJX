@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 Agents need the information of `agnos-process/0.facts/` (44 MB, 223 files) without re-reading it, with permanent
-identifiers (FTR-IDX-001: RQ-IDX-001 to RQ-IDX-011). The formats differ: text PDF, scanned PDF, HTML, ODS, C#,
+identifiers (FTR-IDX-001: RQ-IDX-001 to RQ-IDX-014). The formats differ: text PDF, scanned PDF, HTML, ODS, C#,
 SysEx, images, binaries. A trial run on 2026-12-23 gave these results:
 
 | Trial | Result |
@@ -37,7 +37,7 @@ SysEx, images, binaries. A trial run on 2026-12-23 gave these results:
 - **Rationale**: A corrected text keeps its identifier; a new key takes the next free number; a missing key becomes retired (RQ-IDX-002).
 
 ### DEC-IDX-005: Dedicated extractor for each format
-- **Statement**: The generator SHALL use one extractor per format for obtaining facts: PyMuPDF for text PDF, Tesseract for scanned PDF and photographs, markitdown for HTML, odfpy for ODS, tree-sitter for code, a decoder for SysEx, an inventory entry for other files.
+- **Statement**: The generator SHALL use one extractor per format for obtaining facts: PyMuPDF for text PDF, Tesseract for scanned PDF and photographs, markitdown for HTML, odfpy for ODS, tree-sitter for code, a decoder for SysEx, the plain text for YAML and generated tables, an inventory entry for other files.
 - **Rationale**: Each tool was the best one in the trial for its format; a new format adds an extractor without changing the others.
 
 ### DEC-IDX-006: Page-based text files for conversions
@@ -47,6 +47,18 @@ SysEx, images, binaries. A trial run on 2026-12-23 gave these results:
 ### DEC-IDX-007: Project skills for index access
 - **Statement**: The project SHALL expose the generator and the search through two skills, `.claude/skills/facts-index` and `.claude/skills/facts-search`, for use by every agent.
 - **Rationale**: Skills are loaded on demand and shared through the repository. The generator's libraries are pinned in a `requirements.txt` and installed in a local virtual environment.
+
+### DEC-IDX-008: Line-based splitter for Markdown
+- **Statement**: The generator SHALL use its own line-based splitter for obtaining the sections and the identified list items of Markdown files (RQ-IDX-012).
+- **Rationale**: Titles and list items start a line, so no library is needed; code blocks are skipped.
+
+### DEC-IDX-009: One language profile per programming language
+- **Statement**: The code extractor SHALL use one language profile, holding the tree-sitter grammar and the names of its declaration nodes, for each programming language (RQ-IDX-005, RQ-IDX-013).
+- **Rationale**: The walk, the comments and the line ranges are the same for C#, C++ and Python; on the 189 C++ files of Xplorer, the parse errors met in the 9 production files concerned lie inside expressions and hide no declaration.
+
+### DEC-IDX-010: Partial copy of the Xplorer repository
+- **Statement**: The project SHALL use a partial copy of `XplorerEditor` at a fixed commit, under `agnos-process/0.facts/softwares/XplorerEditor/`, for indexing it (RQ-IDX-014).
+- **Rationale**: A copy keeps the index reproducible from a single clone, unlike a submodule; the licence is the same (AGPL-3.0). The vacuum fluorescent display is kept, since the JX-10 also has one; the other parts specific to the look of the Xpander are left out, since they would only add noise.
 
 ## Consequences
 - **Easier**: finding and citing a value; tracing a code constant back to its document page.
