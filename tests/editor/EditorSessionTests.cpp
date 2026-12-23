@@ -475,13 +475,13 @@ SCENARIO("A received message waits for the message thread", "[RQ-MID-007][RQ-MID
             THEN("a dispatch is requested, and nothing changes nor is told before it")
             {
                 CHECK(requestsBefore == 1);
-                CHECK(valueBefore == std::nullopt);
+                CHECK(valueBefore == startingResonance);
                 CHECK(changesBefore.empty());
             }
             THEN("the dispatch changes the value and tells it once, on the message thread")
             {
                 CHECK(bench.session->value(resonanceB) == 80);
-                CHECK(bench.session->value(resonanceA) == std::nullopt);
+                CHECK(bench.session->value(resonanceA) == startingResonance);
                 CHECK(bench.recorder.changes == std::vector{SoundChange{Target::toneB, Origin::synth, {resonanceB.number}}});
                 CHECK(bench.recorder.threads == std::vector{std::this_thread::get_id()});
             }
@@ -494,9 +494,11 @@ SCENARIO("A received message waits for the message thread", "[RQ-MID-007][RQ-MID
         }
         WHEN("a program change for Tone A is delivered")
         {
+            REQUIRE(bench.receive(first, apr(Target::toneA, 1)));
+            REQUIRE(bench.receive(first, apr(Target::toneB, 1)));
             REQUIRE(bench.receive(first, pgr(Target::toneA, 12)));
             bench.session->dispatch();
-            THEN("the number is known and the values are unconfirmed")
+            THEN("the number is known and the values of this Tone only are unconfirmed")
             {
                 CHECK(bench.session->program(Target::toneA) == 12);
                 CHECK(bench.session->isUnconfirmed(Target::toneA));
@@ -583,7 +585,7 @@ SCENARIO("Another input replaces the first one", "[RQ-MID-001][DEC-MID-006]")
             THEN("the second one is not applied")
             {
                 CHECK(bench.recorder.changes.size() == 1);
-                CHECK(bench.session->value(resonanceA) == std::nullopt);
+                CHECK(bench.session->value(resonanceA) == startingResonance);
             }
         }
     }

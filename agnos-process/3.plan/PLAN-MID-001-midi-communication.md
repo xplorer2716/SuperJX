@@ -113,7 +113,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-006: Add the starting sound
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Initial values in the description file, checked at its reading, and used by a new editing session instead of unknown values.
 - **Requirement refs**: RQ-MID-014, RQ-PRM-001, RQ-PRM-005
 - **ADR refs**: ADR-PRM-001 (DEC-PRM-006), ADR-MID-001 (DEC-MID-006)
@@ -124,8 +124,8 @@ This plan implements the tasks in the format specified below.
   - Given a new session, When an output is chosen, Then no message is sent.
 - **Dependencies**: TASK-MID-005
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The two undescribed bytes of a Patch are `00H`, to be validated on the hardware.
+- **Verification**: Clean copy of the commit: 94 tests of the `core` preset pass, 0 skipped; `plugin` preset: 108 pass. Each criterion has its scenario. All the values were compared with RQ-MID-014 by a second agent with its own table: no difference; the undescribed bytes of a Tone are those of the 4 Tone messages of the JX-10 files. Of its 9 faults, 3 wrong raw values were not detected: a check of every raw value was added and detects them.
+- **Assumptions**: The two undescribed bytes of a Patch are `00H`, to be validated on the hardware. The starting Patch also holds `33H` and `34H`, after the 51 bytes of its message.
 
 ### TASK-TON-001: Edit both Tones
 - **Tier**: M

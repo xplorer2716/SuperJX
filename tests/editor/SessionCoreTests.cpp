@@ -62,6 +62,14 @@ struct Bench
         return changes;
     }
 
+    /// Receives a whole sound whose bytes are all equal, which confirms it (RQ-MID-013).
+    void confirmSound(int value)
+    {
+        for (const auto target : {Target::patch, Target::toneA, Target::toneB})
+            receive(apr(target, value));
+        REQUIRE(apply().size() == targetCount);
+    }
+
     /// Takes the next messages, still being sent (RQ-MID-005).
     Messages startSending()
     {
@@ -187,7 +195,7 @@ SCENARIO("A change with the origin of the synthesizer is refused", "[RQ-MID-008]
                 CHECK_FALSE(isKnownAccepted);
                 CHECK_FALSE(isUnknownAccepted);
                 CHECK(bench.core.value(resonanceA) == 60);
-                CHECK(bench.core.value(resonanceB) == std::nullopt);
+                CHECK(bench.core.value(resonanceB) == startingResonance);
                 CHECK(bench.sendAll().empty());
             }
         }
@@ -494,7 +502,7 @@ SCENARIO("An APR message replaces a whole Tone", "[RQ-MID-007][RQ-MID-008][DEC-M
                 CHECK(changes == std::vector{SoundChange{Target::toneA, Origin::synth, numbersUpTo(0x3A)}});
                 for (int number = 0; number < static_cast<int>(toneSize); ++number)
                     CHECK(bench.core.value({Target::toneA, number}) == 42);
-                CHECK(bench.core.value(resonanceB) == std::nullopt);
+                CHECK(bench.core.value(resonanceB) == startingResonance);
                 CHECK(bench.sendAll().empty());
             }
         }
@@ -563,14 +571,13 @@ SCENARIO("A received message that is not for the session changes nothing", "[RQ-
 
 SCENARIO("A program change of a Tone leaves its values unconfirmed", "[RQ-MID-013][RQ-MID-007]")
 {
-    GIVEN("a known Tone")
+    GIVEN("a known sound that is confirmed")
     {
         OpenBench bench;
         const auto target = GENERATE(Target::toneA, Target::toneB);
         const auto other = target == Target::toneA ? Target::toneB : Target::toneA;
         const ParameterId parameter{target, cutoffA.number};
-        bench.receive(apr(target, 1));
-        REQUIRE(bench.apply().size() == 1);
+        bench.confirmSound(1);
         REQUIRE_FALSE(bench.core.isUnconfirmed(target));
 
         WHEN("a PGR message is received alone")
@@ -613,9 +620,7 @@ SCENARIO("A program change of a Patch leaves the whole sound unconfirmed", "[RQ-
     {
         const std::vector targets{Target::patch, Target::toneA, Target::toneB};
         OpenBench bench;
-        for (const auto target : targets)
-            bench.receive(apr(target, 1));
-        REQUIRE(bench.apply().size() == targets.size());
+        bench.confirmSound(1);
 
         WHEN("a PGR message for the Patch is received")
         {
@@ -696,14 +701,58 @@ SCENARIO("The Patch values outside the APR message become unknown", "[RQ-MID-007
             }
         }
     }
+}
+
+SCENARIO("A new session holds the starting sound", "[RQ-MID-014][RQ-MID-009][RQ-MID-013][DEC-PRM-006]")
+{
     GIVEN("a new session")
     {
-        const Bench bench;
-        THEN("no value and no program number is known")
+        Bench bench;
+        const auto& descriptions = jx10::ParameterSet::vecoven3();
+        const std::vector targets{Target::toneA, Target::toneB, Target::patch};
+
+        THEN("it holds the starting sound, which is unconfirmed, and no program number")
         {
-            CHECK(bench.core.value(cutoffA) == std::nullopt);
-            CHECK(bench.core.value(keyModeExtension) == std::nullopt);
-            CHECK(bench.core.program(Target::patch) == std::nullopt);
+            for (const auto target : targets)
+            {
+                const auto& values = descriptions.startingValues(levelOf(target));
+                for (int number = 0; number < static_cast<int>(values.size()); ++number)
+                    CHECK(bench.core.value({target, number}) == values[static_cast<std::size_t>(number)]);
+                CHECK(bench.core.isUnconfirmed(target));
+                CHECK(bench.core.program(target) == std::nullopt);
+            }
+            CHECK(bench.core.value(cutoffA) == startingCutoff);
+            CHECK(bench.core.value(resonanceB) == startingResonance);
+            CHECK(bench.requests == 0);
+        }
+        WHEN("an output is opened")
+        {
+            bench.core.startOutput();
+            THEN("nothing is sent")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+            AND_WHEN("a value changes")
+            {
+                bench.userSets(cutoffA, 64);
+                THEN("it leaves alone, and the sound stays unconfirmed")
+                {
+                    CHECK(bench.sendAll() == Messages{ipr(cutoffA, 64)});
+                    CHECK(bench.core.isUnconfirmed(Target::toneA));
+                }
+            }
+        }
+        WHEN("the APR message of Tone A arrives")
+        {
+            bench.receive(apr(Target::toneA, 5));
+            REQUIRE(bench.apply().size() == 1);
+            THEN("only Tone A has the received values and is confirmed")
+            {
+                CHECK(bench.core.value(resonanceA) == 5);
+                CHECK(bench.core.value(resonanceB) == startingResonance);
+                for (const auto target : targets)
+                    CHECK(bench.core.isUnconfirmed(target) == (target != Target::toneA));
+            }
         }
     }
 }
@@ -950,7 +999,7 @@ SCENARIO("A message of an earlier input is ignored", "[RQ-MID-001][DEC-MID-006]"
             THEN("only the message of the second input is applied")
             {
                 CHECK(changes == std::vector{SoundChange{Target::toneA, Origin::synth, {resonanceA.number}}});
-                CHECK(bench.core.value(cutoffA) == std::nullopt);
+                CHECK(bench.core.value(cutoffA) == startingCutoff);
                 CHECK(bench.core.value(resonanceA) == 82);
             }
         }
@@ -1041,7 +1090,7 @@ SCENARIO("One dispatch is requested for all that waits", "[RQ-MID-007][RQ-MID-01
             THEN("no lock is held during the requests, and the message is not applied yet")
             {
                 CHECK(count == 1);
-                CHECK(seen == std::vector<std::optional<int>>{std::nullopt, std::nullopt});
+                CHECK(seen == std::vector<std::optional<int>>{startingCutoff, startingCutoff});
             }
         }
     }
@@ -1053,9 +1102,11 @@ SCENARIO("The received messages that wait are limited", "[RQ-MID-007][RQ-MID-013
                                        SoundChange{Target::toneA, Origin::synth, {}},
                                        SoundChange{Target::toneB, Origin::synth, {}}};
 
-    GIVEN("a full inbox")
+    GIVEN("a confirmed sound and a full inbox")
     {
+        constexpr int confirmedValue = 9;
         OpenBench bench;
+        bench.confirmSound(confirmedValue);
         bench.receive(ipr(resonanceA, 1));
         for (std::size_t index = 1; index < maximumInboxSize; ++index)
             bench.receive(ipr(cutoffA, 2));
@@ -1088,7 +1139,7 @@ SCENARIO("The received messages that wait are limited", "[RQ-MID-007][RQ-MID-013
             {
                 REQUIRE(changes.size() == unconfirmedSound.size() + maximumInboxSize);
                 CHECK(std::vector(changes.begin(), changes.begin() + 3) == unconfirmedSound);
-                CHECK(bench.core.value(resonanceA) == std::nullopt);
+                CHECK(bench.core.value(resonanceA) == confirmedValue);
                 CHECK(bench.core.value(cutoffA) == 4);
                 for (const auto target : {Target::toneA, Target::toneB, Target::patch})
                     CHECK(bench.core.isUnconfirmed(target));

@@ -37,7 +37,7 @@ inline constexpr std::size_t maximumInboxSize = 4096;
 class SessionCore final : public midi::MessageSource
 {
 public:
-    /// Every value is unknown at first. The descriptions must live longer than this object. The function given asks for a
+    /// Holds the starting sound at first, which is unconfirmed and never sent by itself. The descriptions must live longer than this object. The function given asks for a
     /// dispatch on the message thread: any thread can call it, without a lock; it must neither wait for the message thread
     /// nor throw. It is not called again before the dispatch has started.
     SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest);
@@ -54,8 +54,8 @@ public:
     /// Last program number received for this target, counted from 0.
     [[nodiscard]] std::optional<int> program(Target target) const;
 
-    /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: after a
-    /// program change of this target or of the Patch, or after the loss of a message.
+    /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: at
+    /// first, after a program change of this target or of the Patch, or after the loss of a message.
     [[nodiscard]] bool isUnconfirmed(Target target) const;
 
     /// Reason why a value cannot be sent with the chosen transport, or nothing if it can.
@@ -112,7 +112,7 @@ private:
     {
         std::vector<Cell> cells; ///< One for each SysEx number.
         std::optional<int> program;
-        bool isUnconfirmed = false;
+        bool isUnconfirmed = true;
     };
 
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.

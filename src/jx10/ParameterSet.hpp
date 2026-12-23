@@ -45,6 +45,7 @@ struct Parameter
     std::optional<int> controlNumber;
     int minimum = 0;
     int maximum = 0;
+    int initial = 0; ///< Raw value in the starting sound.
     std::vector<Step> steps; ///< Empty for a continuous parameter.
     DisplayScale scale;      ///< Used by a continuous parameter only.
 
@@ -63,6 +64,10 @@ struct NameField
     Level level = Level::tone;
     int firstSysexNumber = 0;
     int length = 0;
+    std::string initial; ///< Name in the starting sound, with its final spaces.
+
+    /// Text completed with spaces, or nothing if it is too long or holds a character that the JX-10 does not have.
+    [[nodiscard]] std::optional<std::string> completed(std::string_view text) const;
 };
 
 /// Refusal of a description file; the message names the faulty entry.
@@ -86,6 +91,9 @@ public:
     [[nodiscard]] const std::vector<Parameter>& parameters() const noexcept;
     [[nodiscard]] const NameField& nameField(Level level) const;
 
+    /// Raw values of the starting sound, one for each SysEx number from 0, undescribed bytes included.
+    [[nodiscard]] const std::vector<int>& startingValues(Level level) const noexcept;
+
     /// Parameter with this identifier, or null.
     [[nodiscard]] const Parameter* find(std::string_view id) const noexcept;
 
@@ -96,6 +104,8 @@ private:
     std::string romFamily;
     std::vector<Parameter> all;
     std::vector<NameField> names;
+    std::vector<int> startingTone;
+    std::vector<int> startingPatch;
 };
 
 } // namespace superjx::jx10

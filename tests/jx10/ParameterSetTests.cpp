@@ -7,6 +7,8 @@
 #include <catch2/matchers/catch_matchers_string.hpp>
 
 #include <algorithm>
+#include <map>
+#include <ranges>
 #include <set>
 #include <utility>
 
@@ -31,13 +33,14 @@ std::string descriptionWith(std::string_view text = {}, std::string_view replace
 {
     std::string json = R"({"rom": "test",
         "names": [
-            {"id": "tone.name", "level": "tone", "name": "Tone Name", "sysex": 0, "length": 10},
-            {"id": "patch.name", "level": "patch", "name": "Patch Name", "sysex": 0, "length": 18}],
+            {"id": "tone.name", "level": "tone", "name": "Tone Name", "sysex": 0, "length": 10, "initial": "TONE"},
+            {"id": "patch.name", "level": "patch", "name": "Patch Name", "sysex": 0, "length": 18, "initial": "PATCH"}],
+        "undescribed": [{"level": "tone", "sysex": 10, "initial": 32}],
         "parameters": [
             {"id": "tone.first", "level": "tone", "section": "A", "name": "First", "caption": "ONE", "sysex": 11, "control": 0,
-             "kind": "range", "min": 0, "max": 127, "display": {"from": 0, "to": 99}},
+             "kind": "range", "min": 0, "max": 127, "display": {"from": 0, "to": 99}, "initial": 100},
             {"id": "tone.second", "level": "tone", "section": "A", "name": "Second", "caption": "TWO", "sysex": 12, "control": 1,
-             "kind": "steps", "steps": [{"value": 0, "label": "Off"}, {"value": 64, "label": "On"}]}]})";
+             "kind": "steps", "steps": [{"value": 0, "label": "Off"}, {"value": 64, "label": "On"}], "initial": 64}]})";
     if (!text.empty())
     {
         const auto position = json.find(text);
@@ -95,6 +98,128 @@ SCENARIO("The data file describes the whole JX-10", "[RQ-PRM-001][RQ-PRM-002][RQ
             CHECK(set.findBySysex(Level::patch, 0x22) != set.find("tone.vcf.cutoff"));
             CHECK(set.findBySysex(Level::tone, 0x17) == nullptr);
             CHECK(set.find("tone.unknown") == nullptr);
+        }
+    }
+}
+
+SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-006]")
+{
+    GIVEN("the file placed in the library")
+    {
+        const auto& set = ParameterSet::vecoven3();
+        const auto& tone = set.startingValues(Level::tone);
+        const auto& patch = set.startingValues(Level::patch);
+
+        THEN("a Tone has the 59 bytes of its APR message, and a Patch the 51 of its own, then 33H and 34H")
+        {
+            CHECK(tone.size() == 59);
+            CHECK(patch.size() == 51 + 2);
+        }
+        THEN("each parameter shows its text, and those that are not listed are 0, Off, None or centred")
+        {
+            const std::map<std::string, std::string> listed{
+                {"tone.dco1.range", "8'"},           {"tone.dco2.range", "8'"},
+                {"tone.dco1.waveform", "Saw"},       {"tone.dco2.waveform", "Saw"},
+                {"tone.mixer.dco1Level", "99"},      {"tone.vcf.cutoff", "99"},
+                {"tone.vca.level", "99"},            {"tone.vca.envMode", "Env2+"},
+                {"tone.dco.envMode", "Env2+"},       {"tone.mixer.envMode", "Env2+"},
+                {"tone.vcf.envMode", "Env2+"},       {"tone.lfo.waveform", "Triangle"},
+                {"tone.lfo.rate", "50"},             {"tone.env1.decay", "50"},
+                {"tone.env2.decay", "50"},           {"tone.env1.sustain", "99"},
+                {"tone.env2.sustain", "99"},         {"tone.env1.release", "10"},
+                {"tone.env2.release", "10"},         {"patch.common.keyMode", "Dual"},
+                {"patch.common.balance", "50"},      {"patch.common.upperSplitPoint", "C4"},
+                {"patch.common.lowerSplitPoint", "B3"}, {"patch.common.totalVolume", "99"},
+                {"patch.common.bendRange", "2"},     {"patch.upper.toneNumber", "1"},
+                {"patch.lower.toneNumber", "2"},     {"patch.upper.keyAssign", "Poly 1"},
+                {"patch.lower.keyAssign", "Poly 1"}, {"patch.upper.hold", "On"},
+                {"patch.lower.hold", "On"},          {"patch.upper.bender", "On"},
+                {"patch.lower.bender", "On"},        {"patch.chase.time", "01"},
+                {"patch.chase.mode", "U-L"}};
+            const std::set<std::string> neutral{"0", "00", "Off", "None"};
+            std::size_t listedCount = 0;
+            for (const auto& entry : set.parameters())
+            {
+                INFO(entry.id);
+                const auto& values = entry.level == Level::tone ? tone : patch;
+                CHECK(values.at(static_cast<std::size_t>(entry.sysexNumber)) == entry.initial);
+                const auto expected = listed.find(entry.id);
+                if (expected == listed.end())
+                    CHECK(neutral.contains(entry.displayText(entry.initial)));
+                else
+                {
+                    ++listedCount;
+                    CHECK(entry.displayText(entry.initial) == expected->second);
+                }
+            }
+            CHECK(listedCount == listed.size());
+        }
+        THEN("the raw values are the agreed ones, and 0 for every other parameter")
+        {
+            const std::map<std::string, int> raw{
+                {"tone.dco1.range", 32},              {"tone.dco2.range", 32},
+                {"tone.dco1.waveform", 32},           {"tone.dco2.waveform", 32},
+                {"tone.dco1.tune", 64},               {"tone.dco2.tune", 64},
+                {"tone.dco2.fineTune", 64},           {"tone.mixer.dco1Level", 127},
+                {"tone.dco.envMode", 32},             {"tone.mixer.envMode", 32},
+                {"tone.vcf.envMode", 32},             {"tone.vcf.cutoff", 127},
+                {"tone.vca.level", 127},              {"tone.vca.envMode", 64},
+                {"tone.lfo.waveform", 64},            {"tone.lfo.rate", 64},
+                {"tone.env1.decay", 64},              {"tone.env2.decay", 64},
+                {"tone.env1.sustain", 127},           {"tone.env2.sustain", 127},
+                {"tone.env1.release", 13},            {"tone.env2.release", 13},
+                {"patch.common.balance", 64},         {"patch.common.dualDetune", 64},
+                {"patch.common.upperSplitPoint", 60}, {"patch.common.lowerSplitPoint", 59},
+                {"patch.common.totalVolume", 127},    {"patch.lower.toneNumber", 1},
+                {"patch.upper.unisonDetune", 64},     {"patch.lower.unisonDetune", 64},
+                {"patch.upper.hold", 1},              {"patch.lower.hold", 1},
+                {"patch.upper.bender", 1},            {"patch.lower.bender", 1},
+                {"patch.chase.time", 1}};
+            std::size_t foundCount = 0;
+            for (const auto& entry : set.parameters())
+            {
+                INFO(entry.id);
+                const auto expected = raw.find(entry.id);
+                foundCount += expected == raw.end() ? 0 : 1;
+                CHECK(entry.initial == (expected == raw.end() ? 0 : expected->second));
+            }
+            CHECK(foundCount == raw.size());
+        }
+        THEN("the names are completed with spaces")
+        {
+            const std::string toneName = "INIT TONE ";
+            const std::string patchName = "INIT PATCH        ";
+            CHECK(std::ranges::equal(toneName, tone | std::views::take(10)));
+            CHECK(std::ranges::equal(patchName, patch | std::views::take(18)));
+        }
+        THEN("the bytes that no parameter describes have those of the real Tones, and 0 in a Patch")
+        {
+            CHECK(tone.at(0x0A) == 0x20);
+            for (const std::size_t number : {0x17, 0x18, 0x19, 0x39})
+                CHECK(tone.at(number) == 0x7F);
+            CHECK(patch.at(0x25) == 0);
+            CHECK(patch.at(0x2E) == 0);
+        }
+    }
+}
+
+SCENARIO("A name is completed with spaces or refused", "[RQ-MID-014][RQ-TON-004]")
+{
+    GIVEN("the name of a Tone, of 10 characters")
+    {
+        const auto& name = ParameterSet::vecoven3().nameField(Level::tone);
+        THEN("a text of 10 characters at most, from 20H to 7EH, is accepted")
+        {
+            CHECK(name.completed("PAD") == "PAD       ");
+            CHECK(name.completed("") == "          ");
+            CHECK(name.completed(" ~23456789") == " ~23456789");
+        }
+        THEN("a longer text or another character is refused")
+        {
+            CHECK(name.completed("12345678901") == std::nullopt);
+            CHECK(name.completed("\xC3\xA9") == std::nullopt);
+            CHECK(name.completed("A\x1F") == std::nullopt);
+            CHECK(name.completed("A\x7F") == std::nullopt);
         }
     }
 }
@@ -264,6 +389,25 @@ SCENARIO("An invalid file is refused and names its fault", "[RQ-PRM-005]")
             refused(descriptionWith("\"to\": 99", "\"to\": 0"), "tone.first", "display");
             refused(descriptionWith("\"range\"", "\"knob\""), "tone.first", "kind");
             refused(descriptionWith("\"level\": \"tone\", \"section\"", "\"level\": \"bank\", \"section\""), "tone.first", "level");
+        }
+    }
+    GIVEN("a starting value that is missing or not possible")
+    {
+        THEN("the entry is named")
+        {
+            refused(descriptionWith(", \"initial\": 100", ""), "tone.first", "initial");
+            refused(descriptionWith("\"initial\": 100", "\"initial\": 128"), "tone.first", "initial");
+            refused(descriptionWith("\"min\": 0", "\"min\": 101"), "tone.first", "initial");
+            refused(descriptionWith("\"initial\": 64", "\"initial\": 63"), "tone.second", "initial");
+            refused(descriptionWith("\"TONE\"", "\"TONE NAME 1\""), "tone.name", "initial");
+            refused(descriptionWith("\"PATCH\"", "\"P\xC3\xA9\""), "patch.name", "initial");
+        }
+        THEN("an undescribed byte that is missing, repeated or not possible is named")
+        {
+            refused(descriptionWith("\"undescribed\"", "\"other\""), "file", "undescribed");
+            refused(descriptionWith("\"sysex\": 10,", "\"sysex\": 13,"), "file", "sysex 10 of the level tone");
+            refused(descriptionWith("\"sysex\": 10,", "\"sysex\": 12,"), "undescribed 1", "tone.second");
+            refused(descriptionWith("\"initial\": 32", "\"initial\": 128"), "undescribed 1", "initial");
         }
     }
     GIVEN("a text that is not a description")

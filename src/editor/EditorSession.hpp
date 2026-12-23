@@ -38,7 +38,8 @@ public:
     virtual void portFailed(PortDirection direction, const midi::PortFailure& failure) = 0;
 };
 
-/// Sound being edited, kept equal to the one of the synthesizer through the chosen ports. No port is open at first.
+/// Sound being edited, kept equal to the one of the synthesizer through the chosen ports. It is the starting sound, and no
+/// port is open, at first.
 /// Every function belongs to the message thread.
 class EditorSession
 {
@@ -71,8 +72,8 @@ public:
     /// Last program number received for this target, counted from 0.
     [[nodiscard]] std::optional<int> program(Target target) const;
 
-    /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: after a
-    /// program change of this target or of the Patch, or after the loss of a message.
+    /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: at
+    /// first, after a program change of this target or of the Patch, or after the loss of a message.
     [[nodiscard]] bool isUnconfirmed(Target target) const;
 
     /// Reason why a value cannot be sent with the chosen transport, or nothing if it can.

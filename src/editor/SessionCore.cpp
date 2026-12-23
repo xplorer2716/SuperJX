@@ -14,19 +14,6 @@ namespace superjx::editor
 namespace
 {
 
-/// Number of values of a target: up to the highest number described, so that no message can hold a number too high
-/// (RQ-MID-007, RQ-PRM-001). The numbers without a description are kept too (RQ-SYX-007).
-std::size_t valueCount(const jx10::ParameterSet& descriptions, Target target)
-{
-    const auto level = levelOf(target);
-    const auto& name = descriptions.nameField(level);
-    int highest = name.firstSysexNumber + name.length - 1;
-    for (const auto& parameter : descriptions.parameters())
-        if (parameter.level == level)
-            highest = std::max(highest, parameter.sysexNumber);
-    return static_cast<std::size_t>(highest) + 1;
-}
-
 /// Key of a value in the queue (RQ-MID-006, DEC-MID-003).
 constexpr midi::Key keyOf(ParameterId parameter) noexcept
 {
@@ -48,12 +35,17 @@ constexpr bool isSent(Origin origin) noexcept
 
 } // namespace
 
-// RQ-MID-009, DEC-MID-006
+// RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
+// hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
 SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest)
     : requestDispatch(std::move(dispatchRequest)), nrpnEncoder(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
-        soundOf(target).cells.resize(valueCount(descriptions, target));
+    {
+        auto& sound = soundOf(target);
+        for (const int value : descriptions.startingValues(levelOf(target)))
+            sound.cells.push_back({value});
+    }
 }
 
 // RQ-TON-001, RQ-MID-004, RQ-MID-006, RQ-MID-008, RQ-MID-009, DEC-MID-004
