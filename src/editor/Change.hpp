@@ -37,6 +37,17 @@ enum class Origin
     project
 };
 
+/// How the two Tones share the keyboard.
+enum class KeyMode
+{
+    dual,
+    split,
+    wholeUpper,
+    wholeLower,
+    xFade,
+    tVoice
+};
+
 /// What an observer is told after a change; the new values are read in the session.
 struct SoundChange
 {

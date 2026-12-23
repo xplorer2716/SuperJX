@@ -4,6 +4,7 @@
 #include "jx10/Protocol.hpp"
 
 #include <algorithm>
+#include <array>
 #include <type_traits>
 #include <utility>
 #include <variant>
@@ -13,6 +14,37 @@ namespace superjx::editor
 
 namespace
 {
+
+// Parameters over which a choice is spread (RQ-PAT-002, RQ-PAT-003, DEC-PRM-003)
+constexpr auto keyModeId = "patch.common.keyMode";
+constexpr auto keyModeExtensionId = "patch.common.keyModeExtension";
+constexpr auto bendRangeId = "patch.common.bendRange";
+constexpr auto bendRangeExtensionId = "patch.common.bendRangeExtension";
+
+/// Values of both parameters of a key mode (RQ-PAT-002).
+struct KeyModeValues
+{
+    KeyMode mode;
+    int value;
+    int extension;
+};
+
+// FACT-VEC-246
+constexpr std::array keyModes{KeyModeValues{KeyMode::dual, 0x00, 0x00},       KeyModeValues{KeyMode::split, 0x01, 0x00},
+                              KeyModeValues{KeyMode::wholeUpper, 0x02, 0x00}, KeyModeValues{KeyMode::wholeLower, 0x03, 0x00},
+                              KeyModeValues{KeyMode::xFade, 0x00, 0x01},      KeyModeValues{KeyMode::tVoice, 0x00, 0x02}};
+
+/// Values of the parameters of a bend range; the first one has no effect for 12 semitones (RQ-PAT-003).
+struct BendRangeValues
+{
+    int semitones;
+    std::optional<int> value;
+    int extension;
+};
+
+// FACT-VEC-218, FACT-VEC-219
+constexpr std::array bendRanges{BendRangeValues{2, 0x00, 0x00}, BendRangeValues{3, 0x20, 0x00}, BendRangeValues{4, 0x40, 0x00},
+                                BendRangeValues{7, 0x60, 0x00}, BendRangeValues{12, std::nullopt, 0x01}};
 
 /// Item of the key that stands for a whole Tone or Patch (RQ-TON-002, DEC-MID-003).
 constexpr int wholeSound = -1;
@@ -122,15 +154,52 @@ std::vector<SoundChange> SessionCore::setName(Target target, std::string_view na
     const auto characters = field.completed(name);
     if (!characters)
         return {};
-    const std::lock_guard lock(mutex);
-    SoundChange change{target, Origin::user, {}};
+    std::vector<jx10::ParameterChange> values;
     for (int number = field.firstSysexNumber; const char character : *characters)
-    {
-        write({target, number}, character);
-        queueChange({target, number});
-        change.numbers.push_back(number++);
-    }
-    return {change};
+        values.push_back({number++, character});
+    const std::lock_guard lock(mutex);
+    return {writeAndQueue(target, values)};
+}
+
+// RQ-PAT-002
+std::vector<SoundChange> SessionCore::chooseKeyMode(KeyMode mode)
+{
+    const auto& chosen = *std::ranges::find(keyModes, mode, &KeyModeValues::mode);
+    const std::lock_guard lock(mutex);
+    return {writeAndQueue(Target::patch,
+                          {{patchNumber(keyModeId), chosen.value}, {patchNumber(keyModeExtensionId), chosen.extension}})};
+}
+
+// RQ-PAT-003
+std::vector<SoundChange> SessionCore::chooseBendRange(int semitones)
+{
+    const auto chosen = std::ranges::find(bendRanges, semitones, &BendRangeValues::semitones);
+    if (chosen == bendRanges.end())
+        return {};
+    std::vector<jx10::ParameterChange> values;
+    if (chosen->value)
+        values.push_back({patchNumber(bendRangeId), *chosen->value});
+    values.push_back({patchNumber(bendRangeExtensionId), chosen->extension});
+    const std::lock_guard lock(mutex);
+    return {writeAndQueue(Target::patch, values)};
+}
+
+// RQ-PAT-004, RQ-MID-004, RQ-MID-006, DEC-MID-003: the values that the message does not hold leave after it, even if they
+// waited before
+bool SessionCore::sendPatch()
+{
+    const std::lock_guard lock(mutex);
+    if (!isOutputOpen || chosenEncoder().wholeUnavailability())
+        return false;
+    queueWhole(Target::patch);
+    for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
+        if (!isInWhole(parameter))
+        {
+            queue.removeIf([&](const midi::Key& key) { return key == keyOf(parameter); });
+            if (cellOf(parameter).value)
+                queueChange(parameter);
+        }
+    return true;
 }
 
 // RQ-MID-007, RQ-MID-009
@@ -388,6 +457,25 @@ void SessionCore::queueChange(ParameterId parameter)
 {
     if (isOutputOpen && !chosenEncoder().unavailability(parameter) && !isWaiting(parameter))
         queue.add(keyOf(parameter));
+}
+
+// RQ-TON-004, RQ-PAT-002, RQ-PAT-003, RQ-PAT-005: values that the user sets together, told at once
+SoundChange SessionCore::writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values)
+{
+    SoundChange change{target, Origin::user, {}};
+    for (const auto& [number, value] : values)
+    {
+        write({target, number}, value);
+        queueChange({target, number});
+        change.numbers.push_back(number);
+    }
+    return change;
+}
+
+// RQ-PAT-002, RQ-PAT-003, DEC-PRM-003: the ROM family must describe this parameter
+int SessionCore::patchNumber(std::string_view identifier) const
+{
+    return parameters.find(identifier)->sysexNumber;
 }
 
 // RQ-TON-002, RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values that it holds

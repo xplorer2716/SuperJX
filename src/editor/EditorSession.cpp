@@ -86,6 +86,27 @@ std::optional<int> EditorSession::value(ParameterId parameter) const
     return core.value(parameter);
 }
 
+// RQ-PAT-002
+void EditorSession::chooseKeyMode(KeyMode mode)
+{
+    sendAndTell(core.chooseKeyMode(mode));
+}
+
+// RQ-PAT-003
+bool EditorSession::chooseBendRange(int semitones)
+{
+    return sendAndTell(core.chooseBendRange(semitones));
+}
+
+// RQ-PAT-004: no value changes, so that there is nothing to tell
+bool EditorSession::sendPatch()
+{
+    if (!core.sendPatch())
+        return false;
+    wakeSending();
+    return true;
+}
+
 // RQ-MID-013
 std::optional<int> EditorSession::program(Target target) const
 {

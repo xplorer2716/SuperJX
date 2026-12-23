@@ -234,7 +234,7 @@ TASK-MID-004|70-86|Done|Connect the system devices
 TASK-MID-005|87-113|Done|Exchange changes with the synthesizer
 TASK-MID-006|114-129|Done|Add the starting sound
 TASK-TON-001|130-148|Done|Edit both Tones
-TASK-PAT-001|149-165|Not Started|Edit the Patch parameters
+TASK-PAT-001|149-165|Done|Edit the Patch parameters
 @agnos-process/3.plan/PLAN-PRC-001-process-rules.md
 PLAN-PRC-001|1-28||Project process rules
 TASK-PRC-001|16-28|Done|Add verification and environment rules

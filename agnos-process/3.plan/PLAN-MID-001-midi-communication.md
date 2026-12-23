@@ -148,7 +148,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-PAT-001: Edit the Patch parameters
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Patch parameters, choices spread over two parameters, sending of a complete Patch and its name in the editing session.
 - **Requirement refs**: RQ-PAT-001 to RQ-PAT-005, RQ-MID-004, RQ-MID-006
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
@@ -161,5 +161,5 @@ This plan implements the tasks in the format specified below.
   - Given a name of 19 characters, When it is set, Then it is refused and the earlier name is kept.
 - **Dependencies**: TASK-MID-006, TASK-TON-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 108 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 122 pass; editor tests in random order: 25 runs, 0 failure. Reviewed by a second agent: no defect in the code; 9 of its 10 faults detected, and the last one (`33H` and `34H` before the APR message) since a test was corrected.
+- **Assumptions**: A name leaves as one IPR message for each character. The sending of a Patch does not confirm it. A whole Patch asked for with NRPN or without an output is refused, not kept for later.

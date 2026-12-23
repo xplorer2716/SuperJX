@@ -431,6 +431,49 @@ SCENARIO("The commands of the Tones are sent and told", "[RQ-TON-002][RQ-TON-003
     }
 }
 
+SCENARIO("The commands of the Patch are sent and told", "[RQ-PAT-002][RQ-PAT-003][RQ-PAT-004][RQ-MID-011]")
+{
+    GIVEN("an open output with nothing to send")
+    {
+        Bench bench;
+        bench.session->chooseOutput(first.identifier);
+        // As above: a sleep that is too short could only hide a missed wake-up
+        std::this_thread::sleep_for(pauseStart);
+
+        WHEN("the whole Patch is sent")
+        {
+            const bool isSent = bench.session->sendPatch();
+            THEN("its three messages leave without another change, and nothing is told")
+            {
+                CHECK(isSent);
+                CHECK(bench.ports.waitUntilSent(first.identifier, 3, timeLimit));
+                CHECK(bench.recorder.changes.empty());
+            }
+        }
+        WHEN("a key mode, a bend range and a refused one are chosen")
+        {
+            bench.session->chooseKeyMode(KeyMode::split);
+            const bool isAccepted = bench.session->chooseBendRange(12);
+            const bool isUnknownAccepted = bench.session->chooseBendRange(5);
+            THEN("three messages leave, and the two choices are told")
+            {
+                CHECK(isAccepted);
+                CHECK_FALSE(isUnknownAccepted);
+                CHECK(bench.ports.waitUntilSent(first.identifier, 3, timeLimit));
+                CHECK(bench.recorder.changes.size() == 2);
+            }
+        }
+    }
+    GIVEN("no output")
+    {
+        Bench bench;
+        THEN("the whole Patch cannot be sent")
+        {
+            CHECK_FALSE(bench.session->sendPatch());
+        }
+    }
+}
+
 SCENARIO("Another output receives only the next changes", "[RQ-MID-001][RQ-MID-009][DEC-MID-003]")
 {
     GIVEN("changes that wait for an output")

@@ -63,6 +63,17 @@ public:
     /// nothing if the JX-10 cannot have this name, which is then refused.
     [[nodiscard]] std::vector<SoundChange> setName(Target target, std::string_view name);
 
+    /// Sets both parameters that hold the key mode of the Patch, and queues them as change() does. Gives what to tell.
+    [[nodiscard]] std::vector<SoundChange> chooseKeyMode(KeyMode mode);
+
+    /// Sets the parameters that hold the bend range of the Patch, and queues them as change() does. Gives what to tell:
+    /// nothing if the JX-10 does not have this range, which is then refused.
+    [[nodiscard]] std::vector<SoundChange> chooseBendRange(int semitones);
+
+    /// Queues the whole Patch, then the known values that its message does not hold. False if the transport or the lack of
+    /// an output prevents it.
+    [[nodiscard]] bool sendPatch();
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 
@@ -164,6 +175,8 @@ private:
     [[nodiscard]] bool isShared(ParameterId parameter, Origin origin) const noexcept;
     [[nodiscard]] bool isWaiting(ParameterId parameter) const noexcept;
     void queueChange(ParameterId parameter);
+    [[nodiscard]] SoundChange writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values);
+    [[nodiscard]] int patchNumber(std::string_view identifier) const;
     void queueWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeForBothTones(ParameterId parameter);

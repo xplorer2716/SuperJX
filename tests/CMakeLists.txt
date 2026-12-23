@@ -41,6 +41,7 @@ add_executable(superjx_tests_editor
     editor/ChangeTests.cpp
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
+    editor/PatchEditingTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundMessages.cpp
     editor/ToneEditingTests.cpp)

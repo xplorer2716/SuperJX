@@ -82,6 +82,17 @@ public:
     /// name that the JX-10 cannot have: too long, or with a character that is not from 20H to 7EH.
     [[nodiscard]] bool setName(Target target, std::string_view name);
 
+    /// Sets both parameters that hold the key mode of the Patch, tells it, and sends them as change() does.
+    void chooseKeyMode(KeyMode mode);
+
+    /// Sets the parameters that hold the bend range of the Patch, tells it, and sends them as change() does. Refuses, with
+    /// false, a range other than 2, 3, 4, 7 or 12 semitones.
+    [[nodiscard]] bool chooseBendRange(int semitones);
+
+    /// Sends the whole Patch, X-Fade, T-Voice and the bend range of 12 semitones included when they are known. False if the
+    /// transport or the lack of an output prevents it.
+    [[nodiscard]] bool sendPatch();
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 
