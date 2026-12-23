@@ -1,0 +1,44 @@
+{"sha256": "61b2bf452fe786f143e53965b84b600e232df3f2fe04e014afcb497750e13aa1", "tool": "tesseract v5.5.0.20241111, eng, 300 dpi", "ocr": true}
+=== page 1 ===
+CONNECTIONS AND OPERATION
+
+1) Make sure that the synthesizer connected
+10 the PG-8B00 is turned off,
+
+2) Connect the DIN Connector on the PG-800
+to the Programmer Connector on the syn-
+thesizer.
+
+3) Turn the synthesizar on.
+
+* Power is supplied from the synthesizer
+10 the PG-800.
+
+* When the synthesizer is switched on, the
+Display may flash, If s0, select other patch,
+then assign the patch you wish to edit.
+
+4) Push the Manual Button, then synthesize
+your own sound.
+
+* The PG-800is a pregrammer that is design-
+ed to control synthesizers, therefore dose
+not output sounds by itseif.
+
+* The PG-800 can edit the preset patches of
+the synthesizer,
+
+—Y A JX-8P, JX-10 A GR-77B ?7
+b 2008 L
+LR
+
+MEMORY
+
+The sound you have synthesized with the PG-
+800 can be written into the synthesizer.
+
+Follow the instrugtions in the owner’'s manual
+of sach synthesizer
+
+* You can use the Wnte Button on the PG-
+800 instead of the synthesizer's.

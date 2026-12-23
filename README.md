@@ -13,31 +13,40 @@ scope for the first version.
 
 ### Prerequisites
 
-TODO: list the required tools and versions (C++ compiler, JUCE, build system).
+- Windows 10 or later with Visual Studio 2022 or later ("Desktop development with C++" workload), or macOS with Xcode
+- CMake 3.25 or later
+- Git
+
+The first configuration downloads the dependencies at fixed versions; no other installation is needed.
 
 ### Installation
 
-```bash
-TODO: install command
-```
+SuperJX has no release yet: build it from the source code, as described below.
 
 ### Usage
 
-```bash
-# TODO: minimal usage example
-```
+The plugin and the standalone program open, but do not edit the JX-10 yet: the project holds its foundations only.
 
 ## Development
 
 ```bash
-# Build
-TODO: build command
+# Configure, once
+cmake --preset core
+
+# Build (warnings are errors)
+cmake --build --preset core
 
 # Run the tests
-TODO: test command
+ctest --preset core
+```
 
-# Lint / format
-TODO: lint command
+The `core` preset builds the layers below the user interface. The `plugin` preset builds everything; the plugin and the
+program are then in `build/plugin/src/plugin/SuperJX_artefacts/Release/`:
+
+```bash
+cmake --preset plugin
+cmake --build --preset plugin
+ctest --preset plugin
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow.
@@ -63,4 +72,5 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the AGPL-3.0 license. See [LICENSE](LICENSE) for details.
+Distributed under the AGPL-3.0 license. See [LICENSE](LICENSE) for details, and [DEPENDENCIES.md](DEPENDENCIES.md) for
+the software that SuperJX uses.

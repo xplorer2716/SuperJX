@@ -1,0 +1,97 @@
+# PLAN-BLD-001: Project foundation
+
+## Overview
+Buildable project skeleton, parameter descriptions and SysEx codec, tested without hardware. The next plan covers
+FTR-MID-001, FTR-TON-001 and FTR-PAT-001.
+
+### Coverage of the specification
+
+| Specification | Requirements | Remark |
+|---|---|---|
+| N3 | RQ-PRM-001 to RQ-PRM-006 | This plan |
+| N4, section 6 | RQ-SYX-001 to RQ-SYX-010 | This plan |
+| Section 2, section 8 | RQ-BLD-001 to RQ-BLD-006 | This plan; macOS not verifiable on the development machine |
+| M1 to M6, N2 | RQ-MID-001 to RQ-MID-012 | Next plan |
+| E2 to E5 | RQ-TON-001 to RQ-TON-004 | Next plan; E4 confirmed: identical value |
+| P1 | RQ-PAT-001 to RQ-PAT-005 | Next plan |
+| E1, N5 | RQ-DSN-001 to RQ-DSN-012, RQ-GUI-001 to RQ-GUI-016 | Written; needs its own plan, after an ADR on the window |
+| E6 | Not written | No document gives a message that asks the JX-10 for its state: hardware test |
+| D1 to D3 | RQ-DAW-001 to RQ-DAW-016 | Written; the plan follows a prototype in at least two hosts |
+| L1 to L5, N1 | Not written | Needs a complete bulk dump of a JX-10, for the 48-byte Patch format |
+
+## References
+- **Requirements**: RQ-BLD-001 to RQ-BLD-006, RQ-PRM-001 to RQ-PRM-006, RQ-SYX-001 to RQ-SYX-010
+- **ADRs**: ADR-BLD-001, ADR-PRM-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-BLD-001: Create the project skeleton
+- **Tier**: L
+- **Status**: Done
+- **Description**: CMake project with its layers, strict warnings, tests and the check of the includes; build and test commands in `README.md`, `CONTRIBUTING.md` and `AGENTS.md`.
+- **Requirement refs**: RQ-BLD-001, RQ-BLD-003, RQ-BLD-004, RQ-BLD-005
+- **ADR refs**: ADR-BLD-001 (DEC-BLD-001, DEC-BLD-003 to DEC-BLD-006)
+- **Acceptance Criteria**:
+  - Given a new clone, When the documented commands run, Then the layers are built without warning and the tests pass.
+  - Given a forbidden include in a lower layer, When the tests run, Then one fails and names the file.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: Clean copy of the versioned files, documented commands: configure, build and 3 tests of 3 passed, 0 skipped; no compiler warning. Before the code, 2 tests of 3 failed. An include of editor/ added to jx10 makes a test fail and name jx10/Protocol.cpp; an unused variable stops the build (C2220). macOS: not checked, no machine.
+- **Assumptions**: The test folder is `tests/structure`, since `.gitignore` excludes every folder named `build`; no format tool is imposed
+
+### TASK-BLD-002: Add the plugin and standalone targets
+- **Tier**: L
+- **Status**: Done
+- **Description**: `juce_add_plugin` target of category `Instrument|External` with a silent stereo output and an infinite tail, with the generic JUCE editor, without a visual choice of its own nor an open port, and the list of dependencies with their licences.
+- **Requirement refs**: RQ-BLD-002, RQ-BLD-006
+- **ADR refs**: ADR-BLD-001 (DEC-BLD-002), ADR-DAW-001 (DEC-DAW-001, DEC-DAW-002)
+- **Acceptance Criteria**:
+  - Given a complete build on Windows, When it ends, Then the VST3 bundle and the standalone program exist, and the latter opens and closes.
+  - Given the list of dependencies, When compared with the build files, Then names, versions and licences match.
+- **Dependencies**: TASK-BLD-001
+- **Assignee**: AI
+- **Verification**: Build of the plugin preset on Windows: VST3 bundle (Instrument, External, SDK 3.8.0) and standalone program produced; 20 tests of 20 passed, 0 skipped; with the stub, silence and tail tests failed. Standalone program started: window SuperJX after 750 ms, closed with exit code 0. DEPENDENCIES.md compared with CMakeLists.txt by a test. Not tried in a host; macOS not checked.
+- **Assumptions**: Company `Xplorer`, as for the Xplorer editor, and product `SuperJX`: chosen by the owner (2026-12-23). Provisional identifiers, permanent once a version is published: bundle `io.github.xplorer2716.superjx`, codes `Xplr` and `Sjxe`. The FLAC, Ogg and Opus codecs of JUCE are not built
+
+### TASK-PRM-001: Describe the JX-10 parameters
+- **Tier**: L
+- **Status**: Done
+- **Description**: `data/jx10-vecoven3.json`, its embedding, its reading and its checks.
+- **Requirement refs**: RQ-PRM-001 to RQ-PRM-006
+- **ADR refs**: ADR-PRM-001 (DEC-PRM-001 to DEC-PRM-005)
+- **Acceptance Criteria**:
+  - Given the file, When it is compared with the rows of the fact index, Then the 44 Tone and 33 Patch parameters have the same numbers.
+  - Given a file with a repeated number, a missing field or a value above 127, When it is read, Then it is refused with the name of the entry.
+  - Given a received value between two steps, When it is read, Then the lower step is selected.
+  - Given the raw values of RQ-PRM-006, When they are shown, Then the texts are those of the JX-10 scales.
+- **Dependencies**: TASK-BLD-001
+- **Assignee**: AI
+- **Verification**: 5 scenarios for the descriptions, 1 against the fact index: 44 Tone and 33 Patch SysEx numbers and 44 control numbers are those of the source documents. With the stub, all 6 failed; then 6 of 6 passed, 0 skipped. 20 faulty files refused with the name of the entry. The displayed scales follow the manual, but their rounding is not checked on a JX-10.
+- **Assumptions**: None
+
+### TASK-SYX-001: Convert parameter and program messages
+- **Tier**: M
+- **Status**: Done
+- **Description**: IPR and PGR messages in both directions, separation of a byte stream, refusal of unsupported messages.
+- **Requirement refs**: RQ-SYX-001, RQ-SYX-002, RQ-SYX-005, RQ-SYX-008, RQ-SYX-009
+- **ADR refs**: ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**: Given the examples of the requirements, When they are converted, Then the bytes and the values are those stated.
+- **Dependencies**: TASK-PRM-001
+- **Assignee**: AI
+- **Verification**: 5 scenarios on the examples of the requirements: IPR and PGR messages in both directions, 10 or 11 bytes accepted, reasons in the order format, length, value, separation of a stream. With the stub, 5 failed; then 5 of 5 passed, 0 skipped. Not tried on a JX-10.
+- **Assumptions**: None
+
+### TASK-SYX-002: Convert whole Tones and Patches
+- **Tier**: M
+- **Status**: Done
+- **Description**: APR messages of Tones and Patches, Tones of a bulk dump, check on all the supplied patch files.
+- **Requirement refs**: RQ-SYX-003, RQ-SYX-004, RQ-SYX-006, RQ-SYX-007, RQ-SYX-010
+- **ADR refs**: ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**: Given all the files of `agnos-process/0.facts/patches/`, When each one is decoded then encoded, Then those in format `24` are identical and the others are refused with a reason.
+- **Dependencies**: TASK-SYX-001
+- **Assignee**: AI
+- **Verification**: 5 scenarios; with the stub, 5 failed, then 5 of 5 passed, 0 skipped. Over the 113 supplied SysEx files: the 4 in format 24 are identical once decoded and encoded, the 109 others are refused for their format, no crash. No real Patch message nor bulk dump is available: both are tested on messages built from the documentation.
+- **Assumptions**: None

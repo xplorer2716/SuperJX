@@ -1,0 +1,955 @@
+{"sha256": "aaf083cf7ee4f808411cb6ca8178bf2588973633f60b6ed457f9c0cb5825cd4a", "tool": "tesseract v5.5.0.20241111, eng, 300 dpi", "ocr": true}
+=== page 1 ===
+Keyboard Clinic #4
+
+Programmin
+Roland
+
+The
+
+X-8P & JX-10
+
+By Eric Persing
+
+ODAY, THE TENDENCY FOR MANY
+keyboardists, especially those just getting
+involved in MIDI and electronic music, is
+not to explore much of the sonic potential
+of their instruments. One reason for this is
+the wide variety of pre-fabricated sounds
+available from the manufacturers and inde-
+pendentsources. Unfortunately, people
+who don’t create their own sounds sacri-
+fice one dimension of individuality. Fac-
+tory patches can only unlock a portion of
+an instrument’s capabilities. The time you
+invest in learning the functions of your
+synthesizer will be more than repaid in the
+ability to personalize your performances
+and compositions.
+
+More and more synthesizers available
+today utilize digital processes for sound
+synthesis, and there are a growing number
+of players who never had the opportunity
+to learn to program an analog synth. Some
+of the basic building blocks of synthesis,
+such as control voltages, modulation rout-
+ing, and filtering, no longer exist on some
+new instruments. This is not to say that
+digital synthesis is superior or inferior to
+analog—itjust has different capabilities
+and requires a somewhat different set of
+
+Eric Persing is product specialist for
+Roland. He conducts clinics on Roland
+keyboards and also works as a synthesist
+andarrangerinthe Los Angeles area. His
+work has appeared on albums by Deneice
+Williams, Richard Souther, and Roby
+Duke.
+
+Fig. 1. The basic layout of the JX voice.
+
+PITCH &
+WAVEFORM
+
+56 KEYBOARD/OCTOBER 1986
+
+programming chops.
+
+Roland has always specialized in ana-
+log synthesizer technology, and in the past
+few years they’ve made tremendous
+strides in merging some of the best fea-
+tures of analog and digital methods. The
+JX-8P, introduced in 1985, is a six-voice,
+velocity- and pressure-sensitive analog
+synthesizer. lts big brother, the JX-10 (just
+released), is basically two JX-8Ps with the
+ability to layer, cross-fade, switch between
+sounds via velocity, and much more. In
+creating the factory presets for both of
+these instruments, I've had the opportun-
+ity to try almost every combination of
+parameters available on the instruments.
+In this article we will be taking a look at
+some of the more elusive features of
+Roland’s )X synthesizers, and I’ll let you in
+on some of my favorite sound-making
+techniques. In this article we don’t have
+space to talk about the basics of analog
+programming (strings, brass,and so on).
+For more on this topic, see Keyboard’s
+June 85 Special Issue on programming.
+
+Let’s start with a detailed look at the
+basic synth parameters on the JX-8P. We’ll
+be following the signal path of the sound-
+generating circuitry (See Fig. 1). If you have
+a PG-800 programmer, you can disregard
+the parameter numbers.
+
+The heart of the JX system is the dual
+digitally controlled oscillators (DCOs). The
+difference between a DCO and a VCO
+(voltage-controlled oscillator) lies in the
+method used to control the pitch of the
+oscillator circuit. The DCO puts out a raw
+square wave into an analog wave shaper
+circuit, which in turn converts the square
+
+=
+TIMBRE —7=2~
+—— W~
+
+5
+
+wave into sawtooth and pulse waveforms.
+Even thoughiitisdigitally controlled, a
+DCO creates sound through analog
+means. Other types of digital synthesis rely
+on software manipulation of sine waves,
+such as on the Yamaha DX7, or per-
+manently stored wavetables, such as on
+the PPG and the Korg DW-8000.
+
+The JX-8P’s DCOs generate various
+waveforms: a bright and brassy sawtooth,
+also called a ramp wave, a bright and
+hollow-sounding square wave, a reed-like
+fixed pulse wave, and noise. The basic
+waveforms on a single oscillator can be
+regarded as the primary sound-making
+elements. By combining two oscillators
+you can create complex multi-layer or lush
+composite sounds. Experiment with dif-
+ferent detuning and level settings for the
+two oscillators. You can create a beating
+effect by detuning one oscillator one or
+two cents (one cent equals 1/100 half-step
+orone degree of the )X fine-tune function)
+up or down. The farther you detune, the
+faster the beating. If you detune both oscil-
+lators in opposite directions by about 10
+cents, you can create a chorusing effect. By
+detuning the two oscillators an octave or
+two octaves apart, you can create pipe
+organ-like timbres.
+
+Those of you who are familiar with
+analog synthesis will find nothing new in
+this two-oscillator arrangement; however,
+a feature unique to the )X is its multi-level
+cross-modulation function. Cross-mod
+position 1 is equivalent to sync on other
+instruments. When this function is select-
+ed, the slave oscillator (DCO 2) is forced to
+restart its cycle whenever the master oscil-
+lator begins its cycle. Not only does this
+eliminate beating and phase cancellation
+in similarly tuned oscillators, it also allows
+you to create new waveforms. For in-
+stance, the JX has no pulse width control or
+modulation per se, but you can set the
+pulse width by using sync. Set both oscilla-
+tors to produce square waves at the same
+range and tuning. With cross-mod 1 on,
+you can set the pulse width of DCO 2 any-
+where between a straight square wave and
+an inaudible spike using DCO 2’s tuning
+controls. This will be easiest to hear if you
+turn the amplitude of DCO 1down to zero
+in the mixer section. Since the pulse width
+is controlled by the pitch of DCO 2, you
+can alter the pulse width over time by
+applying the envelope or the LFO to DCO
+2pitch. Try the patch called “PW Mania”’
+on page 58. This patch uses both aslow
+envelope and a delayed fast LFO to modu-
+late the pitch of DCO 2.
+
+Cross-modulation 3 is a form of fre-
+quency modulation in which DCO 2is the
+carrier and DCO 1 is the modulator. JX
+synthesizers start with two complex wave-
+forms, one from each DCO, rather than a
+multiple sine wave algorithmic arrange-
+=== page 2 ===
+Roland
+
+7=42€
+
+s Rolend
+
+-8
+
+ment, as found on the Yamaha DX synthe-
+sizers. This allows them to generate over-
+tone structures with only two oscillators
+that would require three or more sine
+waves.
+
+VCO-based instruments such as the
+Prophet-5 and the Roland Jupiter series
+have cross-modulation capabilities, with
+which they can make complex, bell-like
+tones. Most VCO instruments use €xpo-
+nential modulation circuitry, with which
+the bell tones will not track the keyboard
+in a uniform scalar manner. Cross-mod 3
+on the JX will track the keyboard, allowing
+bell tones to be layered with other kinds of
+sounds. Cross-mod 2 (called sync 2 on the
+JX-10) combines cross-modulation with
+sync; this gives different waveforms than
+sync by itself.
+
+One of the most useful techniques
+available with cross-mod 3is to set both
+oscillators to the same frequency and
+detune one with the fine-tune control.
+You'll find that the detuning here is quite
+different than normal detuning. The beat-
+ing that is created is more obvious and
+jagged, and the waveform changes in tan-
+dem with the beating. The result is of a
+distinctly analog character, somewhat
+similar to pulse width modulation. For
+“digital” cross-mod timbres, it’s best to set
+the oscillators at intervals less than an
+octave apart, in the 2’ range.
+
+The next component in the signal
+chain is the mixer. It’s a basic mixer except
+for its ability to use the envelopes to con-
+trol the level of DCO 2. This can be used
+for things like electric piano sounds, as in
+
+the factory patch “Piano 1.” DCO 1 pro-
+duces the fundamental filtered sawtooth
+wave, while DCO 2 produces a high-
+frequency tine sound via cross-modula-
+tion. The tine sound is shortened consider-
+ably by lowering the DCO 2 mix level and
+increasing the envelope amount at the
+mixer. “Metal Pad” is a good example of
+envelope control of the mixer (see page
+58). The metallic chiff sound is heard only
+at the beginnings of notes that are played
+fairly hard. Notice that ENV 1’s settings for
+attack, decay, and sustain are all zero; this
+creates the shortest possible event time.
+
+After the signal travels through the
+highpass filter (HPF), which suppresses or
+boosts the low-frequency components of
+the sound, it is routed to the voltage-
+controlled lowpass filter (VCF). If you are
+unfamiliar with the basics of voltage-
+controlled filtering, please refer to Domi-
+nic Milano’s Synthesizer Basics column in
+the May and Jun. "84 issues of Keyboard.
+The JX synthesizers employ afou r-pole
+lowpass filter, which rolls high frequencies
+off at a rate of 24dB per octave. Thereisa
+slight difference between the maximum
+resonance amount setting in the JX-8P and
+thatin the JX-10. When pushed toits upper
+limit, the filter in the JX-10 will oscillate,
+producing asine wave, but this effect is not
+possible on the JX-8P.
+
+Following the filters, the sound passes
+into the voltage-controlled amplifier
+(VCA) and out through the chorus circuit.
+Rather than rely on the chorus to fill out all
+your patches, a rule of thumb for patch-
+making is to get a pleasingly plump sound
+
+by using detuning and cross-modulation
+and then add the chorus effect if needed.
+Sounds with chorus generally blend well
+with other sounds, but may occupy too
+much space.
+
+Modulation, Envelopes,
+& Dynamics
+
+R OLAND APPROACHES MODULA-
+tion somewhat differently than other
+manufacturers. On older analog synthe-
+sizers, you could modulate both an oscilla-
+tor and the filter from the same LFO, but
+they would both have the same amount of
+modulation. The JX allows youtoselecta
+different modulation amount for each
+destination, even if all the destinations are
+being modulated from the same source.
+Forexample, the LFO can modulate both
+DCO 1 and the VCF, and each can have its
+own control over the amount of modula-
+tion it receives.
+
+A great way to create movement ina
+patch s to tune both oscillators to the same
+pitch and modulateone oscillator witha
+delayed sine wave vibrato from the LFO.
+Or, as in “Small Strings”’ (see page 59),
+modulate both oscillators, but with dif-
+ferentamounts. Try this patch without
+chorus for more of a string quartet or solo
+violin sound.
+
+Both the LFO and the envelope modu-
+lation sources cause changes over time.
+The LFO is cyclical and repeats for as long
+as the sound is audible. Besides the sine
+wave we used in “Small Strings,” the LFO
+
+OCTOBER 1986/KEYBOARD 57
+=== page 3 ===
+R ————
+
+P W MANIA
+pco 1 55 ENVELOPE 00
+11 RANGE - 56 KEY FOLLOW 46
+12 WAVEFORM  SOAR 57 DYNAMICS OFF
+13 TUNE 00 58 ENVMODE n-
+14 LFO 00
+15 ENV 00 VCA/CHORUS
+61 LEVEL 99
+pCo2 62 ENVMODE ENV2
+21 RANGE 16' 63 DYNAMICS OFF
+22 WAVEFORM  SQAR 64 CHORUS OFF
+23 CROSS MOD SNC 1
+24 TUNE 00 LFO
+25 FINE TUNE 00 71 WAVEFORM SINE
+26 LFO 70 72 DELAY 99
+27 ENVELOPE 99 73 RATE 99
+74 BEND DEPTH XX
+DCO-MOD
+31 DYNAMICS OFF EIELORE
+32 ENV MODE n-2 e »
+: 82 DECAY 00
+83 SUSTAIN 00
+i RS . 84 RELEASE 00
+s - 85 KEY FOLLOW OFF
+43 ENVELOPE 37
+44 DYNAMICS OFF ENVELOPE 2
+45 ENVMODE n- 91 ATTACK 57
+92 DECAY 99
+VCF 93 SUSTAIN 74
+51 HPF 0 94 RELEASE 99
+52 FREQUENCY 99 95 KEYFOLLOW 2
+53 RESONANCE 00
+54 LFO 00
+PROGRAMMING THE )X
+
+can also create square and random waves.
+If you would like to create a modulation
+that occurs only once per key press then
+you should use the envelope generator
+(EG).
+
+Before we go on, let’s quickly review
+the JX envelope generators. The JXs use
+standard ADSR (attack-decay-sustain-re-
+lease) envelopes. This means that you can
+determine the amount of time it will take
+for the sound to reach its highest level
+(volume, pitch, timbral brilliance, etc.), the
+time it takes to fall to a sustain point, the
+level of that sustain point, and finally, the
+time it takes for the effect to completely
+die away after you release the key you
+were playing. Depending on how you set
+up the EG, it could be anywhere from .1
+second to 2%2 minutes before the enve-
+lope runs its course. For more information
+
+Fig. 2. Modulation routings in the JX voice. Either of the two sources shown may be selected for each destination.
+
+on envelopes see the Synthesizer Basics
+column in the Nov. and Dec. ‘84 issues of
+Keyboard.
+
+The envelopes control the shape of
+events over time, and can be set to affect
+pitch, tone, waveform, oscillator mix, and
+volume simultaneously. There is also an
+organ-type on/off gate envelope available
+for the volume, allowing you to use ENV 2
+for some other purpose, without giving
+the same shape to the loudness of the
+note. For an illustration of modulation
+routings on the )X, refer to the modulation
+diagram in Fig. 2. The envelope mode
+control is a feature which allows you to
+select between the two envelopes and
+whether the envelope will have a positive
+or negative effect on the modulation des-
+tination (see Fig. 3). “Submatic’ is an
+
+Fig. 3. Normal and inverted envelope shapes.
+
+example of pitch modulation by an enve-
+lope (see page 59). The pitchof DCO 1is
+being controlled by ENV 1, but we have
+inverted the envelope. The pitch falls at a
+rate determined by the attack rate of ENV1
+to the pitch determined by ENV 1’s sustain
+level and DCO 1’s envelope amount. By
+keeping the sustain level at 99, we have
+effectively eliminated the decay portion of
+the envelope, so the pitch falls into the
+lowest pitch instead of settling at some
+pitch slightly higher. The envelope amount
+control allows you to set the amplitude of
+the envelope and hence the destination
+pitchof DCO 1. Inverted envelopes can be
+very useful, because one envelope can be
+used at two or three different locations
+with a different effect on each one.
+
+The dynamics function available on
+many of the “modules” allows you to
+
+58  KEYBOARD/OCTOBER 1986
+
+adjust the dynamic range of the envelope
+in relation to how hard a particular note is
+played. When dynamic response is set to
+zero, keyboard velocity will have no effect
+on the output of the envelope or how it
+affects its destination. If, for example, the
+destination is the VCF cutoff frequency,
+and the dynamic value is 1, there will be a
+slight change intone between hard and
+soft playing. With adynamic value of 3, the
+difference becomes more significant. You
+may also need to readjust the envelope
+amount and cutoff frequency.
+
+One of the best ways to enliven an
+analog synthesizer patch is to control one
+oscillator’s pitch with the envelope, bend-
+ing it up or down slightly against the static
+pitch of the second oscillator. This can
+create more movement in a patch, as in
+the factory pad sounds, a more realistic
+attack, as in the factory brass sounds, or a
+more lush sound, as in many of the choir
+or string sounds. Dynamics adds a further
+dimension to this detuning effect. By ap-
+plying dynamics to the envelope which is
+detuning one of the oscillators, you can
+make the amount of detuning touch-sen-
+sitive.
+
+Another useful envelope pitch modu-
+lation scheme simulates percussive attack.
+Sometimes, filter modulation with a quick
+(A=0, D=0, 50, R=0) envelopeisn’t enough
+to convey the type of percussive attack
+you're trying to achieve. Try taking this
+same envelope and modulating one or
+both DCOs. Varying the DCO envelope
+amount will produce attack sounds rang-
+ing from heavy thumps to short ticks.
+
+JX-10 Programming Techniques
+
+N OW THAT WE’VE COVERED THE
+basic parameters and routing of the
+JX-8P and JX-10 sounds, let’sexamine the
+functions unique to the JX-10. Remember,
+when an oscillator is added to a synthe-
+sizer, the synthesizer’s power increases
+exponentially. When you’re programming
+patches on the JX-10it’s helpful to think of
+=== page 4 ===
+the second tone as two additional oscilla-
+tors; layering, detuning, delaying, and
+other effects all contribute to the compo-
+site sound.
+
+Thesimplest type of layering is found
+in dual mode, which allows you to com-
+bine components into a composite sound.
+This technique is similar to FM program-
+ming. The components can be balanced as
+part of the patch or controlled in real time
+via the assignable controllersliders. To
+illustrate, call up the patch called “African
+Mallets” (factory patch A-4). Now press
+the C1 button and assign its value to
+upper/lower balance. The mallet sound is
+synthesized on the upper tone and the
+wooden resonance is on the lower tone.
+Varying the balance with the C1 slider
+produces a range of attacks similar to those
+of different mallet materials, such as cloth,
+felt, wood, and rubber.
+
+Often, balancing sounds can produce
+unexpected results. “Breathing Brass”
+(A-6) is a combination of the JX-8P patches
+called “Poly Brass” and “Soft Brass.” When
+the combined patch was originally cre-
+ated, the brighter poly brass was to be
+shaded and supported by the soft brass in
+the background. Through experimenta-
+tion, it was discovered that placing the
+bright sound in the background gave the
+darker sound more definition and made a
+better combination. Try rebalancing
+“Breathing Brass” and you'll be surprised.
+
+Another technique is to combine a
+highly detailed sound with a sonic wash, as
+in “Cello Orchestra” (E-7). The cello tone
+has nice bowing detail, but it doesn’t have
+much body. The low strings lack detail, but
+are very warm-sounding. The two sounds
+are very complementary. It is helpful to
+examine each tone individually; deter-
+mine its strengths and weaknesses, capital-
+ize on the strong points, and use another
+tone to provide the elements missing from
+the original tone. In other words, the total
+is greater than the sum of its parts. You can
+use this technique with multiple synthe-
+sizers MIDled together, but with the JX-10,
+once you’ve got the combination of
+sounds you want, you can store themasa
+unit.
+
+The factory patch “Digitalmetalvocal”
+comprises two tones with dissimilar enve-
+lopes. You can also bring out different
+octave or harmonic registers using the
+balance control. Try this with “Huge String
+Pad” as well. You can program a different
+dynamic range for each tone. This way you
+can favor one sound over another, de-
+pending on your playing technique. It’s a
+matter of adjusting the dynamics switches
+in the VCF and VCA sections of the indi-
+vidual tones. You mightalso try varying the
+upper/lower balance with aRoland EV-5
+footpedal while you play. [Ed. Note: The
+EV-5 is not a standard voltage pedal; we’re
+told that no other pedal will work properly
+
+with the JX-10.] Depending on the patch
+being used, this can produce startling
+results.
+
+The JX-10 holds 50 programmable and
+50 preset tones. The preset tones, many of
+which come from the JX-8P library, can all
+be used by themselves. [Ed. Note: Roland
+uses the term “patch” to refer to a combi-
+nation of two sounds and their perfor-
+mance functions, while “tone” isused to
+referto what most people would refer to
+asapatch oravoice.] Animportant thing
+to remember is that many of the preset
+tonesare notused in the factory patches.
+To hear “Syn Dulcimer” and “SEQ*1,” for
+instance, call them via the ten-key pad.
+Call up tones and combine them with
+other tonesin the instrument. The fastest
+and easiest way to get new sounds for the
+JX-10 is to combine different existing
+tones. You need not be a master pro-
+grammer, and there are literally thousands
+of original combinations available to you.
+
+Another way to modify patches is
+through transposition and detuning. You
+can detune the upper and lower tones, as
+well as the oscillators. Doubling and
+detuning two of the same tone can make a
+winner of an otherwise ordinary sound.
+Use the upper and lower chromatic shift
+functions in the patch memory to tune
+dual sounds to different intervals to store a
+basic polysynth sound. By combining two
+of the same tone in dual mode, you can
+use detuning to create a chorusing effect,
+which will give you more brilliance and
+punch than the built-in chorus. If you set
+the upper chromaticshift patch memory
+function to +12 or +24, you will getan even
+bigger sound. At a value of +7, you can get
+Keyboard columnist Dave Stewart’s sig-
+nature Prophet-5 fifths sound.
+
+In order to create percussive- or metal-
+lic-sounding harmonics, you can combine
+a sustained tone with a “percussive ele-
+ment” tone. These sounds include ticks,
+thumps, clicks, and other sounds which,
+by themselves, have few musical applica-
+tions, but when combined with other
+patches, lend detail and clarity to the com-
+posite sound.
+
+Key mode is integral to the program-
+mable patch memory. You can program
+split points independently for the lower
+and upper tones, or if you want a regular
+left/right keyboard split, press the split
+button and select a split point from the
+keyboard. By setting the lower split point
+higher than the upper split point, an over-
+lap zone will be created that will play both
+sounds. This is useful to strengthen sounds
+or to create a smooth transition from one
+sound to another. The factory patch called
+“Synth Bass/Clav” (H-2) uses this type of
+scheme. The clav sound runs the entire
+length of the keyboard, while the synth
+bass sound is confined to the lower half.
+
+You can enable effects independently
+
+OCTOBER 1986/KEYBOARD 59
+
+for each tone in a patch and at different
+rates. Portamento can be turned on or off
+for each module—you might try doubling
+a sound and applying portamento to only
+one tone in the patch. The hold pedal can
+also be enabled or disabled per tone. You
+can program different vibrato amounts for
+each tone using the LFO modulation
+depth controls. For the ultimate fat sound,
+the best method is to double two similar
+sounds, detune them using dual detune,
+and put both sounds in unison mode. This
+effectively stacks eight oscillators on each
+key. Now, you can only play three notes at
+a time, but what big notes! If this still isn’t
+obese enough for you, you can broaden
+the sound further with unison mode and
+unison detune functions. Set the upper
+sound to +20 and the lower to -20. The
+function detunes the new stacked voices
+against one another for added thickness.
+Two of the ]X-10’s more interesting
+=== page 5 ===
+PROGRAMMING THE )X
+
+features are its touch-voice and cross-fade
+keyboard modes. Touch-voice enables
+you to alternate two tones using velocity:
+at a user-determined preset threshold
+level, the tone changes from one to the
+other. The velocity-sensitive cross-fade
+function allows you to play the lower tone
+by playing softly, and the upper tone by
+playing hard. You can even mix both tones
+
+by playing mezzo forte. With touch-voice,
+you can, for example, switch between two
+similar sounds at different octaves and
+retain the dynamic range in both tones.
+Cross-fade inverts the lower tone’s dy-
+namic response. Touch-voice is perfect for
+adding inflection, since the accented
+sounds can be altered slightly in compari-
+son to the original. Cross-fade can be used
+to control two different playing styles on
+the same sound. For example, you could
+set up a patch which produces a muted
+rhythm guitar comping sound when
+played softly and a full guitar sound when
+you play hard. The same type of thing
+could be done for lush vs. agitato strings.
+Yet another use is to always have two
+sounds at your fingertips by cross-fading
+or touch-voicing two completely different
+sounds, as in the “Strings/Horns X-Fade”
+patch. You can even simulate a floating
+split pointanywhere on the keyboard,
+since you can choose the sound by varying
+your playing dynamics. In “Horns X-Fade,”
+two tones with slightly different horn
+envelopes are cross-faded to produce a
+sound that can be used for either lead or
+ensemble. An excellent effect when
+you’re using cross-fade or touch-voice is
+to pan the left mono and right mono out-
+puts hard left and right. Cross-fade or
+touch-voice two of the same tone, and
+you’ll get velocity-sensitive stereo pan-
+
+ning.
+Chase play delays one tone’s per-
+formance in relation to the other. Unlike a
+digital delay, chase play allows you to
+trigger a different sound than the original
+for the delay sound. Also unlike a digital
+delay, however, chase play does use syn-
+thesizer voices to create the echo effect.
+Try combining a delayed bell tone and low
+string sound. The slow string attack should
+be heard first, followed by the percussive
+bell tone. When the right and left mono
+outputs are used, the delays pan in stereo.
+Delaying and repeating (U-L-L mode) a
+pad sound creates a quasi-reverb effect.
+If you’re using the JX-10 as part of a
+larger MIDI setup, you'll be able to get a
+lot of use out of the keyboard controller
+features of the instrument. You may not
+have been aware that two different MIDI
+channels, each with its own preset number
+and volume level, can be stored along with
+each patch in the JX-10. Also, the two de-
+finable control sliders can be programmed
+to control the volume on your outboard
+synthesizers. The rack-mount version of
+the JX-10, the MKS-70, has the added abil-
+ity to permit programming MIDI con-
+troller numbers to any of its programming
+parameters. This means that the mod
+wheel on your synthesizer could be used
+to alter the frequency of a DCO, or the
+release segment of an envelope. A com-
+
+The
+
+Voice
+Manager
+Series™
+
+60 KEYBOARD/OCTOBER 1986
+
+Bacchus
+
+2210 Wilshire Blvd., #330, Santa Monica, Ca. 90403
+
+The Only Pull-Down DX/TX Voice Control System
+for the IBM PC
+
+With a single keystroke you can instantly access or edit any voice in your
+library, while running any other program —including sequencers. The
+Voice Manager Series is the fastest, simplest, most powerful Librarian/
+Editor for Yamaha’s 6-operator synths.
+
+The new standard in DX/ TX voice control
+by computer professionals.
+
+..only $ 169.95
+
+Software Systems
+(213) 392-1906
+
+f INTRODUCING \
+
+A new gesture sensing
+MIDI controller.
+Generates 12 different
+triggers as the two
+
+hand-held tubes are
+freely shaken. Each
+trigger is sensitive
+over the full MIDI
+velocity range.Want
+to know more?
+
+See your MIDI
+dealer. Or
+
+write to us
+
+for your free
+brochure.
+
+INSTRUMENTS
+
+5666 La Jolla Blvd 81
+La Jolla, CA 92037
+(619) 452-5199
+
+O J
+k Patent Pending J
+=== page 6 ===
+Sound Composer’s Series
+| The Ultimate Sampled Sound Library
+
+Simply the best sounds available for your musical needs
+
+Available for the Ensonig “Mirage”
+
+Each set contains ten disks. The ten types of disks are: drums, percussion, bass, comp
+1, comp 2, sustained, brass, strings, orchestra hits and disk #10 — a very special disk.
+
+‘ Each ten disk set is $199.
+Available for the E-MU “SP-12”
+
+Each set contains four disks. Disk #1 is kick, three snares (center hit, rim shot and sidestick),
+tom and three hi-hats (closed, foot closed and open). Disk #2 is complimentary percussion
+in the low registers. Disk #3 is complimentary percussion in the high registers and disk
+#4is a group of sequences designed to demonstrate the sounds. Each four disk set is $99.
+
+What the Professionals Say:
+
+“Congratulations to K-Muse on a job well done.”
+David Frederick, Keyboard Magazine
+
+“We're impressed by the high quality of the Sound Composer's Series.”
+Rob Weber, Director of Mktng. Ensonig Corp.
+
+“The secret is a far smoother, warmer tone than any thus far..."
+
+Jock Baird, Musician Magazine
+
+Sets Available: London, New York, L.A., Classical and Techno
+
+ Great demo cassette available — $5.00
+e Check or money order (U.S. funds only)
+o Allow 3-6 weeks delivery, rush orders add 10%
+
+NS
+
+Inquiries call:
+818-998-7555
+or write:
+
+K-MUSE INC
+
+8954 Mason Ave. Chatsworth, Ca. 91311
+
+PROGRAMMING THE JX
+
+plete listing of the ]X-10’s MIDI implemen-
+tation is included at the back of the
+owner’s manual.
+
+Those of you who own computers will
+be able to use one of the software voicing
+programs available. Passport offersa )X
+librarian package for the Apple Il series,
+the Commodore 64/128, and the IBM PC.
+The IBM version includes a voicing
+module. Beam Team has just released a
+voicing/librarian package for the new
+Atari 520/1040 ST computers. With or
+without a computer, both JX-8P and JX-10
+owners will be able to program faster and
+easier with Roland’s PG-800, which pro-
+vides analog sliders, knobs, and switches to
+program with instead of entering
+numbers.
+
+We hope this article has sparked a few
+new programming ideas. Above all, don't
+be afraid to dive in and change parame-
+ters—there aren’tany illegal programming
+techniques. For those of you who still
+haven’t gotten up the nerve to program
+yourself, there are alternate factory
+patches available. Roland offers three sets
+of JX-8P and two sets of JX-10sounds. And,
+there are more independent companies
+offering alternate sounds libraries spring-
+ing up all the time. Watch Keyboard’s clas-
+sified ads. Keep experimenting, and happy
+programming! E
+
+MAKE YOUR MIDI MOVE.
+
+y/ 4
+
+V. / 4
+
+7 /M
+
+MICRO MUSIC
+IS THE MUSICIAN'S
+COMPUTER CONNECTION.
+
+Our business is helping you design
+your ideal Computer MIDI System.
+We carry all major brands of music
+software and the computers that
+make them work.
+
+We're experienced with IBM®
+and IBM® compatibles as well as
+Compaq® Apple® AT&TP Com-
+modore® and Atari® So our
+packaged systems are tailored to
+your music and your budget.
+
+PERSONAL COMPUTERS
+
+From IBM® Apple® Atari® Com-
+paq® and Commodore®
+
+64 KEYBOARD/OCTOBER 1986
+
+2/ 4
+
+MUSIC SOFTWARE
+
+BACCHUS(Voice Manager)
+DIGIDESIGN (Sound Designer)
+DIGITAL MUSIC SERVICES(DX-Pro)
+DR. T’s(Music Sequencer)
+
+KEY CLIQUE(SYS/EX)
+
+MARK OF THE UNICORN
+
+JIM MILLER(Personal Composer)
+MAGNETIC MUSIC(Texture L,1I)
+MIMETICS(Soundscape, Digitizer)
+MUSICWORKS (Megatrack XL)
+OCTAVE PLATEAU(Seq. Plus)
+OPCODE (Midimac Series)
+PASSPORT (MasterTracks)
+ROLAND(MPS, Zanadu, MPU-401)
+SONUS(Super Sequencer 128)
+SYNTECH (Studio 1,2,48-Track PC)
+SYSTEMS DESIGN (Pro Midi)
+
+W 7 /4
+
+CALL (404)454-9646
+ASK TOLL FREE OPERATOR
+FOR MICRO MUSIC
+
+We have all the Accessories you
+need including Interfaces, Cables
+and Switches.
+
+(404) 454-8059 for
+oy ]
+
+MIDI Bulletin
+Board, or write:
+
+»
+
+WA |
+
+N\
+
+oA ]
+
+MICRO MUSIC
+
+/
+
+Micro Music
+
+210-C Marray
+Drive, Atlanta
+Georgia 30341

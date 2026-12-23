@@ -1,0 +1,79 @@
+# FTR-PRM-001: JX-10 parameter descriptions
+
+## Overview
+Description of every Tone and Patch parameter of the JX-10 with Vecoven 3.x ROM, held as data. It is the only place
+that knows parameter numbers, ranges and value names. Source: `spec_jx10_editor_vst3.md` N3.
+
+## Stakeholders
+- **Owner**: SuperJX maintainer
+- **Consumers**: FTR-SYX-001, FTR-MID-001, FTR-TON-001, FTR-PAT-001, future user interface and host automation
+
+---
+
+## Functional Requirements
+
+### RQ-PRM-001: Parameter description outside the code
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL read, from a data file separate from the source code, the identifier, full name, short caption, section, SysEx number, control number and allowed values of each parameter.
+- **Rationale**: ROM 4.x has other parameters; supporting it must not change the code (specification N3). The full name is for the display of 32 characters (RQ-GUI-009); the caption, of 5 letters at most under a slider, is for the controls (RQ-GUI-003).
+- **Priority**: Must
+- **Acceptance Criteria**: Given a parameter added to the data file only, When SuperJX is rebuilt, Then the parameter can be read and encoded without a source code change.
+- **Dependencies**: None
+
+### RQ-PRM-002: Tone parameter coverage
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The data file SHALL describe the 44 Tone parameters of the Vecoven 3.x ROM and the Tone name of 10 characters.
+- **Rationale**: SysEx numbers and values: FACT-VEC-249 to FACT-VEC-294, confirmed by FACT-FRA-007 to FACT-FRA-050. Control numbers: decimal columns of FACT-NRS-002 to FACT-NRS-045; the hexadecimal values of the Lower column are wrong in FACT-NRS-012 and FACT-NRS-013 (`9A` and `9B` for 138 and 139).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the data file, When the Tone parameters are listed, Then there are 44, each with one SysEx number and one control number, all different.
+  - Given "LPF Cutoff", When it is read, Then its SysEx number is `22H` and its control number is 23.
+  - Given "VCA Env Mode", When it is read, Then its SysEx number is `3AH` and its control number is 47.
+- **Dependencies**: RQ-PRM-001
+
+### RQ-PRM-003: Patch parameter coverage
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The data file SHALL describe the 33 Patch parameters of the Vecoven 3.x ROM and the Patch name of 18 characters.
+- **Rationale**: FACT-VEC-212 to FACT-VEC-245. They have no control number: only SysEx reaches them. The factors 61 to 68 of a Patch (MIDI send settings, FACT-VEC-341) have no documented SysEx number: they are not covered.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the data file, When the Patch parameters are listed, Then there are 33, each with one SysEx number, all different.
+  - Given "Upper chromatic shift", When the value `68H` is read, Then it means -24 semitones, and `18H` means +24.
+- **Dependencies**: RQ-PRM-001
+
+### RQ-PRM-004: Position of stepped values
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a value of a stepped parameter is received, SuperJX SHALL show the last position whose value is lower than or equal to it, and keep the received value.
+- **Rationale**: The positions are sent as `00H`, `20H`, `40H`, `60H` (FACT-VEC-250), but each one covers a range of 32 values (FACT-MKF-085, OCR text). Positions and ranges serve display and editing: replacing a received value would break the exact conversion (RQ-SYX-003, RQ-SYX-010).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given "DCO1 Range", When `3FH` is received, Then the position is 8' and the value stays `3FH`; `40H` gives 4'.
+  - Given "DCO1 Range" set to 8' by the user, When it is encoded, Then the value is `20H`.
+- **Dependencies**: RQ-PRM-001
+
+### RQ-PRM-006: Displayed scale of continuous values
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show each value of a continuous parameter on the scale of the JX-10 display, given by the data file, and keep the raw value for editing, sending and saving.
+- **Rationale**: Owner's choice (2026-12-23): the user reads the same number as on the JX-10. Scales: 00 to 99 (FACT-VEC-100 to FACT-VEC-106, FACT-VEC-065, FACT-VEC-072, FACT-VEC-085, FACT-VEC-088), -12 to +12 (FACT-VEC-099), -50 to +50 (FACT-VEC-100, FACT-VEC-065, FACT-VEC-082, FACT-VEC-083), 01 to 99 (FACT-VEC-089), 1 to 100 (FACT-VEC-072), and notes where C4 is the middle C and `+` a sharp (FACT-VEC-067). No document gives the conversion: each displayed value takes an equal share of the raw values, like the steps (RQ-PRM-004). The supplied Tones agree: `3EH`, `40H` and `42H`, the most frequent DCO1 tunes, all give 0. **Hardware**: compare some raw values with the display; a gap of one unit is possible.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given "LPF Cutoff", When its raw value is `00H`, `40H` or `7FH`, Then `00`, `50` or `99` is shown.
+  - Given "DCO1 Tune", When its raw value is `00H`, `40H` or `7FH`, Then `-12`, `00` or `+12` is shown.
+  - Given "Upper Split Point", When its raw value is 60 or 61, Then `C4` or `C+4` is shown.
+  - Given "Upper Tone Number", When its raw value is 0, Then `1` is shown.
+  - Given "LPF Cutoff" received as `41H`, When it is shown then sent, Then `50` is shown and `41H` is sent.
+- **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-SYX-010
+
+### RQ-PRM-005: Rejection of an invalid description
+- **Category**: Functional
+- **EARS Type**: Unwanted-behavior
+- **Statement**: IF the data file holds a missing field, a repeated number or a value above 127, THEN SuperJX SHALL refuse the whole file and name the faulty entry.
+- **Rationale**: A wrong number would change another parameter of the synthesizer without notice. The manual itself writes the maximum as `F7H (0-127)` where `7FH` is meant (FACT-VEC-247).
+- **Priority**: Must
+- **Acceptance Criteria**: Given two parameters with the same SysEx number, When the file is read, Then it is refused and the message names both.
+- **Dependencies**: RQ-PRM-001

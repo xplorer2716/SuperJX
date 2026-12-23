@@ -46,12 +46,12 @@ Guidance for AI coding agents working in this repository.
 
 | Task | Command |
 |---|---|
-| Install | `TODO: install command` |
-| Build | `TODO: build command` |
-| Test | `TODO: test command` |
-| Lint / format | `TODO: lint command` |
+| Install | `cmake --preset core` |
+| Build | `cmake --build --preset core` (`plugin` for the VST3 and the standalone program) |
+| Test | `ctest --preset core` |
+| Lint / format | None: the build treats warnings as errors |
 
-Run the test and lint commands before proposing a commit.
+Run the build and test commands before proposing a commit.
 
 ## Conventions
 

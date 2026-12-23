@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#pragma once
+
+#include <map>
+#include <string>
+
+namespace superjx::tests
+{
+
+/// Names and tags of the dependencies that a CMake file downloads.
+[[nodiscard]] std::map<std::string, std::string> downloadedDependencies(const std::string& cmake);
+
+/// Names and versions of the first two columns of the Markdown tables of a dependency list.
+[[nodiscard]] std::map<std::string, std::string> listedDependencies(const std::string& markdown);
+
+} // namespace superjx::tests

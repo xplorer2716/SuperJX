@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Initial project structure.
+- CMake build with strict warnings and tests that need no MIDI device.
+- VST3 plugin and standalone program that open, without any function yet.
 
 <!--
 Sections to use under each version (only those that apply):

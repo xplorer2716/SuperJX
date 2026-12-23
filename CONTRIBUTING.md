@@ -21,25 +21,31 @@ to avoid duplicates.
 
 ### Prerequisites
 
-TODO: list the required tools and versions (C++ compiler, JUCE, build system).
+- Windows 10 or later with Visual Studio 2022 or later ("Desktop development with C++" workload), or macOS with Xcode
+- CMake 3.25 or later
+- Git
+
+The first configuration downloads the dependencies at fixed versions; no other installation is needed.
 
 ### Get the code
 
 ```bash
 git clone https://github.com/xplorer2716/SuperJX.git
 cd SuperJX
-TODO: install command
+cmake --preset core
 ```
 
 ### Build and test
 
 ```bash
-TODO: build command
-TODO: test command
-TODO: lint command
+cmake --build --preset core
+ctest --preset core
 ```
 
-All three commands must pass before you open a pull request.
+Use the `plugin` preset instead of `core` when you change the plugin itself.
+
+Both commands must pass before you open a pull request. Compiler warnings are errors, and the tests check that no layer
+includes a higher one. No MIDI device is needed.
 
 ## Workflow
 
