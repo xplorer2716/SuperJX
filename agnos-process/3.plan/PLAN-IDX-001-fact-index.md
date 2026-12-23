@@ -76,7 +76,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-IDX-005: Publish fact index skills
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The two `SKILL.md` files, the `FACT` identifier rules in `agnos-process/project-rules.md`, and the first full index.
 - **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-007, RQ-IDX-010
 - **ADR refs**: ADR-IDX-001 (DEC-IDX-007)
@@ -86,5 +86,5 @@ This plan implements the tasks in the format specified below.
   - Given an agent that reads only a skill, When it follows it, Then it can generate the index or find a fact.
 - **Dependencies**: TASK-IDX-002, TASK-IDX-003, TASK-IDX-004
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: `build_facts.py`: 223 files, each the source of an active fact, 1439 facts; second run byte-identical (same SHA-256); rebuilt byte-identical from a clone without Tesseract and with `core.autocrlf=true`. All 38 tests OK, 0 skipped. The commands of both `SKILL.md` files were run as written, except the creation of the environment, done earlier with the same commands.
 - **Assumptions**: None
