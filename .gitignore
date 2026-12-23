@@ -68,3 +68,8 @@ vcpkg_installed/
 Testing/
 .cache/
 agnos-process/_sessionstate/session.yaml
+
+# Source fact index (ADR-IDX-001): local environment and rebuildable search cache
+__pycache__/
+.claude/skills/facts-index/.venv/
+agnos-process/0.facts/_index/cache/
