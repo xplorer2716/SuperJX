@@ -3,7 +3,7 @@
 # These identifiers are permanent once a version is published: hosts find the plugin in projects by its codes
 juce_add_plugin(SuperJX
     PRODUCT_NAME "SuperJX"
-    COMPANY_NAME "xplorer2716"
+    COMPANY_NAME "Xplorer"
     BUNDLE_ID "io.github.xplorer2716.superjx"
     PLUGIN_MANUFACTURER_CODE Xplr
     PLUGIN_CODE Sjxe

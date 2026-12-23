@@ -54,7 +54,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-BLD-001
 - **Assignee**: AI
 - **Verification**: Build of the plugin preset on Windows: VST3 bundle (Instrument, External, SDK 3.8.0) and standalone program produced; 20 tests of 20 passed, 0 skipped; with the stub, silence and tail tests failed. Standalone program started: window SuperJX after 750 ms, closed with exit code 0. DEPENDENCIES.md compared with CMakeLists.txt by a test. Not tried in a host; macOS not checked.
-- **Assumptions**: Provisional identifiers, permanent once a version is published: company `xplorer2716`, bundle `io.github.xplorer2716.superjx`, codes `Xplr` and `Sjxe`. The FLAC, Ogg and Opus codecs of JUCE are not built
+- **Assumptions**: Company `Xplorer`, as for the Xplorer editor, and product `SuperJX`: chosen by the owner (2026-12-23). Provisional identifiers, permanent once a version is published: bundle `io.github.xplorer2716.superjx`, codes `Xplr` and `Sjxe`. The FLAC, Ogg and Opus codecs of JUCE are not built
 
 ### TASK-PRM-001: Describe the JX-10 parameters
 - **Tier**: L
