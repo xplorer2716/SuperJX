@@ -15,6 +15,8 @@ add_library(superjx_juce_core STATIC)
 target_link_libraries(superjx_juce_core PRIVATE juce::juce_core superjx_juce_options)
 
 add_executable(superjx_tests_jx10
+    jx10/ParameterFactsTests.cpp
+    jx10/ParameterSetTests.cpp
     jx10/ProtocolTests.cpp)
 target_compile_definitions(superjx_tests_jx10 PRIVATE
     SUPERJX_FACT_INDEX="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/_index/facts.jsonl")

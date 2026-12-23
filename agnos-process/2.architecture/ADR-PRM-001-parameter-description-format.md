@@ -28,7 +28,7 @@ is loaded from a folder chosen by the host, so a separate file could be missing 
 
 ### DEC-PRM-005: Displayed scale in the range descriptions
 - **Statement**: Each `range` parameter SHALL use a `display` field, either two bounds or `note`, for giving the text of its raw values (RQ-PRM-006).
-- **Rationale**: The scale depends on the parameter, so it belongs to the data (RQ-PRM-001). With bounds, the displayed value is `from + floor((raw - min) x (to - from + 1) / (max - min + 1))`: equal shares, both ends reached. The raw value stays the only one stored: over the 111 Tones supplied, the parameters shown from 00 to 99 use the 128 raw values, which a storage on 100 values would lose.
+- **Rationale**: The scale depends on the parameter, so it belongs to the data (RQ-PRM-001). With bounds, the displayed value is `from + floor((raw - min) x (to - from + 1) / (max - min + 1))`: equal shares, both ends reached. It is written with two digits, or without padding if the scale goes above 99, and with its sign if the scale has negative values. The raw value stays the only one stored: over the 111 Tones supplied, the parameters shown from 00 to 99 use the 128 raw values, which a storage on 100 values would lose.
 
 ## Consequences
 - **Easier**: supporting ROM 4.x; checking the whole table with one test against the facts.

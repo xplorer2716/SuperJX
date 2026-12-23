@@ -58,7 +58,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-PRM-001: Describe the JX-10 parameters
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: `data/jx10-vecoven3.json`, its embedding, its reading and its checks.
 - **Requirement refs**: RQ-PRM-001 to RQ-PRM-006
 - **ADR refs**: ADR-PRM-001 (DEC-PRM-001 to DEC-PRM-005)
@@ -69,7 +69,7 @@ This plan implements the tasks in the format specified below.
   - Given the raw values of RQ-PRM-006, When they are shown, Then the texts are those of the JX-10 scales.
 - **Dependencies**: TASK-BLD-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: 5 scenarios for the descriptions, 1 against the fact index: 44 Tone and 33 Patch SysEx numbers and 44 control numbers are those of the source documents. With the stub, all 6 failed; then 6 of 6 passed, 0 skipped. 20 faulty files refused with the name of the entry. The displayed scales follow the manual, but their rounding is not checked on a JX-10.
 - **Assumptions**: None
 
 ### TASK-SYX-001: Convert parameter and program messages
