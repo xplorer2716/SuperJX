@@ -56,10 +56,10 @@ Edit Tones A (Upper) and B (Lower) simultaneously, edit Patches and manage a sou
 - N5. The user interface is in English.
 
 ## 6. Protocol data (to be validated on the hardware)
-- Parameter in SysEx: `F0 41 36 0c 24 ll 0g pp vv F7`. `ll` = 20 (Tone) or 30 (Patch), `0g` = 01 or 02.
+- Parameter in SysEx: `F0 41 36 0n 24 ll 0g pp vv F7`. `0n` = MIDI control channel (0-15 for channels 1-16), `ll` = 20 (Tone) or 30 (Patch), `0g` = 01 or 02.
 - JX-8P: format byte `21` instead of `24`.
 - The 3.21 manual also describes the dumps (APR, bulk `37H`).
-- NRPN: distinct numbers exist for A, B and A+B (cutoff example: 23, 150, 278). Full table: `SuperJX_NRPN.pdf`.
+- NRPN: distinct numbers exist for A, B and A+B (cutoff example: 23, 151, 279). Full table: `SuperJX_NRPN.pdf`.
 - Contradiction to resolve: the CTRLR `MKS-PG800` panel sends its "A" panel to group 02.
 
 ## 7. Risks to address first
