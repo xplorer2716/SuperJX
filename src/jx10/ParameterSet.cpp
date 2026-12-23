@@ -25,6 +25,7 @@ constexpr auto control = "control";
 constexpr auto display = "display";
 constexpr auto from = "from";
 constexpr auto id = "id";
+constexpr auto initial = "initial";
 constexpr auto kind = "kind";
 constexpr auto label = "label";
 constexpr auto length = "length";
@@ -39,6 +40,7 @@ constexpr auto section = "section";
 constexpr auto steps = "steps";
 constexpr auto sysex = "sysex";
 constexpr auto to = "to";
+constexpr auto undescribed = "undescribed";
 constexpr auto value = "value";
 } // namespace field
 
@@ -53,6 +55,10 @@ constexpr auto wholeFile = "file";
 constexpr int notesPerOctave = 12;
 constexpr int octaveOfNoteZero = -1; // The middle C, note 60, is C4 (FACT-VEC-067)
 constexpr int highestTwoDigits = 99;
+
+// Characters of a name (RQ-TON-004, RQ-PAT-005, FACT-VEC-116)
+constexpr char firstCharacter = 0x20;
+constexpr char lastCharacter = 0x7E;
 
 /// Stops the reading and names the faulty entry (RQ-PRM-005).
 [[noreturn]] void refuse(const std::string& entry, const std::string& reason)
@@ -137,6 +143,15 @@ DisplayScale readScale(const juce::var& object, const std::string& entry)
     return {false, from, number(display, field::to, scaleEntry, from + 1, maxDataValue)};
 }
 
+/// Starting value, which must be one that the parameter can have (RQ-MID-014, RQ-PRM-005, DEC-PRM-006).
+int readInitial(const juce::var& object, const Parameter& parameter)
+{
+    const int initial = number(object, field::initial, parameter.id, parameter.minimum, parameter.maximum);
+    if (!parameter.steps.empty() && std::ranges::find(parameter.steps, initial, &Step::value) == parameter.steps.end())
+        refuse(parameter.id, std::string("one of the ") + field::steps + " expected in " + field::initial);
+    return initial;
+}
+
 /// One parameter of the file (RQ-PRM-001, DEC-PRM-004).
 Parameter readParameter(const juce::var& object, const std::string& position)
 {
@@ -165,10 +180,11 @@ Parameter readParameter(const juce::var& object, const std::string& position)
     }
     else
         refuse(entry, std::string("unknown ") + field::kind + " " + kind);
+    parameter.initial = readInitial(object, parameter);
     return parameter;
 }
 
-/// Name of a Tone or of a Patch (RQ-PRM-002, RQ-PRM-003).
+/// Name of a Tone or of a Patch, with its starting text (RQ-PRM-002, RQ-PRM-003, RQ-MID-014).
 NameField readName(const juce::var& object, const std::string& position)
 {
     NameField name;
@@ -177,8 +193,37 @@ NameField readName(const juce::var& object, const std::string& position)
     name.level = level(object, name.id);
     name.firstSysexNumber = dataNumber(object, field::sysex, name.id);
     name.length = number(object, field::length, name.id, 1, maxDataValue - name.firstSysexNumber + 1);
+    const auto initial = name.completed(text(object, field::initial, name.id));
+    if (!initial)
+        refuse(name.id, std::string("name of the JX-10 expected in ") + field::initial);
+    name.initial = *initial;
     return name;
 }
+
+/// Starting values of one level, which must leave no number without a value (RQ-MID-014, RQ-PRM-005, DEC-PRM-006).
+class StartingSound
+{
+public:
+    /// Notes the value of a number (RQ-MID-014).
+    void add(int number, int value) { values.emplace(number, value); }
+
+    /// All the values, in the order of their numbers; refuses a number without a value (RQ-PRM-005).
+    [[nodiscard]] std::vector<int> complete(const char* levelName) const
+    {
+        std::vector<int> all;
+        for (const auto& [number, value] : values)
+        {
+            if (static_cast<std::size_t>(number) != all.size())
+                refuse(wholeFile, std::string("no ") + field::initial + " value for " + field::sysex + " "
+                                      + std::to_string(all.size()) + " of the level " + levelName);
+            all.push_back(value);
+        }
+        return all;
+    }
+
+private:
+    std::map<int, int> values;
+};
 
 /// Finds what two entries share by mistake (RQ-PRM-005).
 class Uniqueness
@@ -246,6 +291,17 @@ std::size_t Parameter::stepAt(int rawValue) const noexcept
     return next == steps.begin() ? 0 : static_cast<std::size_t>(next - steps.begin()) - 1;
 }
 
+// RQ-TON-004, RQ-PAT-005, RQ-MID-014
+std::optional<std::string> NameField::completed(std::string_view text) const
+{
+    const auto isKnown = [](char character) { return character >= firstCharacter && character <= lastCharacter; };
+    if (text.size() > static_cast<std::size_t>(length) || !std::ranges::all_of(text, isKnown))
+        return std::nullopt;
+    std::string whole(text);
+    whole.resize(static_cast<std::size_t>(length), firstCharacter);
+    return whole;
+}
+
 // RQ-PRM-006, DEC-PRM-005: each displayed value takes an equal share of the raw values.
 std::string Parameter::displayText(int rawValue) const
 {
@@ -259,7 +315,7 @@ std::string Parameter::displayText(int rawValue) const
     return numberText(scale.from + (raw - minimum) * shownCount / rawCount, scale);
 }
 
-// RQ-PRM-001, RQ-PRM-005: the whole file is refused at its first fault.
+// RQ-PRM-001, RQ-PRM-005, RQ-MID-014: the whole file is refused at its first fault.
 ParameterSet ParameterSet::fromJson(std::string_view json)
 {
     juce::var root;
@@ -269,13 +325,19 @@ ParameterSet ParameterSet::fromJson(std::string_view json)
 
     ParameterSet set;
     Uniqueness uniqueness;
+    StartingSound tone;
+    StartingSound patch;
+    const auto soundOf = [&](Level level) -> StartingSound& { return level == Level::tone ? tone : patch; };
     set.romFamily = text(root, field::rom, wholeFile);
     for (const auto& item : list(root, field::names, wholeFile))
     {
         auto name = readName(item, "name " + std::to_string(set.names.size() + 1));
         uniqueness.addId(name.id);
         for (int i = 0; i < name.length; ++i)
+        {
             uniqueness.addSysex(name.id, name.level, name.firstSysexNumber + i);
+            soundOf(name.level).add(name.firstSysexNumber + i, name.initial[static_cast<std::size_t>(i)]);
+        }
         set.names.push_back(std::move(name));
     }
     for (const auto& item : list(root, field::parameters, wholeFile))
@@ -285,11 +347,23 @@ ParameterSet ParameterSet::fromJson(std::string_view json)
         uniqueness.addSysex(parameter.id, parameter.level, parameter.sysexNumber);
         if (parameter.controlNumber)
             uniqueness.addControl(parameter.id, *parameter.controlNumber);
+        soundOf(parameter.level).add(parameter.sysexNumber, parameter.initial);
         set.all.push_back(std::move(parameter));
+    }
+    int position = 0;
+    for (const auto& item : list(root, field::undescribed, wholeFile))
+    {
+        const auto entry = std::string(field::undescribed) + " " + std::to_string(++position);
+        const auto byteLevel = level(item, entry);
+        const int byteNumber = dataNumber(item, field::sysex, entry);
+        uniqueness.addSysex(entry, byteLevel, byteNumber);
+        soundOf(byteLevel).add(byteNumber, dataNumber(item, field::initial, entry));
     }
     for (const auto wanted : {Level::tone, Level::patch})
         if (std::ranges::find(set.names, wanted, &NameField::level) == set.names.end())
             refuse(wholeFile, std::string("a name is missing for ") + (wanted == Level::tone ? toneLevel : patchLevel));
+    set.startingTone = tone.complete(toneLevel);
+    set.startingPatch = patch.complete(patchLevel);
     return set;
 }
 
@@ -316,6 +390,12 @@ const std::vector<Parameter>& ParameterSet::parameters() const noexcept
 const NameField& ParameterSet::nameField(Level level) const
 {
     return *std::ranges::find(names, level, &NameField::level);
+}
+
+// RQ-MID-014, DEC-PRM-006
+const std::vector<int>& ParameterSet::startingValues(Level level) const noexcept
+{
+    return level == Level::tone ? startingTone : startingPatch;
 }
 
 // RQ-PRM-001, DEC-PRM-003

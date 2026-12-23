@@ -30,6 +30,10 @@ is loaded from a folder chosen by the host, so a separate file could be missing 
 - **Statement**: Each `range` parameter SHALL use a `display` field, either two bounds or `note`, for giving the text of its raw values (RQ-PRM-006).
 - **Rationale**: The scale depends on the parameter, so it belongs to the data (RQ-PRM-001). With bounds, the displayed value is `from + floor((raw - min) x (to - from + 1) / (max - min + 1))`: equal shares, both ends reached. It is written with two digits, or without padding if the scale goes above 99, and with its sign if the scale has negative values. The raw value stays the only one stored: over the 111 Tones supplied, the parameters shown from 00 to 99 use the 128 raw values, which a storage on 100 values would lose.
 
+### DEC-PRM-006: Starting value in each description
+- **Statement**: Each parameter and each name SHALL use an `initial` field, completed by an `undescribed` list for the other bytes, for giving the starting sound (RQ-MID-014).
+- **Rationale**: The sound is data of the ROM family, next to the ranges that it must respect: the reading of the file refuses an initial value outside them. A `.syx` file was rejected: it is not readable, and has no place for `33H` and `34H`.
+
 ## Consequences
 - **Easier**: supporting ROM 4.x; checking the whole table with one test against the facts.
 - **Harder**: the compiler does not see a wrong identifier; a test must cover those used in the code.

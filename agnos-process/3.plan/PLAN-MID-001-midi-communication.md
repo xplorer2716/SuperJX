@@ -6,11 +6,11 @@ the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has
 for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
-TASK-TON-001, TASK-PAT-001).
+TASK-MID-006, TASK-TON-001, TASK-PAT-001).
 
 ## References
-- **Requirements**: RQ-MID-001 to RQ-MID-013, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
-- **ADRs**: ADR-MID-001, ADR-BLD-001
+- **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
+- **ADRs**: ADR-MID-001, ADR-BLD-001, ADR-PRM-001
 
 This plan implements the tasks in the format specified below.
 ---
@@ -19,7 +19,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-001: Add simulated ports
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Interfaces of the `midi` layer for the list of ports, the inputs and the outputs, with a simulated version that records what is sent, injects what is received, and can refuse, block or disappear.
 - **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-001), ADR-BLD-001 (DEC-BLD-003)
@@ -30,12 +30,12 @@ This plan implements the tasks in the format specified below.
   - Given an open output, When it disappears, Then the change of the list is notified and the next sending reports a failure.
 - **Dependencies**: TASK-SYX-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 32 tests of the `core` preset pass, 0 skipped, 11 of them for the simulated ports, one or more for each criterion. The closing without a wait and the removal that leaves a sending blocked were put in on purpose and detected. Reviewed by a second agent: 3 defects found and corrected, each with a test that failed before.
+- **Assumptions**: A port object is held until its destruction, even when its device has gone: opening it again gives "already used" if the list has it. An input opened twice is refused by the simulated ports, whereas a system can share it.
 
 ### TASK-MID-002: Implement the paced queue
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Queue of the keys that wait to be sent, without thread, lock or clock: the time is an argument, and the content of a message is made when it leaves.
 - **Requirement refs**: RQ-MID-005, RQ-MID-006, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-003)
@@ -47,12 +47,12 @@ This plan implements the tasks in the format specified below.
   - Given an empty queue whose last message ended more than one delay ago, When a key is added, Then it can leave at once.
 - **Dependencies**: TASK-MID-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 40 tests of the `core` preset pass, 0 skipped, 8 of them for the queue, with the figures of the criteria (20 ms; nothing at 41 ms, the key at 42 ms; 50 ms). Four faults put in on purpose were all detected. Reviewed by a second agent: no defect, 3 minor remarks applied.
+- **Assumptions**: The user of the queue calls messageSent() before the next take(), and remembers the key that is being sent (DEC-MID-007).
 
 ### TASK-MID-003: Run the sending thread
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Thread that exists only while an output is open, asks its source for the next message and is the only one to use the output. It uses `std::thread` with a stop flag, since `std::jthread` is missing from some macOS compilers.
 - **Requirement refs**: RQ-MID-001, RQ-MID-005, RQ-MID-009, RQ-MID-010, RQ-MID-011, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-003)
@@ -64,12 +64,12 @@ This plan implements the tasks in the format specified below.
   - Given an output that reports a failure, When a message is sent, Then the failure is reported once and the thread sends nothing more.
 - **Dependencies**: TASK-MID-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 48 tests of the `core` preset pass, 0 skipped, 8 of them for the thread, one or more for each criterion. Reviewed by a second agent: no defect in the code; the rules of the contract and 3 checks (nothing after the current message, failure at the second controller, interruption of a pause) were completed, and detect the 3 faults that the earlier tests missed.
+- **Assumptions**: A stop during a sending lets the messages of the same change leave, so that an NRPN change is never cut.
 
 ### TASK-MID-004: Connect the system devices
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: `midi_juce` adapter over `juce_audio_devices` for the list, the opening, the sending, the reception and the disappearance of ports, with one SuperJX user at a time for each output of a process.
 - **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-BLD-004
 - **ADR refs**: ADR-MID-001 (DEC-MID-001, DEC-MID-002), ADR-BLD-001 (DEC-BLD-003)
@@ -81,12 +81,12 @@ This plan implements the tasks in the format specified below.
   - Given the plugin, When it is created then destroyed without a chosen port, Then no device is opened.
 - **Dependencies**: TASK-MID-001, TASK-BLD-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The opening of a real port and its unplugging are checked by hand and are not part of the automated tests (RQ-MID-012).
+- **Verification**: Clean copy of the commit: 62 tests of the `plugin` preset pass, 0 skipped, 9 of them for the adapter and 1 for the plugin without a chosen port; VST3 and standalone program linked. Reviewed twice by a second agent, the second time with the real JUCE code over simulated Windows devices: an input reopened after an unplugging works again, no deadlock at the closing, no output left reserved.
+- **Assumptions**: The opening of a real port and its unplugging are checked by hand and are not part of the automated tests (RQ-MID-012); no automated test covers the reaction to an unplugging. A short unplugging that JUCE does not see is accepted as a limit (ADR-MID-001).
 
 ### TASK-MID-005: Exchange changes with the synthesizer
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Editing session of the `editor` layer: values changed by one thread only, choice between the SysEx and NRPN encoders, application of the received messages, rule between a received value and a value to send.
 - **Requirement refs**: RQ-MID-001 to RQ-MID-004, RQ-MID-006 to RQ-MID-010, RQ-MID-012, RQ-MID-013, RQ-TON-001
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-007)
@@ -108,12 +108,28 @@ This plan implements the tasks in the format specified below.
   - Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason.
 - **Dependencies**: TASK-SYX-002, TASK-MID-003
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware.
+- **Verification**: Clean copy of the commit: 91 tests of the `core` preset pass, 0 skipped, 43 of them for the session, one or more for each criterion; the `plugin` preset passed too (104 tests, before the last correction of the tests). Reviewed twice by agents that did not write it: one defect found and corrected (an older received value replaced a newer one of the user), then none in the code; the faults put in on purpose are detected, except a thread that cannot start, which is not simulated, and the input closed after the state, detected in one run out of two.
+- **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware. A change with the origin `synth` is refused. The inbox holds 4096 messages; beyond, the oldest is lost and the whole sound becomes unconfirmed. A Patch change that waits when NRPN is chosen leaves as SysEx with its newest value. After a program change of the Patch, the program numbers of the Tones keep their last value.
+
+### TASK-MID-006: Add the starting sound
+- **Tier**: L
+- **Status**: Done
+- **Description**: Initial values in the description file, checked at its reading, and used by a new editing session instead of unknown values.
+- **Requirement refs**: RQ-MID-014, RQ-PRM-001, RQ-PRM-005
+- **ADR refs**: ADR-PRM-001 (DEC-PRM-006), ADR-MID-001 (DEC-MID-006)
+- **Acceptance Criteria**:
+  - Given the description file, When it is read, Then the starting Tone has 59 bytes and the starting Patch 51, with the values of RQ-MID-014.
+  - Given an initial value outside the range or the steps of its parameter, When the file is read, Then it is refused and the parameter is named.
+  - Given a new session, When its values are read, Then they are those of the starting sound, and the three parts are unconfirmed.
+  - Given a new session, When an output is chosen, Then no message is sent.
+- **Dependencies**: TASK-MID-005
+- **Assignee**: AI
+- **Verification**: Clean copy of the commit: 94 tests of the `core` preset pass, 0 skipped; `plugin` preset: 108 pass. Each criterion has its scenario. All the values were compared with RQ-MID-014 by a second agent with its own table: no difference; the undescribed bytes of a Tone are those of the 4 Tone messages of the JX-10 files. Of its 9 faults, 3 wrong raw values were not detected: a check of every raw value was added and detects them.
+- **Assumptions**: The two undescribed bytes of a Patch are `00H`, to be validated on the hardware. The starting Patch also holds `33H` and `34H`, after the 51 bytes of its message.
 
 ### TASK-TON-001: Edit both Tones
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Copy, A+B link and naming of the Tones in the editing session.
 - **Requirement refs**: RQ-TON-001 to RQ-TON-004, RQ-MID-006, RQ-MID-008
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
@@ -125,14 +141,14 @@ This plan implements the tasks in the format specified below.
   - Given the link on, When the Resonance of A is received from the synthesizer, Then that of B is unchanged and nothing is sent.
   - Given different values, When the link is turned on, Then no value changes.
   - Given the name "PAD", When it is set, Then the 10 name bytes are "PAD" and seven spaces; and a name with "é" or of 11 characters is refused and the earlier one kept.
-- **Dependencies**: TASK-MID-005
+- **Dependencies**: TASK-MID-006
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 102 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 115 pass, before the last test was added. Reviewed by a second agent: no defect in the code; 6000 random sequences of changes, copies, links, names, receptions, settings and failures against a simulated JX-10 without a wrong last value. Of its 22 faults, 4 were not detected: 3 are by an added scenario, the last one belongs to TASK-PAT-001 (`33H` and `34H`).
+- **Assumptions**: A name leaves as one IPR message for each character. A copy that is sent does not confirm the values: only a received APR message does (RQ-MID-013). With NRPN, a copy is kept and not sent. The link applies to the described parameters only, not to the names.
 
 ### TASK-PAT-001: Edit the Patch parameters
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Patch parameters, choices spread over two parameters, sending of a complete Patch and its name in the editing session.
 - **Requirement refs**: RQ-PAT-001 to RQ-PAT-005, RQ-MID-004, RQ-MID-006
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
@@ -143,7 +159,7 @@ This plan implements the tasks in the format specified below.
   - Given a Patch in X-Fade mode with waiting changes, When it is sent whole, Then its APR message leaves first, then `33H` = `01H` and `34H`, and none of the earlier changes leaves on its own.
   - Given a waiting Patch change, When NRPN is chosen, Then it still leaves as SysEx.
   - Given a name of 19 characters, When it is set, Then it is refused and the earlier name is kept.
-- **Dependencies**: TASK-MID-005
+- **Dependencies**: TASK-MID-006, TASK-TON-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 108 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 122 pass; editor tests in random order: 25 runs, 0 failure. Reviewed by a second agent: no defect in the code; 9 of its 10 faults detected, and the last one (`33H` and `34H` before the APR message) since a test was corrected.
+- **Assumptions**: A name leaves as one IPR message for each character. The sending of a Patch does not confirm it. A whole Patch asked for with NRPN or without an output is refused, not kept for later.

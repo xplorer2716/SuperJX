@@ -1,0 +1,259 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#include "editor/EditorSession.hpp"
+
+#include <algorithm>
+#include <span>
+#include <utility>
+#include <variant>
+#include <vector>
+
+namespace superjx::editor
+{
+
+namespace
+{
+
+/// Tells whether a port is missing from the list of its side (RQ-MID-010).
+bool isMissing(const midi::PortInfo& port, const std::vector<midi::PortInfo>& list)
+{
+    return std::ranges::find(list, port.identifier, &midi::PortInfo::identifier) == list.end();
+}
+
+} // namespace
+
+// RQ-MID-009, DEC-MID-002: the ports are left alone, since a host also creates the plugin to list it
+EditorSession::EditorSession(const jx10::ParameterSet& descriptions, midi::Ports& systemPorts, SessionObserver& sessionObserver,
+                             std::function<void()> dispatchRequest)
+    : ports(systemPorts), observer(sessionObserver), core(descriptions, std::move(dispatchRequest))
+{
+}
+
+// RQ-MID-001, DEC-MID-006: the members then close the input, the sending thread with its output, and the state, in this order
+EditorSession::~EditorSession()
+{
+    if (isListening)
+        ports.onListChange({});
+}
+
+// RQ-MID-007, RQ-MID-010, RQ-MID-013, DEC-MID-006: the core gives one change at a time, and the observer is called between
+// two of them, without the lock
+void EditorSession::dispatch()
+{
+    auto count = core.startDispatch();
+    if (const auto failure = core.takeFailure())
+    {
+        closeOutput();
+        observer.portFailed(PortDirection::output, *failure);
+    }
+    for (; count > 0; --count)
+        for (const auto& change : core.applyNext())
+            observer.soundChanged(change);
+}
+
+// RQ-TON-001, RQ-TON-003, RQ-MID-006, RQ-MID-009, DEC-MID-004
+bool EditorSession::change(ParameterId parameter, int value, Origin origin)
+{
+    return sendAndTell(core.change(parameter, value, origin));
+}
+
+// RQ-TON-003
+void EditorSession::setLink(bool isOn)
+{
+    core.setLink(isOn);
+}
+
+// RQ-TON-003
+bool EditorSession::isLinked() const
+{
+    return core.isLinked();
+}
+
+// RQ-TON-002
+bool EditorSession::copyTone(Target source)
+{
+    return sendAndTell(core.copyTone(source));
+}
+
+// RQ-TON-004, RQ-PAT-005
+bool EditorSession::setName(Target target, std::string_view name)
+{
+    return sendAndTell(core.setName(target, name));
+}
+
+// RQ-MID-007, RQ-MID-009
+std::optional<int> EditorSession::value(ParameterId parameter) const
+{
+    return core.value(parameter);
+}
+
+// RQ-PAT-002
+void EditorSession::chooseKeyMode(KeyMode mode)
+{
+    sendAndTell(core.chooseKeyMode(mode));
+}
+
+// RQ-PAT-003
+bool EditorSession::chooseBendRange(int semitones)
+{
+    return sendAndTell(core.chooseBendRange(semitones));
+}
+
+// RQ-PAT-004: no value changes, so that there is nothing to tell
+bool EditorSession::sendPatch()
+{
+    if (!core.sendPatch())
+        return false;
+    wakeSending();
+    return true;
+}
+
+// RQ-MID-013
+std::optional<int> EditorSession::program(Target target) const
+{
+    return core.program(target);
+}
+
+// RQ-MID-013
+bool EditorSession::isUnconfirmed(Target target) const
+{
+    return core.isUnconfirmed(target);
+}
+
+// RQ-MID-004
+std::optional<Unavailability> EditorSession::unavailability(ParameterId parameter) const
+{
+    return core.unavailability(parameter);
+}
+
+// RQ-MID-004
+std::optional<Unavailability> EditorSession::wholeUnavailability() const
+{
+    return core.wholeUnavailability();
+}
+
+// RQ-MID-005: a shorter delay must end the current wait
+void EditorSession::setDelay(midi::Duration delay)
+{
+    core.setDelay(delay);
+    wakeSending();
+}
+
+// RQ-MID-002
+void EditorSession::chooseTransport(Transport transport)
+{
+    core.chooseTransport(transport);
+}
+
+// RQ-MID-001
+bool EditorSession::chooseChannel(int channel)
+{
+    return core.chooseChannel(channel);
+}
+
+// RQ-MID-001, RQ-MID-010: each opening has its own number, so that a message of an earlier one is recognised
+void EditorSession::chooseInput(const std::string& identifier)
+{
+    listenToPorts();
+    closeInput();
+    const auto receiver = [this, opening = core.changeInput()](std::span<const std::uint8_t> message)
+    { core.receive(opening, message); };
+    auto result = ports.openInput(identifier, receiver);
+    if (const auto* failure = std::get_if<midi::PortFailure>(&result))
+        observer.portFailed(PortDirection::input, *failure);
+    else
+        openedInput = std::get<std::unique_ptr<midi::InputPort>>(std::move(result));
+}
+
+// RQ-MID-001, RQ-MID-009, RQ-MID-010: the earlier output is closed first, since it may be the same one. The thread starts
+// before the output is told open, so that nothing is false if it cannot start; no wake-up is missed, since nothing is queued
+// before startOutput() and each change that follows wakes the thread.
+void EditorSession::chooseOutput(const std::string& identifier)
+{
+    listenToPorts();
+    closeOutput();
+    auto result = ports.openOutput(identifier);
+    if (const auto* failure = std::get_if<midi::PortFailure>(&result))
+    {
+        observer.portFailed(PortDirection::output, *failure);
+        return;
+    }
+    auto port = std::get<std::unique_ptr<midi::OutputPort>>(std::move(result));
+    auto info = port->info();
+    sending.emplace(std::move(port), core);
+    outputInfo = std::move(info);
+    core.startOutput();
+}
+
+// RQ-MID-001, DEC-MID-006: waits for the end of a reception, which takes the lock of the core
+void EditorSession::closeInput()
+{
+    openedInput.reset();
+    core.changeInput();
+}
+
+// RQ-MID-001, RQ-MID-009: the queue is emptied first, so that nothing more leaves
+void EditorSession::closeOutput()
+{
+    core.stopOutput();
+    sending.reset();
+    outputInfo.reset();
+}
+
+// RQ-MID-001
+std::optional<midi::PortInfo> EditorSession::input() const
+{
+    return openedInput ? std::optional(openedInput->info()) : std::nullopt;
+}
+
+// RQ-MID-001
+std::optional<midi::PortInfo> EditorSession::output() const
+{
+    return outputInfo;
+}
+
+// RQ-MID-006, RQ-MID-011: the thread is woken before the observer, which may close it. False if there is nothing to tell, since
+// the change was then refused.
+bool EditorSession::sendAndTell(const std::vector<SoundChange>& changes)
+{
+    if (changes.empty())
+        return false;
+    wakeSending();
+    for (const auto& change : changes)
+        observer.soundChanged(change);
+    return true;
+}
+
+// RQ-MID-010, DEC-MID-002: called before a port is opened, so that its disappearance is never missed
+void EditorSession::listenToPorts()
+{
+    if (isListening)
+        return;
+    ports.onListChange([this] { closeMissingPorts(); });
+    isListening = true;
+}
+
+// RQ-MID-010, DEC-MID-002: the ports are all closed before the observer is called, which may choose others
+void EditorSession::closeMissingPorts()
+{
+    const auto missingInput = input();
+    const auto missingOutput = output();
+    const bool isInputMissing = missingInput && isMissing(*missingInput, ports.inputs());
+    const bool isOutputMissing = missingOutput && isMissing(*missingOutput, ports.outputs());
+    if (isInputMissing)
+        closeInput();
+    if (isOutputMissing)
+        closeOutput();
+    if (isInputMissing)
+        observer.portFailed(PortDirection::input, {*missingInput, midi::FailureReason::disconnected});
+    if (isOutputMissing)
+        observer.portFailed(PortDirection::output, {*missingOutput, midi::FailureReason::disconnected});
+}
+
+// RQ-MID-005, RQ-MID-011
+void EditorSession::wakeSending()
+{
+    if (sending)
+        sending->wake();
+}
+
+} // namespace superjx::editor

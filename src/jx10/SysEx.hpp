@@ -3,6 +3,7 @@
 
 #include "jx10/ParameterSet.hpp"
 
+#include <cstddef>
 #include <cstdint>
 #include <optional>
 #include <span>
@@ -69,6 +70,9 @@ struct SoundMessage
 
     bool operator==(const SoundMessage&) const = default;
 };
+
+/// Number of bytes of a whole Tone or Patch in its message.
+[[nodiscard]] std::size_t soundSize(Level level) noexcept;
 
 /// Memory that holds a Tone of a bulk dump.
 enum class Memory

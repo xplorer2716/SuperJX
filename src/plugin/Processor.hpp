@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
+#include "midi_juce/JucePorts.hpp"
+
 #include <juce_audio_processors/juce_audio_processors.h>
 
 namespace superjx::plugin
@@ -36,6 +38,8 @@ protected:
     bool isBusesLayoutSupported(const BusesLayout& layout) const override;
 
 private:
+    midi_juce::JucePorts ports;
+
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Processor)
 };
 

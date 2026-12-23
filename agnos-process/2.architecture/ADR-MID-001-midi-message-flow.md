@@ -37,13 +37,13 @@ pass SysEx, and a port may already be taken (specification section 7): neither h
 - **Rationale**: One lock protects the state and the queue between both threads and gives every change a single order. Automation must not stop when the host keeps the message thread busy (DEC-DAW-005). Observers are always called on the message thread. No port and no observer is called with a lock held: JUCE waits for the end of the reception when a port is closed, which would block both threads.
 
 ### DEC-MID-007: Priority of the value to send
-- **Statement**: The `editor` layer SHALL ignore a received value if one of the same parameter waits, is being sent, or was sent after its reception, for keeping the editor and the synthesizer equal.
-- **Rationale**: The sent value reaches the JX-10 last. A cancelled sending would lose the change of the user if the JX-10 repeats what it receives, which no document says.
+- **Statement**: The `editor` layer SHALL ignore a received value if one of the same parameter waits, is being sent, or was changed or sent after its reception, for keeping the editor and the synthesizer equal.
+- **Rationale**: The sent value reaches the JX-10 last. A change made after the reception is newer even if it is not sent, for lack of an output or of a transport that carries it. A cancelled sending would lose the change of the user if the JX-10 repeats what it receives, which no document says.
 
 ## Consequences
 - **Easier**: complete tests without hardware; adding the MIDI channel of the host later.
 - **Harder**: the order of closing matters: input, sending thread, output, then state. On Windows, a blocked SysEx can delay it by several seconds.
-- **Constrained**: if the same parameter moves on both sides within a few milliseconds, the editor and the JX-10 can differ until its next change. An output can be used by one session per process, and on Windows perhaps by one program only.
+- **Constrained**: if the same parameter moves on both sides within a few milliseconds, the editor and the JX-10 can differ until its next change. An output can be used by one session per process, and on Windows perhaps by one program only. With JUCE 9.0.7, the list of devices can stop changing in a host once all the SuperJX instances have been removed and one is added again: an unplugging is then not seen, until the host restarts. A device that leaves and comes back in less than about 500 ms, or while the message thread is busy, is not seen either: its ports are dead until they are closed in all the instances of the process, then opened again. After an unplugging seen by several instances, only the first one gets the input back, the others being told that it is refused. To be tried in the prototype of DEC-MID-002.
 
 ## Alternatives Considered
 - **MIDI output of the host only**: simple, but depends on the host for SysEx and needs a routing by the user.

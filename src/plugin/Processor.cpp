@@ -12,7 +12,7 @@ constexpr int onlyProgram = 0;
 constexpr int programCount = 1;
 } // namespace
 
-// RQ-BLD-002, DEC-DAW-001: no port is opened here, since hosts create plugins only to list them.
+// RQ-BLD-002, DEC-DAW-001, DEC-MID-002: no port is opened here, since hosts create plugins only to list them.
 Processor::Processor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true))
 {

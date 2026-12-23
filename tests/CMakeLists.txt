@@ -1,4 +1,8 @@
 # One test program per layer (RQ-BLD-003, DEC-BLD-006)
+
+# Seconds after which a blocked test fails, since threads are tested (RQ-MID-012)
+set(SUPERJX_TEST_TIMEOUT 60)
+
 add_executable(superjx_tests_structure
     structure/Dependencies.cpp
     structure/DependenciesTests.cpp
@@ -8,7 +12,7 @@ target_compile_definitions(superjx_tests_structure PRIVATE
     SUPERJX_ROOT_DIR="${PROJECT_SOURCE_DIR}"
     SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
-catch_discover_tests(superjx_tests_structure)
+catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 # Code of juce_core for the tests of the lower layers, compiled without our strict warnings
 add_library(superjx_juce_core STATIC)
@@ -24,13 +28,48 @@ target_compile_definitions(superjx_tests_jx10 PRIVATE
     SUPERJX_FACT_INDEX="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/_index/facts.jsonl"
     SUPERJX_PATCH_FOLDER="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/patches")
 target_link_libraries(superjx_tests_jx10 PRIVATE superjx_jx10 superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
-catch_discover_tests(superjx_tests_jx10)
+catch_discover_tests(superjx_tests_jx10 PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+add_executable(superjx_tests_midi
+    midi/SendQueueTests.cpp
+    midi/SendingThreadTests.cpp
+    midi/SimulatedPortsTests.cpp)
+target_link_libraries(superjx_tests_midi PRIVATE superjx_midi superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+add_executable(superjx_tests_editor
+    editor/ChangeTests.cpp
+    editor/EditorSessionTests.cpp
+    editor/EncoderTests.cpp
+    editor/PatchEditingTests.cpp
+    editor/SessionCoreTests.cpp
+    editor/SoundMessages.cpp
+    editor/ToneEditingTests.cpp)
+target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 if(SUPERJX_BUILD_PLUGIN)
+    # Code of juce_audio_devices for the tests of the device adapter, compiled without our strict warnings
+    add_library(superjx_juce_audio_devices STATIC)
+    target_link_libraries(superjx_juce_audio_devices PRIVATE juce::juce_audio_devices superjx_juce_options)
+
+    add_executable(superjx_tests_midi_juce
+        midi_juce/JucePortsTests.cpp
+        midi_juce/ListWatchTests.cpp
+        midi_juce/MessagesTests.cpp
+        midi_juce/ReservationTests.cpp)
+    target_include_directories(superjx_tests_midi_juce SYSTEM PRIVATE
+        $<TARGET_PROPERTY:juce::juce_audio_devices,INTERFACE_INCLUDE_DIRECTORIES>)
+    target_compile_definitions(superjx_tests_midi_juce PRIVATE
+        $<TARGET_PROPERTY:juce::juce_audio_devices,INTERFACE_COMPILE_DEFINITIONS>)
+    target_link_libraries(superjx_tests_midi_juce PRIVATE
+        superjx_midi_juce superjx_juce_audio_devices superjx_juce_options superjx_warnings Catch2::Catch2WithMain)
+    catch_discover_tests(superjx_tests_midi_juce PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin plugin/ProcessorTests.cpp)
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
     target_link_libraries(superjx_tests_plugin PRIVATE SuperJX superjx_warnings Catch2::Catch2WithMain)
-    catch_discover_tests(superjx_tests_plugin)
+    catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 endif()

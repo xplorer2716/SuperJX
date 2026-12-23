@@ -113,11 +113,32 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 ### RQ-MID-013: Report of an unconfirmed program change
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a PGR message is received, SuperJX SHALL update the program number and report the values as unconfirmed until an APR message for the same Tone or Patch arrives.
-- **Rationale**: A PGR message holds a number, not the values; the APR messages that should follow depend on the menu 22 of the JX-10 (FACT-VEC-157, FACT-VEC-158).
+- **Statement**: WHEN a PGR message is received, SuperJX SHALL update the program number and report as unconfirmed the values of this Tone, or of the Patch and both Tones for a Patch, each until its own APR message arrives.
+- **Rationale**: A PGR message holds a number, not the values; the APR messages that should follow depend on the menu 22 of the JX-10 (FACT-VEC-157, FACT-VEC-158). A program change of a Patch reloads its Tones too (FACT-VEC-158), and their messages follow those of the Patch (FACT-VEC-203).
 - **Priority**: Must
-- **Acceptance Criteria**: Given a PGR message for Tone A, When it is received alone, Then its values are kept and reported as unconfirmed; and when its APR message arrives, Then they are confirmed.
+- **Acceptance Criteria**:
+  - Given a PGR message for Tone A, When it is received alone, Then its values are kept and reported as unconfirmed; and when its APR message arrives, Then they are confirmed.
+  - Given a PGR message for the Patch, When it is received, Then the Patch and both Tones are unconfirmed; and when the APR message of Tone A arrives, Then only Tone A is confirmed.
 - **Dependencies**: RQ-SYX-005, RQ-MID-007
+
+### RQ-MID-014: Neutral starting sound
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE no sound was received from the synthesizer nor loaded, SuperJX SHALL hold the starting sound below, report it as unconfirmed and never send it by itself.
+- **Rationale**: SuperJX cannot ask the JX-10 for its sound (RQ-GUI-012), and an APR message needs all the bytes (RQ-TON-002, RQ-PAT-004). Sound chosen by the owner on 2026-12-23, since no document gives one: a steady saw wave, both Tones being heard. A change made on it is sent alone (RQ-MID-006) and applies to the sound that the JX-10 is playing. The bytes that no parameter describes have, for a Tone, the values of the real JX-10 files, `20H` for `0AH` and `7FH` for the four others; for a Patch, `00H`, to be validated on the hardware, since no real file holds them.
+- **Values**, as shown by the JX-10; every parameter that is not listed is 0, Off, None or centred:
+
+| Part | Values |
+|---|---|
+| Both Tones, "INIT TONE" | DCO-1 and DCO-2 range 8', wave Saw; DCO-1 level 99, DCO-2 level 0; LPF cutoff 99; VCA level 99, envelope mode Env2+; envelope modes of DCO, mixer and VCF Env2+; LFO Triangle, rate 50; ENV-1 and ENV-2 attack 0, decay 50, sustain 99, release 10 |
+| Patch, "INIT PATCH" | Dual; balance 50; lowest note of the Upper part C4, highest note of the Lower part B3; total volume 99; bend range 2; Tone numbers 1 and 2; both parts Poly 1, hold and bender On; Chase Play time 1 |
+
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a new session, When its values are read, Then all the parameters have the values above and the three parts are unconfirmed.
+  - Given a new session, When an output is chosen, Then no message is sent; and when "LPF Cutoff" of Tone A then changes, Then one IPR message leaves.
+  - Given a new session, When the APR message of Tone A arrives, Then only Tone A has the received values and is confirmed.
+- **Dependencies**: RQ-PRM-001, RQ-MID-009, RQ-MID-013, RQ-SYX-007
 
 ---
 
