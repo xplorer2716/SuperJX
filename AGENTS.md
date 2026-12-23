@@ -55,6 +55,7 @@ Run the test and lint commands before proposing a commit.
 
 ## Conventions
 
+- Language: write everything in the project in English (documentation, code comments, identifiers, commit messages, process artifacts), whatever language the conversation uses.
 - Default branch: `dev` (pull request target); `main` only holds releases
 - Branch naming: `type/short-description`
 - Commit messages: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
