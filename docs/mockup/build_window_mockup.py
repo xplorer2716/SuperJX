@@ -1,0 +1,465 @@
+"""Realistic mockup of the editor window, as one SVG file (RQ-GUI-001 to RQ-GUI-013, RQ-GUI-017, RQ-DSN-006, RQ-DSN-007, RQ-DSN-013, RQ-DSN-014).
+
+Controls, captions and steps come from data/jx10-vecoven3.json (RQ-PRM-001). Materials are redrawn from the photographs of
+the JX-10 (FACT-PHO-009 to FACT-PHO-024); no image is copied. Run from the root: python docs/mockup/build_window_mockup.py
+"""
+import json
+import re
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = Path(__file__).with_name("superjx-window-v2.svg")
+# Segment masks by D. Madison, MIT licence (FACT-XPA-003, DEC-DSN-008)
+FONT = ROOT / "agnos-process/0.facts/softwares/XplorerEditor/juce/app/core/src/GeneratedSegmentFont.inc"
+
+# Colour tokens of FTR-DSN-001, section 2.1, until data/design-tokens.json holds them (RQ-DSN-001, TASK-DSN-001)
+GLOBAL = {
+    "metal.100": "#ECE9E0", "metal.150": "#C4C1B8", "metal.200": "#A19E96", "metal.300": "#8B8A84", "metal.400": "#78766F",
+    "metal.500": "#6A6861", "metal.600": "#5E5C56", "metal.700": "#4E4D49", "metal.800": "#33322F",
+    "black.500": "#5B5B5B", "black.600": "#454546", "black.700": "#333334", "black.800": "#282829", "black.850": "#1D1D1E",
+    "black.900": "#111112", "black.950": "#0B0B0C", "glass.900": "#151716", "glass.950": "#0B0D0C",
+    "amber.400": "#F3B062", "sky.400": "#8CC4F6", "coral.400": "#FF867A", "vermilion.500": "#FF5A45", "red.500": "#FF3C4C",
+    "red.200": "#FFC2BD", "green.500": "#4FE07B", "green.200": "#D6FFE0", "phosphor.400": "#3DF0C4", "phosphor.200": "#A9F7E8"}
+TOKENS = {
+    "surface.panelLight": "metal.500", "surface.panel": "metal.600", "surface.panelDark": "metal.700",
+    "surface.stripLight": "metal.200", "surface.strip": "metal.400", "surface.stripDark": "metal.500",
+    "surface.keyLight": "black.600", "surface.key": "black.700", "surface.keyDark": "black.800", "surface.keyEdge": "black.850",
+    "surface.groove": "black.950", "surface.plate": "black.850", "surface.bezelTop": "black.800", "surface.bezelSide": "black.850", "surface.bezelBottom": "black.900",
+    "surface.rail": "metal.400", "surface.railDark": "metal.800", "surface.disc": "black.500", "surface.dimple": "metal.400",
+    "border.control": "metal.150", "border.highlight": "metal.300", "border.ring": "black.700", "text.primary": "metal.100",
+    "accent.toneA": "amber.400", "accent.toneB": "sky.400", "accent.patch": "metal.100", "accent.function": "sky.400",
+    "accent.transfer": "coral.400", "light.off": "metal.700", "light.on": "red.500", "light.onCore": "red.200",
+    "light.open": "green.500", "light.openCore": "green.200", "slider.dot": "vermilion.500", "display.phosphor": "phosphor.400",
+    "display.phosphorCore": "phosphor.200", "display.glassTop": "glass.950", "display.glass": "glass.900"}
+# Strengths of FTR-DSN-001, section 2.8 (RQ-DSN-013)
+SHADOW, HIGHLIGHT, LIP, HALO = .32, .50, .55, .38
+W, H = 1440, 848
+INK, ORANGE, BLUE, RED = "$text.primary$", "$accent.toneA$", "$accent.toneB$", "$accent.transfer$"
+PATCH_INK, FUNCTION = "$accent.patch$", "$accent.function$"
+SLIDER, WIDE, NARROW, KEYMODE, SWITCH = 29, 58, 42, 78, 36
+LED_SPACE, PITCH, CONTROL = 11, 26, 104
+# Main display and grooves, FTR-DSN-001, sections 2.4 and 2.7 (RQ-DSN-013)
+BEVEL, STRIP, PADDING, GLASS_HEIGHT, GROOVE_EDGE = 7, 16, 13, 70, 6
+out = []
+
+
+def add(text):
+    """Append one piece of the drawing (RQ-DSN-013)."""
+    out.append(text)
+
+
+def text(x, y, value, size=8.5, fill=INK, anchor="middle", weight=700, spacing=.2, extra=""):
+    """One text, in off-white capitals unless told otherwise (RQ-DSN-009)."""
+    add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" '
+        f'font-weight="{weight}" letter-spacing="{spacing}"{extra}>{escape(value)}</text>')
+
+
+# ---------------------------------------------------------------- fluorescent display (FACT-PHO-010, RQ-DSN-007)
+MASKS = [int(m, 16) for m in re.findall(r"0x([0-9A-F]{4})", FONT.read_text(encoding="utf-8"))]
+L, R, T, B, GAP, SLANT = .18, .82, .14, 1.16, .03, .10
+C, M = (L + R) / 2, (T + B) / 2
+SEGMENTS = [(L, T, C, T), (C, T, R, T), (R, T, R, M), (R, M, R, B), (C, B, R, B), (L, B, C, B), (L, M, L, B), (L, T, L, M),
+            (L, T, C, M), (C, T, C, M), (R, T, C, M), (C, M, R, M), (R, B, C, M), (C, M, C, B), (L, B, C, M), (L, M, C, M)]
+
+
+def segment_path(mask, x, y, cell):
+    """Path of the segments of a mask in one cell (RQ-DSN-007)."""
+    parts = []
+    for bit, (x0, y0, x1, y1) in enumerate(SEGMENTS):
+        if mask >> bit & 1:
+            length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5
+            dx, dy = (x1 - x0) / length * GAP * 1.6, (y1 - y0) / length * GAP * 1.6
+            ends = [(x0 + dx, y0 + dy), (x1 - dx, y1 - dy)]
+            (a, b), (c, d) = [(x + (px + SLANT * (M - py)) * cell, y + py * cell) for px, py in ends]
+            parts.append(f"M{a:.2f} {b:.2f}L{c:.2f} {d:.2f}")
+    return "".join(parts)
+
+
+def vfd(x, y, value, count, cell):
+    """One line of characters: unlit cells, glow, lit segments (RQ-DSN-007)."""
+    unlit = "".join(segment_path(0xFFFF, x + i * cell, y, cell) for i in range(count))
+    lit = "".join(segment_path(MASKS[ord(c) - 32], x + i * cell, y, cell) for i, c in enumerate(value[:count]))
+    width = f'stroke-width="{.09 * cell:.2f}"'
+    add(f'<g fill="none" stroke-linecap="round" aria-label="{escape(value.strip())}">'
+        f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity=".06" {width}/>'
+        f'<path d="{lit}" stroke="$display.phosphor$" stroke-opacity=".75" stroke-width="{.17 * cell:.2f}" filter="url(#glow)"/>'
+        f'<path d="{lit}" stroke="$display.phosphorCore$" {width}/></g>')
+
+
+def glass(x, y, w, h):
+    """Recessed glass of the main display, with its reflection (RQ-DSN-013)."""
+    add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#glass)"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#glassShade)"/>'
+        f'<path d="M{x + w * .60} {y}H{x + w * .86}L{x + w * .74} {y + h}H{x + w * .48}Z" fill="$text.primary$" opacity=".028"/>')
+
+
+def bezel(x, y, w, h, bevel, strip=0):
+    """Raised frame with bevelled edges and, on the main display, two strips of panel grey (RQ-DSN-013, FACT-PHO-013)."""
+    x2, y2, b = x + w, y + h, bevel
+    add(f'<rect x="{x - 1}" y="{y + 1}" width="{w + 4}" height="{h + 5}" rx="2" fill="$surface.groove$" opacity="{SHADOW}" filter="url(#soft)"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="1.5" fill="$surface.bezelBottom$"/>'
+        f'<path d="M{x} {y}H{x2}L{x2 - b} {y + b}H{x + b}Z" fill="$surface.bezelTop$"/>'
+        f'<path d="M{x} {y}L{x + b} {y + b}V{y2 - b}L{x} {y2}Z" fill="$surface.bezelSide$"/>'
+        f'<path d="M{x2} {y}L{x2 - b} {y + b}V{y2 - b}L{x2} {y2}Z" fill="$surface.bezelBottom$"/>'
+        f'<path d="M{x} {y2}H{x2}L{x2 - b} {y2 - b}H{x + b}Z" fill="$surface.bezelBottom$"/>'
+        f'<path d="M{x + 1} {y + .5}H{x2 - 1}" stroke="$border.highlight$" stroke-width=".8" opacity="{HIGHLIGHT}"/>')
+    if strip:
+        for left in (x + b, x2 - b - strip):
+            add(f'<rect x="{left}" y="{y + b}" width="{strip}" height="{h - 2 * b}" fill="url(#strip)"/>'
+                f'<rect x="{left}" y="{y + b}" width="{strip}" height="{h - 2 * b}" filter="url(#grain)" opacity=".16"/>')
+    glass(x + b + strip, y + b, w - 2 * (b + strip), h - 2 * b)
+    add(f'<path d="M{x + b} {y2 - b + .4}H{x2 - b}" stroke="$border.control$" stroke-width=".9" opacity=".75"/>')
+
+
+def window(x, y, w, h):
+    """Small display: a flat glass in the panel, without relief, so that the main display stays the only one raised (RQ-DSN-013)."""
+    add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="1.5" fill="$surface.groove$"/>'
+        f'<rect x="{x + 1:.1f}" y="{y + 1:.1f}" width="{w - 2:.1f}" height="{h - 2:.1f}" rx="1" fill="url(#glass)"/>'
+        f'<path d="M{x + 1:.1f} {y + h + .5:.1f}H{x + w - 1:.1f}" stroke="$border.control$" stroke-width=".7" opacity=".5"/>')
+
+
+# ---------------------------------------------------------------- panel parts
+def plate(x, y, size, letter, colour):
+    """Flat plate with the letter of a Tone: a mark, not a key, so without edge, gradient nor shadow (RQ-DSN-006, RQ-DSN-014)."""
+    add(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="1" fill="$surface.plate$"/>')
+    text(x + size / 2, y + size / 2 + 6.4, letter, 18, colour, spacing=0)
+
+
+def groove(y):
+    """Horizontal groove with a rounded edge (RQ-DSN-013, FACT-PHO-014)."""
+    add(f'<rect x="0" y="{y - GROOVE_EDGE}" width="{W}" height="{GROOVE_EDGE}" fill="url(#edge)"/>'
+        f'<rect x="0" y="{y}" width="{W}" height="1.8" fill="$surface.groove$"/>'
+        f'<rect x="0" y="{y + 1.8}" width="{W}" height="1.3" fill="$border.control$" opacity=".5"/>')
+
+
+def seam(x, y0, y1):
+    """Vertical groove between two parts of the panel (RQ-DSN-013)."""
+    add(f'<path d="M{x} {y0}V{y1}" stroke="$surface.groove$" stroke-width="1.6"/>'
+        f'<path d="M{x + 1.4} {y0}V{y1}" stroke="$border.control$" stroke-width=".9" opacity=".35"/>')
+
+
+def title(x, w, y, value):
+    """Name in the middle of a thin line (RQ-GUI-002, FACT-PHO-016)."""
+    half = len(value) * 3.65 + 5
+    middle = x + w / 2
+    if w / 2 > half + 3:
+        add(f'<path d="M{x:.1f} {y}H{middle - half:.1f}M{middle + half:.1f} {y}H{x + w:.1f}" stroke="{INK}" stroke-width="1"/>')
+    text(middle, y + 3.6, value, 10, spacing=.5, weight=400)
+
+
+def led(x, y, lit, colour="red"):
+    """Light of a key or of a port, off or lit (RQ-DSN-005, FACT-PHO-019)."""
+    add(f'<use href="#led" x="{x:.1f}" y="{y:.1f}"/>')
+    if lit:
+        add(f'<use href="#led-{colour}" x="{x:.1f}" y="{y:.1f}"/>')
+
+
+def frame(x, y, w, h):
+    """Common black frame of neighbouring keys (RQ-DSN-013, FACT-PHO-017)."""
+    add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="1.2" fill="$surface.groove$"/>'
+        f'<path d="M{x + .5:.1f} {y + h + .6:.1f}H{x + w:.1f}M{x + w + .5:.1f} {y + 1:.1f}V{y + h + .6:.1f}" stroke="$border.control$" stroke-width=".8" opacity="{LIP}"/>')
+
+
+def cap(x, y, w, h, value, colour, size=8):
+    """Key cap with bevelled edges and a printed caption (RQ-DSN-013, FACT-PHO-017)."""
+    add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="1" fill="$surface.keyEdge$"/>'
+        f'<rect x="{x + 1:.1f}" y="{y + .8:.1f}" width="{w - 2.4:.1f}" height="{h - 3:.1f}" rx=".8" fill="url(#cap)"/>'
+        f'<path d="M{x + 1.4:.1f} {y + 1:.1f}H{x + w - 1.8:.1f}" stroke="$border.highlight$" stroke-width=".7" opacity="{HIGHLIGHT}"/>'
+        f'<path d="M{x + 1.2:.1f} {y + 1.4:.1f}V{y + h - 2.6:.1f}" stroke="$border.highlight$" stroke-width=".5" opacity=".4"/>')
+    size = min(size, (w - 5) / len(value) / .66) if len(value) > 3 else size
+    text(x + w / 2 - .2, y + h / 2 + size * .33, value, round(size, 2), colour, spacing=0 if len(value) > 6 else .2)
+
+
+def buttons(x, y, w, labels, chosen, colour, columns=1):
+    """Column of keys in one frame, with a light on the left of each (RQ-GUI-003, FACT-PHO-019)."""
+    rows = -(-len(labels) // columns)
+    width = w / columns
+    for column in range(columns):
+        part = labels[column * rows:(column + 1) * rows]
+        left = x + column * width + LED_SPACE
+        inner = width - LED_SPACE - 2
+        frame(left, y, inner, len(part) * PITCH)
+        for row, label in enumerate(part):
+            index = column * rows + row
+            led(left - 9.2, y + row * PITCH + PITCH / 2 - 2.6, index == chosen)
+            cap(left + 2, y + row * PITCH + 2, inner - 4, PITCH - 4, label.upper(), colour)
+
+
+def scale(x, count, y, centred):
+    """Lines that go on from one slider to the next (RQ-GUI-003, FACT-PHO-024)."""
+    x0, x1 = x + 1, x + count * SLIDER - 1
+    top, step = y + 11, (CONTROL - 22) / 10
+    lines = "".join(f"M{x0 + (0 if i % 5 == 0 else 2.5):.1f} {top + i * step:.1f}H{x1 - (0 if i % 5 == 0 else 2.5):.1f}" for i in range(11))
+    add(f'<path d="{lines}" stroke="{INK}" stroke-width=".85" opacity=".85"/>')
+    for index in centred:
+        add(f'<path d="M{x + index * SLIDER + 1:.1f} {top + 5 * step:.1f}h{SLIDER - 2}" stroke="{INK}" stroke-width="2"/>')
+
+
+def slider(x, y, value):
+    """Slot and cap of one slider (RQ-GUI-003, FACT-PHO-024)."""
+    middle = x + SLIDER / 2
+    add(f'<use href="#slot" x="{middle:.1f}" y="{y}"/>'
+        f'<use href="#knob" x="{middle:.1f}" y="{y + 11 + (1 - value) * (CONTROL - 22):.1f}"/>')
+
+
+def envelope(x, y, w, h, values):
+    """Envelope in a small display (RQ-GUI-004)."""
+    attack, decay, sustain, release = values
+    window(x + 2, y + 2, w - 4, h - 4)
+    left, right, top, bottom = x + 10, x + w - 10, y + 9, y + h - 9
+    unit = (right - left) / 4
+    level = bottom - sustain * (bottom - top)
+    a, d = left + attack * unit, left + attack * unit + decay * unit
+    s, r = right - unit, right - unit + release * unit
+    grid = "".join(f"M{left + i * unit:.1f} {top}V{bottom}" for i in range(5)) + f"M{left} {bottom}H{right}"
+    line = f"M{left} {bottom}L{a:.1f} {top}L{d:.1f} {level:.1f}H{s:.1f}L{r:.1f} {bottom}"
+    add(f'<path d="{grid}" stroke="$display.phosphor$" stroke-width=".7" opacity=".13" stroke-dasharray="1.5 2.5"/>'
+        f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="$display.phosphor$" stroke-width="3" opacity=".7" filter="url(#glow)"/>'
+        f'<path d="{line}" stroke="$display.phosphorCore$" stroke-width="1.5"/></g>')
+
+
+# ---------------------------------------------------------------- controls from the descriptions (RQ-GUI-003)
+DATA = json.loads((ROOT / "data/jx10-vecoven3.json").read_text(encoding="utf-8"))["parameters"]
+MAX_STEPS = 6
+
+
+def is_slider(p):
+    """True for a range or for more steps than a selector shows (RQ-GUI-003)."""
+    return p["kind"] == "range" or len(p["steps"]) > MAX_STEPS
+
+
+def is_signed(p):
+    """True when the displayed values go below zero: the middle line of the scale is then thicker (RQ-GUI-003)."""
+    if p["kind"] == "range":
+        return isinstance(p.get("display"), dict) and p["display"]["from"] < 0
+    return any(s["label"].startswith("-") for s in p["steps"])
+
+
+def controls_of(section, level):
+    """Controls of a section; key mode and bend range join their two parameters (RQ-GUI-007)."""
+    found, extra = [], {}
+    for p in (p for p in DATA if p["section"] == section and p["level"] == level):
+        if p["id"].endswith("Extension"):
+            extra[p["id"].removesuffix("Extension")] = [s["label"] for s in p["steps"][1:]]
+        else:
+            found.append({"id": p["id"], "caption": p["caption"], "slider": is_slider(p),
+                          "centred": is_signed(p),
+                          "steps": [] if is_slider(p) else [s["label"] for s in p["steps"]]})
+    for control in found:
+        control["steps"] += extra.get(control["id"], [])
+        control["switch"] = control["steps"] == ["Off", "On"]
+        longest = max(map(len, control["steps"]), default=0)
+        columns = 2 if len(control["steps"]) > 4 else 1
+        width = NARROW if longest <= 3 else KEYMODE if longest > 9 else WIDE
+        control |= {"columns": columns, "width": SLIDER if control["slider"] else SWITCH if control["switch"] else width * columns}
+    return found
+
+
+def order(section, controls):
+    """Sliders of a section side by side, as on the panel, without changing the order inside each kind (RQ-GUI-002)."""
+    if section in ("PERFORMANCE", "CHASE PLAY", "KEYS"):
+        return sorted(controls, key=lambda c: (c["switch"], c["slider"]))
+    return sorted(controls, key=lambda c: c["switch"])
+
+
+def draw_controls(x, y, controls, values, colour):
+    """Controls of a section, from left to right (RQ-GUI-003)."""
+    run = []
+
+    def flush():  # one scale for sliders side by side (RQ-GUI-003)
+        if run:
+            scale(run[0][0], len(run), y, [i for i, (_, c) in enumerate(run) if c["centred"]])
+            for left, control in run:
+                slider(left, y, values.get(control["id"], .5))
+            run.clear()
+    for control in controls:
+        width = control["width"]
+        if control["slider"]:
+            text(x + width / 2, y - 5, control["caption"], 8, weight=700, spacing=0)
+            run.append((x, control))
+        else:
+            flush()
+            chosen = values.get(control["id"], 0)
+            if control["switch"]:
+                led(x + width / 2 - 4, y - 9, chosen)
+                frame(x + 1, y, width - 2, 28)
+                cap(x + 3, y + 2, width - 6, 24, control["caption"], colour)
+            else:
+                caption_x = x + (width + LED_SPACE - 2) / 2
+                text(caption_x, y - 5, control["caption"], 8, weight=700, spacing=0)
+                buttons(x, y, width, control["steps"], chosen, colour, control["columns"])
+        x += width
+    flush()
+
+
+def row(x, w, y, sections, level, values, colours, taller=0, envelopes=None):
+    """Sections of a row, the free width shared between them (RQ-GUI-002)."""
+    content = [(name, order(name, controls_of(name, level))) for name in sections]
+    widths = [sum(c["width"] for c in controls) for _, controls in content]
+    gap = (w - sum(widths)) / len(widths)
+    left = x + gap / 2
+    for (name, controls), width in zip(content, widths):
+        title(left - gap * .22, width + gap * .44, y + 9, name)
+        if envelopes and name in envelopes:
+            envelope(round(left, 1), y + 20, width, 46, envelopes[name])
+        draw_controls(left, y + 33 + taller, controls, values, colours.get(name, colours[""]))
+        left += width + gap
+
+
+def t(**kw):
+    """Tone values by short name (RQ-GUI-001)."""
+    return {"tone." + k.replace("__", "."): v for k, v in kw.items()}
+
+
+TONE_A = t(dco1__range=1, dco1__waveform=1, dco1__tune=.5, dco1__lfoDepth=.08, dco1__envDepth=0, dco2__range=1, dco2__waveform=1,
+           dco2__crossMod=0, dco2__tune=.5, dco2__fineTune=.56, dco2__lfoDepth=.08, dco2__envDepth=0, dco__dynamics=0, dco__envMode=1,
+           mixer__dco1Level=1, mixer__dco2Level=.86, mixer__envDepth=0, mixer__dynamics=0, mixer__envMode=1, vcf__hpfCutoff=1,
+           vcf__cutoff=.46, vcf__resonance=.18, vcf__lfoDepth=0, vcf__envDepth=.62, vcf__keyFollow=.5, vcf__dynamics=2, vcf__envMode=3,
+           vca__level=.88, vca__dynamics=1, vca__envMode=1, chorus__mode=2, lfo__waveform=2, lfo__delay=.3, lfo__rate=.6,
+           env1__attack=.22, env1__decay=.55, env1__sustain=.42, env1__release=.4, env1__keyFollow=1,
+           env2__attack=.12, env2__decay=.5, env2__sustain=.8, env2__release=.45, env2__keyFollow=0)
+TONE_B = TONE_A | t(dco1__range=0, dco1__waveform=2, dco1__lfoDepth=80 / 99, dco2__waveform=2, dco2__fineTune=.42, dco2__lfoDepth=.2,
+                    dco__envMode=3, mixer__dco2Level=.7, vcf__hpfCutoff=0, vcf__cutoff=.34, vcf__resonance=.3, vcf__envDepth=.4,
+                    vcf__dynamics=0, vca__level=.8, vca__dynamics=0, chorus__mode=1, lfo__waveform=2, lfo__delay=.55, lfo__rate=.45,
+                    env1__attack=.7, env1__decay=.8, env1__sustain=.6, env1__release=.8, env2__attack=.6, env2__decay=.6,
+                    env2__sustain=.9, env2__release=.85)
+PATCH = {"patch." + k: v for k, v in {
+    "common.keyMode": 0, "common.balance": .5, "common.dualDetune": .56, "common.upperSplitPoint": .47, "common.lowerSplitPoint": .46,
+    "common.totalVolume": 1, "common.portamentoTime": .1, "common.bendRange": 0, "aftertouch.vibrato": .3, "aftertouch.brilliance": .45,
+    "aftertouch.volume": .1, "upper.toneNumber": .12, "upper.chromaticShift": .5, "upper.keyAssign": 0, "upper.unisonDetune": .5,
+    "upper.hold": 1, "upper.lfoModDepth": .4, "upper.portamento": 0, "upper.bender": 1, "lower.toneNumber": .33,
+    "lower.chromaticShift": .5, "lower.keyAssign": 0, "lower.unisonDetune": .5, "lower.hold": 1, "lower.lfoModDepth": .4,
+    "lower.portamento": 0, "lower.bender": 1, "chase.level": .7, "chase.mode": 0, "chase.time": .35, "chase.play": 0}.items()}
+
+
+def tone(x, letter, side, name, colour, values):
+    """Column of a Tone: letter, title, name, sections (RQ-GUI-001, RQ-GUI-002, RQ-DSN-006)."""
+    y = 128
+    add(f'<g id="tone-{letter.lower()}">')
+    plate(x + 9, y + 3, 28, letter, colour)
+    text(x + 52, y + 23.5, side, 18, INK, "start", 700, 1.5)
+    window(x + 656 - 8 - 180, y + 3, 176, 28)
+    vfd(x + 656 - 8 - 184 + 17, y + 7, name, 10, 15)
+    add(f'<path d="M{x + 140} {y + 17}H{x + 452}" stroke="{INK}" stroke-width="1"/>')
+    colours = {"": colour}
+    shapes = {f"ENV-{i}": [values[f"tone.env{i}.{k}"] for k in ("attack", "decay", "sustain", "release")] for i in (1, 2)}
+    row(x, 656, 170, ["DCO-1", "DCO-2", "DCO MOD"], "tone", values, colours)
+    row(x, 656, 316, ["MIXER", "VCF", "VCA"], "tone", values, colours)
+    row(x, 656, 462, ["LFO", "ENV-1", "ENV-2", "CHORUS"], "tone", values, colours, 48, shapes)
+    add("</g>")
+
+
+def header():
+    """Wordmark, main display, dial and connection state (RQ-GUI-008, RQ-GUI-009, RQ-GUI-012, RQ-GUI-017)."""
+    add('<g id="header">')
+    # Wide letters in the spirit of the TR-909 lettering, drawn for SuperJX: no outline comes from a font
+    stroke = {"S": "M26 2.3H5Q2.3 2.3 2.3 4.6V5.6Q2.3 7.8 4.6 8.2L21.4 10.8Q23.7 11.2 23.7 13.4V14.4Q23.7 16.7 21 16.7H0",
+              "U": "M2.3 0V14Q2.3 16.7 5 16.7H21Q23.7 16.7 23.7 14V0",
+              "P": "M2.3 19V2.3H21Q23.7 2.3 23.7 5V8.6Q23.7 11.3 21 11.3H6.6",
+              "E": "M26 2.3H5Q2.3 2.3 2.3 5V14Q2.3 16.7 5 16.7H26M6.6 9.5H25",
+              "R": "M2.3 19V2.3H21Q23.7 2.3 23.7 5V7.6Q23.7 10.3 21 10.3H6.6M21.6 12.6L23.8 19",
+              "J": "M23.7 0V14Q23.7 16.7 21 16.7H3.5"}
+    solid = {"J": "M-1.5 14.4H4.6V19H2.6Z", "X": "M-1 0H6.6L13 6.3L19.4 0H27L16.9 9.5L27 19H19.4L13 12.7L6.6 19H-1L9.1 9.5Z"}
+    add('<g transform="translate(34 32) scale(1.2)" aria-label="SuperJX">')
+    for i, letter in enumerate("SUPERJX"):
+        add(f'<g transform="translate({i * 30.5 + (4.5 if i > 4 else 0)} 0)"><path d="{stroke.get(letter, "")}" fill="none" stroke="{INK}" stroke-width="4.6"/>'
+            f'<path d="{solid.get(letter, "")}" fill="{INK}"/></g>')
+    add("</g>")
+    text(33, 76, "EDITOR FOR THE JX-10 SYNTHESIZER", 10, INK, "start", 700, 2.4)
+    side, width = BEVEL + STRIP + PADDING, 2 * (BEVEL + STRIP + PADDING) + 32 * 15
+    x, y = 648 - width // 2, 24 - BEVEL
+    bezel(x, y, width, GLASS_HEIGHT + 2 * BEVEL, BEVEL, STRIP)
+    vfd(x + side, 36, "STEREO POLYSYNTH 2", 32, 15)
+    vfd(x + side, 62, f"{'B DCO1 LFO MOD DEPTH':<30}80", 32, 15)
+    cx, cy = 1016, 60
+    add(f'<ellipse cx="{cx + 2}" cy="{cy + 4}" rx="48" ry="47" fill="$surface.groove$" opacity="{SHADOW}" filter="url(#soft)"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="46" fill="url(#ring)"/><circle cx="{cx}" cy="{cy}" r="39.5" fill="none" stroke="url(#ringLight)" stroke-width="3"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="37.5" fill="$surface.groove$"/><circle cx="{cx}" cy="{cy}" r="35.5" fill="url(#disc)"/>'
+        f'<circle cx="{cx}" cy="{cy}" r="35.3" fill="none" stroke="$border.highlight$" stroke-width=".6" opacity=".6"/>'
+        f'<circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="url(#dimple)"/><circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="none" stroke="$border.highlight$" stroke-width=".5" opacity=".7"/>')
+    text(1056, 21, "α-DIAL", 10, INK, "start", 400, .4)
+    title(1112, 312, 18, "MIDI")
+    window(1132, 38, 216, 54)
+    vfd(1142, 47, "IN  JX-10 IN    CH 1", 20, 9.8)
+    vfd(1142, 70, "OUT JX-10 OUT", 20, 9.8)
+    led(1115, 51, True, "green")
+    led(1115, 74, True, "green")
+    text(1396.5, 36, "TRANSPORT", 8, weight=700, spacing=0)
+    buttons(1358, 42, 66, ["SysEx", "NRPN"], 0, FUNCTION)
+    add("</g>")
+
+
+def commands():
+    """Copy and link, red as the memory transfers of the JX-10 (FACT-PHO-018, RQ-GUI-005, RQ-GUI-006)."""
+    add('<g id="commands">')
+    title(688, 64, 259, "COPY")
+    for y, first, second in ((274, "A", "B"), (328, "B", "A")):
+        frame(693, y, 54, 46)
+        cap(695, y + 2, 50, 42, "", RED)
+        text(709, y + 26.5, first, 10, RED)
+        text(730, y + 26.5, second, 10, RED)
+        add(f'<path d="M716.4 {y + 19}l6.4 3.7l-6.4 3.7z" fill="{RED}"/>')
+    title(688, 64, 409, "LINK")
+    led(716, 422, False)
+    frame(693, 433, 54, 40)
+    cap(695, 435, 50, 36, "A + B", FUNCTION, 10)
+    add("</g>")
+
+
+DEFS = f"""<defs>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.panelLight$"/><stop offset=".45" stop-color="$surface.panel$"/><stop offset="1" stop-color="$surface.panelDark$"/></linearGradient>
+<radialGradient id="light" cx=".3" cy="-.05" r="1"><stop offset="0" stop-color="$text.primary$" stop-opacity=".09"/><stop offset="1" stop-color="$text.primary$" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity="0"/><stop offset=".45" stop-color="$text.primary$" stop-opacity=".13"/><stop offset="1" stop-color="$surface.groove$" stop-opacity=".5"/></linearGradient>
+<linearGradient id="strip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.stripLight$"/><stop offset=".5" stop-color="$surface.strip$"/><stop offset="1" stop-color="$surface.stripDark$"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$display.glassTop$"/><stop offset="1" stop-color="$display.glass$"/></linearGradient>
+<linearGradient id="glassShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity=".9"/><stop offset="1" stop-color="$surface.groove$" stop-opacity="0"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="$surface.keyLight$"/><stop offset=".5" stop-color="$surface.key$"/><stop offset="1" stop-color="$surface.keyDark$"/></linearGradient>
+<linearGradient id="knobTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.keyLight$"/><stop offset="1" stop-color="$surface.keyDark$"/></linearGradient>
+<linearGradient id="rail" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="$surface.railDark$"/><stop offset=".5" stop-color="$surface.rail$"/><stop offset="1" stop-color="$surface.railDark$"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.keyDark$"/><stop offset=".5" stop-color="$surface.keyEdge$"/><stop offset="1" stop-color="$surface.keyEdge$"/></linearGradient>
+<linearGradient id="ringLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$border.highlight$"/><stop offset=".5" stop-color="$border.ring$"/><stop offset="1" stop-color="$border.highlight$"/></linearGradient>
+<linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.disc$"/><stop offset=".4" stop-color="$surface.key$"/><stop offset="1" stop-color="$surface.keyEdge$"/></linearGradient>
+<radialGradient id="dimple" cx=".55" cy=".68" r=".62"><stop offset="0" stop-color="$surface.dimple$"/><stop offset=".45" stop-color="$surface.keyDark$"/><stop offset="1" stop-color="$surface.groove$"/></radialGradient>
+<filter id="grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="10" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .93  3.2 0 0 0 -1.62" result="w"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 3.2 0 0 -1.62" result="b"/><feMerge><feMergeNode in="w"/><feMergeNode in="b"/></feMerge></filter>
+<filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="1.9"/></filter>
+<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="tiny" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter>
+<g id="led"><rect width="8" height="5" rx="1.3" fill="$surface.groove$"/><rect x=".8" y=".8" width="6.4" height="3.4" rx=".8" fill="$light.off$"/><path d="M1.4 1.5H6.6" stroke="$border.highlight$" stroke-width=".6" opacity=".7"/><path d="M.8 5.5H7.6" stroke="$border.control$" stroke-width=".6" opacity=".45"/></g>
+<g id="led-red"><rect x="-1.5" y="-1.5" width="11" height="8" rx="3" fill="$light.on$" opacity="{HALO}" filter="url(#tiny)"/><rect x=".7" y=".7" width="6.6" height="3.6" rx=".8" fill="$light.on$"/><rect x="1.8" y="1.3" width="4" height="1.3" rx=".6" fill="$light.onCore$"/></g>
+<g id="led-green"><rect x="-1.5" y="-1.5" width="11" height="8" rx="3" fill="$light.open$" opacity="{HALO}" filter="url(#tiny)"/><rect x=".7" y=".7" width="6.6" height="3.6" rx=".8" fill="$light.open$"/><rect x="1.8" y="1.3" width="4" height="1.3" rx=".6" fill="$light.openCore$"/></g>
+<g id="slot"><rect x="-7" y="0" width="14" height="{CONTROL}" rx=".8" fill="$surface.groove$"/><rect x="-3.6" y="4" width="5.6" height="{CONTROL - 6}" fill="url(#rail)"/><rect x="-7" y="0" width="14" height="7" fill="$surface.groove$" opacity=".6"/><rect x="2.4" y="3" width="4" height="{CONTROL - 6}" fill="$surface.keyEdge$"/><path d="M-6.6 {CONTROL + .5}H7.4V1" fill="none" stroke="$border.control$" stroke-width=".8" opacity=".45"/></g>
+<g id="knob"><rect x="-6" y="-5" width="17" height="19" rx="2" fill="$surface.groove$" opacity="{SHADOW}" filter="url(#tiny)"/><rect x="-8.5" y="-8.5" width="17" height="17.5" rx="1.2" fill="$surface.keyEdge$"/><rect x="-8" y="-8" width="14.6" height="14" rx="1" fill="url(#knobTop)"/><path d="M-7.4 -7.7H6.2" stroke="$border.highlight$" stroke-width=".7" opacity="{HIGHLIGHT}"/><path d="M-7.7 -7.2V5.4" stroke="$border.highlight$" stroke-width=".6" opacity=".6"/><circle cx="-.7" cy="-1" r="1.75" fill="$slider.dot$"/><circle cx="-1.1" cy="-1.4" r=".6" fill="$light.onCore$"/></g>
+</defs>"""
+
+
+def build():
+    """Whole window, with the colour names replaced by their values (RQ-GUI-001, RQ-DSN-001)."""
+    add(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
+        'font-family="Arimo, \'Helvetica Neue\', Helvetica, Arial, sans-serif">')
+    add("<title>SuperJX editor window, mockup version 2</title>"
+        "<!-- Segment table: Copyright (c) 2017 David Madison, MIT licence -->")
+    add(DEFS)
+    add(f'<rect width="{W}" height="{H}" fill="url(#panel)"/><rect width="{W}" height="{H}" fill="url(#light)"/>'
+        f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".20"/>')
+    seam(676, 121, 670)
+    seam(764, 121, 670)
+    groove(118)
+    groove(670)
+    header()
+    tone(16, "A", "UPPER", "SOFT BRASS", ORANGE, TONE_A)
+    tone(768, "B", "LOWER", "WARM PAD", BLUE, TONE_B)
+    commands()
+    add('<g id="patch">')
+    row(16, 1408, 682, ["KEYS", "PERFORMANCE", "PART A", "PART B", "CHASE PLAY"], "patch", PATCH,
+        {"": PATCH_INK, "KEYS": FUNCTION, "CHASE PLAY": FUNCTION})
+    add("</g>")
+    add(f'<rect x="0" y="{H - 14}" width="{W}" height="14" fill="url(#edge)"/>'
+        f'<rect width="{W}" height="1.5" fill="$border.control$" opacity=".4"/></svg>')
+    svg = re.sub(r"\$([A-Za-z.]+)\$", lambda m: GLOBAL[TOKENS[m[1]]], "\n".join(out) + "\n")
+    OUT.write_text(svg, encoding="utf-8", newline="\n")
+    print(OUT.name, OUT.stat().st_size, "bytes")
+
+
+if __name__ == "__main__":
+    build()

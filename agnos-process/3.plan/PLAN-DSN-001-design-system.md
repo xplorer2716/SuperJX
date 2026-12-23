@@ -5,12 +5,12 @@ Chain from the token file to the C++ constants, its checks, then the components 
 with these constants. The result is seen on a sheet of components, exported as images. The editor window (FTR-GUI-001)
 is not part of it: no component is connected to the editing session yet, and the plugin keeps its plain JUCE window.
 
-Order: TASK-DSN-008 (values of the display), then TASK-DSN-001, since it fixes the names used by all the others; then
+Order: TASK-DSN-008 (values of the display) and TASK-DSN-009 (appearance of the JX-10), then TASK-DSN-001, since it fixes the names used by all the others; then
 TASK-DSN-002, TASK-DSN-003 and TASK-DSN-005 in parallel; then TASK-DSN-004 and TASK-DSN-006; TASK-DSN-007 last. The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
-- **Requirements**: RQ-DSN-001 to RQ-DSN-012, RQ-GUI-004, RQ-GUI-010, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
+- **Requirements**: RQ-DSN-001 to RQ-DSN-014, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
 - **ADRs**: ADR-DSN-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.
@@ -29,6 +29,7 @@ This plan implements the tasks in the format specified below.
   - Given a file with an unknown reference, a skipped tier, a raw value above the global tier or a malformed colour, When the script runs, Then it fails for each of the four and names the token.
   - Given a token changed in the file only, When SuperJX is built again, Then the constant has the new value.
   - Given each token table of FTR-DSN-001, When it is compared with the generated constants, Then names and values are the same.
+  - Given a colour changed in the token file, When `docs/mockup/build_window_mockup.py` runs, Then the mockup has the new colour, and the script holds no colour value.
 - **Dependencies**: None
 - **Assignee**: AI
 - **Verification**:
@@ -52,12 +53,12 @@ This plan implements the tasks in the format specified below.
 ### TASK-DSN-003: Embed the typeface
 - **Tier**: M
 - **Status**: Not Started
-- **Description**: Roboto Condensed from the Google Fonts repository, at a fixed revision, included in the plugin with its licence, and given explicitly to the three text styles of section 2.2.
+- **Description**: Arimo from the Google Fonts repository, at the revision of DEC-DSN-009, included in the plugin with its licence, and given explicitly to the text styles of section 2.2, with their weight.
 - **Requirement refs**: RQ-DSN-009, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-009)
 - **Acceptance Criteria**:
-  - Given the three text styles, When their fonts are read, Then each has the typeface included in the program, with the size and weight of its tokens.
-  - Given each caption and step name of the parameter descriptions, When its width is measured with the caption style, Then it fits in the cell of its control.
+  - Given each text style of section 2.2, When its font is read, Then it has the typeface included in the program, with the size and weight of its tokens; and the same text is wider in the strong weight than in the regular one.
+  - Given each caption and step name of the parameter descriptions, When its width is measured with the caption style, Then it fits in the cell of its control at a size from `type.captionMinimum` to `type.caption`.
   - Given the list of dependencies, When it is read, Then the typeface is in it with its revision and its licence OFL-1.1, and the licence text is in the repository.
 - **Dependencies**: TASK-DSN-001
 - **Assignee**: AI
@@ -67,13 +68,13 @@ This plan implements the tasks in the format specified below.
 ### TASK-DSN-004: Draw the standard controls
 - **Tier**: L
 - **Status**: Not Started
-- **Description**: Single `LookAndFeel` for the slider, the step selector with its variants and the command button, in all the states of section 3 and with the accent colour of their area.
-- **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-010, RQ-DSN-012
+- **Description**: Single `LookAndFeel` for the slider, the step selector with its variants, the command key and the alpha dial, in all the states of section 3, with the materials of section 2.8 and the accent colour of their area.
+- **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-010, RQ-DSN-012, RQ-DSN-013, RQ-GUI-017
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005)
 - **Acceptance Criteria**:
-  - Given a slider and a selector both unavailable, When they are drawn, Then both images hold `accent.disabled`, and neither holds the accent colour of its Tone.
-  - Given each control, When it is hovered, pressed or focused, Then its boundary or its ring has the token of section 3.
-  - Given selectors of 2, 4 and 6 steps, When they are built, Then they have one on/off cell, one column and two columns, and no pointer target is smaller than `size.targetMinimum`.
+  - Given a slider and a selector both unavailable, When they are drawn, Then their captions use `text.disabled` and `text.disabledKey`, and neither image holds `light.on` nor the accent colour of its Tone.
+  - Given each control, When it is hovered, pressed or focused, Then its edge, its cap or its ring follows the rule of section 3.
+  - Given selectors of 2, 4 and 6 steps, When they are built, Then they have one key or one column, one column and two columns, as section 4 says, and no pointer target is smaller than `size.targetMinimum`.
   - Given the same control in Tones A and B, When both are drawn, Then the images differ only by `accent.toneA` and `accent.toneB`.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
@@ -83,14 +84,16 @@ This plan implements the tasks in the format specified below.
 ### TASK-DSN-005: Draw the fluorescent display
 - **Tier**: M
 - **Status**: Not Started
-- **Description**: Component that draws lines of characters as slanted segments, lit and unlit, with their glow, from the table of 16-segment masks and the three separate shapes of DEC-DSN-008. Name entry is left to the editor window.
-- **Requirement refs**: RQ-DSN-007, RQ-GUI-010, RQ-BLD-006
+- **Description**: Component that draws lines of characters as slanted segments, lit and unlit, with their glow, from the table of 16-segment masks and the three separate shapes of DEC-DSN-008; raised frame with its bevels and strips for the main display, flat glass for the small ones. Name entry is left to the editor window.
+- **Requirement refs**: RQ-DSN-007, RQ-DSN-013, RQ-DSN-014, RQ-GUI-010, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-008)
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
   - Given the 95 characters from `20H` to `7EH`, When their shapes are compared, Then the space alone is empty and no two are the same.
   - Given the scale doubled, When the display is drawn, Then the segment thickness and the glow radius are doubled, to within one pixel.
   - Given a scale of 137 %, When a character appears twice on a line, Then both drawings are identical to the pixel.
+  - Given the main display, a Tone name and the connection state, When they are drawn, Then each has the size of section 2.7, and the main display alone has a bevel, strips, a cast shadow and a reflection.
+  - Given the pointer over a Tone name or the connection state, When it is drawn, Then its edge uses `text.primary`.
 - **Dependencies**: TASK-DSN-001
 - **Assignee**: AI
 - **Verification**:
@@ -99,14 +102,17 @@ This plan implements the tasks in the format specified below.
 ### TASK-DSN-006: Draw the section components
 - **Tier**: M
 - **Status**: Not Started
-- **Description**: Section with its frame and title, envelope drawing from four values, and connection state with its three marks.
-- **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-GUI-004
-- **ADR refs**: ADR-DSN-001 (DEC-DSN-005)
+- **Description**: Section title on its line, envelope drawing from four values, connection state with its lights and texts, letter of a Tone, wordmark, and the image of the panel.
+- **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, RQ-DSN-014, RQ-GUI-004
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-005, DEC-DSN-010)
 - **Acceptance Criteria**:
   - Given a sustain at its maximum, When the envelope is computed, Then the line does not go down between the attack and the release; and a longer attack moves the highest point to the right.
-  - Given the same four values in Tones A and B, When both envelopes are drawn, Then they differ only by their accent colour.
+  - Given the same four values in Tones A and B, When both envelopes are drawn, Then both images are the same.
   - Given an unavailable section, When it is drawn, Then its title holds the reason in words and uses `text.disabled`.
-  - Given a port open, not chosen and failed, When the three states are drawn in shades of grey, Then their marks have different shapes.
+  - Given a port open, not chosen and failed, When the three states are drawn, Then each has its own text: the port name, NO INPUT or NO OUTPUT, FAILED.
+  - Given the letter of a Tone, When the pointer is over it, pressed or not, Then its image does not change, and it holds `surface.plate` and the accent of its Tone only.
+  - Given a port name of 40 characters that failed, When its line is drawn, Then it holds its first 9 characters and FAILED.
+  - Given a value that changes, When the window is drawn again, Then the image of the panel is not computed again.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
 - **Verification**:
@@ -116,12 +122,14 @@ This plan implements the tasks in the format specified below.
 - **Tier**: M
 - **Status**: Not Started
 - **Description**: Logical canvas with a single transform, and a development program, not distributed, that places every component in every state on it and writes images at 75 %, 100 % and 200 % for the review by the owner.
-- **Requirement refs**: RQ-DSN-005, RQ-DSN-006, RQ-DSN-007, RQ-DSN-008
-- **ADR refs**: ADR-DSN-001 (DEC-DSN-007)
+- **Requirement refs**: RQ-DSN-005, RQ-DSN-006, RQ-DSN-007, RQ-DSN-008, RQ-DSN-013
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-007, DEC-DSN-010)
 - **Acceptance Criteria**:
   - Given the canvas at 100 %, When its width is doubled, Then its height is doubled and no component moves relative to the others.
   - Given a scale requested below `canvas.scaleMinimum` or above `canvas.scaleMaximum`, When it is applied, Then the limit is used.
-  - Given the program, When it runs, Then it writes the three images, with each component of section 4 in each state that the section lists.
+  - Given the program, When it runs, Then it writes the three images, with each component of section 4 in each state that the section lists, and prints the time taken to draw the panel at each scale.
+  - Given the image at 100 % beside the mockup, When the owner compares them, Then they accept the materials and the colours of each component.
+  - Given the files included in the plugin, When they are listed, Then none is a photograph.
 - **Dependencies**: TASK-DSN-004, TASK-DSN-005, TASK-DSN-006
 - **Assignee**: AI
 - **Verification**:
@@ -138,5 +146,21 @@ This plan implements the tasks in the format specified below.
   - Given `display.unlit`, When its ratios are computed, Then section 6 gives the same.
 - **Dependencies**: TASK-IDX-009
 - **Assignee**: AI
-- **Verification**: Slant measured by two methods, the second one checked on synthetic characters: 0.10 after perspective correction. Ratios computed for 0.06: 1.11:1 and 11.9:1, as in section 6. No test: no code.
+- **Verification**: Slant measured by two methods, the second one checked on synthetic characters: 0.10 after perspective correction. Ratios computed for 0.06: 1.11:1 and 11.9:1, as in section 6 at that time; TASK-DSN-009 changed the colours, and these ratios. No test: no code.
 - **Assumptions**: Unlit segments stay visible as RQ-DSN-007 asks, but darker, although the JX-10 does not show them from the front.
+
+### TASK-DSN-009: Adopt the JX-10 appearance
+- **Tier**: L
+- **Status**: Done
+- **Description**: Mockup of the whole window after the photographs of the JX-10, approved by the owner, and the requirements, decisions and tasks brought in line with it. No code of SuperJX.
+- **Requirement refs**: RQ-DSN-005, RQ-DSN-006, RQ-DSN-009, RQ-DSN-013, RQ-DSN-014, RQ-DSN-007, RQ-DSN-011, RQ-GUI-002 to RQ-GUI-005, RQ-GUI-007, RQ-GUI-012 to RQ-GUI-014, RQ-GUI-017, RQ-GUI-018, RQ-STA-013, RQ-STA-014
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-009, DEC-DSN-010)
+- **Acceptance Criteria**:
+  - Given the mockup, When its controls are counted, Then it holds the 44 parameters of each Tone and the 31 controls of the Patch.
+  - Given the colours of the mockup, When they are compared with section 2.1, Then names and values are the same.
+  - Given each pair of section 6, When its ratio is computed, Then it is the one written and reaches its minimum.
+  - Given the process documents, When a token name is searched, Then it is in the tables of FTR-DSN-001.
+- **Dependencies**: TASK-IDX-009, TASK-DSN-008
+- **Assignee**: AI
+- **Verification**: Script on the mockup: 71 sliders, no external reference, the 28 global colours and the names equal to section 2.1; all the ratios of section 6 computed again and equal; no unknown token name in the requirements, decisions and plans. The mockup is built from the 44 Tone and 33 Patch descriptions, 2 of them merged: 31 controls. Render checked by eye. Review by another agent: 11 remarks, all corrected. No test: no code of SuperJX.
+- **Assumptions**: The dial follows the last parameter changed in the window, not the values received. Sizes of a few texts of the mockup rounded to the type tokens. Values at the ends of a slider are read on the main display.

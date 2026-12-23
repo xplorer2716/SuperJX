@@ -33,7 +33,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the parameter descriptions, When the window is built, Then each column holds 44 parameter controls, each one in the section given by its description.
-  - Given a section, When it is drawn, Then it uses `section.fill` and `section.frame`, and its title the accent colour of its Tone.
+  - Given a section, When it is drawn, Then its title uses `section.title`, in the middle of a line in `section.line`, and it has no frame.
 - **Dependencies**: RQ-PRM-001, RQ-PRM-002, RQ-GUI-001, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-003: Control type from the parameter description
@@ -43,7 +43,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Rationale**: Specification N3: the window must follow another description without a change in its code. All the steps are visible, as on the PG-800; the chromatic shift has 49 of them, too many for a selector (FACT-VEC-227).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given "LPF Cutoff", When the window is built, Then its control is a slider whose ends show `00` and `99` (RQ-PRM-006).
+  - Given "LPF Cutoff", When the window is built, Then its control is a slider, and the main display shows `00` and `99` at its ends (RQ-PRM-006, RQ-GUI-009).
   - Given "DCO1 Waveform", When the window is built, Then its control shows Noise, Saw, Pulse and Square, and the current one uses the selected state.
   - Given a step renamed in the data file only, When SuperJX is rebuilt, Then the window shows the new name.
 - **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-DSN-005, RQ-DSN-012, ADR-PRM-001, ADR-DSN-001
@@ -56,18 +56,18 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a sustain at its maximum, When the envelope is drawn, Then the line does not go down between the attack and the release.
-  - Given two envelopes with the same four values in Tones A and B, When they are drawn, Then their shapes are identical and differ only by `accent.toneA` and `accent.toneB`.
+  - Given two envelopes with the same four values in Tones A and B, When they are drawn, Then both drawings are identical, in `envelope.line`.
   - Given an attack that increases, When the envelope is redrawn, Then its highest point moves to the right.
-- **Dependencies**: RQ-PRM-002, RQ-DSN-003, RQ-DSN-006, ADR-DSN-001
+- **Dependencies**: RQ-PRM-002, RQ-DSN-003, RQ-DSN-007, ADR-DSN-001
 
 ### RQ-GUI-005: Link command
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user presses the button LINK placed between the columns, SuperJX SHALL turn the A+B link on or off and show its state on this button.
+- **Statement**: WHEN the user presses the key "A + B" titled LINK, placed between the columns, SuperJX SHALL turn the A+B link on or off and show its state with the light of this key.
 - **Rationale**: Specification E4. A forgotten link would change the other Tone unnoticed.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the link off, When LINK is pressed, Then the button reads "LINK ON" with `button.selectedFill`, and no value changes.
+  - Given the link off, When the key is pressed, Then its light uses `light.on`, and no value changes.
   - Given the link on, When the Resonance of A is moved, Then the Resonance of B moves with it in the window.
 - **Dependencies**: RQ-TON-003, RQ-DSN-005, ADR-DSN-001
 
@@ -92,7 +92,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Acceptance Criteria**:
   - Given the parameter descriptions, When the window is built, Then the area holds 31 controls that cover the 33 Patch parameters.
   - Given the key mode control, When it is shown, Then it offers Dual, Split, Whole Upper, Whole Lower, X-Fade and T-Voice.
-  - Given the area, When it is drawn, Then its values use `accent.patch`.
+  - Given the area, When it is drawn, Then the key captions of PERFORMANCE, PART A and PART B use `accent.patch`, and those of KEYS and CHASE PLAY `accent.function`.
 - **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-008: Names on the fluorescent display
@@ -142,13 +142,13 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-012: Connection state
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE the window is open, SuperJX SHALL show for the MIDI input and for the MIDI output whether a port is open, not chosen or failed, with the name of the port, the control channel and the transport.
-- **Rationale**: Specification M2 and N2. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected".
+- **Statement**: WHILE the window is open, SuperJX SHALL show for the MIDI input and for the MIDI output whether a port is open, not chosen or failed, with the first characters of the name of the port, the control channel and the transport.
+- **Rationale**: Specification M2 and N2. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". A line of 20 characters cannot hold every port name: at least 9 characters of it are shown, and the menu of RQ-GUI-014 gives it whole.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given an open output, When the window is read, Then its line holds the port name with `status.open` and its mark.
-  - Given a port that disappears, When the failure is reported, Then its line holds the port name and "FAILED" with `status.failure` and its mark.
-  - Given no output, When a slider is moved, Then it works as usual and the line reads "NO OUTPUT" with `status.none`.
+  - Given an open output, When the window is read, Then its line holds at least the first 9 characters of the port name, and its light uses `light.open`.
+  - Given a port that disappears, When the failure is reported, Then its line holds at least the first 9 characters of the port name, then "FAILED" in place of the channel, and its light uses `light.failure`.
+  - Given no output, When a slider is moved, Then it works as usual and the line reads "NO OUTPUT" and its light uses `light.off`.
 - **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
 
 ### RQ-GUI-013: Unavailable functions greyed
@@ -158,7 +158,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Rationale**: Specification M6. Grey alone does not say what to do to use the function again.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given NRPN chosen, When the Patch area is shown, Then its controls use `accent.disabled` and `text.disabled`, do not move, and the text "NOT AVAILABLE WITH NRPN" is shown.
+  - Given NRPN chosen, When the Patch area is shown, Then its captions use `text.disabled` and `text.disabledKey`, its lights `light.off`, its controls do not move, and the text "NOT AVAILABLE WITH NRPN" is shown.
   - Given NRPN chosen, When a Tone name is double-clicked, Then no entry opens.
   - Given SysEx chosen again, When the window is shown, Then all the controls are available with their earlier values.
 - **Dependencies**: RQ-MID-004, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
@@ -166,7 +166,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and the transport.
+- **Statement**: WHEN the user clicks the display of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output and the control channel.
 - **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
 - **Priority**: Must
 - **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
@@ -180,6 +180,30 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**: Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
 - **Dependencies**: None
+
+### RQ-GUI-017: Value change with the alpha dial
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user turns the alpha dial, SuperJX SHALL change the last parameter that the user changed in the window, step by step from its current value and within its limits.
+- **Rationale**: The JX-10 has this dial (FACT-PHO-023), which edits the value of the parameter called before (FACT-VEC-107). It gives an exact step, hard to reach with a slider of 104 units. Kept by the owner on the mockup (2026-12-23), for the last parameter touched: a value received from the synthesizer or from the host must not change what the dial edits.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given "DCO1 LFO mod depth" of Tone B just moved to the displayed value 80, When the dial is turned one step to the right, Then the display, the slider and the message sent hold the next value.
+  - Given another parameter then received from the synthesizer, When the dial is turned, Then "DCO1 LFO mod depth" of Tone B changes, and the main display shows it again (RQ-GUI-009).
+  - Given Tone A then copied to Tone B, When the dial is turned one step, Then the step starts from the copied value.
+  - Given a parameter at its maximum, When the dial is turned to the right, Then no value changes and no message is sent.
+  - Given a window just opened, When the dial is turned before any change of a parameter, Then no value changes.
+  - Given this parameter unavailable, When the dial is turned, Then no value changes.
+- **Dependencies**: RQ-GUI-009, RQ-GUI-013, RQ-PRM-006, RQ-DSN-005, RQ-DSN-013, ADR-DSN-001
+
+### RQ-GUI-018: Choice of the transport
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses the key SYSEX or NRPN beside the connection state, SuperJX SHALL choose this transport and light this key alone.
+- **Rationale**: Specification M2. The transport has only two values and changes what is available (RQ-GUI-013): two keys show it at all times.
+- **Priority**: Must
+- **Acceptance Criteria**: Given SysEx chosen, When the key NRPN is pressed, Then its light uses `light.on`, that of SYSEX `light.off`, and RQ-MID-004 is applied.
+- **Dependencies**: RQ-MID-004, RQ-GUI-012, RQ-GUI-013, RQ-DSN-005, ADR-DSN-001
 
 ---
 

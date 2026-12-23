@@ -7,7 +7,7 @@ Accepted
 Every visual value must come from one data file (RQ-DSN-001) with three tiers (RQ-DSN-002), reach the code under a name
 (RQ-DSN-003), be refused when wrong (RQ-DSN-004) and be checked without a screen (RQ-DSN-010 to RQ-DSN-012,
 RQ-BLD-003). The window also needs one scale (RQ-DSN-008), known text widths (RQ-DSN-009) and a fluorescent display
-(RQ-DSN-007, RQ-GUI-010).
+(RQ-DSN-007, RQ-GUI-010), in a panel with the materials of the JX-10 (RQ-DSN-013).
 
 The Xplorer editor proved a chain that meets most of it: one file with three tiers, a generated C++ header and a mockup
 that reads the same file (FACT-XPR-743 to FACT-XPR-745), and a display drawn with vector segments (FACT-XPR-775 to
@@ -53,14 +53,18 @@ FACT-XPR-780). It is reused with three changes, each answering a weakness that X
 - **Statement**: The display component SHALL use sixteen vector segments for each character, chosen by a table of masks and drawn in whole-pixel cells at the resolution of the screen, for staying sharp at every scale (RQ-DSN-007).
 - **Rationale**: Study of Xplorer (FACT-XPR-775 to FACT-XPR-780, FACT-XPR-822 to FACT-XPR-824). Reused: the table of D. Madison (MIT licence, notice to be kept, FACT-XPA-003); the separate shapes for `:`, `_` and `x`, which segments cannot draw or distinguish; the unlit segments always drawn; the glow proportional to the cell; the cell rounded down, so that it never overflows the glass. Not reused: its values, fitted on another synthesizer, and its grid of 22 x 5 characters.
 
-### DEC-DSN-009: Embedded Roboto Condensed typeface
-- **Statement**: The plugin SHALL embed Roboto Condensed for all its texts except the fluorescent display (RQ-DSN-009).
-- **Rationale**: A drawing of the whole window with the real captions shows that all fit at 11 units. The licence is the SIL Open Font License 1.1 in the Google Fonts repository on 2026-12-23; its text is to be distributed and listed (RQ-BLD-006). The typeface is given explicitly to each font, since registering it as default drew wrong characters in Xplorer (FACT-XPR-106).
+### DEC-DSN-009: Embedded Arimo typeface
+- **Statement**: The plugin SHALL embed Arimo for all its texts except the fluorescent display (RQ-DSN-009).
+- **Rationale**: The captions of the JX-10 are in a typeface of the Helvetica kind (FACT-PHO-015). Helvetica and Arial may not be embedded freely; Arimo has the widths of Arial, and the mockup of the whole window, drawn with these widths, shows that every caption fits. It is under the SIL Open Font License 1.1 in the Google Fonts repository (`ofl/arimo`, revision `903d46673260c1f4c7f7ef67f5190fb03eab5042`); its text is to be distributed and listed (RQ-BLD-006). One file with a variable weight gives both weights: JUCE 9.0.7 can set the `wght` axis of a font. It replaces Roboto Condensed, chosen for the first flat style. The typeface is given explicitly to each font, since registering it as default drew wrong characters in Xplorer (FACT-XPR-106).
+
+### DEC-DSN-010: Panel drawn once as an image
+- **Statement**: The window SHALL draw its panel, with gradients and a generated grain, into one image kept for each size of the window, for showing the materials of the JX-10 at every scale (RQ-DSN-013).
+- **Rationale**: Grain and blurred shadows are slow to draw and do not change with the values: only the controls, displays and envelopes are drawn again after a change (RQ-GUI-016). The image is computed by the program at the resolution of the screen, so that it stays sharp and that no photograph is distributed. To be measured in TASK-DSN-007.
 
 ## Consequences
 - **Easier**: changing a colour or a size in one line; adjusting the display to photographs of a JX-10 (FACT-PHO-010) without a change in the code; testing the appearance rules without a screen.
 - **Harder**: adding a visual value asks for a token; a change of the token file recompiles the whole user interface.
-- **Constrained**: DEC-BLD-003 gets one more library, `design`, below the plugin and without dependency; the table of segments and the typeface join the list of dependencies with their licences.
+- **Constrained**: a change of size draws the whole panel again; DEC-BLD-003 gets one more library, `design`, below the plugin and without dependency; the table of segments and the typeface join the list of dependencies with their licences.
 
 ## Alternatives Considered
 - **Token chain of Xplorer unchanged**: proved, but adds Python and PyYAML to the build, or leaves a header that can be outdated.
@@ -69,6 +73,8 @@ FACT-XPR-780). It is reused with three changes, each answering a weakness that X
 - **Theme of the JUCE `LookAndFeel_V4` colour scheme**: nine colours only, neither sizes nor display.
 - **Segment typeface for the display**: short code, but no control of the unlit segments nor of the glow.
 - **Image of each character**: sharp at one scale only, the defect that Xplorer had to correct (FACT-XPR-773).
+- **Photographs of the JX-10 as a background**: the most faithful, but they belong to their author, and are sharp at one scale only.
+- **Flat style, without grain nor shadow**: the simplest to draw; tried on the mockup and refused by the owner (2026-12-23).
 
 ## Diagram
 
@@ -96,6 +102,7 @@ classDiagram
     class LookAndFeel["LookAndFeel (controls, states)"]
     class SegmentDisplay["Segment display"]
     class EnvelopeView["Envelope drawing"]
+    class PanelImage["Panel image (one per size)"]
     class TokenTests["Token tests (no screen)"]
     TokenFile *-- GlobalToken
     TokenFile *-- SemanticToken
@@ -107,6 +114,7 @@ classDiagram
     LookAndFeel --> Header
     SegmentDisplay --> Header
     EnvelopeView --> Header
+    PanelImage --> Header
     TokenTests --> Header
 ```
 
@@ -139,9 +147,11 @@ sequenceDiagram
     participant Host as DAW or desktop
     participant Win as Window
     participant Canvas as Logical canvas
+    participant Panel as Panel image
     participant Disp as Segment display
     Host->>Win: new size
     Win->>Win: one factor, proportions kept
+    Win->>Panel: draw again at the new resolution
     Win->>Canvas: AffineTransform
     Canvas->>Disp: draw
     Disp->>Disp: physical scale, cell rounded down to whole pixels
