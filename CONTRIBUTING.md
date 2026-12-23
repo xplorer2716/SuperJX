@@ -42,6 +42,8 @@ cmake --build --preset core
 ctest --preset core
 ```
 
+Use the `plugin` preset instead of `core` when you change the plugin itself.
+
 Both commands must pass before you open a pull request. Compiler warnings are errors, and the tests check that no layer
 includes a higher one. No MIDI device is needed.
 

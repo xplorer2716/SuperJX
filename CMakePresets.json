@@ -5,13 +5,22 @@
       "name": "core",
       "displayName": "Layers below the user interface, with their tests",
       "binaryDir": "${sourceDir}/build/core"
+    },
+    {
+      "name": "plugin",
+      "displayName": "VST3 plugin and standalone program, with all the tests",
+      "binaryDir": "${sourceDir}/build/plugin",
+      "cacheVariables": { "SUPERJX_BUILD_PLUGIN": "ON" }
     }
   ],
   "buildPresets": [
-    { "name": "core", "configurePreset": "core", "configuration": "Release" }
+    { "name": "core", "configurePreset": "core", "configuration": "Release" },
+    { "name": "plugin", "configurePreset": "plugin", "configuration": "Release" }
   ],
   "testPresets": [
     { "name": "core", "configurePreset": "core", "configuration": "Release",
+      "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } },
+    { "name": "plugin", "configurePreset": "plugin", "configuration": "Release",
       "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } }
   ]
 }

@@ -12,6 +12,7 @@ if(NOT SUPERJX_MULTI_CONFIG AND NOT CMAKE_BUILD_TYPE)
 endif()
 
 option(SUPERJX_BUILD_TESTS "Build the tests" ON)
+option(SUPERJX_BUILD_PLUGIN "Build the VST3 plugin and the standalone program" OFF)
 
 # DEC-BLD-004
 set(CMAKE_CXX_STANDARD 20)
@@ -33,6 +34,29 @@ endif()
 
 # Dependencies at fixed tags (RQ-BLD-001, DEC-BLD-001, DEC-BLD-006)
 include(FetchContent)
+
+# Without the plugin, only the modules of JUCE are configured, not its tools (RQ-BLD-003, DEC-BLD-002)
+if(NOT SUPERJX_BUILD_PLUGIN)
+    set(JUCE_MODULES_ONLY ON)
+endif()
+FetchContent_Declare(JUCE
+    GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
+    GIT_TAG 9.0.7
+    GIT_SHALLOW TRUE
+    SYSTEM
+    EXCLUDE_FROM_ALL)
+FetchContent_MakeAvailable(JUCE)
+
+# Same JUCE options wherever its headers are read: no web access, no browser, no audio file codec
+add_library(superjx_juce_options INTERFACE)
+target_compile_definitions(superjx_juce_options INTERFACE
+    JUCE_GLOBAL_MODULE_SETTINGS_INCLUDED=1
+    JUCE_USE_CURL=0
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_FLAC=0
+    JUCE_USE_OGGVORBIS=0
+    JUCE_USE_OPUS=0)
+
 if(SUPERJX_BUILD_TESTS)
     FetchContent_Declare(Catch2
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
@@ -47,6 +71,9 @@ endif()
 
 # Layers, lowest first (RQ-BLD-004, DEC-BLD-003)
 add_subdirectory(src/jx10)
+if(SUPERJX_BUILD_PLUGIN)
+    add_subdirectory(src/plugin)
+endif()
 
 if(SUPERJX_BUILD_TESTS)
     add_subdirectory(tests)

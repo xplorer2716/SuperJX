@@ -25,7 +25,7 @@ SuperJX has no release yet: build it from the source code, as described below.
 
 ### Usage
 
-There is no program to use yet: the project holds its foundations only.
+The plugin and the standalone program open, but do not edit the JX-10 yet: the project holds its foundations only.
 
 ## Development
 
@@ -38,6 +38,15 @@ cmake --build --preset core
 
 # Run the tests
 ctest --preset core
+```
+
+The `core` preset builds the layers below the user interface. The `plugin` preset builds everything; the plugin and the
+program are then in `build/plugin/src/plugin/SuperJX_artefacts/Release/`:
+
+```bash
+cmake --preset plugin
+cmake --build --preset plugin
+ctest --preset plugin
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow.
@@ -63,4 +72,5 @@ See [SECURITY.md](SECURITY.md).
 
 ## License
 
-Distributed under the AGPL-3.0 license. See [LICENSE](LICENSE) for details.
+Distributed under the AGPL-3.0 license. See [LICENSE](LICENSE) for details, and [DEPENDENCIES.md](DEPENDENCIES.md) for
+the software that SuperJX uses.

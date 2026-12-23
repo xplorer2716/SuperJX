@@ -44,7 +44,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-002: Add the plugin and standalone targets
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: `juce_add_plugin` target of category `Instrument|External` with a silent stereo output and an infinite tail, with the generic JUCE editor, without a visual choice of its own nor an open port, and the list of dependencies with their licences.
 - **Requirement refs**: RQ-BLD-002, RQ-BLD-006
 - **ADR refs**: ADR-BLD-001 (DEC-BLD-002), ADR-DAW-001 (DEC-DAW-001, DEC-DAW-002)
@@ -53,8 +53,8 @@ This plan implements the tasks in the format specified below.
   - Given the list of dependencies, When compared with the build files, Then names, versions and licences match.
 - **Dependencies**: TASK-BLD-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Build of the plugin preset on Windows: VST3 bundle (Instrument, External, SDK 3.8.0) and standalone program produced; 20 tests of 20 passed, 0 skipped; with the stub, silence and tail tests failed. Standalone program started: window SuperJX after 750 ms, closed with exit code 0. DEPENDENCIES.md compared with CMakeLists.txt by a test. Not tried in a host; macOS not checked.
+- **Assumptions**: Provisional identifiers, permanent once a version is published: company `xplorer2716`, bundle `io.github.xplorer2716.superjx`, codes `Xplr` and `Sjxe`. The FLAC, Ogg and Opus codecs of JUCE are not built
 
 ### TASK-PRM-001: Describe the JX-10 parameters
 - **Tier**: L

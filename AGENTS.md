@@ -47,7 +47,7 @@ Guidance for AI coding agents working in this repository.
 | Task | Command |
 |---|---|
 | Install | `cmake --preset core` |
-| Build | `cmake --build --preset core` |
+| Build | `cmake --build --preset core` (`plugin` for the VST3 and the standalone program) |
 | Test | `ctest --preset core` |
 | Lint / format | None: the build treats warnings as errors |
 
