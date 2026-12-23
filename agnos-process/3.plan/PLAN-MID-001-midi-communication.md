@@ -52,7 +52,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-003: Run the sending thread
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Thread that exists only while an output is open, asks its source for the next message and is the only one to use the output. It uses `std::thread` with a stop flag, since `std::jthread` is missing from some macOS compilers.
 - **Requirement refs**: RQ-MID-001, RQ-MID-005, RQ-MID-009, RQ-MID-010, RQ-MID-011, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-003)
@@ -64,8 +64,8 @@ This plan implements the tasks in the format specified below.
   - Given an output that reports a failure, When a message is sent, Then the failure is reported once and the thread sends nothing more.
 - **Dependencies**: TASK-MID-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 48 tests of the `core` preset pass, 0 skipped, 8 of them for the thread, one or more for each criterion. Reviewed by a second agent: no defect in the code; the rules of the contract and 3 checks (nothing after the current message, failure at the second controller, interruption of a pause) were completed, and detect the 3 faults that the earlier tests missed.
+- **Assumptions**: A stop during a sending lets the messages of the same change leave, so that an NRPN change is never cut.
 
 ### TASK-MID-004: Connect the system devices
 - **Tier**: L

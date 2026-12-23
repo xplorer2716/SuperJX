@@ -3,6 +3,7 @@ find_package(Threads REQUIRED)
 
 add_library(superjx_midi STATIC
     SendQueue.cpp
+    SendingThread.cpp
     SimulatedPorts.cpp)
 target_include_directories(superjx_midi PUBLIC "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(superjx_midi
