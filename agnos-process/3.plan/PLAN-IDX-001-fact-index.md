@@ -30,7 +30,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-IDX-002: Extract structured data facts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Extractors for C# code (tree-sitter), `.syx` files and the ODS sheet, repeated cells included.
 - **Requirement refs**: RQ-IDX-001, RQ-IDX-003, RQ-IDX-005, RQ-IDX-006
 - **ADR refs**: ADR-IDX-001 (DEC-IDX-005)
@@ -40,7 +40,7 @@ This plan implements the tasks in the format specified below.
   - Given the row "DCO 1 Range", When extracted, Then CC 0 and NRPN 0, 128 and 256 are in one fact.
 - **Dependencies**: TASK-IDX-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: `test_structured.py`: 6 tests OK, 0 skipped, covering the 3 criteria; trial run: 248 fields and 58 methods, the same counts as the raw syntax trees, 124 patches, 44 NRPN rows.
 - **Assumptions**: None
 
 ### TASK-IDX-003: Extract document text facts

@@ -1,7 +1,11 @@
 """Choice of the extractor of each file format (RQ-IDX-001, DEC-IDX-005)."""
-from . import inventory
+from . import code, inventory, sheet, sysex
 
-BY_SUFFIX = {}
+BY_SUFFIX = {
+    ".cs": code.extract,
+    ".ods": sheet.extract,
+    ".syx": sysex.extract,
+}
 
 
 def extract(file):
