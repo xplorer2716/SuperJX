@@ -19,7 +19,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-001: Add simulated ports
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Interfaces of the `midi` layer for the list of ports, the inputs and the outputs, with a simulated version that records what is sent, injects what is received, and can refuse, block or disappear.
 - **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-001), ADR-BLD-001 (DEC-BLD-003)
@@ -30,8 +30,8 @@ This plan implements the tasks in the format specified below.
   - Given an open output, When it disappears, Then the change of the list is notified and the next sending reports a failure.
 - **Dependencies**: TASK-SYX-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 32 tests of the `core` preset pass, 0 skipped, 11 of them for the simulated ports, one or more for each criterion. The closing without a wait and the removal that leaves a sending blocked were put in on purpose and detected. Reviewed by a second agent: 3 defects found and corrected, each with a test that failed before.
+- **Assumptions**: A port object is held until its destruction, even when its device has gone: opening it again gives "already used" if the list has it. An input opened twice is refused by the simulated ports, whereas a system can share it.
 
 ### TASK-MID-002: Implement the paced queue
 - **Tier**: M

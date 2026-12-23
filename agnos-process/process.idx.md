@@ -207,7 +207,7 @@ TASK-IDX-007|30-46|Done|Extract C++ symbols
 TASK-IDX-008|47-60|Done|Index Xplorer reference project
 @agnos-process/3.plan/PLAN-MID-001-midi-communication.md
 PLAN-MID-001|1-149||Live exchange with the JX-10
-TASK-MID-001|20-35|Not Started|Add simulated ports
+TASK-MID-001|20-35|Done|Add simulated ports
 TASK-MID-002|36-52|Not Started|Implement the paced queue
 TASK-MID-003|53-69|Not Started|Run the sending thread
 TASK-MID-004|70-86|Not Started|Connect the system devices
