@@ -60,7 +60,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-IDX-004: Build fact search
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Command-line search on the SQLite FTS5 cache, by identifier or keywords, with standard-library Python only.
 - **Requirement refs**: RQ-IDX-003, RQ-IDX-007, RQ-IDX-009, RQ-IDX-011
 - **ADR refs**: ADR-IDX-001 (DEC-IDX-002)
@@ -71,7 +71,7 @@ This plan implements the tasks in the format specified below.
   - Given a built cache, When 20 queries run, Then each takes less than 1 second.
 - **Dependencies**: TASK-IDX-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: `test_search.py`: 11 tests OK, 0 skipped, covering the 4 criteria on the real index; the 20 queries each took less than 1 s, about 0.2 s for the one timed alone.
 - **Assumptions**: None
 
 ### TASK-IDX-005: Publish fact index skills

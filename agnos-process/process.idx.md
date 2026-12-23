@@ -29,5 +29,5 @@ PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core
 TASK-IDX-002|31-45|Done|Extract structured data facts
 TASK-IDX-003|46-60|Done|Extract document text facts
-TASK-IDX-004|61-76|Not Started|Build fact search
+TASK-IDX-004|61-76|Done|Build fact search
 TASK-IDX-005|77-90|Not Started|Publish fact index skills
