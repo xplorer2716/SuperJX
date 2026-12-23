@@ -15,7 +15,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-IDX-006: Extract Markdown facts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Splitter for Markdown sections and identified list items, with line ranges.
 - **Requirement refs**: RQ-IDX-003, RQ-IDX-012
 - **ADR refs**: ADR-IDX-001 (DEC-IDX-008)
@@ -24,7 +24,7 @@ This plan implements the tasks in the format specified below.
   - Given a code block with a `#` line, When extracted, Then it opens no section.
 - **Dependencies**: TASK-IDX-005
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: test_markdown 3 OK, 0 skipped: items with their whole text and lines, code block ignored, long section split without loss. Rebuild: 1439 facts unchanged.
 - **Assumptions**: None
 
 ### TASK-IDX-007: Extract C++ symbols

@@ -1,9 +1,10 @@
 """Choice of the extractor of each file format (RQ-IDX-001, DEC-IDX-005)."""
-from . import code, documents, inventory, languages, sheet, sysex
+from . import code, documents, inventory, languages, markdown, sheet, sysex
 from .convert import HTML_SUFFIXES, IMAGE_SUFFIXES
 
 DOCUMENT_SUFFIXES = {".pdf", *documents.TEXT_SUFFIXES, *HTML_SUFFIXES, *IMAGE_SUFFIXES}
 BY_SUFFIX = {
+    ".md": markdown.extract,
     ".ods": sheet.extract,
     ".syx": sysex.extract,
     **dict.fromkeys(languages.BY_SUFFIX, code.extract),

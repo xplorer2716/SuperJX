@@ -39,6 +39,6 @@ TASK-IDX-004|61-76|Done|Build fact search
 TASK-IDX-005|77-90|Done|Publish fact index skills
 @agnos-process/3.plan/PLAN-IDX-002-xplorer-reference-facts.md
 PLAN-IDX-002|1-60||Xplorer reference facts
-TASK-IDX-006|16-29|Not Started|Extract Markdown facts
+TASK-IDX-006|16-29|Done|Extract Markdown facts
 TASK-IDX-007|30-46|Done|Extract C++ symbols
 TASK-IDX-008|47-60|Not Started|Index Xplorer reference project
