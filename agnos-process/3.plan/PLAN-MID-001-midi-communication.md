@@ -6,11 +6,11 @@ the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has
 for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
-TASK-TON-001, TASK-PAT-001).
+TASK-MID-006, TASK-TON-001, TASK-PAT-001).
 
 ## References
-- **Requirements**: RQ-MID-001 to RQ-MID-013, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
-- **ADRs**: ADR-MID-001, ADR-BLD-001
+- **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
+- **ADRs**: ADR-MID-001, ADR-BLD-001, ADR-PRM-001
 
 This plan implements the tasks in the format specified below.
 ---
@@ -111,6 +111,22 @@ This plan implements the tasks in the format specified below.
 - **Verification**: To be filled at closure
 - **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware.
 
+### TASK-MID-006: Add the starting sound
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Initial values in the description file, checked at its reading, and used by a new editing session instead of unknown values.
+- **Requirement refs**: RQ-MID-014, RQ-PRM-001, RQ-PRM-005
+- **ADR refs**: ADR-PRM-001 (DEC-PRM-006), ADR-MID-001 (DEC-MID-006)
+- **Acceptance Criteria**:
+  - Given the description file, When it is read, Then the starting Tone has 59 bytes and the starting Patch 51, with the values of RQ-MID-014.
+  - Given an initial value outside the range or the steps of its parameter, When the file is read, Then it is refused and the parameter is named.
+  - Given a new session, When its values are read, Then they are those of the starting sound, and the three parts are unconfirmed.
+  - Given a new session, When an output is chosen, Then no message is sent.
+- **Dependencies**: TASK-MID-005
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: The two undescribed bytes of a Patch are `00H`, to be validated on the hardware.
+
 ### TASK-TON-001: Edit both Tones
 - **Tier**: M
 - **Status**: Not Started
@@ -125,7 +141,7 @@ This plan implements the tasks in the format specified below.
   - Given the link on, When the Resonance of A is received from the synthesizer, Then that of B is unchanged and nothing is sent.
   - Given different values, When the link is turned on, Then no value changes.
   - Given the name "PAD", When it is set, Then the 10 name bytes are "PAD" and seven spaces; and a name with "é" or of 11 characters is refused and the earlier one kept.
-- **Dependencies**: TASK-MID-005
+- **Dependencies**: TASK-MID-006
 - **Assignee**: AI
 - **Verification**: To be filled at closure
 - **Assumptions**: None
@@ -143,7 +159,7 @@ This plan implements the tasks in the format specified below.
   - Given a Patch in X-Fade mode with waiting changes, When it is sent whole, Then its APR message leaves first, then `33H` = `01H` and `34H`, and none of the earlier changes leaves on its own.
   - Given a waiting Patch change, When NRPN is chosen, Then it still leaves as SysEx.
   - Given a name of 19 characters, When it is set, Then it is refused and the earlier name is kept.
-- **Dependencies**: TASK-MID-005
+- **Dependencies**: TASK-MID-006, TASK-TON-001
 - **Assignee**: AI
 - **Verification**: To be filled at closure
 - **Assumptions**: None

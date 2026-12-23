@@ -37,8 +37,8 @@ pass SysEx, and a port may already be taken (specification section 7): neither h
 - **Rationale**: One lock protects the state and the queue between both threads and gives every change a single order. Automation must not stop when the host keeps the message thread busy (DEC-DAW-005). Observers are always called on the message thread. No port and no observer is called with a lock held: JUCE waits for the end of the reception when a port is closed, which would block both threads.
 
 ### DEC-MID-007: Priority of the value to send
-- **Statement**: The `editor` layer SHALL ignore a received value if one of the same parameter waits, is being sent, or was sent after its reception, for keeping the editor and the synthesizer equal.
-- **Rationale**: The sent value reaches the JX-10 last. A cancelled sending would lose the change of the user if the JX-10 repeats what it receives, which no document says.
+- **Statement**: The `editor` layer SHALL ignore a received value if one of the same parameter waits, is being sent, or was changed or sent after its reception, for keeping the editor and the synthesizer equal.
+- **Rationale**: The sent value reaches the JX-10 last. A change made after the reception is newer even if it is not sent, for lack of an output or of a transport that carries it. A cancelled sending would lose the change of the user if the JX-10 repeats what it receives, which no document says.
 
 ## Consequences
 - **Easier**: complete tests without hardware; adding the MIDI channel of the host later.
