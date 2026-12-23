@@ -54,6 +54,9 @@ struct SoundChange
 /// Where the messages for a target go, on a channel from 0 to 15.
 [[nodiscard]] jx10::Address addressOf(Target target, int channel) noexcept;
 
+/// The other Tone; only for a Tone.
+[[nodiscard]] Target otherTone(Target tone) noexcept;
+
 /// Target of a received message.
 [[nodiscard]] Target targetOf(const jx10::Address& address) noexcept;
 

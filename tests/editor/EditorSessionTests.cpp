@@ -380,6 +380,57 @@ SCENARIO("A change leaves when the sending thread was idle", "[RQ-MID-006][RQ-MI
     }
 }
 
+SCENARIO("The commands of the Tones are sent and told", "[RQ-TON-002][RQ-TON-003][RQ-TON-004][RQ-MID-011]")
+{
+    GIVEN("an open output with nothing to send")
+    {
+        Bench bench;
+        bench.session->chooseOutput(first.identifier);
+        // As above: a sleep that is too short could only hide a missed wake-up
+        std::this_thread::sleep_for(pauseStart);
+
+        WHEN("Tone A is copied")
+        {
+            const bool isCopied = bench.session->copyTone(Target::toneA);
+            THEN("one message leaves without another change, and one change is told")
+            {
+                CHECK(isCopied);
+                CHECK(bench.ports.waitUntilSent(first.identifier, 1, timeLimit));
+                CHECK(bench.recorder.changes.size() == 1);
+                CHECK(bench.recorder.changes.front().target == Target::toneB);
+                CHECK(bench.session->wholeUnavailability() == std::nullopt);
+            }
+        }
+        WHEN("the link is on and a value changes")
+        {
+            bench.session->setLink(true);
+            bench.userSets(resonanceA, 80);
+            THEN("two messages leave and each Tone is told")
+            {
+                CHECK(bench.session->isLinked());
+                CHECK(bench.ports.waitUntilSent(first.identifier, 2, timeLimit));
+                CHECK(bench.sent(first) == Messages{ipr(resonanceA, 80), ipr(resonanceB, 80)});
+                CHECK(bench.recorder.changes.size() == 2);
+            }
+        }
+        WHEN("a Tone is named, then refused commands are given")
+        {
+            const bool isNamed = bench.session->setName(Target::toneA, "PAD");
+            const bool isLongNameAccepted = bench.session->setName(Target::toneA, "ELEVEN CHAR");
+            const bool isPatchCopied = bench.session->copyTone(Target::patch);
+            THEN("the name leaves, and only it is told")
+            {
+                constexpr std::size_t nameLength = 10;
+                CHECK(isNamed);
+                CHECK_FALSE(isLongNameAccepted);
+                CHECK_FALSE(isPatchCopied);
+                CHECK(bench.ports.waitUntilSent(first.identifier, nameLength, timeLimit));
+                CHECK(bench.recorder.changes.size() == 1);
+            }
+        }
+    }
+}
+
 SCENARIO("Another output receives only the next changes", "[RQ-MID-001][RQ-MID-009][DEC-MID-003]")
 {
     GIVEN("changes that wait for an output")

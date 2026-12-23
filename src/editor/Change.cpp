@@ -16,6 +16,12 @@ jx10::Address addressOf(Target target, int channel) noexcept
     return {channel, levelOf(target), target == Target::toneB ? jx10::Group::lower : jx10::Group::upper};
 }
 
+// RQ-TON-002, RQ-TON-003
+Target otherTone(Target tone) noexcept
+{
+    return tone == Target::toneA ? Target::toneB : Target::toneA;
+}
+
 // RQ-MID-007
 Target targetOf(const jx10::Address& address) noexcept
 {

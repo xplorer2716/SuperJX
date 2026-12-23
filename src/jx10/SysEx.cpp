@@ -61,12 +61,6 @@ constexpr int highestProgram(Level level)
     return level == Level::tone ? highestToneNumber : maxDataValue;
 }
 
-/// Number of bytes of a whole Tone or Patch (RQ-SYX-003, RQ-SYX-004).
-constexpr std::size_t soundSize(Level level)
-{
-    return level == Level::tone ? toneSize : patchSize;
-}
-
 /// Byte that holds a number, which must not be above a limit (RQ-PRM-005, RQ-SYX-008).
 std::uint8_t checkedByte(int number, int highest)
 {
@@ -206,6 +200,12 @@ std::variant<Message, Refusal> bulkToneMessage(const Address& address, std::span
 }
 
 } // namespace
+
+// RQ-SYX-003, RQ-SYX-004
+std::size_t soundSize(Level level) noexcept
+{
+    return level == Level::tone ? toneSize : patchSize;
+}
 
 // RQ-SYX-004, RQ-SYX-007: 33H and 34H are not in the message of a Patch.
 std::optional<int> SoundMessage::valueOf(int number) const noexcept

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include "CoreBench.hpp"
 #include "SoundMessages.hpp"
 #include "editor/SessionCore.hpp"
 
@@ -8,7 +9,6 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <numeric>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -30,83 +30,9 @@ constexpr ParameterId bendRangeExtension{Target::patch, 0x34};
 // First number that a Tone does not have
 constexpr ParameterId outsideTone{Target::toneA, 0x3B};
 
-constexpr TimePoint start{std::chrono::hours(1)};
-// Longer than the pause after any message of these tests
-constexpr std::chrono::seconds step{1};
-
 /// One Tone of a bulk dump (RQ-SYX-006).
 const midi::Bytes bulkTone =
     jx10::encode(jx10::BulkToneMessage{0, jx10::Memory::internal, 0, jx10::Bytes(toneSize, 80)});
-
-/// Core with its message thread, its input and its sending thread played by the test (RQ-MID-012).
-struct Bench
-{
-    int requests = 0;
-    TimePoint now = start;
-    SessionCore core{jx10::ParameterSet::vecoven3(), [this] { ++requests; }};
-    std::uint64_t inputOpening = core.changeInput();
-
-    /// Changes a value as the user does (RQ-TON-001).
-    void userSets(ParameterId parameter, int value) { REQUIRE(core.change(parameter, value, Origin::user)); }
-
-    /// Receives a message on the current input, without applying it (RQ-MID-007).
-    void receive(const midi::Bytes& message) { core.receive(inputOpening, message); }
-
-    /// Applies what was received, and gives the notifications (RQ-MID-007).
-    std::vector<SoundChange> apply()
-    {
-        std::vector<SoundChange> changes;
-        for (auto count = core.startDispatch(); count > 0; --count)
-            for (auto& change : core.applyNext())
-                changes.push_back(std::move(change));
-        return changes;
-    }
-
-    /// Receives a whole sound whose bytes are all equal, which confirms it (RQ-MID-013).
-    void confirmSound(int value)
-    {
-        for (const auto target : {Target::patch, Target::toneA, Target::toneB})
-            receive(apr(target, value));
-        REQUIRE(apply().size() == targetCount);
-    }
-
-    /// Takes the next messages, still being sent (RQ-MID-005).
-    Messages startSending()
-    {
-        now += step;
-        return core.next(now).messages;
-    }
-
-    /// Ends the current sending (RQ-MID-005).
-    void endSending() { core.sent(now, now, 1); }
-
-    /// Sends all that waits, and gives the messages (RQ-MID-005).
-    Messages sendAll()
-    {
-        Messages all;
-        for (auto messages = startSending(); !messages.empty(); messages = startSending())
-        {
-            endSending();
-            all.insert(all.end(), messages.begin(), messages.end());
-        }
-        return all;
-    }
-};
-
-/// Core whose output is open (RQ-MID-001).
-struct OpenBench : Bench
-{
-    /// Opens the output (RQ-MID-001).
-    OpenBench() { core.startOutput(); }
-};
-
-/// Every number of a target, from 0 (RQ-MID-007).
-std::vector<int> numbersUpTo(int last)
-{
-    std::vector<int> numbers(static_cast<std::size_t>(last) + 1);
-    std::iota(numbers.begin(), numbers.end(), 0);
-    return numbers;
-}
 
 } // namespace
 
@@ -158,7 +84,7 @@ SCENARIO("A change of a Tone goes to this Tone only", "[RQ-TON-001][RQ-MID-008][
         WHEN("the Resonance of Tone B becomes 80")
         {
             const auto origin = GENERATE(Origin::user, Origin::host);
-            REQUIRE(bench.core.change(resonanceB, 80, origin));
+            REQUIRE(bench.changes(resonanceB, 80, origin));
             THEN("Tone A is unchanged and one message for the group 02 is sent")
             {
                 CHECK(bench.core.value(resonanceA) == 10);
@@ -168,7 +94,7 @@ SCENARIO("A change of a Tone goes to this Tone only", "[RQ-TON-001][RQ-MID-008][
         }
         WHEN("it becomes 80 with the origin of a project, which is not sent parameter by parameter")
         {
-            REQUIRE(bench.core.change(resonanceB, 80, Origin::project));
+            REQUIRE(bench.changes(resonanceB, 80, Origin::project));
             THEN("the value is kept and nothing is sent")
             {
                 CHECK(bench.core.value(resonanceB) == 80);
@@ -188,8 +114,8 @@ SCENARIO("A change with the origin of the synthesizer is refused", "[RQ-MID-008]
 
         WHEN("this parameter and an unknown one are changed with the origin of the synthesizer")
         {
-            const bool isKnownAccepted = bench.core.change(resonanceA, 90, Origin::synth);
-            const bool isUnknownAccepted = bench.core.change(resonanceB, 90, Origin::synth);
+            const bool isKnownAccepted = bench.changes(resonanceA, 90, Origin::synth);
+            const bool isUnknownAccepted = bench.changes(resonanceB, 90, Origin::synth);
             THEN("both are refused and nothing changes, since a received value comes by the input")
             {
                 CHECK_FALSE(isKnownAccepted);
@@ -214,11 +140,11 @@ SCENARIO("A value that no message can hold is refused", "[RQ-MID-009][RQ-SYX-008
         {
             THEN("it is refused, the value is kept and nothing is sent")
             {
-                CHECK_FALSE(bench.core.change(cutoffA, -1, Origin::user));
-                CHECK_FALSE(bench.core.change(cutoffA, 128, Origin::user));
-                CHECK_FALSE(bench.core.change({Target::toneA, -1}, 0, Origin::user));
-                CHECK_FALSE(bench.core.change(outsideTone, 0, Origin::user));
-                CHECK_FALSE(bench.core.change({Target::patch, 0x35}, 0, Origin::user));
+                CHECK_FALSE(bench.changes(cutoffA, -1, Origin::user));
+                CHECK_FALSE(bench.changes(cutoffA, 128, Origin::user));
+                CHECK_FALSE(bench.changes({Target::toneA, -1}, 0, Origin::user));
+                CHECK_FALSE(bench.changes(outsideTone, 0, Origin::user));
+                CHECK_FALSE(bench.changes({Target::patch, 0x35}, 0, Origin::user));
                 CHECK(bench.core.value(outsideTone) == std::nullopt);
                 CHECK(bench.core.value(cutoffA) == 10);
                 CHECK(bench.sendAll().empty());
@@ -871,7 +797,7 @@ SCENARIO("An older received value does not replace a change that is not sent", "
         const auto origin = GENERATE(Origin::user, Origin::host, Origin::project);
         Bench bench;
         bench.receive(ipr(parameter, 90));
-        REQUIRE(bench.core.change(parameter, 60, origin));
+        REQUIRE(bench.changes(parameter, 60, origin));
 
         WHEN("the received value is applied")
         {

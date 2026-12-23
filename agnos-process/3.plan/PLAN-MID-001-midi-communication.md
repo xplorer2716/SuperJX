@@ -129,7 +129,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-TON-001: Edit both Tones
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Copy, A+B link and naming of the Tones in the editing session.
 - **Requirement refs**: RQ-TON-001 to RQ-TON-004, RQ-MID-006, RQ-MID-008
 - **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
@@ -143,8 +143,8 @@ This plan implements the tasks in the format specified below.
   - Given the name "PAD", When it is set, Then the 10 name bytes are "PAD" and seven spaces; and a name with "é" or of 11 characters is refused and the earlier one kept.
 - **Dependencies**: TASK-MID-006
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 102 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 115 pass, before the last test was added. Reviewed by a second agent: no defect in the code; 6000 random sequences of changes, copies, links, names, receptions, settings and failures against a simulated JX-10 without a wrong last value. Of its 22 faults, 4 were not detected: 3 are by an added scenario, the last one belongs to TASK-PAT-001 (`33H` and `34H`).
+- **Assumptions**: A name leaves as one IPR message for each character. A copy that is sent does not confirm the values: only a received APR message does (RQ-MID-013). With NRPN, a copy is kept and not sent. The link applies to the described parameters only, not to the names.
 
 ### TASK-PAT-001: Edit the Patch parameters
 - **Tier**: M

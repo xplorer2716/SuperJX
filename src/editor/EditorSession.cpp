@@ -50,14 +50,34 @@ void EditorSession::dispatch()
             observer.soundChanged(change);
 }
 
-// RQ-TON-001, RQ-MID-006, RQ-MID-009, RQ-MID-011, DEC-MID-004: the thread is woken before the observer, which may close it
+// RQ-TON-001, RQ-TON-003, RQ-MID-006, RQ-MID-009, DEC-MID-004
 bool EditorSession::change(ParameterId parameter, int value, Origin origin)
 {
-    if (!core.change(parameter, value, origin))
-        return false;
-    wakeSending();
-    observer.soundChanged({parameter.target, origin, {parameter.number}});
-    return true;
+    return sendAndTell(core.change(parameter, value, origin));
+}
+
+// RQ-TON-003
+void EditorSession::setLink(bool isOn)
+{
+    core.setLink(isOn);
+}
+
+// RQ-TON-003
+bool EditorSession::isLinked() const
+{
+    return core.isLinked();
+}
+
+// RQ-TON-002
+bool EditorSession::copyTone(Target source)
+{
+    return sendAndTell(core.copyTone(source));
+}
+
+// RQ-TON-004, RQ-PAT-005
+bool EditorSession::setName(Target target, std::string_view name)
+{
+    return sendAndTell(core.setName(target, name));
 }
 
 // RQ-MID-007, RQ-MID-009
@@ -82,6 +102,12 @@ bool EditorSession::isUnconfirmed(Target target) const
 std::optional<Unavailability> EditorSession::unavailability(ParameterId parameter) const
 {
     return core.unavailability(parameter);
+}
+
+// RQ-MID-004
+std::optional<Unavailability> EditorSession::wholeUnavailability() const
+{
+    return core.wholeUnavailability();
 }
 
 // RQ-MID-005: a shorter delay must end the current wait
@@ -162,6 +188,18 @@ std::optional<midi::PortInfo> EditorSession::input() const
 std::optional<midi::PortInfo> EditorSession::output() const
 {
     return outputInfo;
+}
+
+// RQ-MID-006, RQ-MID-011: the thread is woken before the observer, which may close it. False if there is nothing to tell, since
+// the change was then refused.
+bool EditorSession::sendAndTell(const std::vector<SoundChange>& changes)
+{
+    if (changes.empty())
+        return false;
+    wakeSending();
+    for (const auto& change : changes)
+        observer.soundChanged(change);
+    return true;
 }
 
 // RQ-MID-010, DEC-MID-002: called before a port is opened, so that its disappearance is never missed

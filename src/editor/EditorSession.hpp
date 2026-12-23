@@ -10,6 +10,8 @@
 #include <memory>
 #include <optional>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace superjx::editor
 {
@@ -31,7 +33,8 @@ public:
     SessionObserver& operator=(const SessionObserver&) = delete;
     virtual ~SessionObserver() = default;
 
-    /// Called once for each accepted change, and for each target that a received message changes or leaves unconfirmed.
+    /// Called once for each target of an accepted change, and for each target that a received message changes or leaves
+    /// unconfirmed.
     virtual void soundChanged(const SoundChange& change) = 0;
 
     /// A port cannot be opened or has gone. The session goes on without it.
@@ -61,10 +64,23 @@ public:
     /// Applies what the other threads have brought. It is called after each request.
     void dispatch();
 
-    /// Keeps a value, tells it, and sends it if its origin, the transport and the output allow it. Refuses, with false, a
+    /// Keeps a value, tells it, and sends it if its origin, the transport and the output allow it. While the link is on, a
+    /// parameter of a Tone that the user changes takes the same value in the other one. Refuses, with false, a
     /// number that the sound does not have, a value above 127, and the origin of the synthesizer, whose values come by the
     /// input only.
     [[nodiscard]] bool change(ParameterId parameter, int value, Origin origin);
+
+    /// Turns the A+B link on or off; no value changes.
+    void setLink(bool isOn);
+    [[nodiscard]] bool isLinked() const;
+
+    /// Gives all the values and the name of a Tone to the other one, tells it, and sends it whole if the transport and the
+    /// output allow it. Refuses, with false, a target that is not a Tone.
+    [[nodiscard]] bool copyTone(Target source);
+
+    /// Names a Tone or the Patch, completed with spaces, tells it, and sends it as change() does. Refuses, with false, a
+    /// name that the JX-10 cannot have: too long, or with a character that is not from 20H to 7EH.
+    [[nodiscard]] bool setName(Target target, std::string_view name);
 
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
@@ -78,6 +94,9 @@ public:
 
     /// Reason why a value cannot be sent with the chosen transport, or nothing if it can.
     [[nodiscard]] std::optional<Unavailability> unavailability(ParameterId parameter) const;
+
+    /// Reason why a whole Tone or Patch cannot be sent with the chosen transport, or nothing if it can.
+    [[nodiscard]] std::optional<Unavailability> wholeUnavailability() const;
 
     /// Sets the pause after each message.
     void setDelay(midi::Duration delay);
@@ -101,6 +120,7 @@ public:
     [[nodiscard]] std::optional<midi::PortInfo> output() const;
 
 private:
+    bool sendAndTell(const std::vector<SoundChange>& changes);
     void listenToPorts();
     void closeMissingPorts();
     void wakeSending();

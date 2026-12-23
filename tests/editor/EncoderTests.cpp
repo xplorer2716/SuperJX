@@ -91,3 +91,27 @@ SCENARIO("Each encoder tells what it cannot send, and why", "[RQ-MID-004][DEC-MI
         }
     }
 }
+
+SCENARIO("Each encoder tells what it can send for a whole sound and for both Tones", "[RQ-MID-004][RQ-TON-002][RQ-TON-003][DEC-MID-005]")
+{
+    const SysExEncoder sysEx;
+    const NrpnEncoder nrpn{jx10::ParameterSet::vecoven3()};
+
+    GIVEN("a whole sound")
+    {
+        THEN("only SysEx can send it")
+        {
+            CHECK(sysEx.wholeUnavailability() == std::nullopt);
+            CHECK(nrpn.wholeUnavailability() == Unavailability::wholeByNrpn);
+        }
+    }
+    GIVEN("a value for both Tones")
+    {
+        THEN("only NRPN has a message for it, if the number is a parameter")
+        {
+            CHECK(sysEx.encodeForBothTones(cutoff, 64, 0).empty());
+            CHECK(nrpn.encodeForBothTones(cutoff, 64, 1) == Messages{{0xB1, 99, 2}, {0xB1, 98, 23}, {0xB1, 6, 64}});
+            CHECK(nrpn.encodeForBothTones(undescribedNumber, 64, 0).empty());
+        }
+    }
+}

@@ -16,6 +16,7 @@
 #include <mutex>
 #include <optional>
 #include <span>
+#include <string_view>
 #include <variant>
 #include <vector>
 
@@ -44,9 +45,23 @@ public:
 
     // Called by the message thread
 
-    /// Keeps a value and queues it if its origin, the transport and the output allow it. Refuses, with false, a number that
-    /// the sound does not have, a value above 127, and the origin of the synthesizer, whose values come by an input.
-    [[nodiscard]] bool change(ParameterId parameter, int value, Origin origin);
+    /// Keeps a value and queues it if its origin, the transport and the output allow it. Gives what to tell, one change for
+    /// each target: both Tones for a parameter that the user changes while the link is on. Refuses, with nothing to tell, a
+    /// number that the sound does not have, a value above 127, and the origin of the synthesizer, whose values come by an
+    /// input.
+    [[nodiscard]] std::vector<SoundChange> change(ParameterId parameter, int value, Origin origin);
+
+    /// Turns the A+B link on or off; no value changes.
+    void setLink(bool isOn);
+    [[nodiscard]] bool isLinked() const;
+
+    /// Gives all the values and the name of a Tone to the other one, and queues it whole if the transport and the output
+    /// allow it. Gives what to tell: nothing for a target that is not a Tone.
+    [[nodiscard]] std::vector<SoundChange> copyTone(Target source);
+
+    /// Names a Tone or the Patch, completed with spaces, and queues its characters as change() does. Gives what to tell:
+    /// nothing if the JX-10 cannot have this name, which is then refused.
+    [[nodiscard]] std::vector<SoundChange> setName(Target target, std::string_view name);
 
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
@@ -60,6 +75,9 @@ public:
 
     /// Reason why a value cannot be sent with the chosen transport, or nothing if it can.
     [[nodiscard]] std::optional<Unavailability> unavailability(ParameterId parameter) const;
+
+    /// Reason why a whole Tone or Patch cannot be sent with the chosen transport, or nothing if it can.
+    [[nodiscard]] std::optional<Unavailability> wholeUnavailability() const;
 
     void setDelay(midi::Duration delay);
     void chooseTransport(Transport transport);
@@ -143,6 +161,12 @@ private:
     [[nodiscard]] Cell& cellOf(ParameterId parameter) noexcept;
     [[nodiscard]] const Encoder& chosenEncoder() const noexcept;
     void write(ParameterId parameter, int newValue) noexcept;
+    [[nodiscard]] bool isShared(ParameterId parameter, Origin origin) const noexcept;
+    [[nodiscard]] bool isWaiting(ParameterId parameter) const noexcept;
+    void queueChange(ParameterId parameter);
+    void queueWhole(Target target);
+    [[nodiscard]] std::vector<midi::Bytes> takeWhole(Target target);
+    [[nodiscard]] std::vector<midi::Bytes> takeForBothTones(ParameterId parameter);
     [[nodiscard]] std::vector<SoundChange> doubtWholeSound();
     [[nodiscard]] bool isNewerHere(ParameterId parameter, Moment receivedAt) noexcept;
     [[nodiscard]] bool assignReceived(ParameterId parameter, std::optional<int> newValue, Moment receivedAt);
@@ -150,6 +174,7 @@ private:
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::SoundMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ProgramMessage& message, Moment receivedAt);
 
+    const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
     const SysExEncoder sysExEncoder;
     const NrpnEncoder nrpnEncoder;
@@ -157,8 +182,9 @@ private:
     mutable std::mutex mutex; // Protects all that follows
     std::array<Sound, targetCount> sounds;
     midi::SendQueue queue;
-    std::optional<ParameterId> beingSent;
+    std::vector<ParameterId> beingSent; // Several for a whole sound, or for a value given to both Tones
     Transport chosenTransport = Transport::sysEx;
+    bool isLinkOn = false;
     int channel = 0; // From 0 to 15, as in the messages
     bool isOutputOpen = false;
     std::uint64_t outputOpening = 0;

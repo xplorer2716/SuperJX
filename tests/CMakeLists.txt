@@ -42,7 +42,8 @@ add_executable(superjx_tests_editor
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
     editor/SessionCoreTests.cpp
-    editor/SoundMessages.cpp)
+    editor/SoundMessages.cpp
+    editor/ToneEditingTests.cpp)
 target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 

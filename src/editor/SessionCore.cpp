@@ -14,6 +14,21 @@ namespace superjx::editor
 namespace
 {
 
+/// Item of the key that stands for a whole Tone or Patch (RQ-TON-002, DEC-MID-003).
+constexpr int wholeSound = -1;
+
+/// Key of a whole Tone or Patch in the queue (RQ-TON-002, DEC-MID-003).
+constexpr midi::Key wholeKeyOf(Target target) noexcept
+{
+    return {static_cast<int>(target), wholeSound};
+}
+
+/// Tells whether the message of a whole Tone or Patch holds a value: 33H and 34H are not in that of a Patch (RQ-SYX-004).
+bool isInWhole(ParameterId parameter) noexcept
+{
+    return static_cast<std::size_t>(parameter.number) < jx10::soundSize(levelOf(parameter.target));
+}
+
 /// Key of a value in the queue (RQ-MID-006, DEC-MID-003).
 constexpr midi::Key keyOf(ParameterId parameter) noexcept
 {
@@ -38,7 +53,7 @@ constexpr bool isSent(Origin origin) noexcept
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
 // hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
 SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest)
-    : requestDispatch(std::move(dispatchRequest)), nrpnEncoder(descriptions)
+    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), nrpnEncoder(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
     {
@@ -48,16 +63,74 @@ SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<v
     }
 }
 
-// RQ-TON-001, RQ-MID-004, RQ-MID-006, RQ-MID-008, RQ-MID-009, DEC-MID-004
-bool SessionCore::change(ParameterId parameter, int value, Origin origin)
+// RQ-TON-001, RQ-TON-003, RQ-MID-004, RQ-MID-006, RQ-MID-008, RQ-MID-009, DEC-MID-004
+std::vector<SoundChange> SessionCore::change(ParameterId parameter, int value, Origin origin)
 {
     const std::lock_guard lock(mutex);
     if (origin == Origin::synth || !holds(parameter) || !jx10::isDataValue(value))
-        return false;
-    write(parameter, value);
-    if (isOutputOpen && isSent(origin) && !chosenEncoder().unavailability(parameter))
-        queue.add(keyOf(parameter));
-    return true;
+        return {};
+    std::vector changed{parameter};
+    if (isShared(parameter, origin))
+        changed.push_back({otherTone(parameter.target), parameter.number});
+    std::vector<SoundChange> changes;
+    for (const auto& each : changed)
+    {
+        write(each, value);
+        if (isSent(origin))
+            queueChange(each);
+        changes.push_back({each.target, origin, {each.number}});
+    }
+    return changes;
+}
+
+// RQ-TON-003
+void SessionCore::setLink(bool isOn)
+{
+    const std::lock_guard lock(mutex);
+    isLinkOn = isOn;
+}
+
+// RQ-TON-003
+bool SessionCore::isLinked() const
+{
+    const std::lock_guard lock(mutex);
+    return isLinkOn;
+}
+
+// RQ-TON-002, RQ-MID-004, RQ-MID-006: without a message for a whole Tone, what already waits leaves with the new values
+std::vector<SoundChange> SessionCore::copyTone(Target source)
+{
+    if (levelOf(source) != jx10::Level::tone)
+        return {};
+    const std::lock_guard lock(mutex);
+    const auto target = otherTone(source);
+    SoundChange change{target, Origin::user, {}};
+    for (int number = 0; holds({source, number}); ++number)
+    {
+        write({target, number}, *cellOf({source, number}).value);
+        change.numbers.push_back(number);
+    }
+    if (isOutputOpen && !chosenEncoder().wholeUnavailability())
+        queueWhole(target);
+    return {change};
+}
+
+// RQ-TON-004, RQ-PAT-005, RQ-MID-004
+std::vector<SoundChange> SessionCore::setName(Target target, std::string_view name)
+{
+    const auto& field = parameters.nameField(levelOf(target));
+    const auto characters = field.completed(name);
+    if (!characters)
+        return {};
+    const std::lock_guard lock(mutex);
+    SoundChange change{target, Origin::user, {}};
+    for (int number = field.firstSysexNumber; const char character : *characters)
+    {
+        write({target, number}, character);
+        queueChange({target, number});
+        change.numbers.push_back(number++);
+    }
+    return {change};
 }
 
 // RQ-MID-007, RQ-MID-009
@@ -88,6 +161,13 @@ std::optional<Unavailability> SessionCore::unavailability(ParameterId parameter)
 {
     const std::lock_guard lock(mutex);
     return holds(parameter) ? chosenEncoder().unavailability(parameter) : Unavailability::unknownNumber;
+}
+
+// RQ-MID-004, DEC-MID-005
+std::optional<Unavailability> SessionCore::wholeUnavailability() const
+{
+    const std::lock_guard lock(mutex);
+    return chosenEncoder().wholeUnavailability();
 }
 
 // RQ-MID-005
@@ -191,7 +271,7 @@ void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> b
         std::move(*message));
 }
 
-// RQ-MID-002, RQ-MID-004 to RQ-MID-006, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
+// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
 // SysEx. Only known values with valid numbers are queued, so that the encoders cannot throw.
 midi::NextMessages SessionCore::next(midi::TimePoint now)
 {
@@ -199,8 +279,12 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
     const auto key = queue.take(now);
     if (!key)
         return {{}, queue.nextTime()};
+    if (key->item == wholeSound)
+        return {takeWhole(static_cast<Target>(key->target)), std::nullopt};
     const auto parameter = parameterOf(*key);
-    beingSent = parameter;
+    beingSent = {parameter};
+    if (auto messages = takeForBothTones(parameter); !messages.empty())
+        return {std::move(messages), std::nullopt};
     const auto& chosen = chosenEncoder();
     const Encoder& encoder = chosen.unavailability(parameter) ? sysExEncoder : chosen;
     return {encoder.encode(parameter, *cellOf(parameter).value, channel), std::nullopt};
@@ -211,15 +295,17 @@ void SessionCore::sent(midi::TimePoint start, midi::TimePoint returned, std::siz
 {
     const std::lock_guard lock(mutex);
     queue.messageSent(start, returned, byteCount);
-    cellOf(*beingSent).changedOrSentAt = ++lastMoment;
-    beingSent.reset();
+    ++lastMoment;
+    for (const auto& parameter : beingSent)
+        cellOf(parameter).changedOrSentAt = lastMoment;
+    beingSent.clear();
 }
 
 // RQ-MID-010, DEC-MID-006, DEC-MID-007: the value has not left, so that a received one can replace it
 void SessionCore::failed(const midi::PortFailure& failure)
 {
     std::unique_lock lock(mutex);
-    beingSent.reset();
+    beingSent.clear();
     outputFailure = OutputFailure{outputOpening, failure};
     askDispatch(std::move(lock));
 }
@@ -284,6 +370,68 @@ void SessionCore::write(ParameterId parameter, int newValue) noexcept
     cellOf(parameter) = {newValue, ++lastMoment};
 }
 
+// RQ-TON-003, DEC-MID-004: tells whether both Tones take a value; a name is not a parameter
+bool SessionCore::isShared(ParameterId parameter, Origin origin) const noexcept
+{
+    return isLinkOn && origin == Origin::user && levelOf(parameter.target) == jx10::Level::tone
+           && parameters.findBySysex(jx10::Level::tone, parameter.number) != nullptr;
+}
+
+// RQ-MID-006, DEC-MID-003: tells whether the current value will leave, alone or in a whole sound
+bool SessionCore::isWaiting(ParameterId parameter) const noexcept
+{
+    return queue.contains(keyOf(parameter)) || (isInWhole(parameter) && queue.contains(wholeKeyOf(parameter.target)));
+}
+
+// RQ-MID-004, RQ-MID-006, RQ-MID-009, DEC-MID-003: queues a value, unless it cannot be sent or already waits
+void SessionCore::queueChange(ParameterId parameter)
+{
+    if (isOutputOpen && !chosenEncoder().unavailability(parameter) && !isWaiting(parameter))
+        queue.add(keyOf(parameter));
+}
+
+// RQ-TON-002, RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values that it holds
+void SessionCore::queueWhole(Target target)
+{
+    const auto whole = wholeKeyOf(target);
+    queue.removeIf([&](const midi::Key& key)
+                   { return key.target == whole.target && key != whole && isInWhole(parameterOf(key)); });
+    queue.add(whole);
+}
+
+// RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. The values that it holds are always known:
+// only 33H and 34H can become unknown.
+std::vector<midi::Bytes> SessionCore::takeWhole(Target target)
+{
+    jx10::Bytes values;
+    beingSent.clear();
+    for (ParameterId parameter{target, 0}; isInWhole(parameter); ++parameter.number)
+    {
+        values.push_back(static_cast<std::uint8_t>(*cellOf(parameter).value));
+        beingSent.push_back(parameter);
+    }
+    return sysExEncoder.encodeWhole(target, std::move(values), channel);
+}
+
+// RQ-TON-003, RQ-MID-003, DEC-MID-003: while the link is on, equal values that wait for both Tones leave together if the
+// transport can; nothing otherwise
+std::vector<midi::Bytes> SessionCore::takeForBothTones(ParameterId parameter)
+{
+    if (!isLinkOn || levelOf(parameter.target) != jx10::Level::tone)
+        return {};
+    const ParameterId twin{otherTone(parameter.target), parameter.number};
+    const auto value = cellOf(parameter).value;
+    if (!queue.contains(keyOf(twin)) || cellOf(twin).value != value)
+        return {};
+    auto messages = chosenEncoder().encodeForBothTones(parameter.number, *value, channel);
+    if (!messages.empty())
+    {
+        queue.removeIf([&](const midi::Key& key) { return key == keyOf(twin); });
+        beingSent.push_back(twin);
+    }
+    return messages;
+}
+
 // RQ-MID-013: every value may differ from those of the synthesizer; one change for each target
 std::vector<SoundChange> SessionCore::doubtWholeSound()
 {
@@ -299,7 +447,8 @@ std::vector<SoundChange> SessionCore::doubtWholeSound()
 // DEC-MID-007: tells whether the value of the editor was set, or reaches the synthesizer, after the reception of another one
 bool SessionCore::isNewerHere(ParameterId parameter, Moment receivedAt) noexcept
 {
-    return queue.contains(keyOf(parameter)) || beingSent == parameter || cellOf(parameter).changedOrSentAt > receivedAt;
+    return isWaiting(parameter) || std::ranges::find(beingSent, parameter) != beingSent.end()
+           || cellOf(parameter).changedOrSentAt > receivedAt;
 }
 
 // RQ-MID-007, RQ-MID-008, DEC-MID-007: false if the value is ignored; nothing as a value means that it becomes unknown
