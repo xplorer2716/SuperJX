@@ -13,31 +13,31 @@ scope for the first version.
 
 ### Prerequisites
 
-TODO: list the required tools and versions (C++ compiler, JUCE, build system).
+- Windows 10 or later with Visual Studio 2022 or later ("Desktop development with C++" workload), or macOS with Xcode
+- CMake 3.25 or later
+- Git
+
+The first configuration downloads the dependencies at fixed versions; no other installation is needed.
 
 ### Installation
 
-```bash
-TODO: install command
-```
+SuperJX has no release yet: build it from the source code, as described below.
 
 ### Usage
 
-```bash
-# TODO: minimal usage example
-```
+There is no program to use yet: the project holds its foundations only.
 
 ## Development
 
 ```bash
-# Build
-TODO: build command
+# Configure, once
+cmake --preset core
+
+# Build (warnings are errors)
+cmake --build --preset core
 
 # Run the tests
-TODO: test command
-
-# Lint / format
-TODO: lint command
+ctest --preset core
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow.

@@ -1,0 +1,17 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "core",
+      "displayName": "Layers below the user interface, with their tests",
+      "binaryDir": "${sourceDir}/build/core"
+    }
+  ],
+  "buildPresets": [
+    { "name": "core", "configurePreset": "core", "configuration": "Release" }
+  ],
+  "testPresets": [
+    { "name": "core", "configurePreset": "core", "configuration": "Release",
+      "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" } }
+  ]
+}

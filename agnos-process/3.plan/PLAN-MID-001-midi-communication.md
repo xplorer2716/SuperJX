@@ -1,0 +1,149 @@
+# PLAN-MID-001: Live exchange with the JX-10
+
+## Overview
+Sending of edits to the JX-10 at a limited rate, following of the changes made on it, and behaviour of the Tones and of
+the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has no user interface: the display waits
+for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
+
+Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
+TASK-TON-001, TASK-PAT-001).
+
+## References
+- **Requirements**: RQ-MID-001 to RQ-MID-013, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
+- **ADRs**: ADR-MID-001, ADR-BLD-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-MID-001: Add simulated ports
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Interfaces of the `midi` layer for the list of ports, the inputs and the outputs, with a simulated version that records what is sent, injects what is received, and can refuse, block or disappear.
+- **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-MID-012
+- **ADR refs**: ADR-MID-001 (DEC-MID-001), ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**:
+  - Given two simulated ports with the same name, When the second one is opened by its identifier, Then only the second one is open.
+  - Given a simulated port that refuses to open, When it is opened, Then a failure with its reason is given and no port.
+  - Given an open input, When it is closed while a message is being delivered, Then the closing returns after the delivery and no later message is delivered.
+  - Given an open output, When it disappears, Then the change of the list is notified and the next sending reports a failure.
+- **Dependencies**: TASK-SYX-002
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: None
+
+### TASK-MID-002: Implement the paced queue
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Queue of the keys that wait to be sent, without thread, lock or clock: the time is an argument, and the content of a message is made when it leaves.
+- **Requirement refs**: RQ-MID-005, RQ-MID-006, RQ-MID-012
+- **ADR refs**: ADR-MID-001 (DEC-MID-003)
+- **Acceptance Criteria**:
+  - Given a delay of 20 ms, When 10 keys are added at the same time, Then each one leaves at least 20 ms after the end of the previous message.
+  - Given a message of 67 bytes whose sending starts at 0 ms and returns at once, When the next key is asked for at 41 ms, then at 42 ms, Then nothing is given, then the key.
+  - Given keys K1, K2 and K3 waiting, When K1 is added again, Then the order stays K1, K2, K3 and K1 leaves once.
+  - Given a waiting key, When the delay goes from 20 ms to 50 ms, Then the key leaves at least 50 ms after the end of the previous message.
+  - Given an empty queue whose last message ended more than one delay ago, When a key is added, Then it can leave at once.
+- **Dependencies**: TASK-MID-001
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: None
+
+### TASK-MID-003: Run the sending thread
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Thread that exists only while an output is open, asks its source for the next message and is the only one to use the output. It uses `std::thread` with a stop flag, since `std::jthread` is missing from some macOS compilers.
+- **Requirement refs**: RQ-MID-001, RQ-MID-005, RQ-MID-009, RQ-MID-010, RQ-MID-011, RQ-MID-012
+- **ADR refs**: ADR-MID-001 (DEC-MID-003)
+- **Acceptance Criteria**:
+  - Given a thread that waits with nothing to send, When a message becomes available and the thread is woken, Then the message leaves, and this 1000 times in a row without a missed wake-up.
+  - Given an output whose sending does not return, When 1000 changes are requested, Then all of them return while the sending is still blocked.
+  - Given 80 waiting messages, When the thread is stopped, Then it ends after the current message at most and nothing leaves afterwards.
+  - Given an NRPN change made of three controllers, When it is sent, Then the three leave in order without another message between them.
+  - Given an output that reports a failure, When a message is sent, Then the failure is reported once and the thread sends nothing more.
+- **Dependencies**: TASK-MID-002
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: None
+
+### TASK-MID-004: Connect the system devices
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: `midi_juce` adapter over `juce_audio_devices` for the list, the opening, the sending, the reception and the disappearance of ports, with one SuperJX user at a time for each output of a process.
+- **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-BLD-004
+- **ADR refs**: ADR-MID-001 (DEC-MID-001, DEC-MID-002), ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**:
+  - Given an identifier that no device has, When it is opened as an input or an output, Then a failure is given and no port.
+  - Given a machine without a MIDI device, When the ports are listed, Then both lists are given without error.
+  - Given an output identifier already reserved in the process, When it is reserved again, Then the answer is "already used"; and after its release, it can be reserved.
+  - Given the bytes of a SysEx message and of a controller, When they are converted to JUCE messages and back, Then they are identical.
+  - Given the plugin, When it is created then destroyed without a chosen port, Then no device is opened.
+- **Dependencies**: TASK-MID-001, TASK-BLD-002
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: The opening of a real port and its unplugging are checked by hand and are not part of the automated tests (RQ-MID-012).
+
+### TASK-MID-005: Exchange changes with the synthesizer
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Editing session of the `editor` layer: values changed by one thread only, choice between the SysEx and NRPN encoders, application of the received messages, rule between a received value and a value to send.
+- **Requirement refs**: RQ-MID-001 to RQ-MID-004, RQ-MID-006 to RQ-MID-010, RQ-MID-012, RQ-MID-013, RQ-TON-001
+- **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-007)
+- **Acceptance Criteria**:
+  - Given "LPF Cutoff" of Tone A changed 100 times during one delay, When the queue is sent, Then at most two messages leave and the last one holds the last value.
+  - Given NRPN chosen, When "LPF Cutoff" of Tone A becomes 64, Then the controllers 99, 98 and 6 are sent with 0, 23 and 64; and for Tone B, with 1, 23 and 64.
+  - Given a Tone change that waits, When the transport or the control channel changes, Then it leaves once, with the new transport and channel.
+  - Given messages that wait, When another output is chosen, Then none of them is sent to either port and the values are kept.
+  - Given no output, When 50 parameters change and an output is then opened, Then the values are kept and nothing is sent.
+  - Given an IPR message for Tone B on the control channel, When it is received, Then only this parameter of Tone B changes, one notification is given and nothing waits to be sent.
+  - Given a message on another control channel, When it is received, Then nothing changes.
+  - Given a PGR message for Tone A received alone, When it is applied, Then the values are kept and reported as unconfirmed until an APR message arrives.
+  - Given a Patch APR message, When it is received, Then `33H` and `34H` are unknown and are not sent until they are set.
+  - Given "Resonance" of Tone A set to 60 by the user and still waiting, When the value 90 is received for it, Then the session keeps 60, and 60 is sent.
+  - Given a value received before a value of the same parameter was sent but applied after it, When it is applied, Then it is ignored.
+  - Given a message received by another thread, When it is not yet applied, Then no value has changed and no observer was called.
+  - Given an observer that changes a value during its notification, When it is notified, Then the change is accepted without blocking.
+  - Given an open input that receives messages without interruption, When the session is destroyed, Then the destruction ends and no message is applied afterwards.
+  - Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason.
+- **Dependencies**: TASK-SYX-002, TASK-MID-003
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: NRPN messages use the control channel and controller 6 (RQ-MID-003), to be validated on the hardware.
+
+### TASK-TON-001: Edit both Tones
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Copy, A+B link and naming of the Tones in the editing session.
+- **Requirement refs**: RQ-TON-001 to RQ-TON-004, RQ-MID-006, RQ-MID-008
+- **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
+- **Acceptance Criteria**:
+  - Given two different Tones, When A is copied to B, Then B equals A, A is unchanged and one APR message for group `02` is sent.
+  - Given a waiting change of Tone B, When A is copied to B, Then only the APR message is sent to Tone B.
+  - Given a waiting copy of A to B, When the Resonance of B becomes 80, Then the last value sent for it, in the APR message or after it, is 80.
+  - Given the link on, When the Resonance of A becomes 80, Then both are 80 and the messages are one for each group with SysEx, or one with the number 280 with NRPN.
+  - Given the link on, When the Resonance of A is received from the synthesizer, Then that of B is unchanged and nothing is sent.
+  - Given different values, When the link is turned on, Then no value changes.
+  - Given the name "PAD", When it is set, Then the 10 name bytes are "PAD" and seven spaces; and a name with "é" or of 11 characters is refused and the earlier one kept.
+- **Dependencies**: TASK-MID-005
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: None
+
+### TASK-PAT-001: Edit the Patch parameters
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Patch parameters, choices spread over two parameters, sending of a complete Patch and its name in the editing session.
+- **Requirement refs**: RQ-PAT-001 to RQ-PAT-005, RQ-MID-004, RQ-MID-006
+- **ADR refs**: ADR-MID-001 (DEC-MID-003 to DEC-MID-005)
+- **Acceptance Criteria**:
+  - Given control channel 1, When "Portamento time" becomes 64, Then the message `F0 41 36 00 24 30 01 16 40 F7` is sent.
+  - Given T-Voice then Split chosen during one delay, When the queue is sent, Then the last values sent for `18H` and `33H` are `01H` and `00H`.
+  - Given a bend range of 12, When it is sent, Then `34H` is `01H`; and for 7, `17H` is `60H` and `34H` is `00H`.
+  - Given a Patch in X-Fade mode with waiting changes, When it is sent whole, Then its APR message leaves first, then `33H` = `01H` and `34H`, and none of the earlier changes leaves on its own.
+  - Given a waiting Patch change, When NRPN is chosen, Then it still leaves as SysEx.
+  - Given a name of 19 characters, When it is set, Then it is refused and the earlier name is kept.
+- **Dependencies**: TASK-MID-005
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: None

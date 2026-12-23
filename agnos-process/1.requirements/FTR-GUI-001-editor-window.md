@@ -1,0 +1,197 @@
+# FTR-GUI-001: Editor window
+
+## Overview
+Window of the plugin and of the standalone application: Tones A and B side by side, Patch, fluorescent display and
+connection state. It shows and starts what FTR-TON-001, FTR-PAT-001 and FTR-MID-001 define, with the appearance of
+FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, N1 to N3 and N5. The library
+(section 4.5) is not part of it.
+
+## Stakeholders
+- **Owner**: SuperJX maintainer
+- **Consumers**: JX-10 owners
+
+---
+
+## Functional Requirements
+
+### RQ-GUI-001: Display of both Tones side by side
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show at the same time Tone A in a left column titled "A UPPER" and Tone B in a right column titled "B LOWER", each parameter at the same place in both columns.
+- **Rationale**: Specification E1. The same place allows a comparison without reading the captions. The JX-10 shows the Lower Tone on the left of its display (FACT-VEC-140); the order A then B of the specification is kept, confirmed by the owner (2026-12-23) as the natural one for a reader.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the window at any scale, When it is shown, Then both columns are complete, without tab or scrolling.
+  - Given any parameter, When its positions in both columns are compared, Then they differ only by the horizontal distance between the columns.
+- **Dependencies**: RQ-TON-001, RQ-DSN-006, RQ-DSN-008, ADR-DSN-001
+
+### RQ-GUI-002: Sections of a Tone
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show every Tone parameter once in each column, grouped in the sections DCO-1, DCO-2, DCO MOD, MIXER, VCF, VCA, LFO, ENV-1, ENV-2 and CHORUS.
+- **Rationale**: Specification E1. Same order as on the PG-800, which the owners of a JX-10 know (FACT-PGM-004 and FACT-PGM-009, OCR text checked on the image of the panel).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the parameter descriptions, When the window is built, Then each column holds 44 parameter controls, each one in the section given by its description.
+  - Given a section, When it is drawn, Then it uses `section.fill` and `section.frame`, and its title the accent colour of its Tone.
+- **Dependencies**: RQ-PRM-001, RQ-PRM-002, RQ-GUI-001, RQ-DSN-003, ADR-DSN-001
+
+### RQ-GUI-003: Control type from the parameter description
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the window is built, SuperJX SHALL give a slider to each parameter with a continuous range or with more than six steps, and a selector that shows all the steps to each other parameter, with the captions and step names of the parameter description.
+- **Rationale**: Specification N3: the window must follow another description without a change in its code. All the steps are visible, as on the PG-800; the chromatic shift has 49 of them, too many for a selector (FACT-VEC-227).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given "LPF Cutoff", When the window is built, Then its control is a slider whose ends show `00` and `99` (RQ-PRM-006).
+  - Given "DCO1 Waveform", When the window is built, Then its control shows Noise, Saw, Pulse and Square, and the current one uses the selected state.
+  - Given a step renamed in the data file only, When SuperJX is rebuilt, Then the window shows the new name.
+- **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-DSN-005, RQ-DSN-012, ADR-PRM-001, ADR-DSN-001
+
+### RQ-GUI-004: Drawing of the envelopes
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the attack, decay, sustain or release of an envelope changes, SuperJX SHALL redraw its shape in the section of this envelope, with the same scale for the four envelopes of the window.
+- **Rationale**: Specification E1. The documents describe the four values (FACT-VEC-106) but not their durations nor the curves of the JX-10: the drawing is made of straight lines, shows proportions and gives no time unit.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a sustain at its maximum, When the envelope is drawn, Then the line does not go down between the attack and the release.
+  - Given two envelopes with the same four values in Tones A and B, When they are drawn, Then their shapes are identical and differ only by `accent.toneA` and `accent.toneB`.
+  - Given an attack that increases, When the envelope is redrawn, Then its highest point moves to the right.
+- **Dependencies**: RQ-PRM-002, RQ-DSN-003, RQ-DSN-006, ADR-DSN-001
+
+### RQ-GUI-005: Link command
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses the button LINK placed between the columns, SuperJX SHALL turn the A+B link on or off and show its state on this button.
+- **Rationale**: Specification E4. A forgotten link would change the other Tone unnoticed.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the link off, When LINK is pressed, Then the button reads "LINK ON" with `button.selectedFill`, and no value changes.
+  - Given the link on, When the Resonance of A is moved, Then the Resonance of B moves with it in the window.
+- **Dependencies**: RQ-TON-003, RQ-DSN-005, ADR-DSN-001
+
+### RQ-GUI-006: Copy commands
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses the button "A > B" or "B > A" and confirms the replacement of the other Tone, SuperJX SHALL copy the Tone in this direction.
+- **Rationale**: Specification E3, and N1: no sound is lost without confirmation, and the replaced Tone cannot be recovered.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given "A > B" pressed, When the question is shown, Then it names the Tone that will be replaced.
+  - Given the question shown, When the user refuses, Then no value changes and no message is sent.
+  - Given the question shown, When the user accepts, Then the column B shows the values and the name of A.
+- **Dependencies**: RQ-TON-002, RQ-DSN-005, ADR-DSN-001
+
+### RQ-GUI-007: Patch area
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show every Patch parameter below the columns, in the sections KEYS, PERFORMANCE, PART A, PART B and CHASE PLAY, with one control for the key mode and one for the bend range.
+- **Rationale**: Specification P1. The key mode and the bend range are each spread over two parameters (FACT-VEC-246, FACT-VEC-218, FACT-VEC-219), a detail of the messages that the user must not see: the 33 parameters give 31 controls.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the parameter descriptions, When the window is built, Then the area holds 31 controls that cover the 33 Patch parameters.
+  - Given the key mode control, When it is shown, Then it offers Dual, Split, Whole Upper, Whole Lower, X-Fade and T-Voice.
+  - Given the area, When it is drawn, Then its values use `accent.patch`.
+- **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-DSN-003, ADR-DSN-001
+
+### RQ-GUI-008: Names on the fluorescent display
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show the Patch name on the first line of a fluorescent display of two lines of 32 characters, and each Tone name on a fluorescent display of 10 characters in the header of its column.
+- **Rationale**: The JX-10 has one line of 32 characters (FACT-VEC-308), where the names and the edited parameter replace each other (FACT-VEC-139, FACT-VEC-107). A second line avoids it, and the Tone name stays next to what it names.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a Patch name of 18 characters and two Tone names of 10, When the window is shown, Then the three names are complete and visible together.
+  - Given a Tone name received from the synthesizer, When it is stored, Then the display of its column shows it.
+- **Dependencies**: RQ-TON-004, RQ-PAT-005, RQ-MID-007, RQ-DSN-007, ADR-DSN-001
+
+### RQ-GUI-009: Last edited value on the display
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a parameter changes, SuperJX SHALL show on the second line of the main display its target (A, B, A+B or P), its name and its new value, and keep them until the next change.
+- **Rationale**: The JX-10 shows the name and the value of the parameter being edited, from the PG-800 too (FACT-VEC-095). Sliders have a short caption only: the display gives the full name and the exact value. Values use the scale of the JX-10 display (RQ-PRM-006).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the "DCO1 LFO mod depth" of Tone B moved to the displayed value 80, When the display is read, Then the second line holds `B DCO1 LFO MOD DEPTH` and `80`.
+  - Given the same change received from the synthesizer, When the display is read, Then it shows the same text.
+  - Given a whole Tone received or copied, When it is stored, Then the second line does not change.
+  - Given any parameter with its longest value, When it is shown, Then the text holds in 32 characters.
+- **Dependencies**: RQ-PRM-001, RQ-PRM-006, RQ-MID-007, RQ-GUI-008, RQ-DSN-007, ADR-DSN-001
+
+### RQ-GUI-010: Character coverage of the display
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL draw on its fluorescent displays each character from `20H` to `7EH`, all with different shapes.
+- **Rationale**: These characters are allowed in names (RQ-TON-004, RQ-PAT-005). In Xplorer, the first display left 44 of them blank (FACT-XPR-247).
+- **Priority**: Must
+- **Acceptance Criteria**: Given the 95 characters, When their shapes are compared, Then the space alone is empty and no two shapes are the same.
+- **Dependencies**: RQ-DSN-007, ADR-DSN-001
+
+### RQ-GUI-011: Name entry on the display
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user double-clicks a name on a display, SuperJX SHALL let them type a new one at this place, apply it with the Enter key and give it up with the Escape key.
+- **Rationale**: Specification E5. The allowed characters and lengths are those of RQ-TON-004 and RQ-PAT-005.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a Tone name being typed, When an eleventh character or a character outside `20H` to `7EH` is typed, Then it is not added.
+  - Given a name being typed, When Escape is pressed, Then the earlier name is shown and nothing is sent.
+- **Dependencies**: RQ-TON-004, RQ-PAT-005, RQ-GUI-008, RQ-DSN-005, ADR-DSN-001
+
+### RQ-GUI-012: Connection state
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE the window is open, SuperJX SHALL show for the MIDI input and for the MIDI output whether a port is open, not chosen or failed, with the name of the port, the control channel and the transport.
+- **Rationale**: Specification M2 and N2. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected".
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open output, When the window is read, Then its line holds the port name with `status.open` and its mark.
+  - Given a port that disappears, When the failure is reported, Then its line holds the port name and "FAILED" with `status.failure` and its mark.
+  - Given no output, When a slider is moved, Then it works as usual and the line reads "NO OUTPUT" with `status.none`.
+- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
+
+### RQ-GUI-013: Unavailable functions greyed
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE a function is reported as unavailable with the chosen transport, SuperJX SHALL draw its controls in the unavailable state, ignore the pointer and the keyboard on them, and write the reason next to them.
+- **Rationale**: Specification M6. Grey alone does not say what to do to use the function again.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given NRPN chosen, When the Patch area is shown, Then its controls use `accent.disabled` and `text.disabled`, do not move, and the text "NOT AVAILABLE WITH NRPN" is shown.
+  - Given NRPN chosen, When a Tone name is double-clicked, Then no entry opens.
+  - Given SysEx chosen again, When the window is shown, Then all the controls are available with their earlier values.
+- **Dependencies**: RQ-MID-004, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
+
+### RQ-GUI-014: Choice of MIDI settings
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user clicks the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and the transport.
+- **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
+- **Priority**: Must
+- **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
+- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-GUI-012, RQ-DSN-003, ADR-DSN-001
+
+### RQ-GUI-015: Language of the interface
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show all its texts in English, whatever the language of the system.
+- **Rationale**: Specification N5.
+- **Priority**: Must
+- **Acceptance Criteria**: Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
+- **Dependencies**: None
+
+---
+
+## Non-Functional Requirements
+
+### RQ-GUI-016: Update time of the window
+- **Category**: Non-Functional
+- **NFR Type**: Performance
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL show a parameter change, made in the window or received, within 100 ms on its control, its envelope and the display.
+- **Metric**: At most 100 ms at P95 between the notification of the change and the end of the drawing, during 50 changes per second
+- **Measurement Method**: Measure in the standalone application with a simulated input that sends one change every 20 ms, the delay of RQ-MID-005, for 60 seconds
+- **Priority**: Should
+- **Acceptance Criteria**: Given 50 changes per second for 60 seconds, When the times are read, Then 95 % are at most 100 ms and the last value shown is the last value received.
+- **Dependencies**: RQ-MID-005, RQ-MID-007, RQ-GUI-009, ADR-DSN-001
