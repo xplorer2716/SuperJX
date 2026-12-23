@@ -31,6 +31,7 @@ target_link_libraries(superjx_tests_jx10 PRIVATE superjx_jx10 superjx_juce_core 
 catch_discover_tests(superjx_tests_jx10 PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 add_executable(superjx_tests_midi
+    midi/SendQueueTests.cpp
     midi/SimulatedPortsTests.cpp)
 target_link_libraries(superjx_tests_midi PRIVATE superjx_midi superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})

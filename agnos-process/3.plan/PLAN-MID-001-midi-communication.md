@@ -35,7 +35,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-002: Implement the paced queue
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Queue of the keys that wait to be sent, without thread, lock or clock: the time is an argument, and the content of a message is made when it leaves.
 - **Requirement refs**: RQ-MID-005, RQ-MID-006, RQ-MID-012
 - **ADR refs**: ADR-MID-001 (DEC-MID-003)
@@ -47,8 +47,8 @@ This plan implements the tasks in the format specified below.
   - Given an empty queue whose last message ended more than one delay ago, When a key is added, Then it can leave at once.
 - **Dependencies**: TASK-MID-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: Clean copy of the commit: 40 tests of the `core` preset pass, 0 skipped, 8 of them for the queue, with the figures of the criteria (20 ms; nothing at 41 ms, the key at 42 ms; 50 ms). Four faults put in on purpose were all detected. Reviewed by a second agent: no defect, 3 minor remarks applied.
+- **Assumptions**: The user of the queue calls messageSent() before the next take(), and remembers the key that is being sent (DEC-MID-007).
 
 ### TASK-MID-003: Run the sending thread
 - **Tier**: L
