@@ -29,5 +29,5 @@ target_compile_definitions(SuperJX PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
 target_link_libraries(SuperJX
-    PRIVATE juce::juce_audio_utils
+    PRIVATE juce::juce_audio_utils superjx_midi_juce
     PUBLIC superjx_juce_options)

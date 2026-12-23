@@ -68,8 +68,9 @@ public:
 
     [[nodiscard]] virtual const PortInfo& info() const noexcept = 0;
 
-    /// Sends one complete message; false if the port can no longer be used. May block. True does not prove that the message
-    /// left: some systems do not report it. A disappearance is known from the list of ports.
+    /// Sends one complete message; false if the port can no longer be used, or if the caller gives anything else than one
+    /// complete message, which is a fault of the program. May block. True does not prove that the message left: some
+    /// systems do not report it. A disappearance is known from the list of ports.
     [[nodiscard]] virtual bool send(std::span<const std::uint8_t> message) = 0;
 };
 

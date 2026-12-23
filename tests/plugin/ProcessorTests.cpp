@@ -2,6 +2,7 @@
 #include "plugin/Processor.hpp"
 
 #include <catch2/catch_test_macros.hpp>
+#include <juce_audio_devices/juce_audio_devices.h>
 
 #include <cmath>
 #include <memory>
@@ -116,6 +117,30 @@ SCENARIO("A state without content is accepted", "[RQ-BLD-002]")
             THEN("nothing is held yet")
             {
                 CHECK(state.isEmpty());
+            }
+        }
+    }
+}
+
+SCENARIO("A plugin without a chosen port opens no device", "[RQ-MID-010][RQ-MID-012][DEC-MID-002]")
+{
+    GIVEN("a host that creates a plugin only to list it")
+    {
+        // JUCE lists and opens the MIDI devices through this object only, and creates it at the first use
+        const auto usesMidiDevices = [] { return juce::ump::Endpoints::getInstanceWithoutCreating() != nullptr; };
+        const juce::ScopedJuceInitialiser_GUI gui;
+        REQUIRE_FALSE(usesMidiDevices());
+
+        WHEN("the plugin is created then destroyed")
+        {
+            auto processor = std::make_unique<Processor>();
+            const bool usedWhileAlive = usesMidiDevices();
+            processor.reset();
+
+            THEN("the MIDI devices were never used")
+            {
+                CHECK_FALSE(usedWhileAlive);
+                CHECK_FALSE(usesMidiDevices());
             }
         }
     }

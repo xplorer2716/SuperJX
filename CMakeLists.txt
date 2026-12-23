@@ -73,6 +73,7 @@ endif()
 add_subdirectory(src/jx10)
 add_subdirectory(src/midi)
 if(SUPERJX_BUILD_PLUGIN)
+    add_subdirectory(src/midi_juce)
     add_subdirectory(src/plugin)
 endif()
 

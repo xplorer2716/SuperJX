@@ -69,7 +69,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-004: Connect the system devices
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: `midi_juce` adapter over `juce_audio_devices` for the list, the opening, the sending, the reception and the disappearance of ports, with one SuperJX user at a time for each output of a process.
 - **Requirement refs**: RQ-MID-001, RQ-MID-010, RQ-BLD-004
 - **ADR refs**: ADR-MID-001 (DEC-MID-001, DEC-MID-002), ADR-BLD-001 (DEC-BLD-003)
@@ -81,8 +81,8 @@ This plan implements the tasks in the format specified below.
   - Given the plugin, When it is created then destroyed without a chosen port, Then no device is opened.
 - **Dependencies**: TASK-MID-001, TASK-BLD-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The opening of a real port and its unplugging are checked by hand and are not part of the automated tests (RQ-MID-012).
+- **Verification**: Clean copy of the commit: 62 tests of the `plugin` preset pass, 0 skipped, 9 of them for the adapter and 1 for the plugin without a chosen port; VST3 and standalone program linked. Reviewed twice by a second agent, the second time with the real JUCE code over simulated Windows devices: an input reopened after an unplugging works again, no deadlock at the closing, no output left reserved.
+- **Assumptions**: The opening of a real port and its unplugging are checked by hand and are not part of the automated tests (RQ-MID-012); no automated test covers the reaction to an unplugging. A short unplugging that JUCE does not see is accepted as a limit (ADR-MID-001).
 
 ### TASK-MID-005: Exchange changes with the synthesizer
 - **Tier**: L

@@ -43,7 +43,7 @@ pass SysEx, and a port may already be taken (specification section 7): neither h
 ## Consequences
 - **Easier**: complete tests without hardware; adding the MIDI channel of the host later.
 - **Harder**: the order of closing matters: input, sending thread, output, then state. On Windows, a blocked SysEx can delay it by several seconds.
-- **Constrained**: if the same parameter moves on both sides within a few milliseconds, the editor and the JX-10 can differ until its next change. An output can be used by one session per process, and on Windows perhaps by one program only.
+- **Constrained**: if the same parameter moves on both sides within a few milliseconds, the editor and the JX-10 can differ until its next change. An output can be used by one session per process, and on Windows perhaps by one program only. With JUCE 9.0.7, the list of devices can stop changing in a host once all the SuperJX instances have been removed and one is added again: an unplugging is then not seen, until the host restarts. A device that leaves and comes back in less than about 500 ms, or while the message thread is busy, is not seen either: its ports are dead until they are closed in all the instances of the process, then opened again. After an unplugging seen by several instances, only the first one gets the input back, the others being told that it is refused. To be tried in the prototype of DEC-MID-002.
 
 ## Alternatives Considered
 - **MIDI output of the host only**: simple, but depends on the host for SysEx and needs a routing by the user.

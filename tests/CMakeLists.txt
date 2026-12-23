@@ -38,6 +38,23 @@ target_link_libraries(superjx_tests_midi PRIVATE superjx_midi superjx_warnings C
 catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 if(SUPERJX_BUILD_PLUGIN)
+    # Code of juce_audio_devices for the tests of the device adapter, compiled without our strict warnings
+    add_library(superjx_juce_audio_devices STATIC)
+    target_link_libraries(superjx_juce_audio_devices PRIVATE juce::juce_audio_devices superjx_juce_options)
+
+    add_executable(superjx_tests_midi_juce
+        midi_juce/JucePortsTests.cpp
+        midi_juce/ListWatchTests.cpp
+        midi_juce/MessagesTests.cpp
+        midi_juce/ReservationTests.cpp)
+    target_include_directories(superjx_tests_midi_juce SYSTEM PRIVATE
+        $<TARGET_PROPERTY:juce::juce_audio_devices,INTERFACE_INCLUDE_DIRECTORIES>)
+    target_compile_definitions(superjx_tests_midi_juce PRIVATE
+        $<TARGET_PROPERTY:juce::juce_audio_devices,INTERFACE_COMPILE_DEFINITIONS>)
+    target_link_libraries(superjx_tests_midi_juce PRIVATE
+        superjx_midi_juce superjx_juce_audio_devices superjx_juce_options superjx_warnings Catch2::Catch2WithMain)
+    catch_discover_tests(superjx_tests_midi_juce PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin plugin/ProcessorTests.cpp)
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
