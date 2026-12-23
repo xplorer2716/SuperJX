@@ -23,8 +23,9 @@ OCR_WORKERS = max(1, (os.cpu_count() or 2) - 2)
 MIN_TEXT_LENGTH = 50
 HEADING_LENGTH = range(3, 90)
 BOLD_FLAG = 16
-MAJOR_HEADING = re.compile(r"SECTION \d|\d+\.\d", re.IGNORECASE)
-NUMBERED_HEADING = re.compile(r"(?:\d{1,2}(?:\.\d\w?)?|[a-zA-Z])[.)]? +\S*[^\W\d_]{2}")
+MAJOR_HEADING = re.compile(r"(?i:SECTION \d)|\d+\.\d|[a-z]\. ?[A-Z]{4}")
+NUMBERED_HEADING = re.compile(r"(?:\d{1,2}(?:\.\d\w?)?|[a-zA-Z])(?:[.)] *| +)\S*[^\W\d_]{2}")
+LONE_MARKS = re.compile(r"^[•–-]\s*|\s+[–-]$")
 DISPLAYED_VALUE = re.compile(r"[-+]?\d+ to |(?:ON|OFF) [-–]|.*\*{3}")
 DOT_LEADER = "...."
 TABLE_HEADERS = {"Number", "Parameter", "Function", "Range", "Description", "Remarks"}
@@ -41,6 +42,11 @@ class Converted:
 def _spaces(line):
     """A line with single spaces, for comparisons (RQ-IDX-001)."""
     return " ".join(line.split())
+
+
+def _letters(text):
+    """Letters and digits only: the layout adds spaces and joins lone marks to a heading (RQ-IDX-001)."""
+    return re.sub(r"[\W_]+", "", text)
 
 
 def is_heading(text):
@@ -68,16 +74,28 @@ def _headings(page):
         text = _spaces("".join(span["text"] for span in spans))
         large = all(round(span["size"]) > usual + 1 for span in spans)
         if is_heading(text) and (large or all(span["flags"] & BOLD_FLAG for span in spans)):
-            headings[text] = MAJOR if large or MAJOR_HEADING.match(text) else MINOR
+            headings[_letters(text)] = MAJOR if large or MAJOR_HEADING.match(text) else MINOR
     return headings
 
 
+def _marked(text, headings):
+    """A heading line with its mark, or nothing; what stands on the right of a numbered major one is text (RQ-IDX-001)."""
+    letters = _letters(text)
+    if letters in headings:
+        return HEADING_MARKS[headings[letters]] + LONE_MARKS.sub("", text)
+    words = text.split() if NUMBERED_HEADING.match(text) else []
+    for count in range(1, len(words)):
+        left, right = " ".join(words[:count]), " ".join(words[count:])
+        if headings.get(_letters(left)) == MAJOR and _letters(right) in headings:
+            return HEADING_MARKS[MAJOR] + left + "\n" + LONE_MARKS.sub("", right)
+    return ""
+
+
 def _layout(page):
-    """Text of a page as laid out; a heading alone on its line is marked (RQ-IDX-001)."""
+    """Text of a page as laid out, with its headings marked (RQ-IDX-001)."""
     headings, lines = _headings(page), []
     for line in page.get_text(sort=True).replace("\t", " ").replace("\xa0", " ").splitlines():
-        text = _spaces(line)
-        lines.append(HEADING_MARKS[headings[text]] + text if text in headings else line.rstrip())
+        lines.append(_marked(_spaces(line), headings) or line.rstrip())
     return "\n".join(lines)
 
 

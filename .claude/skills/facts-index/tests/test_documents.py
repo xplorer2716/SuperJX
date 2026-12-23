@@ -13,6 +13,7 @@ from factlib.model import Source, SourceFile  # noqa: E402
 FACTS = Path(__file__).resolve().parents[4] / "agnos-process" / "0.facts"
 PLAIN = Source("TST", "Test source", ())
 OCR = Source("TST", "Test source", (), ocr="eng")
+MANUAL = "vecoven/Vecoven_JX_10_MANUAL_V3.21.pdf"
 ROWS = Source("TST", "Test source", (), rows=True)
 HTML = "Colin Fraser/SysEx Commands for JX10se.htm"
 CHEAT_SHEET = "vecoven/Super JX Vecoven 3.X NRPN cheat sheet.pdf"
@@ -61,7 +62,7 @@ class DocumentTest(unittest.TestCase):
 
     def test_bold_values_are_not_headings(self):
         """RQ-IDX-001: Given bold lines of the manual, When checked, Then values, references and sentences are no headings."""
-        for text in ("4.6 EDITING PROCEDURE", "a. Key Mode", "1) Level", "VCF (Voltage Controlled Filter)", "COMPATIBILITY MODES."):
+        for text in ("4.6 EDITING PROCEDURE", "a. Key Mode", "1) Level", "VCF (Voltage Controlled Filter)", "COMPATIBILITY MODES.", "d.SPECIFICATIONS"):
             self.assertTrue(convert.is_heading(text), text)
         for text in ("00 to 99", "-50 to 00 to +50", "# Parameter", "(See page 10)", "function is turned on.", "Number",
                      "Patch Memories on the JX-10.", "[16 PATCH MEMORY ....... ON]", "MIDI CHANNEL ........ 1", "I –xx ******* Recall *******", "ON - OFF", "OFF – 25%"):
@@ -92,6 +93,14 @@ class DocumentTest(unittest.TestCase):
             ("PATCH PARAMETERS > 00H-11H Patch name", "00H-11H Patch name  In ASCII"),
             ("PATCH PARAMETERS > 12H Balance", "12H  Balance  00H-F7H"),
             ("PATCH PARAMETERS > 1FH Key assign", "1FH  Key assign  00H Poly 1\n04H Poly 2  05H Unison 2")])
+
+    def test_manual_sections_have_their_real_parent(self):
+        """RQ-IDX-001: Given the Vecoven manual, When extracted, Then sections of different chapters keep their own chapter."""
+        facts = documents.extract(self.copy(MANUAL, PLAIN))
+        titles = {(fact.pos, fact.title) for fact in facts}
+        for expected in (("page 57", "d. SPECIFICATIONS > Dimensions"), ("page 42", "SECTION 7 - MIDI > Portamento"),
+                         ("page 54", "INDIVIDUAL TONE PARAMETERS (IPR) > 22H LPF Cuttoff")):
+            self.assertTrue(expected in titles, expected)
 
     def test_untitled_scan_takes_its_first_line_as_title(self):
         """RQ-IDX-009: Given a scan page without heading, When extracted, Then its title is its own first line."""

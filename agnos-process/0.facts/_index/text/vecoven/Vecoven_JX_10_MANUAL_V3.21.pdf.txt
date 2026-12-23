@@ -810,7 +810,8 @@ via the α Dial. In this way, two selected Patch Factors can be controlled in re
    13           Upper split point                                                                                                                                                                The Split Point set with Quick Edit is restricted to the
 === # E1 to G7
                                                                                                                                                                                                  lowest note of the Upper section. Here, however, these
-   14           Lower split point                                                                                                      E1 to G7
+=== # 14 Lower split point
+E1 to G7
                                                                                                                                                                                                  two     Factors       are     used     for    setting      two     different      Split
                                                                                                                                                                                                  Points; the lowest note of the Upper section, and the
                                                                                                                                                                                                  highest note of the Lower section. (The value and the
@@ -915,7 +916,8 @@ via the α Dial. In this way, two selected Patch Factors can be controlled in re
                                                                                                                                        Mono 1                                                    envelope curve is similar to                    a piano or guitar and is
                                                                                                                                        Mono 2                                                    therefore chosen for usual performance.
 === ## POLY 2
-43 Lower key assign                                                                                                                    Poly 1
+=== # 43 Lower key assign
+Poly 1
                                                                                                                                                                                                  This      mode        is    very     similar       to    Poly      mode        above
 === # Poly 2
                                                                                                                                                                                                  assigning         only     one     synthesizer          voice      to    each      key
@@ -968,7 +970,8 @@ on the Lower will be ignored and the Upper Key Assign of the Upper takes effect.
 
    35           Upper hold                                                                                                             On off                                                    When       the     Pedal      Switch       is   used      to   select     the     Hold
                                                                                                                                                                                                  effect, these Factors can turn the Hold effect ON or
-45 Lower hold                                                                                                                          On off
+=== # 45 Lower hold
+On off
                                                                                                                                                                                                  OFF separately on Upper and Lower.
 
 
@@ -986,13 +989,15 @@ on the Lower will be ignored and the Upper Key Assign of the Upper takes effect.
      #       Parameter
   37         Upper portamento                                                                             On off                                       These Factors turn the Portamento ON or OFF. The
                                                                                                                                                        Portamento effect for the Upper and Lower can be
-47 Lower portamento                                                                                       On off
+=== # 47 Lower portamento
+On off
                                                                                                                                                        switched ON or OFF separately.
 
 
   38         Upper BENDER                                                                                 On off                                       These Factors turn the Bender ON or OFF. The
                                                                                                                                                        Bender effect for the Upper and Lower can be switched
-48 Lower BENDER                                                                                           On off
+=== # 48 Lower BENDER
+On off
                                                                                                                                                        ON or OFF separately.
 
 
@@ -1174,7 +1179,7 @@ then press the VALUE button and change the value with the α Dial.
                                                                   Manual Version 3.21
                                                                      Page. 21 of 73
 === page 22 ===
-4.7  PARAMETER TABLE
+=== # 4.7 PARAMETER TABLE
 
 
 The Upper/Lower Tone Parameters can be reached and edited by:
@@ -2459,7 +2464,7 @@ The following MIDI Functions can be set to ON or OFF using the α Dial.
         Upper .................. Number 11                                                 Upper .................. Number 34                                                 Upper ..................Number 37
         Lower .................. Number 12                                                 Lower .................. Number 44                                                 Lower ..................Number 47
 Usually this function should be set to ON.                                                                                                                           The      Volume          On/OFF          can      be    set     with     the
-                                                                                   •       Portamento
+=== ## Portamento
 Local OFF separates the keyboard section from
                                                                                            Upper .................. Number 35                                        α Dial, but selecting the MIDI Volume with
 the synthesizer section. Therefore, the keyboard
@@ -2475,7 +2480,7 @@ fed into the MIDI IN.
                                                                                                             Manual Version 3.21
                                                                                                                 Page. 42 of 73
 === page 43 ===
-•        System Exclusive
+=== ## System Exclusive
 
 This message is not affected by channel setting. Call it by assigning its Function Number 21, then turn it ON or OFF with the α Dial
 
@@ -2494,7 +2499,7 @@ This message is not affected by channel setting. Call it by assigning its Functi
 
 
 
-=== ## b. MIDI Functions available for a Patch Memory
+=== # b. MIDI Functions available for a Patch Memory
 
 The MIDI Functions shown in the following table can be written into memory as Factors of a Patch memory. You
 
@@ -3465,7 +3470,8 @@ transferring the data back to your editor/librarian should repair most files.
 
                                                                                    Page. 56 of 73
 === page 57 ===
-d.     SPECIFICATIONS                                                                                -                Roland JX-10 (Produced from 1986-1989)
+=== # d. SPECIFICATIONS
+Roland JX-10 (Produced from 1986-1989)
 
 
 
@@ -3487,7 +3493,7 @@ a.     Patch Memory                                                             
                                                                                                                               MIDI Connector x 3
 
                                                                                                                               Programmer Connector
-b.     Tone
+=== ## b. Tone
                                                                                                                               Protect Switch
        Preset: 50 Tones
                                                                                                                               Power Switch
@@ -3619,12 +3625,12 @@ b.     Tone
 === ## MIDI OUT
 === ## MIDI
                                          JX-10
-                                                                                                                                                      Sound module
+=== ## Sound module
 === ## MIDI IN
 
 
 
-       •       MIDI Setting on the MIDI Sound Module
+=== ## MIDI Setting on the MIDI Sound Module
                MIDI CHANNEL ........................................ 1
                PROGRAM CHANGE ............................... ON
 
@@ -3647,16 +3653,16 @@ have selected is sent on the MIDI CH 1 of the MIDI Sound Module
 === ## MIDI
                                          JX-10
 
-                                                                                                                                                       Sound module
+=== ## Sound module
 === ## MIDI IN
 
 
 
-       •       MIDI Setting on the MIDI Sound Module
+=== ## MIDI Setting on the MIDI Sound Module
                MIDI CHANNEL ........................................ 1
                PROGRAM CHANGE ............................... ON
 
-       •       MIDI Setting on the JX-10
+=== ## MIDI Setting on the JX-10
                [16 PATCH MEMORY ............................ OFF]
                [13 UPPER MIDI CH ................................... 1]
                [31 UP PROGRAM CHANGE................... ON]
@@ -3695,7 +3701,7 @@ selected is sent on the MIDI CH 1 of the MIDI Sound Module.
 === ## MIDI OUT
 
 
-        •        MIDI Setting on the JX-10
+=== ## MIDI Setting on the JX-10
                  [16 PATCH MEMORY ............................ OFF]
                  [13 UPPER MIDI CH ................................... 1]
                  [14 LOWER MIDI CH .................................. 2]
@@ -3746,7 +3752,7 @@ the Upper and Lower sections in the MIDI functions.
                                                                                                          JX-10
 
 
-        •       MIDI Setting on the JX-10
+=== ## MIDI Setting on the JX-10
                 [13 UPPER MIDI CH ................................... 1]
                 [14 LOWER MIDI CH .................................. 2]
 
@@ -3803,11 +3809,11 @@ selected with Factor 17 “KEY MODE”.                                         
 === ## MIDI IN
 
 
-       •       MIDI Setting on the MIDI Keyboard
+=== ## MIDI Setting on the MIDI Keyboard
                MIDI CHANNEL ........................................ 1
                PROGRAM CHANGE ............................... ON
 
-       •       Set the MIDI functions on the JX-10 as follows
+=== ## Set the MIDI functions on the JX-10 as follows
                [16 PATCH MEMORY ................................. 1]
                [13 UPPER MIDI CH ................................... 1]
                [31 UP PROGRAM CHANGE................. OFF]
@@ -3864,7 +3870,7 @@ Patch Memories which correspond to Program Change Numbers from 65 to 128 will no
 
 
 
-        •        Set the MIDI Keyboard to the Split mode, then set the MIDI Function as follows:
+=== ## Set the MIDI Keyboard to the Split mode, then set the MIDI Function as follows:
 
                  UPPER MIDI CHANNEL ........................... 1
                  UPPPER PROGRAM CHANGE ................ ON
@@ -3872,7 +3878,7 @@ Patch Memories which correspond to Program Change Numbers from 65 to 128 will no
                  LOWER  PROGRAM CHANGE ................ ON
 
 
-        •        Set the MIDI functions and Patch Memory Factors on the JX-10 as follows:
+=== ## Set the MIDI functions and Patch Memory Factors on the JX-10 as follows:
 
 === ## MIDI FUNCTION
                  [16 PATCH MEMORY ............................ OFF]
