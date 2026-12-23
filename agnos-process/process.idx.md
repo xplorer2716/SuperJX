@@ -185,6 +185,7 @@ DEC-PRM-002|17-20||Embedding of the file at build
 DEC-PRM-003|21-24||Permanent text identifier for each parameter
 DEC-PRM-004|25-28||Two value kinds in the descriptions
 DEC-PRM-005|29-32||Displayed scale in the range descriptions
+@agnos-process/3.plan/CHECKPOINT-2026-12-23.md
 @agnos-process/3.plan/PLAN-BLD-001-project-foundation.md
 PLAN-BLD-001|1-97||Project foundation
 TASK-BLD-001|31-44|Done|Create the project skeleton
