@@ -54,5 +54,5 @@ This plan implements the tasks in the format specified below.
   - Given the words "display character shapes" or "segment geometry diagonals", When they are searched, Then a description of the new photographs is in the results.
 - **Dependencies**: TASK-IDX-010
 - **Assignee**: AI
-- **Verification**: 12 new facts, FACT-PHO-064 to FACT-PHO-075, none retired, second run byte-identical; the eight files are named in the descriptions, and both searches give them. Tests of both skills: 49 of 49 passed, 0 skipped. Descriptions compared with the photographs by a second agent: 8 remarks, all corrected.
+- **Verification**: 13 new facts, FACT-PHO-064 to FACT-PHO-076, none retired, second run byte-identical; the eight files are named in the descriptions, and both searches give them. Tests of both skills: 49 of 49 passed, 0 skipped. Descriptions compared with the photographs by a second agent: 8 remarks, all corrected.
 - **Assumptions**: The photographs belong to the owner of the project, who took them. The stored character of the full stop is to be checked on the hardware.

@@ -24,12 +24,16 @@ juce::Image emptyImage(juce::Image::PixelFormat format, int width, int height)
     return juce::Image(format, width, height, true, juce::SoftwareImageType());
 }
 
-/// Outline of strokes with a thickness, in fractions of the width of the cell (RQ-DSN-007).
-juce::Path outlineOf(const std::vector<Stroke>& strokes, float thickness)
+/// Outline of a shape whose strokes have a thickness, in fractions of the width of the cell. A dot is wider than a stroke
+/// by the gap between two segments, close to the ratio measured on the JX-10 (RQ-DSN-007, FACT-PHO-059).
+juce::Path outlineOf(const Shape& shape, float thickness)
 {
     juce::Path path;
-    for (const auto& stroke : strokes)
+    for (const auto& stroke : shape.strokes)
         path.addLineSegment({stroke.startX, stroke.startY, stroke.endX, stroke.endY}, thickness);
+    const float diameter = thickness + design::displaySegmentGap;
+    for (const auto& dot : shape.dots)
+        path.addEllipse(dot.x - diameter / 2, dot.y - diameter / 2, diameter, diameter);
     return path;
 }
 
@@ -89,8 +93,8 @@ void blur(juce::Image& mask, float deviation)
                 = static_cast<juce::uint8>(std::lround(samples[static_cast<std::size_t>(y * width + x)]));
 }
 
-/// Image of one cell and of its margin, where strokes have one colour, blurred when a deviation is given (RQ-DSN-007).
-juce::Image cellImage(const std::vector<Stroke>& strokes, float thickness, juce::Colour colour, int cellWidth,
+/// Image of one cell and of its margin, where a shape has one colour, blurred when a deviation is given (RQ-DSN-007).
+juce::Image cellImage(const Shape& shape, float thickness, juce::Colour colour, int cellWidth,
                       float deviation = 0)
 {
     const int margin = CharacterPainter::marginFor(cellWidth);
@@ -102,7 +106,7 @@ juce::Image cellImage(const std::vector<Stroke>& strokes, float thickness, juce:
     {
         juce::Graphics g(mask);
         g.setColour(colour.withAlpha(1.0F));
-        g.fillPath(outlineOf(strokes, thickness),
+        g.fillPath(outlineOf(shape, thickness),
                    juce::AffineTransform::scale(size).translated(static_cast<float>(margin), static_cast<float>(margin)));
     }
     if (deviation > 0)
@@ -139,7 +143,7 @@ juce::Image CharacterPainter::paint(const juce::StringArray& lines, const Displa
         cellWidth = grid.cellWidth;
         colours = newColours;
         glyphs.clear();
-        unlitCell = cellImage(allSegments(), design::displaySegmentStroke, colours.unlit, cellWidth);
+        unlitCell = cellImage(wholeCell(), design::displaySegmentStroke, colours.unlit, cellWidth);
     }
     const int margin = marginFor(cellWidth);
     auto image = emptyImage(juce::Image::ARGB, grid.width + 2 * margin, grid.height + 2 * margin);
@@ -162,13 +166,13 @@ const CharacterPainter::Glyph& CharacterPainter::glyphOf(char character)
     if (found != glyphs.end())
         return found->second;
     Glyph glyph;
-    const auto strokes = strokesOf(character);
-    if (!strokes.empty())
+    const auto shape = shapeOf(character);
+    if (!shape.strokes.empty() || !shape.dots.empty())
     {
         if (!colours.glow.isTransparent())
-            glyph.glow = cellImage(strokes, design::displaySegmentStroke + design::displayGlowRadius, colours.glow,
+            glyph.glow = cellImage(shape, design::displaySegmentStroke + design::displayGlowRadius, colours.glow,
                                    cellWidth, design::displayGlowRadius * static_cast<float>(cellWidth));
-        glyph.lit = cellImage(strokes, design::displaySegmentStroke, colours.lit, cellWidth);
+        glyph.lit = cellImage(shape, design::displaySegmentStroke, colours.lit, cellWidth);
     }
     return glyphs.emplace(character, glyph).first->second;
 }

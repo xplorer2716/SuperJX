@@ -6,7 +6,8 @@ with these constants. The result is seen on a sheet of components, exported as i
 is not part of it: no component is connected to the editing session yet, and the plugin keeps its plain JUCE window.
 
 Order: TASK-DSN-008 (values of the display) and TASK-DSN-009 (appearance of the JX-10), then TASK-DSN-001, since it fixes the names used by all the others; then
-TASK-DSN-002, TASK-DSN-003 and TASK-DSN-005 in parallel; then TASK-DSN-010, which corrects TASK-DSN-005; then TASK-DSN-004 and TASK-DSN-006; TASK-DSN-007 last. The user
+TASK-DSN-002, TASK-DSN-003 and TASK-DSN-005 in parallel; then TASK-DSN-010, which corrects TASK-DSN-005; then TASK-DSN-004 and TASK-DSN-006; TASK-DSN-007 last. TASK-DSN-011 and TASK-DSN-012 change
+the look only: they come after the functional work (owner, 2026-12-23). The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
@@ -84,7 +85,7 @@ This plan implements the tasks in the format specified below.
 ### TASK-DSN-005: Draw the fluorescent display
 - **Tier**: M
 - **Status**: Done
-- **Description**: Component that draws lines of characters as slanted segments, lit and unlit, with their glow, from the table of 16-segment masks and the three separate shapes of DEC-DSN-008; raised frame with its bevels and strips for the main display, flat glass for the small ones. Name entry is left to the editor window.
+- **Description**: Component that draws lines of characters as slanted segments, lit and unlit, with their glow, from the table of masks and the separate shapes of DEC-DSN-008 (sixteen segments, fourteen since TASK-DSN-010); raised frame with its bevels and strips for the main display, flat glass for the small ones. Name entry is left to the editor window.
 - **Requirement refs**: RQ-DSN-007, RQ-DSN-013, RQ-DSN-014, RQ-GUI-010, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-008)
 - **Acceptance Criteria**:
@@ -167,17 +168,47 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-010: Adopt the JX-10 character cell
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Cell of fourteen segments and a point, as on the display of the JX-10, in place of sixteen segments, with the shapes seen on the photographs; decision, requirements, list of dependencies and mockup brought in line with it. Asked by the owner on 2026-12-23.
 - **Requirement refs**: RQ-DSN-007, RQ-DSN-008, RQ-DSN-013, RQ-GUI-010, RQ-BLD-006
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-008, amended)
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then each cell shows fourteen segments, of which one for the top, one for the bottom and two for the middle, and its point at the bottom right, all unlit.
-  - Given the characters of FACT-PHO-009 and FACT-PHO-057, When they are drawn, Then their lit segments are those that these facts describe, except `0`, which has a slash (RQ-GUI-010).
+  - Given the characters of FACT-PHO-009, FACT-PHO-057 and FACT-PHO-065, When they are drawn, Then their lit segments are those that these facts describe, except `0`, which has a slash (RQ-GUI-010).
   - Given the 95 characters from `20H` to `7EH`, When their shapes are compared, Then the space alone is empty and no two are the same.
   - Given a name in capitals and digits, When it is drawn beside the photograph `jx-10-display.jpg`, Then the owner accepts its shapes, those that no photograph shows included.
   - Given the mockup, When it is built again, Then its displays use the same table as the code.
-- **Dependencies**: TASK-DSN-005, TASK-IDX-010
+- **Dependencies**: TASK-DSN-005, TASK-IDX-010, TASK-IDX-011
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 184 of 184 tests pass; `core` preset on a clean copy: 142 of 142; 0 skipped. All photographed characters compared with the shapes by the author, those of the first photographs by a second agent too: `E`, `F` and `7` corrected, no other difference in the lit segments. Second agent: no defect in the code; its 4 faults out of 14 that no test caught are now caught. Mockup rebuilt from the table of the code, byte-identical. The owner saw trials with these shapes beside the photographs and ended them on 2026-12-23, to be refined later.
+- **Assumptions**: `J`, `M`, `Q`, `V`, `W`, `Z`, the small letters and most signs are on no photograph: they follow the table. `.`, `!` and `?` light the point until TASK-DSN-011. The diagonals are longer than those of the JX-10 (FACT-PHO-066), left to TASK-DSN-011.
+
+### TASK-DSN-011: Apply the retained display look
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Look of the display closer to the photographs of the owner's JX-10, retained by the owner on 2026-12-23 after comparison at 100 %, to be refined later. Values of the trial, as fractions of the cell: `display.phosphor` `#25C9CD`, `display.phosphorCore` `#BDF8F8`; thickness 0.105; narrow glow of width 0.20, blur 0.113 and level 0.80; wide haze of width 0.55, blur 0.28 and level 0.42; unlit segments `#7FB4B4` at 0.11 over the phosphor at 0.06; dust on the glass at 0.10 and smears at 0.13, as a fixed texture; diagonals whose ends are at 0.055 from the vertical and 0.02 from the bar on one side, at 0.115 from the centre on the other. The point is kept for the edit mark: `.` becomes the lower left diagonal, as `,`, and `!` and `?` no longer light it.
+- **Requirement refs**: RQ-DSN-007, RQ-DSN-008, RQ-DSN-013, RQ-GUI-010
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, to be amended)
+- **Acceptance Criteria**:
+  - Given the token file, When the display is drawn, Then its colours, glow, haze, unlit segments and texture come from tokens with the values above.
+  - Given two texts with a character in common at the same place, When both are drawn, Then the texture of the glass is the same, and RQ-DSN-008 still holds.
+  - Given the 95 characters from `20H` to `7EH`, When they are drawn, Then none lights the point, and only `.` and `,` have the same shape.
+  - Given a cell marked as edited, When it is drawn, Then its point is lit, whatever its character.
+- **Dependencies**: TASK-DSN-010, TASK-IDX-011
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-DSN-012: Colour the parameter columns by Tone
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: PART A and PART B of the lower area take the colours of Tones A and B, as accepted by the owner on 2026-12-23: letter on a black plate, line of the title and keys in `accent.toneA` or `accent.toneB`. The keys of KEY MODE, CHASE PLAY, the A+B link and SYSEX/NRPN become white, like `accent.patch`; COPY stays coral. Mockup, token file and tables follow.
+- **Requirement refs**: RQ-DSN-006, RQ-DSN-011
+- **ADR refs**: ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given the mockup, When it is built, Then PART A and PART B differ only by the colours of their Tone, and no key common to both Tones uses one of them.
+  - Given the token tables of FTR-DSN-001, When the tests run, Then they equal the token file and each documented pair keeps its contrast.
+- **Dependencies**: TASK-DSN-010
 - **Assignee**: AI
 - **Verification**:
 - **Assumptions**:

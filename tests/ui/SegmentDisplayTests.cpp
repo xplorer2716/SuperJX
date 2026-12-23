@@ -134,6 +134,26 @@ float expectedGlow(float distance, float x)
                      design::displaySegmentRight - design::displaySegmentGap - x);
 }
 
+/// Light of the glow of a point at a distance from its centre, from 0 to 1 and in fractions of the cell: a disc wider than
+/// the lit one by the glow radius, blurred by a Gaussian curve of this radius (RQ-DSN-007).
+float expectedPointGlow(float distance)
+{
+    constexpr int steps = 100;
+    constexpr float radius = (design::displaySegmentStroke + design::displaySegmentGap + design::displayGlowRadius) / 2;
+    constexpr float step = 2 * radius / steps;
+    constexpr float variance = design::displayGlowRadius * design::displayGlowRadius;
+    float sum = 0;
+    for (int row = 0; row < steps; ++row)
+        for (int column = 0; column < steps; ++column)
+        {
+            const float x = (static_cast<float>(column) + 0.5F) * step - radius;
+            const float y = (static_cast<float>(row) + 0.5F) * step - radius;
+            if (std::hypot(x, y) <= radius)
+                sum += std::exp(-((x - distance) * (x - distance) + y * y) / (2 * variance));
+        }
+    return design::displayGlowLevel * sum * step * step / (juce::MathConstants<float>::twoPi * variance);
+}
+
 /// Row of the middle bar of the first character of a line, drawn alone (RQ-DSN-007).
 int rowOfDash(DisplayKind kind, int line, float scale)
 {
@@ -157,8 +177,9 @@ int rowOfDash(DisplayKind kind, int line, float scale)
     return row;
 }
 
-/// Shapes drawn by hand, independently of the table of masks (RQ-GUI-010). A character takes five columns, then one free;
-/// the centres of the sixteen segments are on the odd places of rows 0, 2 and 4, and on all those of rows 1 and 3.
+/// Shapes drawn by hand, independently of the table of masks (RQ-GUI-010, FACT-PHO-009, FACT-PHO-057). A character takes
+/// five columns, then one for its point; its rows are the top bar, the upper half, the middle bar, the lower half and the
+/// bottom bar. The colon and the small x, which are not made of the segments, have their own scenarios.
 struct Drawing
 {
     std::string_view characters;
@@ -166,30 +187,100 @@ struct Drawing
 };
 constexpr Drawing drawings[]{
     {"ABCDEFGHI",
-     {" - -   - -   - -   - -   - -   - -   - -         - -  ",
+     {"  -     -     -     -     -     -     -           -   ",
       "|   |   | | |       | | |     |     |     |   |   |   ",
-      " - -     -               -     -       -   - -        ",
+      " - -     -               - -   - -     -   - -        ",
       "|   |   | | |       | | |     |     |   | |   |   |   ",
-      "       - -   - -   - -   - -         - -         - -  "}},
+      "        -     -     -     -           -           -   "}},
     {"JKLMNOPQR",
-     {"                               - -   - -   - -   - -  ",
+     {"                                -     -     -     -   ",
       "    | |  /  |     |\\ /| |\\  | |   | |   | |   | |   | ",
       "       -                             - -         - -  ",
       "|   | |  \\  |     |   | |  \\| |   | |     |  \\| |  \\  ",
-      " - -         - -               - -         - -        "}},
+      "  -           -                 -           -         "}},
     {"STUVWXYZ",
-     {" - -   - -                                 - -  ",
-      "|       |   |   | |  /  |   |  \\ /  |   |    /  ",
-      " - -                                 - -        ",
-      "    |   |   |   | |/    |/ \\|  / \\      |  /    ",
-      " - -         - -                     - -   - -  "}},
+     {"  -     -                                   -   ",
+      " \\      |   |   | |  /  |   |  \\ /   \\ /     /  ",
+      "   -                                            ",
+      "    |   |   |   | |/    |/ \\|  / \\    |    /    ",
+      "  -           -                             -   "}},
     {"0123456789",
-     {" - -         - -   - -         - -   - -   - -   - -   - -  ",
-      "|  /|    /|     |     | |   | |     |         | |   | |   | ",
-      "             - -     -   - -   -     - -         - -   - -  ",
-      "|/  |     | |         |     |    \\  |   |     | |   |     | ",
-      " - -         - -   - -         - -   - -         - -   - -  "}},
+     {"  -           -     -           -     -     -     -     -   ",
+      "|  /|    /|     |     | |   | |     |     |   | |   | |   | ",
+      "             - -   - -   - -   - -   - -         - -   - -  ",
+      "|/  |     | |         |     |     | |   |     | |   |     | ",
+      "  -           -     -           -     -           -     -   "}},
+    {"!\"#$%&'()*",
+     {"                    -           -                           ",
+      "    |   | |   | | | |   |\\|/   \\|     |      /   \\     \\|/  ",
+      "             - -   - -   - -   -                       - -  ",
+      "    |         | |   | |  /|\\| |  \\           \\   /     /|\\  ",
+      "     .        -     -           -                           "}},
+    {"+,-./;<=>?",
+     {"                                                        -   ",
+      "  |                        /    |      /         \\        | ",
+      " - -         - -                     -     - -     -     -  ",
+      "  |    /                 /     /       \\         /      |   ",
+      "                       .                    -              ."}},
+    {"@[\\]^_`{|}~",
+     {"  -     -           -                       -           -         ",
+      "| | | | |    \\        |              \\     \\      |      /     /  ",
+      "   -                                       -             -   - -  ",
+      "|     | |      \\      |  / \\               /      |      \\   /    ",
+      "  -     -           -           -           -           -         "}},
+    {"abcdefghi",
+     {"                                                      ",
+      "      |               |          /     /| |           ",
+      " -     -     - -     -   -     - -     -   -          ",
+      "| |   |  \\  |      /  | |/      |       | | |     |   ",
+      "  -     -     -     -     -           -               "}},
+    {"jklmnopqr",
+     {"                                                      ",
+      "  |     |/  |                       |\\       /|       ",
+      "                   - -   -     - -   -       -   -    ",
+      "|/      |\\  |     | | | | |   |   | |         | |     ",
+      "                                -                     "}},
+    {"stuvwyz",
+     {"                                          ",
+      "      |                         | |       ",
+      "   -   -                         -   -    ",
+      "   \\  |     |   | |/    |/ \\|     |  /    ",
+      "  -     -     -                 -     -   "}},
 };
+
+/// Centre of an element of a cell, in the rows and the columns of a drawing (RQ-DSN-007).
+struct Place
+{
+    std::size_t row;
+    std::size_t column;
+};
+constexpr std::size_t drawingWidth = 6;
+
+/// The fourteen segments of the JX-10, whose top and bottom bars are in one piece, then its point (RQ-DSN-007,
+/// FACT-PHO-057, FACT-PHO-058).
+constexpr Place places[]{{0, 2}, {1, 0}, {1, 1}, {1, 2}, {1, 3}, {1, 4}, {2, 1}, {2, 3},
+                         {3, 0}, {3, 1}, {3, 2}, {3, 3}, {3, 4}, {4, 2}, {4, 5}};
+
+/// Pixel at the centre of an element, from the upper left corner of its cell (RQ-DSN-007).
+juce::Point<int> pixelOf(const Place& place, const CellGrid& grid)
+{
+    constexpr float columnStep = (design::displaySegmentRight - design::displaySegmentLeft) / 4;
+    constexpr float rowStep = (design::displaySegmentBottom - design::displaySegmentTop) / 4;
+    const bool isPoint = place.column == drawingWidth - 1;
+    float x = isPoint ? design::displaySegmentRight + design::displaySegmentStroke
+                      : design::displaySegmentLeft + columnStep * static_cast<float>(place.column);
+    const float y = isPoint ? design::displaySegmentBottom + design::displaySegmentStroke
+                            : design::displaySegmentTop + rowStep * static_cast<float>(place.row);
+    x += design::displaySlant * ((design::displaySegmentTop + design::displaySegmentBottom) / 2 - y);
+    const auto width = static_cast<float>(grid.cellWidth);
+    return {static_cast<int>(x * width), static_cast<int>(y * width)};
+}
+
+/// Whether a pixel is on a lit segment; the glow has little red (RQ-DSN-007).
+bool isLit(juce::Colour pixel)
+{
+    return pixel.getRed() > design::displayPhosphorCore.red / 2;
+}
 
 /// Counts the requests to draw a component again (RQ-GUI-016).
 class RequestCounter final : public juce::CachedComponentImage
@@ -252,7 +343,7 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
         const auto measures = measuresOf(kind);
         const auto grid = gridAt(measures, scale);
 
-        THEN("each of the sixteen segments of each cell is a little lighter than the glass beside it")
+        THEN("the fourteen segments and the point of each cell are a little lighter than the glass beside them")
         {
             // Difference of an unlit segment with the glass; less when a thin segment lies across several pixels
             const int step = juce::roundToInt(design::displayUnlit
@@ -260,7 +351,6 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
                                                                    - toJuce(design::displayGlass).getGreen()));
             const bool isThin = scale < doubleScale;
             const int smallestStep = isThin ? step / 4 : step / 2;
-            const auto width = static_cast<float>(grid.cellWidth);
             const auto greenAt = [&image](int x, int y) { return static_cast<int>(image.getPixelAt(x, y).getGreen()); };
             // Glass on the same row, outside the characters and the reflection
             const int free = juce::roundToInt((measures.bevel + measures.strip + measures.padding / 4) * scale);
@@ -269,14 +359,12 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
             for (int row = 0; row < measures.rows; ++row)
                 for (int column = 0; column < measures.columns; ++column, ++cells)
                 {
-                    int segment = 0;
-                    for (const auto& stroke : allSegments())
+                    for (const auto& place : places)
                     {
-                        INFO("row " << row << ", column " << column << ", segment " << segment++);
-                        const int x = grid.left + column * grid.cellWidth
-                                      + static_cast<int>((stroke.startX + stroke.endX) / 2 * width);
-                        const int y = grid.top + row * grid.linePitch
-                                      + static_cast<int>((stroke.startY + stroke.endY) / 2 * width);
+                        INFO("row " << row << ", column " << column << ", element " << place.row << ", " << place.column);
+                        const auto pixel = pixelOf(place, grid);
+                        const int x = grid.left + column * grid.cellWidth + pixel.x;
+                        const int y = grid.top + row * grid.linePitch + pixel.y;
                         int light = greenAt(x, y);
                         if (isThin)
                             for (const int next : {-1, 1})
@@ -285,7 +373,6 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
                         CHECK(light >= smallestStep);
                         CHECK(light <= step + reflection + 2);
                     }
-                    CHECK(segment == 16);
                 }
             CHECK(cells == measures.rows * measures.columns);
         }
@@ -317,41 +404,217 @@ SCENARIO("A lit segment has the colour of the phosphor core", "[RQ-DSN-007]")
     }
 }
 
-SCENARIO("Each letter and digit lights its own segments", "[RQ-GUI-010][DEC-DSN-008]")
+SCENARIO("Each character lights its own segments", "[RQ-GUI-010][DEC-DSN-008]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
     const auto drawing = GENERATE(from_range(drawings));
-    GIVEN("letters or digits, and their shapes drawn by hand")
+    GIVEN("characters, and their shapes drawn by hand")
     {
         const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
-        const auto width = static_cast<float>(grid.cellWidth);
         for (const auto row : drawing.rows)
-            REQUIRE(row.size() == 6 * drawing.characters.size());
+            REQUIRE(row.size() == drawingWidth * drawing.characters.size());
 
-        THEN("the centres of the lit segments are those of the drawing, and no other")
+        THEN("the lit segments and the lit point are those of the drawing, and no other")
         {
-            constexpr float columnStep = (design::displaySegmentRight - design::displaySegmentLeft) / 4;
-            constexpr float rowStep = (design::displaySegmentBottom - design::displaySegmentTop) / 4;
             for (std::size_t index = 0; index < drawing.characters.size(); ++index)
             {
                 const char character = drawing.characters[index];
                 const auto cell = cellOf(drawnText(DisplayKind::toneName, juce::String::charToString(character), doubleScale),
                                          grid, 0, 0);
-                for (std::size_t row = 0; row < 5; ++row)
-                    for (std::size_t column = 0; column < 5; ++column)
-                    {
-                        if (row % 2 == 0 && column % 2 == 0)
-                            continue; // meeting point of segments
-                        INFO(character << ", row " << row << ", column " << column);
-                        const float lean = design::displaySlant * rowStep * (2 - static_cast<float>(row));
-                        const float x = design::displaySegmentLeft + columnStep * static_cast<float>(column) + lean;
-                        const float y = design::displaySegmentTop + rowStep * static_cast<float>(row);
-                        const auto pixel = cell.getPixelAt(static_cast<int>(x * width), static_cast<int>(y * width));
-                        // The glow has little red
-                        const bool isLit = pixel.getRed() > design::displayPhosphorCore.red / 2;
-                        CHECK(isLit == (drawing.rows[row][6 * index + column] != ' '));
-                    }
+                for (const auto& place : places)
+                {
+                    INFO(character << ", row " << place.row << ", column " << place.column);
+                    const bool isExpected = drawing.rows[place.row][drawingWidth * index + place.column] != ' ';
+                    CHECK(isLit(cell.getPixelAt(pixelOf(place, grid).x, pixelOf(place, grid).y)) == isExpected);
+                }
             }
+        }
+    }
+}
+
+SCENARIO("The top and bottom bars are in one piece, the middle one in two", "[RQ-DSN-007][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a letter E and a hyphen")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto darkAlong = [&grid](const char* text, std::size_t row) {
+            const auto cell = cellOf(drawnText(DisplayKind::toneName, text, doubleScale), grid, 0, 0);
+            const int from = pixelOf({row, 1}, grid).x;
+            const int to = pixelOf({row, 3}, grid).x;
+            int dark = 0;
+            for (int x = from; x <= to; ++x)
+                dark += isLit(cell.getPixelAt(x, pixelOf({row, 1}, grid).y)) ? 0 : 1;
+            return dark;
+        };
+        THEN("no pixel is dark along the bars of the E, and the bar of the hyphen has a gap")
+        {
+            CHECK(darkAlong("E", 0) == 0);
+            CHECK(darkAlong("E", 4) == 0);
+            CHECK(darkAlong("-", 2) > 0);
+        }
+    }
+}
+
+SCENARIO("A colon is two dots", "[RQ-GUI-010][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a colon on the Tone name")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto cell = cellOf(drawnText(DisplayKind::toneName, ":", doubleScale), grid, 0, 0);
+        const auto isLitAt = [&](const Place& place, int below) {
+            return isLit(cell.getPixelAt(pixelOf(place, grid).x, pixelOf(place, grid).y + below));
+        };
+        THEN("the middles of both central verticals are lit, but not their ends")
+        {
+            const int away = grid.cellWidth / 6;
+            for (const std::size_t row : {std::size_t{1}, std::size_t{3}})
+            {
+                CHECK(isLitAt({row, 2}, 0));
+                CHECK_FALSE(isLitAt({row, 2}, away));
+                CHECK_FALSE(isLitAt({row, 2}, -away));
+            }
+        }
+    }
+}
+
+SCENARIO("The dots of a colon are in the middle of each half of the cell", "[RQ-GUI-010][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a colon on an unavailable display, so without glow")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto width = static_cast<float>(grid.cellWidth);
+        const auto cell = cellOf(drawnText(DisplayKind::toneName, ":", doubleScale, false), grid, 0, 0);
+        const auto unlit = cellOf(drawnText(DisplayKind::toneName, "", doubleScale, false), grid, 0, 0);
+        constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
+        const int middleRow = static_cast<int>(middle * width);
+
+        THEN("the centre of the light of each half is there, to within a hundredth of the cell")
+        {
+            const auto checkHalf = [&](int from, int to, float height) {
+                float sum = 0;
+                juce::Point<float> moment;
+                for (int y = from; y < to; ++y)
+                    for (int x = 0; x < cell.getWidth(); ++x)
+                    {
+                        const auto light = static_cast<float>(distance(cell.getPixelAt(x, y), unlit.getPixelAt(x, y)));
+                        sum += light;
+                        moment += juce::Point<float>(static_cast<float>(x) + 0.5F, static_cast<float>(y) + 0.5F) * light;
+                    }
+                constexpr float centre = (design::displaySegmentLeft + design::displaySegmentRight) / 2;
+                constexpr float measureError = 0.01F;
+                REQUIRE(sum > 0);
+                CHECK(moment.y / sum / width == Catch::Approx(height).margin(measureError));
+                CHECK(moment.x / sum / width
+                      == Catch::Approx(centre + design::displaySlant * (middle - height)).margin(measureError));
+            };
+            checkHalf(0, middleRow, (design::displaySegmentTop + middle) / 2);
+            checkHalf(middleRow, cell.getHeight(), (middle + design::displaySegmentBottom) / 2);
+        }
+    }
+}
+
+SCENARIO("A small x is a cross in the lower half of the cell", "[RQ-GUI-010][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a small x on the Tone name")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto width = static_cast<float>(grid.cellWidth);
+        const auto cell = cellOf(drawnText(DisplayKind::toneName, "x", doubleScale), grid, 0, 0);
+        constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
+        // Place in the lower half, from 0 to 1 from the left and from the top of this half
+        const auto isLitAt = [&](float across, float down) {
+            const float height = middle + down * (design::displaySegmentBottom - middle);
+            const float x = design::displaySegmentLeft + across * (design::displaySegmentRight - design::displaySegmentLeft)
+                            + design::displaySlant * (middle - height);
+            return isLit(cell.getPixelAt(static_cast<int>(x * width), static_cast<int>(height * width)));
+        };
+        THEN("its centre and its four arms are lit, and nothing between them")
+        {
+            constexpr float near = 0.25F;
+            constexpr float far = 0.75F;
+            CHECK(isLitAt(0.5F, 0.5F));
+            for (const float across : {near, far})
+                for (const float down : {near, far})
+                    CHECK(isLitAt(across, down));
+            CHECK_FALSE(isLitAt(0.5F, 0));
+            CHECK_FALSE(isLitAt(0.5F, 1));
+            CHECK_FALSE(isLitAt(0, 0.5F));
+            CHECK_FALSE(isLitAt(1, 0.5F));
+        }
+        THEN("the upper half and the point are unlit")
+        {
+            for (const auto& place : places)
+                if (place.row < 2 || place.column == drawingWidth - 1)
+                {
+                    INFO("row " << place.row << ", column " << place.column);
+                    CHECK_FALSE(isLit(cell.getPixelAt(pixelOf(place, grid).x, pixelOf(place, grid).y)));
+                }
+        }
+    }
+}
+
+SCENARIO("The glow of the point goes beyond its lit dot", "[RQ-DSN-007][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a point on the Tone name")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto width = static_cast<float>(grid.cellWidth);
+        const auto lit = drawnText(DisplayKind::toneName, ".", doubleScale);
+        const auto empty = drawnText(DisplayKind::toneName, "", doubleScale);
+        THEN("around the dot, it has the strength and the width of the tokens")
+        {
+            constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
+            constexpr float centreY = design::displaySegmentBottom + design::displaySegmentStroke;
+            constexpr float centreX = design::displaySegmentRight + design::displaySegmentStroke
+                                      + design::displaySlant * (middle - centreY);
+            const float nearest = (design::displaySegmentStroke + design::displaySegmentGap) / 2 + 1 / width;
+            constexpr float farthest = 2 * design::displayGlowRadius;
+            int pixels = 0;
+            for (int y = 0; y < lit.getHeight(); ++y)
+                for (int x = 0; x < lit.getWidth(); ++x)
+                {
+                    const float away = std::hypot((static_cast<float>(x - grid.left) + 0.5F) / width - centreX,
+                                                  (static_cast<float>(y - grid.top) + 0.5F) / width - centreY);
+                    if (away < nearest || away > farthest)
+                        continue;
+                    INFO("distance " << away);
+                    const auto background = static_cast<float>(empty.getPixelAt(x, y).getGreen());
+                    const float glow = (static_cast<float>(lit.getPixelAt(x, y).getGreen()) - background)
+                                       / (static_cast<float>(design::displayPhosphor.green) - background);
+                    CHECK(glow == Catch::Approx(expectedPointGlow(away)).margin(0.03));
+                    ++pixels;
+                }
+            CHECK(pixels > 50);
+        }
+    }
+}
+
+SCENARIO("The point is round and larger than a segment is thick", "[RQ-DSN-007][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("a point on an unavailable display, so without glow")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto width = static_cast<float>(grid.cellWidth);
+        const auto cell = cellOf(drawnText(DisplayKind::toneName, ".", doubleScale, false), grid, 0, 0);
+        const auto unlit = cellOf(drawnText(DisplayKind::toneName, "", doubleScale, false), grid, 0, 0);
+
+        THEN("its light has the area of a disc as wide as a segment and a gap")
+        {
+            float light = 0;
+            for (int y = 0; y < cell.getHeight(); ++y)
+                for (int x = 0; x < cell.getWidth(); ++x)
+                    light += static_cast<float>(distance(cell.getPixelAt(x, y), unlit.getPixelAt(x, y)));
+            const auto centre = pixelOf({4, 5}, grid);
+            const auto full =
+                static_cast<float>(distance(cell.getPixelAt(centre.x, centre.y), unlit.getPixelAt(centre.x, centre.y)));
+            const float radius = (design::displaySegmentStroke + design::displaySegmentGap) / 2 * width;
+            CHECK(light / full == Catch::Approx(juce::MathConstants<float>::pi * radius * radius).epsilon(0.1));
         }
     }
 }
@@ -447,27 +710,6 @@ SCENARIO("The characters from 20H to 7EH all have their own shape", "[RQ-GUI-010
                     if (distance(shapes[first], shapes[second]) < visible)
                         FAIL_CHECK("same shape: " << static_cast<char>(firstCharacter + static_cast<char>(first)) << " and "
                                                   << static_cast<char>(firstCharacter + static_cast<char>(second)));
-        }
-    }
-}
-
-SCENARIO("The low line is below the letters", "[RQ-GUI-010][DEC-DSN-008]")
-{
-    const juce::ScopedJuceInitialiser_GUI juceLibrary;
-    GIVEN("a low line on the Tone name")
-    {
-        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
-        const auto width = static_cast<float>(grid.cellWidth);
-        const auto cell = cellOf(drawnText(DisplayKind::toneName, "_", doubleScale), grid, 0, 0);
-        const auto isLit = [&](float height) {
-            const float middle = (design::displaySegmentLeft + design::displaySegmentRight) / 2;
-            return cell.getPixelAt(static_cast<int>(middle * width), static_cast<int>(height * width))
-                   == toJuce(design::displayPhosphorCore);
-        };
-        THEN("its light is below the bottom segments, which stay unlit")
-        {
-            CHECK(isLit(design::displaySegmentBottom + design::displaySegmentStroke + design::displaySegmentGap));
-            CHECK_FALSE(isLit(design::displaySegmentBottom));
         }
     }
 }

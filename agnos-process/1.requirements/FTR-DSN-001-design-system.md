@@ -76,7 +76,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphor` on `display.glass`, with the unlit segments visible at `display.unlit`, and with lengths expressed as fractions of the character cell.
-- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
+- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009, FACT-PHO-057). Its unlit segments can be seen while it is lit (FACT-PHO-058). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
@@ -443,11 +443,18 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 
 ### 2.7 Fluorescent display
 
-Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. The proportions agree with a
-photograph of the JX-10 display (FACT-PHO-010): 0.64 between the left and right segments for about 0.6 measured, 1.02
-between the top and bottom ones for about 1.0, a thickness of 0.09 for at most 0.14, blur included. The slant is the
-measured one, corrected for the perspective. The photograph is small (13 pixels for a character), so a second decimal is
-a choice.
+A cell has fourteen segments and a point, as on the JX-10 (FACT-PHO-057, FACT-PHO-058): the top and bottom bars in one
+piece, the middle bar in two halves, four side verticals, two central ones and four diagonals.
+
+Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. The proportions agree with two
+photographs of the JX-10 display (FACT-PHO-010, FACT-PHO-059): 0.64 between the left and right segments for 0.58 to 0.63
+measured, 1.02 between the top and bottom ones for about 1.0, a thickness of 0.09 for about 0.11, enlarged by the
+overexposure. The slant is the measured one, 0.10 in the middle of the display. A character is about 45 pixels wide on the
+larger photograph, so a second decimal is partly a choice.
+
+The point needs no token of its own. Its centre is one `display.segmentStroke` to the right of the lower right corner of
+the segments and one below it; its diameter is `display.segmentStroke` plus `display.segmentGap`. This
+place and this size are close to those measured on the larger photograph (FACT-PHO-059).
 
 | Semantic token | Value | Role |
 |---|---|---|
@@ -478,10 +485,11 @@ Lines are centred in the height of their glass. Widths follow: main display 2 x 
 2 x 13 + 10 x 15 = 176, connection state 2 x 10 + 20 x 9.8 = 216.
 
 Deviations from the JX-10, all intended:
-- **Unlit segments**: they cannot be seen from the front on a lit JX-10 display, only at a low angle when it is off
-  (FACT-PHO-012). SuperJX keeps them, very dark, so that an empty display shows its cells (RQ-DSN-007).
-- **Digit 0**: it has no slash on the JX-10 (FACT-PHO-009). SuperJX must draw it differently from the letter O
+- **Unlit segments**: on a lit JX-10 display they reflect the light of the room, grey or reddish (FACT-PHO-012,
+  FACT-PHO-058). SuperJX draws them in the colour of the phosphor, very dark, always visible (RQ-DSN-007).
+- **Digit 0**: it has no slash on the JX-10 (FACT-PHO-009). SuperJX gives it one, to draw it differently from the letter O
   (RQ-GUI-010).
+- **Mark below each cell**: its use is not known (FACT-PHO-058). SuperJX does not draw it.
 - **Two lines**: the JX-10 has one (RQ-GUI-008).
 - **Glow**: chosen by eye, since the photographs do not allow it to be measured.
 
@@ -591,7 +599,7 @@ A component token refers to the semantic token shown.
 ### Fluorescent display
 | Field | Value |
 |---|---|
-| Anatomy | glass, unlit segments, lit segments, glow; bevelled frame and strips for the main display only |
+| Anatomy | glass, unlit segments and points, glow, lit segments and points; bevelled frame and strips for the main display only |
 | States implemented | idle, hover (names and connection state), focused (name entry), disabled |
 | Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.glass` |
 | Variants | main display, raised, of two lines of 32 characters; small flat displays: Tone name of one line of 10 characters, connection state of two lines of 20 |

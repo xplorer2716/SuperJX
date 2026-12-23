@@ -185,7 +185,7 @@
     "display.segmentStroke": {"ref": "ratio.segmentStroke"},
     "display.segmentGap": {"ref": "ratio.segmentGap"},
     "display.slant": {"ref": "ratio.slant", "note": "Measured on a photograph of the JX-10, perspective corrected (FACT-PHO-010)"},
-    "display.unlit": {"ref": "ratio.unlit", "note": "Cannot be seen on a lit JX-10; kept so that an empty display shows its cells (RQ-DSN-007)"},
+    "display.unlit": {"ref": "ratio.unlit", "note": "Unlit segments can be seen on a lit JX-10 (FACT-PHO-058); so an empty display shows its cells (RQ-DSN-007)"},
     "display.glowRadius": {"ref": "ratio.glowRadius", "note": "Chosen by eye"},
     "display.glowLevel": {"ref": "ratio.glowLevel", "note": "Chosen by eye"},
     "material.grain": {"ref": "ratio.grain"},

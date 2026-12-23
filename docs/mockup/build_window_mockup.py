@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).with_name("superjx-window-v2.svg")
-# Segment masks by D. Madison, MIT licence (FACT-XPA-003, DEC-DSN-008)
-FONT = ROOT / "agnos-process/0.facts/softwares/XplorerEditor/juce/app/core/src/GeneratedSegmentFont.inc"
+# Segments of each character, by D. Madison, MIT licence, with the differences of the JX-10 (DEC-DSN-008)
+SHAPES = (ROOT / "src/plugin/ui/SegmentShapes.cpp").read_text(encoding="utf-8")
 
 # Values of the design tokens, by name of the semantic tier (RQ-DSN-001, RQ-DSN-002)
 FILE = json.loads((ROOT / "data/design-tokens.json").read_text(encoding="utf-8"))
@@ -46,16 +46,37 @@ def text(x, y, value, size=8.5, fill=INK, anchor="middle", weight=700, spacing=.
 
 
 # ---------------------------------------------------------------- fluorescent display (FACT-PHO-010, RQ-DSN-007)
-MASKS = [int(m, 16) for m in re.findall(r"0x([0-9A-F]{4})", FONT.read_text(encoding="utf-8"))]
+HEX = r"0x([0-9A-Fa-f]{1,4})"
+CHARACTER = r"'(\\['\"\\]|[^'\\])'"
+
+
+def entries(name, pattern):
+    """Entries of an array of the C++ code, comments left out; refuses an array with anything else (DEC-DSN-008)."""
+    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", SHAPES, flags=re.S)
+    block = re.search(rf"\b{name}\s*\{{(.*?)\}};", code, re.S)
+    if not block or not re.fullmatch(rf"\s*{pattern}(?:\s*,\s*{pattern})*\s*,?\s*", block[1]):
+        raise ValueError(f"SegmentShapes.cpp: the array {name} cannot be read")
+    return re.findall(pattern, block[1])
+
+
+MASKS = {chr(32 + i): int(m, 16) for i, m in enumerate(entries("segmentMasks", HEX))}
+if len(MASKS) != 95:
+    raise ValueError(f"SegmentShapes.cpp: {len(MASKS)} masks instead of 95")
+MASKS.update((c[-1], int(m, 16)) for c, m in entries(
+    "differences", rf"Difference\s*\{{\s*{CHARACTER}\s*,\s*{HEX}\s*\}}"))
+for drawn_apart in ":x":  # the code does not take their shapes from the table; the mockup has no text with them
+    del MASKS[drawn_apart]
 L, R, T, B, GAP, SLANT, STROKE, UNLIT = (TOKENS["display." + n] for n in (
     "segmentLeft", "segmentRight", "segmentTop", "segmentBottom", "segmentGap", "slant", "segmentStroke", "unlit"))
 C, M = (L + R) / 2, (T + B) / 2
-SEGMENTS = [(L, T, C, T), (C, T, R, T), (R, T, R, M), (R, M, R, B), (C, B, R, B), (L, B, C, B), (L, M, L, B), (L, T, L, M),
-            (L, T, C, M), (C, T, C, M), (R, T, C, M), (C, M, R, M), (R, B, C, M), (C, M, C, B), (L, B, C, M), (L, M, C, M)]
+SEGMENTS = [(L, T, R, T), (R, T, R, M), (R, M, R, B), (L, B, R, B), (L, M, L, B), (L, T, L, M), (L, M, C, M), (C, M, R, M),
+            (L, T, C, M), (C, T, C, M), (R, T, C, M), (L, B, C, M), (C, M, C, B), (R, B, C, M)]
+POINT = 1 << len(SEGMENTS)
+WHOLE_CELL = 2 * POINT - 1
 
 
 def segment_path(mask, x, y, cell):
-    """Path of the segments of a mask in one cell (RQ-DSN-007)."""
+    """Path of the segments and of the point of a mask in one cell (RQ-DSN-007)."""
     parts = []
     for bit, (x0, y0, x1, y1) in enumerate(SEGMENTS):
         if mask >> bit & 1:
@@ -64,13 +85,16 @@ def segment_path(mask, x, y, cell):
             ends = [(x0 + dx, y0 + dy), (x1 - dx, y1 - dy)]
             (a, b), (c, d) = [(x + (px + SLANT * (M - py)) * cell, y + py * cell) for px, py in ends]
             parts.append(f"M{a:.2f} {b:.2f}L{c:.2f} {d:.2f}")
+    if mask & POINT:  # circle as wide as the gap: with the thickness of the stroke, a disc
+        a, b, r = x + (R + STROKE + SLANT * (M - B - STROKE)) * cell, y + (B + STROKE) * cell, GAP * cell / 2
+        parts.append(f"M{a - r:.2f} {b:.2f}a{r:.3f} {r:.3f} 0 1 0 {2 * r:.3f} 0a{r:.3f} {r:.3f} 0 1 0 {-2 * r:.3f} 0")
     return "".join(parts)
 
 
 def vfd(x, y, value, count, cell):
     """One line of characters: unlit cells, glow, lit segments (RQ-DSN-007)."""
-    unlit = "".join(segment_path(0xFFFF, x + i * cell, y, cell) for i in range(count))
-    lit = "".join(segment_path(MASKS[ord(c) - 32], x + i * cell, y, cell) for i, c in enumerate(value[:count]))
+    unlit = "".join(segment_path(WHOLE_CELL, x + i * cell, y, cell) for i in range(count))
+    lit = "".join(segment_path(MASKS[c], x + i * cell, y, cell) for i, c in enumerate(value[:count]))
     width = f'stroke-width="{STROKE * cell:.2f}"'
     add(f'<g fill="none" stroke-linecap="round" aria-label="{escape(value.strip())}">'
         f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity="{UNLIT}" {width}/>'

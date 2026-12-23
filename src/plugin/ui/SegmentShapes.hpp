@@ -16,14 +16,28 @@ struct Stroke
     float endY;
 };
 
+/// Centre of a round dot, in the same units.
+struct Dot
+{
+    float x;
+    float y;
+};
+
+/// What is drawn in one cell.
+struct Shape
+{
+    std::vector<Stroke> strokes;
+    std::vector<Dot> dots;
+};
+
 /// First and last characters that a display can draw.
 inline constexpr char firstCharacter = ' ';
 inline constexpr char lastCharacter = '~';
 
-/// The sixteen segments of a cell, lit or not.
-[[nodiscard]] std::vector<Stroke> allSegments();
+/// Everything that a cell can light: its fourteen segments and its point.
+[[nodiscard]] Shape wholeCell();
 
-/// Lit strokes of a character from firstCharacter to lastCharacter; none for the space and for any other character.
-[[nodiscard]] std::vector<Stroke> strokesOf(char character);
+/// Lit parts of a character from firstCharacter to lastCharacter; none for the space and for any other character.
+[[nodiscard]] Shape shapeOf(char character);
 
 } // namespace superjx::plugin::ui

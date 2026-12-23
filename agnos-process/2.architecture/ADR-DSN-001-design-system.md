@@ -50,8 +50,8 @@ FACT-XPR-780). It is reused with three changes, each answering a weakness that X
 - **Rationale**: Positions are computed once and no other code knows the scale; proved in Xplorer (FACT-XPA-048). The proportions are kept by the size constrainer of the plugin editor.
 
 ### DEC-DSN-008: Vector segments for the fluorescent display
-- **Statement**: The display component SHALL use sixteen vector segments for each character, chosen by a table of masks and drawn in whole-pixel cells at the resolution of the screen, for staying sharp at every scale (RQ-DSN-007).
-- **Rationale**: Study of Xplorer (FACT-XPR-775 to FACT-XPR-780, FACT-XPR-822 to FACT-XPR-824). Reused: the table of D. Madison (MIT licence, notice to be kept, FACT-XPA-003); the separate shapes for `:`, `_` and `x`, which segments cannot draw or distinguish; the unlit segments always drawn; the glow proportional to the cell; the cell rounded down, so that it never overflows the glass. Not reused: its values, fitted on another synthesizer, and its grid of 22 x 5 characters.
+- **Statement**: The display component SHALL use fourteen vector segments and a point for each character, chosen by a table of masks and drawn in whole-pixel cells at the resolution of the screen, for staying sharp at every scale (RQ-DSN-007).
+- **Rationale**: This cell is that of the JX-10: its top and bottom bars are in one piece, its middle bar in two (FACT-PHO-057), and its point is at the bottom right (FACT-PHO-009, FACT-PHO-058). It replaces the sixteen segments chosen first, at the request of the owner (2026-12-23). The masks are those of D. Madison for fourteen segments (project LED-Segment-ASCII, file `14-Segment/14-Segment-ASCII_HEX.txt`, revision 497bffc, MIT licence, notice to be kept). `3`, `5`, `7`, `E`, `F`, `S` and `Y` differ from it to be those of the JX-10 (FACT-PHO-009, FACT-PHO-057, FACT-PHO-065); `[` differs to stay apart from `C` (RQ-GUI-010). `:` and `x` have separate shapes, since the table draws them like `|` and `X`. The mockup reads the same table in the code. Study of Xplorer (FACT-XPR-775 to FACT-XPR-780, FACT-XPR-822 to FACT-XPR-824). Reused: the idea of a table of masks and of separate shapes; the unlit segments always drawn; the glow proportional to the cell; the cell rounded down, so that it never overflows the glass. Not reused: its table of sixteen segments, its values, fitted on another synthesizer, and its grid of 22 x 5 characters.
 
 ### DEC-DSN-009: Embedded Arimo typeface
 - **Statement**: The plugin SHALL embed Arimo for all its texts except the fluorescent display (RQ-DSN-009).
@@ -62,7 +62,7 @@ FACT-XPR-780). It is reused with three changes, each answering a weakness that X
 - **Rationale**: Grain and blurred shadows are slow to draw and do not change with the values: only the controls, displays and envelopes are drawn again after a change (RQ-GUI-016). The image is computed by the program at the resolution of the screen, so that it stays sharp and that no photograph is distributed. To be measured in TASK-DSN-007.
 
 ## Consequences
-- **Easier**: changing a colour or a size in one line; adjusting the display to photographs of a JX-10 (FACT-PHO-010) without a change in the code; testing the appearance rules without a screen.
+- **Easier**: changing a colour or a size in one line; adjusting the display to photographs of a JX-10 (FACT-PHO-010, FACT-PHO-059) without a change in the code; testing the appearance rules without a screen.
 - **Harder**: adding a visual value asks for a token; a change of the token file recompiles the whole user interface.
 - **Constrained**: a change of size draws the whole panel again; DEC-BLD-003 gets one more library, `design`, below the plugin and without dependency; the table of segments and the typeface join the list of dependencies with their licences.
 
