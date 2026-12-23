@@ -1,7 +1,7 @@
 # ADR-DSN-001: Design system tokens
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 Every visual value must come from one data file (RQ-DSN-001) with three tiers (RQ-DSN-002), reach the code under a name
@@ -58,7 +58,7 @@ FACT-XPR-780). It is reused with three changes, each answering a weakness that X
 - **Rationale**: A drawing of the whole window with the real captions shows that all fit at 11 units. The licence is the SIL Open Font License 1.1 in the Google Fonts repository on 2026-12-23; its text is to be distributed and listed (RQ-BLD-006). The typeface is given explicitly to each font, since registering it as default drew wrong characters in Xplorer (FACT-XPR-106).
 
 ## Consequences
-- **Easier**: changing a colour or a size in one line; adjusting the display when a photograph of a JX-10 is available; testing the appearance rules without a screen.
+- **Easier**: changing a colour or a size in one line; adjusting the display to photographs of a JX-10 (FACT-PHO-010) without a change in the code; testing the appearance rules without a screen.
 - **Harder**: adding a visual value asks for a token; a change of the token file recompiles the whole user interface.
 - **Constrained**: DEC-BLD-003 gets one more library, `design`, below the plugin and without dependency; the table of segments and the typeface join the list of dependencies with their licences.
 

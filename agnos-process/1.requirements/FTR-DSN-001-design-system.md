@@ -74,7 +74,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphor` on `display.glass`, with the unlit segments visible at `display.unlit`, and with lengths expressed as fractions of the character cell.
-- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
+- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
@@ -226,9 +226,11 @@ later, because it looks intentional.
 - **The display is the only luminous element.** Glow is kept for the fluorescent display; the rest is flat.
 - **An identity of its own.** The order of the sections follows the PG-800 (FACT-PGM-004, OCR text checked on the image),
   which owners know. No graphic, logo, panel texture or colour set of the PG-8X, Xplorer or Roland is reproduced.
-- **Fluorescent display to refine later** (owner, 2026-12-23): the display of the PG-8X, close to that of the JX-10, may
-  serve as a model for proportions, segments and colour. Its images are only looked at: they are not under the licence of
-  SuperJX.
+- **The display follows the JX-10.** Its proportions, slant and hue come from photographs of the instrument (FACT-PHO-009 to
+  FACT-PHO-012, owner, 2026-12-23), each deviation being listed in section 2.7. The display of the PG-8X stays a second
+  model for a later refinement. These images are only looked at: they are not under the licence of SuperJX.
+- **The panel is not followed.** The metallic grey and the red, orange, blue and white captions of the buttons
+  (FACT-PHO-014, FACT-PHO-018) are not reproduced: on SuperJX a colour names a Tone or a state.
 
 ## 2. Foundations: Design Tokens
 
@@ -260,8 +262,8 @@ fractions of section 2.7.
 | `colour.sky.400` | `#7DB4F5` | |
 | `colour.green.400` | `#6FCF7C` | |
 | `colour.red.400` | `#F2807A` | |
-| `colour.phosphor.400` | `#3DF0C4` | Blue-green. Chosen by eye: no source document gives the hue of the JX-10 |
-| `colour.phosphor.950` | `#07110F` | Dark glass |
+| `colour.phosphor.400` | `#3DF0C4` | Blue-green, hue of 165 degrees; 163 and 173 on two photographs of the JX-10 (FACT-PHO-011) |
+| `colour.phosphor.950` | `#07110F` | Dark glass. Deviation: neutral black on the JX-10 (FACT-PHO-011); the green tint is a choice |
 
 In the next table, `graphite.900` stands for `colour.graphite.900`, and so on.
 
@@ -366,9 +368,11 @@ In the next table, `graphite.900` stands for `colour.graphite.900`, and so on.
 
 ### 2.7 Fluorescent display
 
-Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. All these values are chosen by eye,
-not measured: Xplorer fitted its own on an image of another synthesizer (FACT-XPR-108), and no source document holds a
-usable picture of the JX-10 display. A photograph would allow them to be adjusted without a change in the code.
+Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. The proportions agree with a
+photograph of the JX-10 display (FACT-PHO-010): 0.64 between the left and right segments for about 0.6 measured, 1.02
+between the top and bottom ones for about 1.0, a thickness of 0.09 for at most 0.14, blur included. The slant is the
+measured one, corrected for the perspective. The photograph is small (13 pixels for a character), so a second decimal is
+a choice.
 
 | Semantic token | Value | Role |
 |---|---|---|
@@ -381,10 +385,17 @@ usable picture of the JX-10 display. A photograph would allow them to be adjuste
 | `display.segmentBottom` | 1.16 | Bottom segments |
 | `display.segmentStroke` | 0.09 | Thickness |
 | `display.segmentGap` | 0.03 | Shortening at each end |
-| `display.slant` | 0.15 | Horizontal shift per unit of height |
-| `display.unlit` | 0.10 | Light of an unlit segment, relative to a lit one |
+| `display.slant` | 0.10 | Horizontal shift per unit of height |
+| `display.unlit` | 0.06 | Light of an unlit segment, relative to a lit one |
 | `display.glowRadius` | 0.12 | Radius of the glow |
 | `display.glowLevel` | 0.60 | Strength of the glow |
+
+Deviations from the JX-10, all intended:
+- **Unlit segments**: they cannot be seen from the front on a lit JX-10 display, only at a low angle when it is off
+  (FACT-PHO-012). SuperJX keeps them, very dark, so that an empty display shows its cells (RQ-DSN-007).
+- **Digit 0**: it has no slash on the JX-10 (FACT-PHO-009). SuperJX must draw it differently from the letter O
+  (RQ-GUI-010).
+- **Glow**: chosen by eye, since the photographs do not allow it to be measured.
 
 ## 3. Component Interaction States
 
@@ -497,7 +508,7 @@ A component token refers to the semantic token shown.
 | `text.disabled` | `surface.section` / `surface.recessed` | 3 | 3.4 / 4.0 |
 | `text.onAccent` | `accent.disabled` | 3 | 3.8 |
 
-  An unlit segment has 1.2:1 on the glass and 11:1 with a lit one: visible, but never read as a character.
+  An unlit segment has 1.1:1 on the glass and 12:1 with a lit one: just visible, and never read as a character.
 - **Minimum hit target size**: `size.targetMinimum` (RQ-DSN-012).
 - **Resizability**: RQ-DSN-008.
 - **Never colour alone**: a Tone has its letter; a selected step has its fill; an unavailable section has its reason in
