@@ -86,12 +86,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYX-002: Convert whole Tones and Patches
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: APR messages of Tones and Patches, Tones of a bulk dump, check on all the supplied patch files.
 - **Requirement refs**: RQ-SYX-003, RQ-SYX-004, RQ-SYX-006, RQ-SYX-007, RQ-SYX-010
 - **ADR refs**: ADR-BLD-001 (DEC-BLD-003)
 - **Acceptance Criteria**: Given all the files of `agnos-process/0.facts/patches/`, When each one is decoded then encoded, Then those in format `24` are identical and the others are refused with a reason.
 - **Dependencies**: TASK-SYX-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: 5 scenarios; with the stub, 5 failed, then 5 of 5 passed, 0 skipped. Over the 113 supplied SysEx files: the 4 in format 24 are identical once decoded and encoded, the 109 others are refused for their format, no crash. No real Patch message nor bulk dump is available: both are tested on messages built from the documentation.
 - **Assumptions**: None

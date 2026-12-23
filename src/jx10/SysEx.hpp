@@ -4,6 +4,7 @@
 #include "jx10/ParameterSet.hpp"
 
 #include <cstdint>
+#include <optional>
 #include <span>
 #include <variant>
 #include <vector>
@@ -57,6 +58,36 @@ struct ProgramMessage
     bool operator==(const ProgramMessage&) const = default;
 };
 
+/// All the bytes of a Tone or of a Patch, each at the place of its SysEx number (APR message).
+struct SoundMessage
+{
+    Address address;
+    Bytes data;
+
+    /// Raw value of a SysEx number, or nothing if the message does not hold it.
+    [[nodiscard]] std::optional<int> valueOf(int number) const noexcept;
+
+    bool operator==(const SoundMessage&) const = default;
+};
+
+/// Memory that holds a Tone of a bulk dump.
+enum class Memory
+{
+    internal = 1,
+    cartridge = 2
+};
+
+/// One Tone of a bulk dump, counted from 0 (BLD message).
+struct BulkToneMessage
+{
+    int channel = 0;
+    Memory memory = Memory::internal;
+    int number = 0;
+    Bytes data;
+
+    bool operator==(const BulkToneMessage&) const = default;
+};
+
 /// Why a message is refused.
 enum class Refusal
 {
@@ -65,9 +96,9 @@ enum class Refusal
     value
 };
 
-using Message = std::variant<ParameterMessage, ProgramMessage>;
+using Message = std::variant<ParameterMessage, ProgramMessage, SoundMessage, BulkToneMessage>;
 
-/// Bytes to send; throws std::out_of_range for a number that does not fit.
+/// Bytes to send; throws std::out_of_range for a number or a size that does not fit.
 [[nodiscard]] Bytes encode(const Message& message);
 
 /// Content of one message, or the first reason to refuse it.
