@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 Agents need the information of `agnos-process/0.facts/` (44 MB, 223 files) without re-reading it, with permanent
-identifiers (FTR-IDX-001: RQ-IDX-001 to RQ-IDX-014). The formats differ: text PDF, scanned PDF, HTML, ODS, C#,
+identifiers (FTR-IDX-001: RQ-IDX-001 to RQ-IDX-015). The formats differ: text PDF, scanned PDF, HTML, ODS, C#,
 SysEx, images, binaries. A trial run on 2026-12-23 gave these results:
 
 | Trial | Result |
@@ -60,6 +60,10 @@ SysEx, images, binaries. A trial run on 2026-12-23 gave these results:
 - **Statement**: The project SHALL use a partial copy of `XplorerEditor` at a fixed commit, under `agnos-process/0.facts/softwares/XplorerEditor/`, for indexing it (RQ-IDX-014).
 - **Rationale**: A copy keeps the index reproducible from a single clone, unlike a submodule; the licence is the same (AGPL-3.0). The vacuum fluorescent display is kept, since the JX-10 also has one; the other parts specific to the look of the Xpander are left out, since they would only add noise.
 
+### DEC-IDX-011: Reference mark on declared sources
+- **Statement**: The search SHALL use a `reference` mark in `_index/sources.json` for separating the reference projects from the JX-10 sources (RQ-IDX-015).
+- **Rationale**: The mark is declared once per source and needs no change in the registry; a lower rank was rejected, since it would still mix facts of two synthesizers.
+
 ## Consequences
 - **Easier**: finding and citing a value; tracing a code constant back to its document page.
 - **Harder**: adding a document requires declaring its source and running the generator.
@@ -81,6 +85,7 @@ classDiagram
         trigram
         path pattern
         extractor
+        reference
     }
     class SourceFile {
         path

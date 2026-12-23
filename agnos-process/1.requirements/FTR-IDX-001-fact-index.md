@@ -134,6 +134,17 @@ re-reading the documents, and cite its identifiers (`FACT-<TRI>-<NNN>`) in proce
 - **Acceptance Criteria**: Given the Xplorer copy, When its origin file is read, Then it gives the address, the commit, the licence and the list of the excluded parts.
 - **Dependencies**: RQ-IDX-010
 
+### RQ-IDX-015: Separation of reference projects
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN an agent searches by keyword without naming a source, the search SHALL return only the facts of the JX-10 sources and give the number of matching facts of the reference projects.
+- **Rationale**: Without separation, "MIDI channel", "display" and "patch name" gave 8 to 10 Xplorer facts out of 10 and hid the answer on the JX-10.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the Xplorer sources, When "MIDI channel" is searched, Then no result comes from Xplorer and their number is given.
+  - Given the reference option, When the same words are searched, Then all the results come from Xplorer.
+- **Dependencies**: RQ-IDX-007, RQ-IDX-014
+
 ---
 
 ## Non-Functional Requirements

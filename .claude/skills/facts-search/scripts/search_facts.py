@@ -1,6 +1,6 @@
 """Searches the source fact index by identifier or keywords (RQ-IDX-007, ADR-IDX-001). Standard library only.
 
-Usage: python search_facts.py [--source TRI] [--kind KIND] [--limit N] <words or FACT identifiers>
+Usage: python search_facts.py [--reference] [--source TRI] [--kind KIND] [--limit N] <words or FACT identifiers>
 """
 import argparse
 import contextlib
@@ -15,6 +15,7 @@ from pathlib import Path
 DEFAULT_ROOT = "agnos-process/0.facts"
 INDEX_FOLDER = "_index"
 REGISTRY_FILE = "facts.jsonl"
+SOURCES_FILE = "sources.json"
 CACHE_FOLDER = "cache"
 CACHE_VERSION = 1
 DEFAULT_LIMIT = 10
@@ -91,18 +92,29 @@ def fetch(database, identifier):
     return json.loads(row[0]) if row else None
 
 
-def find(database, words, source, kind):
-    """Best facts first, each with the identifiers of its copies, and whether all words were required (RQ-IDX-007)."""
+def reference_trigrams(root):
+    """Trigrams of the reference projects (RQ-IDX-015, DEC-IDX-011)."""
+    sources = json.loads((root / INDEX_FOLDER / SOURCES_FILE).read_text(encoding="utf-8"))
+    return {source["tri"] for source in sources if source.get("reference")}
+
+
+def find(database, words, trigrams, kind):
+    """Best facts of some sources first, each with the identifiers of its copies, and whether all words were required (RQ-IDX-007)."""
     for operator in ("AND", "OR"):
         expression = f" {operator} ".join(f'"{word}"' for word in words)
         groups = {}
         for (identifier,) in database.execute(SEARCH, (expression,)):
             fact = fetch(database, identifier)
-            if source in ("", identifier.split("-")[1]) and kind in ("", fact["kind"]):
+            if identifier.split("-")[1] in trigrams and kind in ("", fact["kind"]):
                 groups.setdefault((fact["title"], fact["text"]), []).append(fact)
         if groups:
             return list(groups.values()), operator == "AND"
     return [], True
+
+
+def trigrams_of(database):
+    """Trigrams used in the index (RQ-IDX-007)."""
+    return {trigram for (trigram,) in database.execute("SELECT DISTINCT substr(id, 6, 3) FROM facts")}
 
 
 def excerpt(text, words):
@@ -131,6 +143,7 @@ def main(arguments=None):
     """Command line entry: 0 when found, 1 when nothing is found, 2 on error (RQ-IDX-007)."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="+")
+    parser.add_argument("--reference", action="store_true", help="search the reference projects instead of the JX-10 sources")
     parser.add_argument("--source", default="", help="trigram of a source, listed in _index/sources.json")
     parser.add_argument("--kind", default="", help="section, row, sysex, file, text, class, method, field...")
     parser.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
@@ -138,6 +151,7 @@ def main(arguments=None):
     options = parser.parse_args(arguments)
     query = " ".join(options.query)
     try:
+        references = reference_trigrams(options.root)
         database = open_cache(options.root)
     except OSError as error:
         print(f"facts-search: {error}; run the facts-index skill first", file=sys.stderr)
@@ -147,9 +161,15 @@ def main(arguments=None):
         if identifiers:
             return EXIT_FOUND if show(database, identifiers) else EXIT_NOTHING
         words = words_of(query)
-        groups, complete = find(database, words, options.source, options.kind) if words else ([], True)
+        others = trigrams_of(database) - references
+        searched = {options.source} if options.source else references if options.reference else others
+        groups, complete = find(database, words, searched, options.kind) if words else ([], True)
+        elsewhere, exact = find(database, words, references, options.kind) if words and searched is others else ([], True)
+    note = f"{len(elsewhere)} result{'s' * (len(elsewhere) > 1)} in the reference projects: add --reference to see them"
     if not groups:
         print(f"nothing found for: {query}")
+        if elsewhere and exact:
+            print(note)
         return EXIT_NOTHING
     if not complete:
         print("no fact holds all the words; facts with some of them:")
@@ -158,6 +178,8 @@ def main(arguments=None):
         print(f"{header(first)}\n  {excerpt(first['text'], words)}{same}")
     if len(groups) > options.limit:
         print(f"{options.limit} of {len(groups)} results; refine the words, or use --source, --kind or --limit")
+    if elsewhere and exact:
+        print(note)
     return EXIT_FOUND
 
 

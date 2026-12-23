@@ -14,3 +14,12 @@ Rules of this project, added to the AGNOS process.
 - **Contradictions** between facts are settled by a requirement or a decision that cites them all.
 - **Rebuild the index** with the `facts-index` skill when a file of `0.facts/` changes. Never edit the index by hand.
 - `FACT` identifiers are not listed in `process.idx.md`.
+
+## Xplorer editor as a reference (RQ-IDX-014, DEC-IDX-010)
+
+- `agnos-process/0.facts/softwares/XplorerEditor/` is an unchanged copy: never edit it nor compile it.
+- **Its facts say how an editor can be made**, never how the JX-10 behaves: a JX-10 value cites a JX-10 source.
+- **No Xplorer namespace in SuperJX.** Reused code goes into SuperJX's own namespaces: never `xplorer`, `midiapp`,
+  `common::midi` or `xpl`, nor include paths of these names.
+- **Reused code cites its origin** (`FACT-XPC-NNN`) and the SuperJX requirement it fulfils; Xplorer's own `RQ-`, `ADR-`
+  and `DEC-` identifiers are not copied.

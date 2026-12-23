@@ -13,6 +13,7 @@ class Source:
     paths: tuple
     ocr: str = ""
     rows: bool = False
+    reference: bool = False
 
 
 @dataclass(frozen=True)

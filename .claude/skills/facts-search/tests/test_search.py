@@ -1,4 +1,4 @@
-"""Fact search tests: RQ-IDX-003, RQ-IDX-007, RQ-IDX-009, RQ-IDX-011 (DEC-IDX-002)."""
+"""Fact search tests: RQ-IDX-003, RQ-IDX-007, RQ-IDX-009, RQ-IDX-011, RQ-IDX-015 (DEC-IDX-002, DEC-IDX-011)."""
 import contextlib
 import io
 import json
@@ -41,6 +41,8 @@ class SearchTest(unittest.TestCase):
             fact(4, "Old", "removed words", status="retired"), fact(5, "ToneNamePosition", "code"),
             fact(6, "Range table", "same row"), fact(7, "Range table", "same row", src="b.pdf")]
         self.write()
+        sources = [{"tri": "TST", "title": "Test", "paths": []}, {"tri": "REF", "title": "Other", "paths": [], "reference": True}]
+        (self.root / "_index" / "sources.json").write_text(json.dumps(sources), encoding="utf-8")
 
     def write(self):
         """Writes the registry (DEC-IDX-001)."""
@@ -105,6 +107,22 @@ class SearchTest(unittest.TestCase):
         self.assertEqual(self.search("--limit", "3", "filter").count("FACT-TST-0"), 3)
         self.assertIn("nothing found", self.search("--source", "ABC", "filter"))
 
+    def test_reference_project_is_searched_only_on_request(self):
+        """RQ-IDX-015: Given a reference project, When searched, Then its facts are only counted, unless they are asked for."""
+        self.facts += [fact(8, "Filter", "filter"), fact(9, "Filter", "filter queue", id="FACT-REF-001")]
+        self.write()
+        output = self.search("filter")
+        self.assertIn("FACT-TST-008", output)
+        self.assertNotIn("FACT-REF-001", output)
+        self.assertIn("1 result in the reference projects", output)
+        self.assertIn("1 result in the reference projects", self.search("queue"))
+        self.assertEqual(self.code, 1)
+        for option in (["--reference"], ["--source", "REF"]):
+            output = self.search(*option, "filter")
+            self.assertIn("FACT-REF-001", output)
+            self.assertNotIn("FACT-TST-008", output)
+        self.assertIn("filter queue", self.search("FACT-REF-001"))
+
     def test_changed_registry_rebuilds_the_cache(self):
         """RQ-IDX-007: Given a built cache, When the registry changes, Then the new fact is found and one cache remains."""
         self.search("NRPN")
@@ -125,6 +143,14 @@ class RealIndexTest(unittest.TestCase):
     def test_cutoff_nrpn_finds_the_sheet_row(self):
         """RQ-IDX-007: Given the index, When "cutoff NRPN" is searched, Then the NRPN sheet row LPF Cutoff is in the results."""
         self.assertRegex(self.run_search("cutoff NRPN").stdout, r"FACT-NRS-\d+ .*LPF Cutoff")
+
+    def test_reference_projects_do_not_hide_the_jx10(self):
+        """RQ-IDX-015: Given the Xplorer sources, When a JX-10 word is searched, Then no result comes from Xplorer."""
+        for query in ("MIDI channel", "display", "patch name"):
+            output = self.run_search(query).stdout
+            self.assertRegex(output, r"(?m)^FACT-(?!XP)", query)
+            self.assertNotRegex(output, r"(?m)^FACT-XP", query)
+            self.assertIn("in the reference projects", output, query)
 
     def test_each_query_takes_less_than_one_second(self):
         """RQ-IDX-011: Given a built cache, When 20 queries run one after the other, Then each takes less than 1 second."""

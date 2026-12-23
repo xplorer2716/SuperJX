@@ -5,7 +5,7 @@ Adds the Xplorer editor (Oberheim Xpander, same C++/JUCE stack) to the fact inde
 the MIDI message queue and the tests of this project.
 
 ## References
-- **Requirements**: RQ-IDX-001, RQ-IDX-003, RQ-IDX-010, RQ-IDX-012, RQ-IDX-013, RQ-IDX-014 (FTR-IDX-001)
+- **Requirements**: RQ-IDX-001, RQ-IDX-003, RQ-IDX-010, RQ-IDX-012, RQ-IDX-013, RQ-IDX-014, RQ-IDX-015 (FTR-IDX-001)
 - **ADRs**: ADR-IDX-001
 
 This plan implements the tasks in the format specified below.
@@ -45,16 +45,16 @@ This plan implements the tasks in the format specified below.
 - **Assumptions**: None
 
 ### TASK-IDX-008: Index Xplorer reference project
-- **Tier**: M
-- **Status**: Not Started
-- **Description**: Partial copy of the repository, display study included, with its origin file and the rule on code reuse, its four declared sources, and the rebuilt index.
-- **Requirement refs**: RQ-IDX-001, RQ-IDX-010, RQ-IDX-014
-- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-010)
+- **Tier**: L (re-tiered from M: DEC-IDX-011 added)
+- **Status**: Done
+- **Description**: Partial copy of the repository, display study included, with its origin file and the rule on code reuse, its four declared sources, their separation in the search, and the rebuilt index.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-010, RQ-IDX-014, RQ-IDX-015
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-010, DEC-IDX-011)
 - **Acceptance Criteria**:
   - Given the copy, When the index is built, Then each file is the source of at least one active fact.
   - Given the 1439 earlier facts, When the index is rebuilt, Then their identifiers and texts do not change.
   - Given a question on the JX-10, When searched, Then the JX-10 sources are not hidden by those of Xplorer.
 - **Dependencies**: TASK-IDX-006, TASK-IDX-007
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: None
+- **Verification**: 7 test files, 49 tests OK, 0 skipped. 202 files copied, each with an active fact; 4154 new facts; the 1439 earlier lines are identical; second run byte-identical. "MIDI channel", "display" and "patch name" give no Xplorer fact and tell their number; each of the 20 queries takes less than 1 s.
+- **Assumptions**: Separating the reference projects in the search is within the approved criterion "not hidden by those of Xplorer".

@@ -20,7 +20,9 @@ Run from the project's root. `<python>` is `.claude/skills/facts-index/.venv/Scr
 2. For a new document, check that a source of `agnos-process/0.facts/_index/sources.json` covers its path; else add one:
    - `tri`: unused trigram; `title`; `paths`: patterns, the first source that matches owns the file;
    - `ocr`: Tesseract language (`eng`, `fra`) for scans and photographs, else they are refused or only inventoried;
-   - `rows`: `true` when each line of the document is a table row.
+   - `rows`: `true` when each line of the document is a table row;
+   - `reference`: `true` for another project kept as a model: its facts are searched only on request.
+     Add an `ORIGIN.md` to its folder: address, commit, licence, copy rule, excluded parts.
 3. Run `<python> .claude/skills/facts-index/scripts/build_facts.py`.
    - Exit code `0`: it prints the numbers of new, changed, unchanged and newly retired facts.
    - Exit code `1`: `facts.jsonl` is not written; the message names the undeclared files or the error.
