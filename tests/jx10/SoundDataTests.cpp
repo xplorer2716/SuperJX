@@ -8,9 +8,13 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <map>
 #include <optional>
+#include <sstream>
 #include <stdexcept>
 #include <string>
+#include <utility>
+#include <vector>
 
 using namespace superjx::jx10;
 
@@ -18,6 +22,7 @@ namespace
 {
 
 const std::filesystem::path patchFolder{SUPERJX_PATCH_FOLDER};
+const std::filesystem::path hardwareFolder{SUPERJX_HARDWARE_FOLDER};
 
 /// Whole content of a file (RQ-SYX-010).
 Bytes contentOf(const std::filesystem::path& path)
@@ -34,6 +39,29 @@ Bytes patchFile(const std::string& name)
             return contentOf(entry.path());
     FAIL("missing file " << name);
     return {};
+}
+
+/// SysEx messages that a report of the hardware check received from the JX-10 (RQ-SYX-004, RQ-SYX-005).
+std::vector<Bytes> receivedMessages(const std::filesystem::path& report)
+{
+    std::vector<Bytes> messages;
+    std::ifstream stream(report);
+    for (std::string line; std::getline(stream, line);)
+    {
+        const std::string mark = "received  ";
+        const auto place = line.find(mark + "F0 ");
+        if (place == std::string::npos)
+            continue;
+        std::istringstream words(line.substr(place + mark.size()));
+        Bytes message;
+        for (std::string word; message.empty() || message.back() != 0xF7;)
+        {
+            REQUIRE(words >> word);
+            message.push_back(static_cast<std::uint8_t>(std::stoi(word, nullptr, 16)));
+        }
+        messages.push_back(std::move(message));
+    }
+    return messages;
 }
 
 /// Message that the bytes must hold; the test stops if they are refused (RQ-SYX-003, RQ-SYX-006).
@@ -95,7 +123,19 @@ SCENARIO("A whole Tone is converted in both directions", "[RQ-SYX-003][RQ-SYX-00
 
 SCENARIO("A whole Patch is converted in both directions", "[RQ-SYX-004][RQ-SYX-007]")
 {
-    GIVEN("a Patch message of 51 data bytes")
+    GIVEN("a Patch message of 53 data bytes, as the JX-10 sends it")
+    {
+        const auto bytes = countingMessage(0x30, 53);
+        const auto message = decoded<SoundMessage>(bytes);
+        THEN("00H to 34H are known")
+        {
+            for (int number = 0; number <= 0x34; ++number)
+                CHECK(message.valueOf(number) == number);
+            CHECK_FALSE(message.valueOf(0x35).has_value());
+            CHECK(encode(message) == bytes);
+        }
+    }
+    GIVEN("a Patch message of 51 data bytes, as the documents describe it")
     {
         const auto bytes = countingMessage(0x30, 51);
         const auto message = decoded<SoundMessage>(bytes);
@@ -119,11 +159,14 @@ SCENARIO("Whole sounds of another size are refused", "[RQ-SYX-003][RQ-SYX-004][R
         {
             CHECK(refusalOf(countingMessage(0x20, 58)) == Refusal::length);
             CHECK(refusalOf(countingMessage(0x20, 60)) == Refusal::length);
-            CHECK(refusalOf(countingMessage(0x30, 59)) == Refusal::length);
+            for (const std::size_t size : {50, 52, 54, 59})
+                CHECK(refusalOf(countingMessage(0x30, size)) == Refusal::length);
+            CHECK(refusalOf(countingMessage(0x20, 53)) == Refusal::length);
         }
         THEN("nothing is encoded")
         {
             CHECK_THROWS_AS(encode(SoundMessage{{}, Bytes(58)}), std::out_of_range);
+            CHECK_THROWS_AS(encode(SoundMessage{{0, Level::patch, Group::upper}, Bytes(52)}), std::out_of_range);
         }
     }
 }
@@ -206,6 +249,32 @@ SCENARIO("The supplied files are given back or refused", "[RQ-SYX-010][RQ-SYX-00
             CHECK(fileCount == 113);
             CHECK(identicalCount == 4);
             CHECK(refusedCount == 109);
+        }
+    }
+}
+
+SCENARIO("The messages of a real JX-10 are given back", "[RQ-SYX-001][RQ-SYX-003][RQ-SYX-004][RQ-SYX-005]")
+{
+    GIVEN("every SysEx message received in the reports of the hardware check")
+    {
+        std::map<std::size_t, int> countOfKind; // Place of the kind of message in Message
+        for (const auto& entry : std::filesystem::directory_iterator(hardwareFolder))
+        {
+            if (entry.path().extension() != ".txt")
+                continue;
+            INFO(entry.path().string());
+            for (const auto& bytes : receivedMessages(entry.path()))
+            {
+                const auto result = decode(bytes);
+                REQUIRE(std::holds_alternative<Message>(result));
+                const auto& message = std::get<Message>(result);
+                CHECK(encode(message) == bytes);
+                ++countOfKind[message.index()];
+            }
+        }
+        THEN("each one is accepted and encoded with the same bytes")
+        {
+            CHECK(countOfKind == std::map<std::size_t, int>{{0, 575}, {1, 30}, {2, 30}}); // IPR, PGR, APR
         }
     }
 }

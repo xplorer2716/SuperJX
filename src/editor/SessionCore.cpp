@@ -55,12 +55,6 @@ constexpr midi::Key wholeKeyOf(Target target) noexcept
     return {static_cast<int>(target), wholeSound};
 }
 
-/// Tells whether the message of a whole Tone or Patch holds a value: 33H and 34H are not in that of a Patch (RQ-SYX-004).
-bool isInWhole(ParameterId parameter) noexcept
-{
-    return static_cast<std::size_t>(parameter.number) < jx10::soundSize(levelOf(parameter.target));
-}
-
 /// Key of a value in the queue (RQ-MID-006, DEC-MID-003).
 constexpr midi::Key keyOf(ParameterId parameter) noexcept
 {
@@ -184,8 +178,8 @@ std::vector<SoundChange> SessionCore::chooseBendRange(int semitones)
     return {writeAndQueue(Target::patch, values)};
 }
 
-// RQ-PAT-004, RQ-MID-004, RQ-MID-006, DEC-MID-003: the values that the message does not hold leave after it, even if they
-// waited before
+// RQ-PAT-004, RQ-MID-004, RQ-MID-006, DEC-MID-003: 33H or 34H, if only one of them is known, leaves after the message, even
+// if it waited before
 bool SessionCore::sendPatch()
 {
     const std::lock_guard lock(mutex);
@@ -425,6 +419,12 @@ SessionCore::Cell& SessionCore::cellOf(ParameterId parameter) noexcept
     return soundOf(parameter.target).cells[static_cast<std::size_t>(parameter.number)];
 }
 
+// RQ-TON-001: the number must be one of the sound
+const SessionCore::Cell& SessionCore::cellOf(ParameterId parameter) const noexcept
+{
+    return soundOf(parameter.target).cells[static_cast<std::size_t>(parameter.number)];
+}
+
 // RQ-MID-002, DEC-MID-005
 const Encoder& SessionCore::chosenEncoder() const noexcept
 {
@@ -444,6 +444,19 @@ bool SessionCore::isShared(ParameterId parameter, Origin origin) const noexcept
 {
     return isLinkOn && origin == Origin::user && levelOf(parameter.target) == jx10::Level::tone
            && parameters.findBySysex(jx10::Level::tone, parameter.number) != nullptr;
+}
+
+// RQ-PAT-004, RQ-SYX-004: tells whether the message of a whole Tone or Patch will hold a value. That of a Patch holds 33H and 34H
+// only if both are known, since no value is made up.
+bool SessionCore::isInWhole(ParameterId parameter) const noexcept
+{
+    const auto level = levelOf(parameter.target);
+    auto size = jx10::soundSize(level);
+    if (level == jx10::Level::patch)
+        for (auto number = jx10::documentedPatchSize; number < size; ++number)
+            if (!cellOf({parameter.target, static_cast<int>(number)}).value)
+                size = jx10::documentedPatchSize;
+    return static_cast<std::size_t>(parameter.number) < size;
 }
 
 // RQ-MID-006, DEC-MID-003: tells whether the current value will leave, alone or in a whole sound
@@ -478,22 +491,29 @@ int SessionCore::patchNumber(std::string_view identifier) const
     return parameters.find(identifier)->sysexNumber;
 }
 
-// RQ-TON-002, RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values that it holds
-void SessionCore::queueWhole(Target target)
+// RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values that it holds
+void SessionCore::removeHeldByWhole(Target target)
 {
     const auto whole = wholeKeyOf(target);
     queue.removeIf([&](const midi::Key& key)
                    { return key.target == whole.target && key != whole && isInWhole(parameterOf(key)); });
-    queue.add(whole);
+}
+
+// RQ-TON-002, RQ-MID-006, DEC-MID-003
+void SessionCore::queueWhole(Target target)
+{
+    removeHeldByWhole(target);
+    queue.add(wholeKeyOf(target));
 }
 
 // RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. The values that it holds are always known:
-// only 33H and 34H can become unknown.
+// only 33H and 34H can become unknown. One of them can wait alone and be held now, if the other became known in the meantime.
 std::vector<midi::Bytes> SessionCore::takeWhole(Target target)
 {
+    removeHeldByWhole(target);
     jx10::Bytes values;
     beingSent.clear();
-    for (ParameterId parameter{target, 0}; isInWhole(parameter); ++parameter.number)
+    for (ParameterId parameter{target, 0}; holds(parameter) && isInWhole(parameter); ++parameter.number)
     {
         values.push_back(static_cast<std::uint8_t>(*cellOf(parameter).value));
         beingSent.push_back(parameter);

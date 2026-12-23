@@ -46,7 +46,7 @@ SCENARIO("The messages of the JX-10 are explained", "[RQ-MID-007][RQ-SYX-002][RQ
         THEN("an APR message gives its target and its channel")
         {
             const auto tone = jx10::encode(jx10::SoundMessage{{2, jx10::Level::tone, jx10::Group::lower}, jx10::Bytes(59, 0)});
-            const auto patch = jx10::encode(jx10::SoundMessage{{2, jx10::Level::patch, jx10::Group::upper}, jx10::Bytes(51, 0)});
+            const auto patch = jx10::encode(jx10::SoundMessage{{2, jx10::Level::patch, jx10::Group::upper}, jx10::Bytes(53, 0)});
             CHECK(meaning(tone) == "APR (whole sound), Tone B (Lower), channel 3");
             CHECK(meaning(patch) == "APR (whole sound), Patch, channel 3");
         }

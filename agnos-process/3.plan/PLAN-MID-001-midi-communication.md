@@ -6,7 +6,8 @@ the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has
 for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
-TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window.
+TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window,
+and TASK-MID-008, from what it showed.
 
 ## References
 - **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
@@ -180,3 +181,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `plugin` preset: 204 of 204 tests pass; `core` preset on a clean copy: 162 of 162; 0 skipped; 20 new scenarios, one or more for each criterion. 9 faults put in on purpose, all detected. Code read by a second agent: no defect, no other message than the cutoff changes. The program lists the ports of the computer and stops on `q`. Not tried: a real port, a real console window, macOS.
 - **Assumptions**: No default channel, since no document gives the control channel. Values 0, 127 and 64, for 1.5 s each. "Possible repetition": received at most 500 ms after a sending. A message that has not left after 10 s is a port failure, and any port failure ends the check. Controllers 6 and 38 may move DCO 2 Wave or Env 1 Sustain (FACT-NRS-008, FACT-NRS-038): the program tells the owner to judge the cutoff only.
+
+### TASK-MID-008: Correct the size of whole Patches
+- **Tier**: L
+- **Status**: Done
+- **Description**: The JX-10 sends whole Patches with 53 data bytes, which the codec refused, and program numbers without a zero before them. The codec and the editing session follow what the JX-10 sends, and still accept the sizes of the manuals.
+- **Requirement refs**: RQ-SYX-004, RQ-SYX-005, RQ-PAT-004, RQ-MID-006, RQ-MID-007
+- **ADR refs**: ADR-MID-001 (DEC-MID-003, DEC-MID-007)
+- **Acceptance Criteria**:
+  - Given every SysEx message received in the reports of the hardware check, When it is decoded then encoded, Then the bytes are identical.
+  - Given a Patch of 53 data bytes, When it is received then sent, Then the same single message leaves, with the changes made in between.
+  - Given a Patch of 51 data bytes, When it is sent again, Then its 51 bytes leave, and no value is made up for `33H` and `34H`; and when the JX-10 gives it back with 53, both become known.
+  - Given a Tone or Patch number, When it is sent, Then the message has 10 bytes; and 10 or 11 are accepted.
+- **Dependencies**: TASK-MID-007, TASK-IDX-012
+- **Assignee**: AI
+- **Verification**: The 11 scenarios concerned failed on the earlier code. `plugin` preset: 206 of 206 tests pass; `core` preset on a clean copy: 164 of 164; 0 skipped. The 635 SysEx messages of the reports (575 IPR, 30 PGR, 30 APR) come back identical. Not tried on the JX-10: the sending.
+- **Assumptions**: The two sizes are the only ones accepted for a Patch. That the JX-10 accepts what is sent is not tried yet.

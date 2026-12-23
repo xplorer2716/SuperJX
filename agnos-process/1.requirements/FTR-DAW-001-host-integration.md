@@ -74,13 +74,13 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 ### RQ-DAW-006: Sound saved in the project
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the host asks for the state of the plugin, SuperJX SHALL give the complete sound: the 59 bytes of each Tone, the 51 bytes of the Patch, and the parameters `33H` and `34H`.
+- **Statement**: WHEN the host asks for the state of the plugin, SuperJX SHALL give the complete sound: the 59 bytes of each Tone and the 53 bytes of the Patch.
 - **Rationale**: Specification D2. The bytes that no parameter describes are included (RQ-SYX-007), as are names and Tone numbers; the host parameters alone would lose them. The state is the one of SuperJX: an edit that the JX-10 did not transmit is not in it. **Real host**: a project saved, closed and opened again gives the same sound.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given Tone A whose byte `17H` is `55H`, When the state is saved then loaded in a new plugin, Then all the bytes of both Tones and of the Patch are identical.
   - Given a change that still waits to be sent, When the state is saved, Then it holds the new value.
-  - Given `33H` never received, When the state is saved then loaded, Then it is still marked as unknown.
+  - Given `33H` unknown, after a Patch received with 51 data bytes, When the state is saved then loaded, Then it is still marked as unknown.
 - **Dependencies**: RQ-SYX-003, RQ-SYX-004, RQ-SYX-007
 
 ### RQ-DAW-007: MIDI settings saved in the project
@@ -97,12 +97,12 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 ### RQ-DAW-008: Sound sent on project reload
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the host gives back a saved state and its output is open, SuperJX SHALL send by SysEx the Patch APR message, the known values among `33H` and `34H`, the APR message of Tone A, then that of Tone B.
+- **Statement**: WHEN the host gives back a saved state and its output is open, SuperJX SHALL send by SysEx the whole Patch (RQ-PAT-004), the APR message of Tone A, then that of Tone B.
 - **Rationale**: Specification D3. The Patch leaves first, as when the JX-10 sends its own sound (FACT-VEC-158, FACT-VEC-203): it holds the Tone numbers, which could make the JX-10 reload its own Tones. SysEx is used even if NRPN is chosen, since NRPN has neither names nor Patch parameters (RQ-MID-004). A host can give several states in a row. **Hardware**: the order, and menus 21, 22 and "SYSEX IPR" set to receive (FACT-VEC-157, FACT-VEC-336). **Real host**: the moment at which each host gives the state.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a saved state with `33H` and `34H` known, When it is loaded, Then five messages leave in the stated order.
-  - Given NRPN chosen, When a state is loaded, Then the same five SysEx messages leave.
+  - Given a saved state with `33H` and `34H` known, When it is loaded, Then three messages leave in the stated order.
+  - Given NRPN chosen, When a state is loaded, Then the same three SysEx messages leave.
   - Given two states loaded before the first message leaves, When the queue is emptied, Then only the second sound is sent.
   - Given parameter changes that wait, When a state is loaded, Then they are not sent.
 - **Dependencies**: RQ-DAW-006, RQ-DAW-007, RQ-PAT-004, RQ-SYX-003, RQ-MID-005

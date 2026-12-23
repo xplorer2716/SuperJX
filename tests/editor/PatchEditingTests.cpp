@@ -150,7 +150,7 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
         WHEN("it is sent again")
         {
             const bool isSent = bench.core.sendPatch();
-            THEN("no IPR message follows, since 33H and 34H are unknown")
+            THEN("the same APR message leaves, and nothing else")
             {
                 CHECK(isSent);
                 CHECK(bench.sendAll() == Messages{apr(Target::patch, 5)});
@@ -164,35 +164,25 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
             bench.userSets(cutoffA, 3);
             REQUIRE(bench.core.sendPatch());
             const auto messages = bench.sendAll();
-            THEN("its APR message leaves first, then 33H and 34H, and only the change of the Tone leaves on its own")
+            THEN("its APR message holds 33H and 34H, and only the change of the Tone leaves on its own")
             {
                 auto expected = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
                 expected.data[static_cast<std::size_t>(keyMode.number)] = 0;
                 expected.data[static_cast<std::size_t>(portamentoTime.number)] = 64;
-                CHECK(messages
-                      == Messages{ipr(cutoffA, 3), jx10::encode(expected), ipr(keyModeExtension, 1), ipr(bendRangeExtension, 1)});
-            }
-        }
-        WHEN("it is sent twice in X-Fade mode before the first message leaves")
-        {
-            REQUIRE_FALSE(bench.core.chooseKeyMode(KeyMode::xFade).empty());
-            REQUIRE(bench.core.sendPatch());
-            REQUIRE(bench.core.sendPatch());
-            const auto messages = bench.sendAll();
-            THEN("two messages leave, the APR message first")
-            {
-                auto expected = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
-                expected.data[static_cast<std::size_t>(keyMode.number)] = 0;
-                CHECK(messages == Messages{jx10::encode(expected), ipr(keyModeExtension, 1)});
+                expected.data[static_cast<std::size_t>(keyModeExtension.number)] = 1;
+                expected.data[static_cast<std::size_t>(bendRangeExtension.number)] = 1;
+                CHECK(messages == Messages{ipr(cutoffA, 3), jx10::encode(expected)});
             }
         }
         WHEN("33H changes while the whole Patch waits")
         {
             REQUIRE(bench.core.sendPatch());
             bench.userSets(keyModeExtension, 2);
-            THEN("it leaves after the APR message, which does not hold it")
+            THEN("the APR message holds its new value, and nothing follows")
             {
-                CHECK(bench.sendAll() == Messages{apr(Target::patch, 5), ipr(keyModeExtension, 2)});
+                auto expected = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
+                expected.data[static_cast<std::size_t>(keyModeExtension.number)] = 2;
+                CHECK(bench.sendAll() == Messages{jx10::encode(expected)});
             }
         }
         WHEN("NRPN is chosen, or there is no output")
@@ -208,6 +198,64 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
             {
                 CHECK_FALSE(isSent);
                 CHECK(bench.sendAll().empty());
+            }
+        }
+    }
+}
+
+SCENARIO("A Patch received without 33H and 34H is sent", "[RQ-PAT-004][RQ-MID-006][RQ-SYX-004]")
+{
+    GIVEN("a Patch received with 51 data bytes")
+    {
+        OpenBench bench;
+        bench.receive(documentedPatchApr(5));
+        REQUIRE(bench.apply().size() == 1);
+
+        WHEN("it is sent again")
+        {
+            REQUIRE(bench.core.sendPatch());
+            THEN("the same APR message leaves, and no value is made up for 33H and 34H")
+            {
+                CHECK(bench.sendAll() == Messages{documentedPatchApr(5)});
+            }
+        }
+        WHEN("it is sent twice with 33H known before the first message leaves")
+        {
+            bench.userSets(keyModeExtension, 1);
+            REQUIRE(bench.core.sendPatch());
+            REQUIRE(bench.core.sendPatch());
+            THEN("two messages leave, the APR message first")
+            {
+                CHECK(bench.sendAll() == Messages{documentedPatchApr(5), ipr(keyModeExtension, 1)});
+            }
+        }
+        WHEN("it is sent, then the JX-10 answers with the same Patch in 53 data bytes")
+        {
+            REQUIRE(bench.core.sendPatch());
+            REQUIRE(bench.sendAll() == Messages{documentedPatchApr(5)});
+            auto answer = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
+            answer.data[static_cast<std::size_t>(keyModeExtension.number)] = 0;
+            answer.data[static_cast<std::size_t>(bendRangeExtension.number)] = 1;
+            bench.receive(jx10::encode(answer));
+            REQUIRE(bench.apply().size() == 1);
+            THEN("33H and 34H become known, nothing is sent back, and the next sending has 53 data bytes")
+            {
+                CHECK(bench.core.value(keyModeExtension) == 0);
+                CHECK(bench.core.value(bendRangeExtension) == 1);
+                CHECK(bench.core.value(portamentoTime) == 5);
+                CHECK(bench.sendAll().empty());
+                REQUIRE(bench.core.sendPatch());
+                CHECK(bench.sendAll() == Messages{jx10::encode(answer)});
+            }
+        }
+        WHEN("33H, then 34H, are set while the whole Patch waits")
+        {
+            REQUIRE(bench.core.sendPatch());
+            bench.userSets(keyModeExtension, 5);
+            bench.userSets(bendRangeExtension, 5);
+            THEN("one APR message holds both")
+            {
+                CHECK(bench.sendAll() == Messages{apr(Target::patch, 5)});
             }
         }
     }

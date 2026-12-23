@@ -38,7 +38,7 @@ pass SysEx, and a port may already be taken (specification section 7): neither h
 
 ### DEC-MID-007: Priority of the value to send
 - **Statement**: The `editor` layer SHALL ignore a received value if one of the same parameter waits, is being sent, or was changed or sent after its reception, for keeping the editor and the synthesizer equal.
-- **Rationale**: The sent value reaches the JX-10 last. A change made after the reception is newer even if it is not sent, for lack of an output or of a transport that carries it. A cancelled sending would lose the change of the user if the JX-10 repeats what it receives, which no document says.
+- **Rationale**: The sent value reaches the JX-10 last. A change made after the reception is newer even if it is not sent, for lack of an output or of a transport that carries it. A cancelled sending would lose the change of the user if the JX-10 repeated what it receives; the one that was tried does not (FACT-HWT-004).
 
 ## Consequences
 - **Easier**: complete tests without hardware; adding the MIDI channel of the host later.

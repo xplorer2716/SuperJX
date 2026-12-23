@@ -82,9 +82,9 @@ SCENARIO("A program number is converted in both directions", "[RQ-SYX-005]")
     GIVEN("the Tone number 12 for Tone B")
     {
         const ProgramMessage twelve{toneB, 12};
-        THEN("it is sent with 11 bytes")
+        THEN("it is sent with 10 bytes, as the JX-10 does")
         {
-            CHECK(encode(twelve) == Bytes{0xF0, 0x41, 0x34, 0x00, 0x24, 0x20, 0x02, 0x00, 0x0C, 0x00, 0xF7});
+            CHECK(encode(twelve) == Bytes{0xF0, 0x41, 0x34, 0x00, 0x24, 0x20, 0x02, 0x0C, 0x00, 0xF7});
         }
         THEN("it is read with 10 or 11 bytes, whatever the last data byte")
         {
@@ -97,7 +97,7 @@ SCENARIO("A program number is converted in both directions", "[RQ-SYX-005]")
     {
         THEN("its level is 30")
         {
-            CHECK(encode(ProgramMessage{patch, 63}) == Bytes{0xF0, 0x41, 0x34, 0x00, 0x24, 0x30, 0x01, 0x00, 0x3F, 0x00, 0xF7});
+            CHECK(encode(ProgramMessage{patch, 63}) == Bytes{0xF0, 0x41, 0x34, 0x00, 0x24, 0x30, 0x01, 0x3F, 0x00, 0xF7});
         }
     }
     GIVEN("a Tone number above 99")

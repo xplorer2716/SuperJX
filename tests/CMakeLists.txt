@@ -51,6 +51,7 @@ add_executable(superjx_tests_jx10
     jx10/SysExTests.cpp)
 target_compile_definitions(superjx_tests_jx10 PRIVATE
     SUPERJX_FACT_INDEX="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/_index/facts.jsonl"
+    SUPERJX_HARDWARE_FOLDER="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/hardware"
     SUPERJX_PATCH_FOLDER="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/patches")
 target_link_libraries(superjx_tests_jx10 PRIVATE superjx_jx10 superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_jx10 PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})

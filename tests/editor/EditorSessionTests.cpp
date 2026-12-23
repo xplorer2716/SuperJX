@@ -443,10 +443,10 @@ SCENARIO("The commands of the Patch are sent and told", "[RQ-PAT-002][RQ-PAT-003
         WHEN("the whole Patch is sent")
         {
             const bool isSent = bench.session->sendPatch();
-            THEN("its three messages leave without another change, and nothing is told")
+            THEN("its message leaves without another change, and nothing is told")
             {
                 CHECK(isSent);
-                CHECK(bench.ports.waitUntilSent(first.identifier, 3, timeLimit));
+                CHECK(bench.ports.waitUntilSent(first.identifier, 1, timeLimit));
                 CHECK(bench.recorder.changes.empty());
             }
         }

@@ -36,7 +36,7 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a Tone parameter is sent by NRPN, SuperJX SHALL use its control number for Tone A, this number plus 128 for Tone B, and plus 256 for both Tones.
-- **Rationale**: FACT-NRS-002 to FACT-NRS-045. The foot of the CC table (file of FACT-CCT-001) gives the form: controller 98 holds the control number and controller 99 holds 0 for Tone A, 1 for Tone B, 2 for both. The documents do not say on which channel the NRPN messages are received nor whether the value is in controller 6 or 38: controller 6 is assumed. To be validated on the hardware first, since the numbers 6 and 38 are also Tone parameters (FACT-NRS-008, FACT-NRS-038).
+- **Rationale**: FACT-NRS-002 to FACT-NRS-045. The foot of the CC table (file of FACT-CCT-001) gives the form: controller 98 holds the control number and controller 99 holds 0 for Tone A, 1 for Tone B, 2 for both. The value is in controller 6, on the control channel: validated on the JX-10 for Tones A and B (FACT-HWT-003). The number 2, for both Tones, is still to be validated on the hardware.
 - **Priority**: Must
 - **Acceptance Criteria**: Given "LPF Cutoff" (control number 23), When it is sent to Tone A, Tone B and both, Then the NRPN numbers are 23, 151 and 279, that is 23 in controller 98 and 0, 1 and 2 in controller 99.
 - **Dependencies**: RQ-PRM-002
@@ -79,7 +79,7 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 - **Acceptance Criteria**:
   - Given an IPR message for Tone B, When it is received, Then only this parameter of Tone B changes and one notification is given.
   - Given a value of the user that waits, When another value of the same parameter is received, Then the value of the user is kept and sent.
-  - Given a Patch APR message, When it is received, Then `33H` and `34H` are unknown and are not sent until they are set.
+  - Given a Patch APR message of 51 data bytes, When it is received, Then `33H` and `34H` are unknown and are not sent until they are set.
   - Given a message on another control channel, When it is received, Then nothing changes.
 - **Dependencies**: RQ-SYX-002, RQ-SYX-003, RQ-SYX-004
 

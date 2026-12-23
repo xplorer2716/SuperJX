@@ -70,8 +70,8 @@ public:
     /// nothing if the JX-10 does not have this range, which is then refused.
     [[nodiscard]] std::vector<SoundChange> chooseBendRange(int semitones);
 
-    /// Queues the whole Patch, then the known values that its message does not hold. False if the transport or the lack of
-    /// an output prevents it.
+    /// Queues the whole Patch, X-Fade, T-Voice and the bend range of 12 semitones included when they are known. False if the
+    /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
 
     /// Current value, or nothing if it is unknown.
@@ -170,13 +170,16 @@ private:
     [[nodiscard]] const Sound& soundOf(Target target) const noexcept;
     [[nodiscard]] bool holds(ParameterId parameter) const noexcept;
     [[nodiscard]] Cell& cellOf(ParameterId parameter) noexcept;
+    [[nodiscard]] const Cell& cellOf(ParameterId parameter) const noexcept;
     [[nodiscard]] const Encoder& chosenEncoder() const noexcept;
     void write(ParameterId parameter, int newValue) noexcept;
     [[nodiscard]] bool isShared(ParameterId parameter, Origin origin) const noexcept;
+    [[nodiscard]] bool isInWhole(ParameterId parameter) const noexcept;
     [[nodiscard]] bool isWaiting(ParameterId parameter) const noexcept;
     void queueChange(ParameterId parameter);
     [[nodiscard]] SoundChange writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values);
     [[nodiscard]] int patchNumber(std::string_view identifier) const;
+    void removeHeldByWhole(Target target);
     void queueWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeForBothTones(ParameterId parameter);
