@@ -1,0 +1,187 @@
+[    0.000] SuperJX, check on a real JX-10, 2026-12-24 00:25:53. The times are in seconds from here.
+[    0.000] This program checks the MIDI exchange of SuperJX with a real JX-10.
+[    0.001] It only moves the LPF cutoff of Tone A, and of Tone B if you agree.
+[    0.001] The changes are temporary: do not press WRITE on the JX-10 during the check, or they will be stored.
+[    0.001] On the JX-10, look at these MIDI menus first:
+[    0.001]   15, 13, 14  CONTROL CHANNEL, UPPER CHANNEL, LOWER CHANNEL: you will be asked for them.
+[    0.002]   21 SYSTEM EXCLUSIVE: ON, to receive and to send.
+[    0.003]   22 SYSEX APR: ON, to receive and to send whole sounds.
+[    0.003]   23 SYSEX IPR and 17 TONE CC: may matter too, but the manual does not give their values.
+[    0.003] Type q to stop, at any question.
+[    0.036] MIDI inputs of this computer:
+[    0.036]   0. none
+[    0.036]   1. LoopBe Internal MIDI
+[    0.036]   2. Babyface Midi Port 1
+[    0.037] Number of the MIDI input:
+[    3.696] Answer: 2
+[    3.702] MIDI outputs of this computer:
+[    3.711]   1. Microsoft GS Wavetable Synth
+[    3.732]   2. LoopBe Internal MIDI
+[    3.733]   3. Babyface Midi Port 1
+[    3.734] Number of the MIDI output:
+[    6.629] Answer: 3
+[    6.630] 15 CONTROL CHANNEL of the JX-10, from 1 to 16:
+[   11.630] Answer: 16
+[   11.631] 13 UPPER CHANNEL of the JX-10, from 1 to 16:
+[   13.423] Answer: 1
+[   13.423] 14 LOWER CHANNEL of the JX-10, from 1 to 16:
+[   17.382] Answer: 2
+[   17.389] The ports are open.
+[   17.389] ------------------------------------------------------------
+[   17.390] Choose a Patch that plays Tone A (Upper), with a bright sound that lasts.
+[   17.390] Hold a note, or play it again and again. Press Enter when you hear it.
+[   29.139] received  90 3E 22  other MIDI message
+[   29.213] received  90 3F 10  other MIDI message
+[   29.275] received  80 3F 00  other MIDI message
+[   29.616] received  80 3E 00  other MIDI message
+[   30.178] received  B0 07 7E  controller 7 = 126, channel 1
+[   30.181] received  F0 41 34 0F 24 30 01 0B 00 F7  PGR (program change), Patch, channel 16: number 11 counted from 0
+[   30.203] received  F0 41 35 0F 24 30 01 20 20 4D 45 54 41 4C 20 4F 4E 20 57 4F 4F 44 20 20 20 41 60 27 26 00 00 00 63 00 24 00 5B 00 00 4E 01 02 00 01 00 2C 00 00 4E 01 20 00 01 00 5A 01 1A 00 00 00 F7  other MIDI message
+[   30.206] received  F0 41 34 0F 24 20 01 5B 00 F7  PGR (program change), Tone A (Upper), channel 16: number 91 counted from 0
+[   30.230] received  F0 41 35 0F 24 20 01 20 4D 41 52 49 4D 42 41 20 20 20 20 20 42 00 00 60 20 60 10 4F 00 00 7F 7F 7F 00 60 7F 00 7F 20 60 00 30 41 00 13 64 40 60 7F 20 00 40 54 63 00 0A 00 21 00 00 2D 00 2C 20 7F 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[   30.233] received  F0 41 34 0F 24 20 02 2C 00 F7  PGR (program change), Tone B (Lower), channel 16: number 44 counted from 0
+[   30.257] received  F0 41 35 0F 24 20 02 54 49 43 4B 20 33 20 20 20 20 20 60 20 7F 00 00 60 20 60 68 6E 00 00 00 00 00 00 60 00 7F 00 00 60 20 51 00 00 2D 5D 20 60 7F 60 00 00 00 50 00 00 00 00 00 00 00 00 00 00 00 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[   30.257] received  CF 0B  other MIDI message
+[   30.513] received  B0 07 7E  controller 7 = 126, channel 1
+[   30.516] received  F0 41 34 0F 24 30 01 08 00 F7  PGR (program change), Patch, channel 16: number 8 counted from 0
+[   30.538] received  F0 41 35 0F 24 30 01 20 20 43 48 4F 52 55 53 45 44 20 50 49 41 4E 4F 20 20 3D 53 27 26 00 00 00 6A 00 00 00 33 00 00 20 01 01 00 01 00 52 00 00 40 01 00 00 01 00 5A 01 1A 00 00 01 F7  other MIDI message
+[   30.541] received  F0 41 34 0F 24 20 01 33 00 F7  PGR (program change), Tone A (Upper), channel 16: number 51 counted from 0
+[   30.565] received  F0 41 35 0F 24 20 01 45 2E 47 52 41 4E 44 20 31 20 20 20 60 00 00 00 40 60 20 6E 2F 06 00 00 00 00 00 40 47 1E 3B 20 60 00 3A 00 00 13 48 20 20 7F 40 00 40 00 40 00 2E 63 4E 20 00 4A 00 30 20 00 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[   30.568] received  F0 41 34 0F 24 20 02 52 00 F7  PGR (program change), Tone B (Lower), channel 16: number 82 counted from 0
+[   30.592] received  F0 41 35 0F 24 20 02 20 50 49 41 4E 4F 20 34 20 20 20 20 60 00 00 00 60 20 00 76 00 00 00 7F 7F 7F 40 60 52 42 7F 60 60 00 2C 1B 00 14 62 40 60 7F 20 20 20 00 67 00 40 30 50 20 00 4F 00 29 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[   30.593] received  CF 08  other MIDI message
+[   30.895] received  90 42 23  other MIDI message
+[   30.908] received  80 42 00  other MIDI message
+[   30.934] received  90 43 3B  other MIDI message
+[   31.617] received  80 43 00  other MIDI message
+[   31.995] received  B0 07 7E  controller 7 = 126, channel 1
+[   31.998] received  F0 41 34 0F 24 30 01 09 00 F7  PGR (program change), Patch, channel 16: number 9 counted from 0
+[   32.020] received  F0 41 35 0F 24 30 01 20 20 4D 45 54 41 4C 20 43 48 41 53 45 20 20 20 20 20 51 4E 27 26 00 60 00 66 24 00 00 13 00 00 4E 01 1E 00 00 00 4C 00 00 4D 01 2A 00 01 00 3D 02 13 01 00 01 F7  other MIDI message
+[   32.023] received  F0 41 34 0F 24 20 01 13 00 F7  PGR (program change), Tone A (Upper), channel 16: number 19 counted from 0
+[   32.047] received  F0 41 35 0F 24 20 01 45 2F 50 49 41 4E 4F 20 20 41 20 00 60 42 00 00 60 20 00 68 46 00 00 7F 7F 7F 00 60 7F 7F 00 20 60 20 2E 1C 00 1E 40 40 20 7F 20 40 40 54 67 00 2F 00 47 20 00 53 00 3E 20 7F 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[   32.050] received  F0 41 34 0F 24 20 02 4C 00 F7  PGR (program change), Tone B (Lower), channel 16: number 76 counted from 0
+[   32.074] received  F0 41 35 0F 24 20 02 47 41 4D 45 4C 41 4E 45 54 20 20 40 20 3A 00 00 60 40 00 6D 7F 00 00 7F 7F 7F 60 00 31 00 7F 00 60 20 34 00 00 49 4B 3E 20 7F 20 20 40 19 63 00 41 00 4C 00 00 53 00 54 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[   32.074] received  CF 09  other MIDI message
+[   32.243] received  B0 07 7F  controller 7 = 127, channel 1
+[   32.247] received  F0 41 34 0F 24 30 01 0A 00 F7  PGR (program change), Patch, channel 16: number 10 counted from 0
+[   32.268] received  F0 41 35 0F 24 30 01 20 20 45 55 50 48 4F 4E 49 55 4D 20 43 48 4F 49 52 20 3C 4C 27 26 00 00 00 73 1C 2D 00 59 00 00 4E 01 19 00 01 00 00 00 00 4D 01 1A 00 01 00 5A 01 1A 00 00 00 F7  other MIDI message
+[   32.271] received  F0 41 34 0F 24 20 01 59 00 F7  PGR (program change), Tone A (Upper), channel 16: number 89 counted from 0
+[   32.295] received  F0 41 35 0F 24 20 01 20 43 48 4F 49 52 20 20 20 20 20 40 40 00 04 00 40 60 60 06 55 00 00 7F 7F 7F 40 40 7F 7F 00 40 60 00 34 2E 00 00 5E 20 20 68 40 40 40 40 67 3F 32 00 45 00 4D 00 7F 39 00 7F 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[   32.298] received  F0 41 34 0F 24 20 02 00 00 F7  PGR (program change), Tone B (Lower), channel 16: number 0 counted from 0
+[   32.322] received  F0 41 35 0F 24 20 02 48 4F 52 4E 5A 20 31 20 20 20 20 20 60 42 00 00 20 60 00 3A 4D 00 09 7F 7F 7F 20 60 7F 7F 00 60 60 00 1C 09 00 30 64 40 20 6D 60 20 40 4D 68 04 19 00 08 00 27 4B 53 2F 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[   32.323] received  CF 0A  other MIDI message
+[   32.582] received  90 43 3C  other MIDI message
+[   33.119] received  80 43 00  other MIDI message
+[   33.574] received  B0 07 7E  controller 7 = 126, channel 1
+[   33.578] received  F0 41 34 0F 24 30 01 0B 00 F7  PGR (program change), Patch, channel 16: number 11 counted from 0
+[   33.599] received  F0 41 35 0F 24 30 01 20 20 4D 45 54 41 4C 20 4F 4E 20 57 4F 4F 44 20 20 20 41 60 27 26 00 00 00 63 00 24 00 5B 00 00 4E 01 02 00 01 00 2C 00 00 4E 01 20 00 01 00 5A 01 1A 00 00 00 F7  other MIDI message
+[   33.603] received  F0 41 34 0F 24 20 01 5B 00 F7  PGR (program change), Tone A (Upper), channel 16: number 91 counted from 0
+[   33.626] received  F0 41 35 0F 24 20 01 20 4D 41 52 49 4D 42 41 20 20 20 20 20 42 00 00 60 20 60 10 4F 00 00 7F 7F 7F 00 60 7F 00 7F 20 60 00 30 41 00 13 64 40 60 7F 20 00 40 54 63 00 0A 00 21 00 00 2D 00 2C 20 7F 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[   33.629] received  F0 41 34 0F 24 20 02 2C 00 F7  PGR (program change), Tone B (Lower), channel 16: number 44 counted from 0
+[   33.653] received  F0 41 35 0F 24 20 02 54 49 43 4B 20 33 20 20 20 20 20 60 20 7F 00 00 60 20 60 68 6E 00 00 00 00 00 00 60 00 7F 00 00 60 20 51 00 00 2D 5D 20 60 7F 60 00 00 00 50 00 00 00 00 00 00 00 00 00 00 00 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[   33.654] received  CF 0B  other MIDI message
+[   33.919] received  90 43 43  other MIDI message
+[   34.308] received  80 43 00  other MIDI message
+[   34.708] received  B0 07 7E  controller 7 = 126, channel 1
+[   34.712] received  F0 41 34 0F 24 30 01 0D 00 F7  PGR (program change), Patch, channel 16: number 13 counted from 0
+[   34.733] received  F0 41 35 0F 24 30 01 20 20 53 4C 4F 57 20 42 52 41 53 53 20 20 20 20 20 20 41 50 27 26 00 00 00 70 20 7F 00 06 00 00 4E 01 25 00 01 00 05 00 00 4D 01 1E 00 01 00 7F 00 03 01 00 00 F7  other MIDI message
+[   34.736] received  F0 41 34 0F 24 20 01 06 00 F7  PGR (program change), Tone A (Upper), channel 16: number 6 counted from 0
+[   34.760] received  F0 41 35 0F 24 20 01 53 2F 42 52 41 53 53 20 20 42 20 00 7F 3B 00 00 00 7F 00 41 4E 00 00 7F 7F 7F 00 28 7F 7F 00 00 7F 00 2C 00 00 32 2E 44 7F 75 60 00 57 11 63 26 3A 41 26 00 00 3D 4E 26 00 7F 4C F7  APR (whole sound), Tone A (Upper), channel 16
+[   34.763] received  F0 41 34 0F 24 20 02 05 00 F7  PGR (program change), Tone B (Lower), channel 16: number 5 counted from 0
+[   34.787] received  F0 41 35 0F 24 20 02 53 2F 42 52 41 53 53 20 20 41 20 00 7F 3B 00 00 00 7F 00 41 4E 00 00 7F 7F 7F 00 28 7F 7F 00 00 7F 2E 33 00 00 33 39 2C 7F 77 60 24 57 11 66 35 3A 41 1F 00 00 3D 4E 2C 37 7F 4C F7  APR (whole sound), Tone B (Lower), channel 16
+[   34.788] received  CF 0D  other MIDI message
+[   35.015] received  90 45 46  other MIDI message
+[   35.262] received  80 45 00  other MIDI message
+[   36.102] received  90 43 53  other MIDI message
+[   42.097] received  80 43 00  other MIDI message
+[   48.385] Answer: 
+[   48.385] Tone A (Upper), by SysEx on channel 16:
+[   48.385]   LPF Cutoff = 0 (shown as 00)
+[   48.385] sent      F0 41 36 0F 24 20 01 22 00 F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 0 (shown as 00)
+[   49.909]   LPF Cutoff = 127 (shown as 99)
+[   49.909] sent      F0 41 36 0F 24 20 01 22 7F F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 127 (shown as 99)
+[   50.089] received  90 45 57  other MIDI message  (possible repetition)
+[   51.445]   LPF Cutoff = 64 (shown as 50)
+[   51.445] sent      F0 41 36 0F 24 20 01 22 40 F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 64 (shown as 50)
+[   52.971] Did the sound become dark, then bright, then in between? (y/n)
+[   54.511] received  80 45 00  other MIDI message
+[   54.594] received  90 45 31  other MIDI message
+[   54.767] received  80 45 00  other MIDI message
+[   54.827] received  90 45 4A  other MIDI message
+[   55.624] received  80 45 00  other MIDI message
+[   55.708] received  90 45 4B  other MIDI message
+[   56.262] received  80 45 00  other MIDI message
+[   56.322] received  90 45 47  other MIDI message
+[   56.764] received  80 45 00  other MIDI message
+[   56.798] received  90 45 3E  other MIDI message
+[   61.012] received  80 45 00  other MIDI message
+[   61.069] received  90 45 47  other MIDI message
+[   61.261] received  80 45 00  other MIDI message
+[   61.305] received  90 45 3E  other MIDI message
+[   61.495] received  80 45 00  other MIDI message
+[   61.558] received  90 45 37  other MIDI message
+[   61.678] received  80 45 00  other MIDI message
+[   61.728] received  90 45 3F  other MIDI message
+[   61.838] received  80 45 00  other MIDI message
+[   61.891] received  90 45 49  other MIDI message
+[   62.028] received  80 45 00  other MIDI message
+[   62.068] received  90 45 3E  other MIDI message
+[   62.194] received  80 45 00  other MIDI message
+[   62.224] received  90 45 3C  other MIDI message
+[   62.394] received  80 45 00  other MIDI message
+[   67.032] Answer: y
+[   67.032] Now the same by NRPN, which no document describes completely: up to 6 ways are tried.
+[   67.032] Controllers 6 and 38 alone are also DCO 2 Wave and Env 1 Sustain: answer y only if the cutoff itself moves.
+[   67.033] Tone A (Upper), by NRPN with the value in controller 6 on channel 16:
+[   67.033]   LPF Cutoff = 0 (shown as 00)
+[   67.033] sent      BF 63 00  controller 99 = 0, channel 16
+[   67.033] sent      BF 62 17  controller 98 = 23, channel 16
+[   67.033] sent      BF 06 00  controller 6 = 0, channel 16
+[   68.556]   LPF Cutoff = 127 (shown as 99)
+[   68.556] sent      BF 63 00  controller 99 = 0, channel 16
+[   68.556] sent      BF 62 17  controller 98 = 23, channel 16
+[   68.557] sent      BF 06 7F  controller 6 = 127, channel 16
+[   70.082]   LPF Cutoff = 64 (shown as 50)
+[   70.082] sent      BF 63 00  controller 99 = 0, channel 16
+[   70.082] sent      BF 62 17  controller 98 = 23, channel 16
+[   70.082] sent      BF 06 40  controller 6 = 64, channel 16
+[   70.093] received  90 37 4C  other MIDI message  (possible repetition)
+[   70.094] received  90 39 5A  other MIDI message  (possible repetition)
+[   70.378] received  80 37 00  other MIDI message  (possible repetition)
+[   71.620] Did the sound become dark, then bright, then in between? (y/n)
+[   72.596] received  80 39 00  other MIDI message
+[   72.650] received  90 39 49  other MIDI message
+[   72.879] received  80 39 00  other MIDI message
+[   72.946] received  90 39 52  other MIDI message
+[   73.256] received  80 39 00  other MIDI message
+[   73.299] received  90 39 3F  other MIDI message
+[   73.395] received  80 39 00  other MIDI message
+[   73.459] received  90 39 4E  other MIDI message
+[   73.851] received  80 39 00  other MIDI message
+[   73.885] received  90 39 3F  other MIDI message
+[   74.148] received  80 39 00  other MIDI message
+[   82.744] Answer: n
+[   82.745] Tone A (Upper), by NRPN with the value in controller 38 on channel 16:
+[   82.746]   LPF Cutoff = 0 (shown as 00)
+[   82.746] sent      BF 63 00  controller 99 = 0, channel 16
+[   82.746] sent      BF 62 17  controller 98 = 23, channel 16
+[   82.746] sent      BF 26 00  controller 38 = 0, channel 16
+[   84.255]   LPF Cutoff = 127 (shown as 99)
+[   84.255] sent      BF 63 00  controller 99 = 0, channel 16
+[   84.255] sent      BF 62 17  controller 98 = 23, channel 16
+[   84.256] sent      BF 26 7F  controller 38 = 127, channel 16
+[   84.767] received  90 2A 68  other MIDI message
+[   84.793] received  90 27 3D  other MIDI message
+[   84.820] received  90 1E 3C  other MIDI message
+[   84.837] received  80 27 00  other MIDI message
+[   84.854] received  80 1E 00  other MIDI message
+[   85.046] received  90 2B 31  other MIDI message
+[   85.196] received  80 2A 00  other MIDI message
+[   85.763]   LPF Cutoff = 64 (shown as 50)
+[   85.763] sent      BF 63 00  controller 99 = 0, channel 16
+[   85.763] sent      BF 62 17  controller 98 = 23, channel 16
+[   85.763] sent      BF 26 40  controller 38 = 64, channel 16
+[   86.279] received  80 2B 00  other MIDI message
+[   86.359] received  90 2B 4E  other MIDI message
+[   87.276] Did the sound become dark, then bright, then in between? (y/n)
+[   88.487] received  80 2B 00  other MIDI message

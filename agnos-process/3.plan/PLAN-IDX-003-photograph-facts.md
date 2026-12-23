@@ -56,3 +56,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 13 new facts, FACT-PHO-064 to FACT-PHO-076, none retired, second run byte-identical; the eight files are named in the descriptions, and both searches give them. Tests of both skills: 49 of 49 passed, 0 skipped. Descriptions compared with the photographs by a second agent: 8 remarks, all corrected.
 - **Assumptions**: The photographs belong to the owner of the project, who took them. The stored character of the full stop is to be checked on the hardware.
+
+### TASK-IDX-012: Index the hardware check reports
+- **Tier**: M
+- **Status**: Done
+- **Description**: New source `HWT` for the folder `hardware`: both reports of the owner's JX-10 and a description of what they show, with the origin of the differences with the manuals.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003, RQ-IDX-010
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-005)
+- **Acceptance Criteria**:
+  - Given both reports, When the index is built, Then each one has an active fact and its content can be searched.
+  - Given the earlier facts, When the index is rebuilt, Then none is retired, and a second run gives the same bytes.
+- **Dependencies**: TASK-MID-007
+- **Assignee**: AI
+- **Verification**: 133 new facts, FACT-HWT-001 to FACT-HWT-133, none retired, second run byte-identical; the search "origin 51 bytes Patch Roland manual error" gives FACT-HWT-133 first. Tests of both skills: 49 of 49 passed, 0 skipped. The clean copy showed that `.gitignore` left both reports out: corrected.
+- **Assumptions**: The MKS-70 messages with the Roland ROM v1.08 come from a web page, cited and not copied; the bytes of its Patch message were counted again. Why Roland wrote 51 is not known.

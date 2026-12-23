@@ -21,5 +21,6 @@
   {"tri": "SXN", "title": "JX-8P or JX-10 patches, Neptune set", "paths": ["patches/Others/Neptune/*"]},
   {"tri": "SXU", "title": "JX-8P or JX-10 patches, unknown set", "paths": ["patches/Others/UNKNOWN/*"]},
   {"tri": "FNT", "title": "Fonts", "paths": ["fonts/*"]},
-  {"tri": "PHO", "title": "JX-10 photographs", "paths": ["images/*"]}
+  {"tri": "PHO", "title": "JX-10 photographs", "paths": ["images/*"]},
+  {"tri": "HWT", "title": "Exchanges with the owner's JX-10", "paths": ["hardware/*"]}
 ]

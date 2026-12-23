@@ -76,3 +76,4 @@ agnos-process/0.facts/_index/cache/
 
 # Reports of the check on a real JX-10 (TASK-MID-007, RQ-MID-010)
 superjx-hardware-check-*.txt
+!/agnos-process/0.facts/hardware/superjx-hardware-check-*.txt
