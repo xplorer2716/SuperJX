@@ -74,14 +74,14 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYX-001: Convert parameter and program messages
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: IPR and PGR messages in both directions, separation of a byte stream, refusal of unsupported messages.
 - **Requirement refs**: RQ-SYX-001, RQ-SYX-002, RQ-SYX-005, RQ-SYX-008, RQ-SYX-009
 - **ADR refs**: ADR-BLD-001 (DEC-BLD-003)
 - **Acceptance Criteria**: Given the examples of the requirements, When they are converted, Then the bytes and the values are those stated.
 - **Dependencies**: TASK-PRM-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
+- **Verification**: 5 scenarios on the examples of the requirements: IPR and PGR messages in both directions, 10 or 11 bytes accepted, reasons in the order format, length, value, separation of a stream. With the stub, 5 failed; then 5 of 5 passed, 0 skipped. Not tried on a JX-10.
 - **Assumptions**: None
 
 ### TASK-SYX-002: Convert whole Tones and Patches

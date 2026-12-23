@@ -190,7 +190,7 @@ PLAN-BLD-001|1-97||Project foundation
 TASK-BLD-001|31-44|Done|Create the project skeleton
 TASK-BLD-002|45-58|Done|Add the plugin and standalone targets
 TASK-PRM-001|59-74|Done|Describe the JX-10 parameters
-TASK-SYX-001|75-86|Not Started|Convert parameter and program messages
+TASK-SYX-001|75-86|Done|Convert parameter and program messages
 TASK-SYX-002|87-97|Not Started|Convert whole Tones and Patches
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index

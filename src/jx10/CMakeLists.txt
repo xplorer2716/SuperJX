@@ -13,6 +13,7 @@ add_custom_command(
 add_library(superjx_jx10 STATIC
     ParameterSet.cpp
     Protocol.cpp
+    SysEx.cpp
     "${SUPERJX_EMBEDDED}")
 target_include_directories(superjx_jx10 PUBLIC "${PROJECT_SOURCE_DIR}/src")
 
