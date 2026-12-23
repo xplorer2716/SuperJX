@@ -219,7 +219,7 @@ TASK-SYX-001|75-86|Done|Convert parameter and program messages
 TASK-SYX-002|87-97|Done|Convert whole Tones and Patches
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-166||Design system tokens with drawn components
-TASK-DSN-001|21-37|Not Started|Generate the token header
+TASK-DSN-001|21-37|Done|Generate the token header
 TASK-DSN-002|38-52|Not Started|Check the token values
 TASK-DSN-003|53-67|Not Started|Embed the typeface
 TASK-DSN-004|68-83|Not Started|Draw the standard controls

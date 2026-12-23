@@ -70,6 +70,7 @@ if(SUPERJX_BUILD_TESTS)
 endif()
 
 # Layers, lowest first (RQ-BLD-004, DEC-BLD-003)
+add_subdirectory(src/design)
 add_subdirectory(src/jx10)
 add_subdirectory(src/midi)
 add_subdirectory(src/editor)

@@ -265,8 +265,8 @@ later, because it looks intentional.
 ## 2. Foundations: Design Tokens
 
 The three tiers and the naming grammar are those of the template: `<category>.<family>.<step>` for global tokens, then a
-name of role, then a name of component part. The values below are the first content of `data/design-tokens.json`
-(ADR-DSN-001). Once this file exists it prevails, and a change of value updates the table in the same commit.
+name of role, then a name of component part. The values below are those of `data/design-tokens.json`
+(ADR-DSN-001). This file prevails, and a change of value updates the table in the same commit: a test compares them.
 Sizes are in units of the logical canvas: one unit is one pixel at 100 % on a screen without magnification.
 
 ### 2.0 Global tier
@@ -656,7 +656,7 @@ A component token refers to the semantic token shown.
 
 ### 7.1 Token module
 
-`data/design-tokens.json` gives the generated header `superjx/design/tokens.hpp`, namespace `superjx::design`, without any
+`data/design-tokens.json` gives the generated header `design/Tokens.hpp`, included like those of the other layers, namespace `superjx::design`, without any
 JUCE type (ADR-DSN-001). Transliteration: the words separated by dots are joined in camel case, so that
 `surface.keyLight` becomes `surfaceKeyLight`.
 
@@ -673,8 +673,8 @@ Selected: value of the parameter. Error: state of the port.
 
 ### 7.4 Prototyping and mockup sync
 
-`docs/mockup/build_window_mockup.py` writes the reference mockup. It holds the colour tokens under their names until
-`data/design-tokens.json` exists (TASK-DSN-001), then reads them from it. Any other mockup is not kept in the repository.
+`docs/mockup/build_window_mockup.py` writes the reference mockup. It reads its colours, and the sizes and strengths it shares with
+the window, from `data/design-tokens.json`. Any other mockup is not kept in the repository.
 
 ## 8. Testability
 

@@ -95,7 +95,7 @@ classDiagram
     class ComponentToken {
         ref
     }
-    class Header["superjx/design/tokens.hpp (generated)"] {
+    class Header["design/Tokens.hpp (generated)"] {
         constexpr Colour
         constexpr float
     }
@@ -131,7 +131,7 @@ sequenceDiagram
     alt wrong tier, unknown reference or malformed value
         Script-->>Dev: failure naming the token
     else valid
-        Script->>Comp: tokens.hpp
+        Script->>Comp: Tokens.hpp
         alt token removed but still used
             Comp-->>Dev: failure at the line that uses it
         else

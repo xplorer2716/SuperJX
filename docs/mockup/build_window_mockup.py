@@ -13,34 +13,24 @@ OUT = Path(__file__).with_name("superjx-window-v2.svg")
 # Segment masks by D. Madison, MIT licence (FACT-XPA-003, DEC-DSN-008)
 FONT = ROOT / "agnos-process/0.facts/softwares/XplorerEditor/juce/app/core/src/GeneratedSegmentFont.inc"
 
-# Colour tokens of FTR-DSN-001, section 2.1, until data/design-tokens.json holds them (RQ-DSN-001, TASK-DSN-001)
-GLOBAL = {
-    "metal.100": "#ECE9E0", "metal.150": "#C4C1B8", "metal.200": "#A19E96", "metal.300": "#8B8A84", "metal.400": "#78766F",
-    "metal.500": "#6A6861", "metal.600": "#5E5C56", "metal.700": "#4E4D49", "metal.800": "#33322F",
-    "black.500": "#5B5B5B", "black.600": "#454546", "black.700": "#333334", "black.800": "#282829", "black.850": "#1D1D1E",
-    "black.900": "#111112", "black.950": "#0B0B0C", "glass.900": "#151716", "glass.950": "#0B0D0C",
-    "amber.400": "#F3B062", "sky.400": "#8CC4F6", "coral.400": "#FF867A", "vermilion.500": "#FF5A45", "red.500": "#FF3C4C",
-    "red.200": "#FFC2BD", "green.500": "#4FE07B", "green.200": "#D6FFE0", "phosphor.400": "#3DF0C4", "phosphor.200": "#A9F7E8"}
-TOKENS = {
-    "surface.panelLight": "metal.500", "surface.panel": "metal.600", "surface.panelDark": "metal.700",
-    "surface.stripLight": "metal.200", "surface.strip": "metal.400", "surface.stripDark": "metal.500",
-    "surface.keyLight": "black.600", "surface.key": "black.700", "surface.keyDark": "black.800", "surface.keyEdge": "black.850",
-    "surface.groove": "black.950", "surface.plate": "black.850", "surface.bezelTop": "black.800", "surface.bezelSide": "black.850", "surface.bezelBottom": "black.900",
-    "surface.rail": "metal.400", "surface.railDark": "metal.800", "surface.disc": "black.500", "surface.dimple": "metal.400",
-    "border.control": "metal.150", "border.highlight": "metal.300", "border.ring": "black.700", "text.primary": "metal.100",
-    "accent.toneA": "amber.400", "accent.toneB": "sky.400", "accent.patch": "metal.100", "accent.function": "sky.400",
-    "accent.transfer": "coral.400", "light.off": "metal.700", "light.on": "red.500", "light.onCore": "red.200",
-    "light.open": "green.500", "light.openCore": "green.200", "slider.dot": "vermilion.500", "display.phosphor": "phosphor.400",
-    "display.phosphorCore": "phosphor.200", "display.glassTop": "glass.950", "display.glass": "glass.900"}
-# Strengths of FTR-DSN-001, section 2.8 (RQ-DSN-013)
-SHADOW, HIGHLIGHT, LIP, HALO = .32, .50, .55, .38
-W, H = 1440, 848
+# Values of the design tokens, by name of the semantic tier (RQ-DSN-001, RQ-DSN-002)
+FILE = json.loads((ROOT / "data/design-tokens.json").read_text(encoding="utf-8"))
+TOKENS = {name: FILE["global"][token["ref"]]["value"] for name, token in FILE["semantic"].items()}
+SHADOW, HIGHLIGHT, LIP, HALO, GRAIN, STRIP_GRAIN, SHEEN = (
+    TOKENS["material." + n] for n in ("shadow", "highlight", "lip", "lightGlow", "grain", "stripGrain", "sheen"))
+W, H = TOKENS["canvas.width"], TOKENS["canvas.height"]
 INK, ORANGE, BLUE, RED = "$text.primary$", "$accent.toneA$", "$accent.toneB$", "$accent.transfer$"
 PATCH_INK, FUNCTION = "$accent.patch$", "$accent.function$"
-SLIDER, WIDE, NARROW, KEYMODE, SWITCH = 29, 58, 42, 78, 36
-LED_SPACE, PITCH, CONTROL = 11, 26, 104
-# Main display and grooves, FTR-DSN-001, sections 2.4 and 2.7 (RQ-DSN-013)
-BEVEL, STRIP, PADDING, GLASS_HEIGHT, GROOVE_EDGE = 7, 16, 13, 70, 6
+SLIDER, WIDE, NARROW, KEYMODE, SWITCH = (
+    TOKENS["size." + n] for n in ("sliderWidth", "stepWidth", "stepNarrowWidth", "stepWideWidth", "toggleWidth"))
+LED_SPACE, PITCH, CONTROL = (TOKENS["size." + n] for n in ("lightSpace", "keyPitch", "controlHeight"))
+BEVEL, STRIP, PADDING, GLASS_HEIGHT = (TOKENS["display." + n] for n in ("bevel", "strip", "padding", "glassHeight"))
+CELL, LINE_PITCH, NAME_HEIGHT = (TOKENS["display." + n] for n in ("cellWidth", "linePitch", "nameHeight"))
+STATE_CELL, STATE_PITCH, STATE_PADDING, STATE_HEIGHT = (
+    TOKENS["display.state" + n] for n in ("CellWidth", "LinePitch", "Padding", "Height"))
+GROOVE_EDGE, COLUMN = TOKENS["stroke.grooveEdge"], TOKENS["layout.columnWidth"]
+ROW, ENVELOPE_LINE = TOKENS["layout.rowHeight"], TOKENS["stroke.envelope"]
+FIRST_ROW = TOKENS["layout.headerHeight"] + TOKENS["layout.toneHeaderHeight"]
 out = []
 
 
@@ -57,7 +47,8 @@ def text(x, y, value, size=8.5, fill=INK, anchor="middle", weight=700, spacing=.
 
 # ---------------------------------------------------------------- fluorescent display (FACT-PHO-010, RQ-DSN-007)
 MASKS = [int(m, 16) for m in re.findall(r"0x([0-9A-F]{4})", FONT.read_text(encoding="utf-8"))]
-L, R, T, B, GAP, SLANT = .18, .82, .14, 1.16, .03, .10
+L, R, T, B, GAP, SLANT, STROKE, UNLIT = (TOKENS["display." + n] for n in (
+    "segmentLeft", "segmentRight", "segmentTop", "segmentBottom", "segmentGap", "slant", "segmentStroke", "unlit"))
 C, M = (L + R) / 2, (T + B) / 2
 SEGMENTS = [(L, T, C, T), (C, T, R, T), (R, T, R, M), (R, M, R, B), (C, B, R, B), (L, B, C, B), (L, M, L, B), (L, T, L, M),
             (L, T, C, M), (C, T, C, M), (R, T, C, M), (C, M, R, M), (R, B, C, M), (C, M, C, B), (L, B, C, M), (L, M, C, M)]
@@ -80,9 +71,9 @@ def vfd(x, y, value, count, cell):
     """One line of characters: unlit cells, glow, lit segments (RQ-DSN-007)."""
     unlit = "".join(segment_path(0xFFFF, x + i * cell, y, cell) for i in range(count))
     lit = "".join(segment_path(MASKS[ord(c) - 32], x + i * cell, y, cell) for i, c in enumerate(value[:count]))
-    width = f'stroke-width="{.09 * cell:.2f}"'
+    width = f'stroke-width="{STROKE * cell:.2f}"'
     add(f'<g fill="none" stroke-linecap="round" aria-label="{escape(value.strip())}">'
-        f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity=".06" {width}/>'
+        f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity="{UNLIT}" {width}/>'
         f'<path d="{lit}" stroke="$display.phosphor$" stroke-opacity=".75" stroke-width="{.17 * cell:.2f}" filter="url(#glow)"/>'
         f'<path d="{lit}" stroke="$display.phosphorCore$" {width}/></g>')
 
@@ -107,7 +98,7 @@ def bezel(x, y, w, h, bevel, strip=0):
     if strip:
         for left in (x + b, x2 - b - strip):
             add(f'<rect x="{left}" y="{y + b}" width="{strip}" height="{h - 2 * b}" fill="url(#strip)"/>'
-                f'<rect x="{left}" y="{y + b}" width="{strip}" height="{h - 2 * b}" filter="url(#grain)" opacity=".16"/>')
+                f'<rect x="{left}" y="{y + b}" width="{strip}" height="{h - 2 * b}" filter="url(#grain)" opacity="{STRIP_GRAIN}"/>')
     glass(x + b + strip, y + b, w - 2 * (b + strip), h - 2 * b)
     add(f'<path d="M{x + b} {y2 - b + .4}H{x2 - b}" stroke="$border.control$" stroke-width=".9" opacity=".75"/>')
 
@@ -216,7 +207,7 @@ def envelope(x, y, w, h, values):
     line = f"M{left} {bottom}L{a:.1f} {top}L{d:.1f} {level:.1f}H{s:.1f}L{r:.1f} {bottom}"
     add(f'<path d="{grid}" stroke="$display.phosphor$" stroke-width=".7" opacity=".13" stroke-dasharray="1.5 2.5"/>'
         f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="$display.phosphor$" stroke-width="3" opacity=".7" filter="url(#glow)"/>'
-        f'<path d="{line}" stroke="$display.phosphorCore$" stroke-width="1.5"/></g>')
+        f'<path d="{line}" stroke="$display.phosphorCore$" stroke-width="{ENVELOPE_LINE}"/></g>')
 
 
 # ---------------------------------------------------------------- controls from the descriptions (RQ-GUI-003)
@@ -339,14 +330,15 @@ def tone(x, letter, side, name, colour, values):
     add(f'<g id="tone-{letter.lower()}">')
     plate(x + 9, y + 3, 28, letter, colour)
     text(x + 52, y + 23.5, side, 18, INK, "start", 700, 1.5)
-    window(x + 656 - 8 - 180, y + 3, 176, 28)
-    vfd(x + 656 - 8 - 184 + 17, y + 7, name, 10, 15)
+    left = x + COLUMN - 12 - 2 * PADDING - 10 * CELL
+    window(left, y + 3, 2 * PADDING + 10 * CELL, NAME_HEIGHT)
+    vfd(left + PADDING, y + 7, name, 10, CELL)
     add(f'<path d="M{x + 140} {y + 17}H{x + 452}" stroke="{INK}" stroke-width="1"/>')
     colours = {"": colour}
     shapes = {f"ENV-{i}": [values[f"tone.env{i}.{k}"] for k in ("attack", "decay", "sustain", "release")] for i in (1, 2)}
-    row(x, 656, 170, ["DCO-1", "DCO-2", "DCO MOD"], "tone", values, colours)
-    row(x, 656, 316, ["MIXER", "VCF", "VCA"], "tone", values, colours)
-    row(x, 656, 462, ["LFO", "ENV-1", "ENV-2", "CHORUS"], "tone", values, colours, 48, shapes)
+    row(x, COLUMN, FIRST_ROW, ["DCO-1", "DCO-2", "DCO MOD"], "tone", values, colours)
+    row(x, COLUMN, FIRST_ROW + ROW, ["MIXER", "VCF", "VCA"], "tone", values, colours)
+    row(x, COLUMN, FIRST_ROW + 2 * ROW, ["LFO", "ENV-1", "ENV-2", "CHORUS"], "tone", values, colours, 48, shapes)
     add("</g>")
 
 
@@ -367,11 +359,11 @@ def header():
             f'<path d="{solid.get(letter, "")}" fill="{INK}"/></g>')
     add("</g>")
     text(33, 76, "EDITOR FOR THE JX-10 SYNTHESIZER", 10, INK, "start", 700, 2.4)
-    side, width = BEVEL + STRIP + PADDING, 2 * (BEVEL + STRIP + PADDING) + 32 * 15
+    side, width = BEVEL + STRIP + PADDING, 2 * (BEVEL + STRIP + PADDING) + 32 * CELL
     x, y = 648 - width // 2, 24 - BEVEL
     bezel(x, y, width, GLASS_HEIGHT + 2 * BEVEL, BEVEL, STRIP)
-    vfd(x + side, 36, "STEREO POLYSYNTH 2", 32, 15)
-    vfd(x + side, 62, f"{'B DCO1 LFO MOD DEPTH':<30}80", 32, 15)
+    vfd(x + side, 36, "STEREO POLYSYNTH 2", 32, CELL)
+    vfd(x + side, 36 + LINE_PITCH, f"{'B DCO1 LFO MOD DEPTH':<30}80", 32, CELL)
     cx, cy = 1016, 60
     add(f'<ellipse cx="{cx + 2}" cy="{cy + 4}" rx="48" ry="47" fill="$surface.groove$" opacity="{SHADOW}" filter="url(#soft)"/>'
         f'<circle cx="{cx}" cy="{cy}" r="46" fill="url(#ring)"/><circle cx="{cx}" cy="{cy}" r="39.5" fill="none" stroke="url(#ringLight)" stroke-width="3"/>'
@@ -380,9 +372,9 @@ def header():
         f'<circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="url(#dimple)"/><circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="none" stroke="$border.highlight$" stroke-width=".5" opacity=".7"/>')
     text(1056, 21, "α-DIAL", 10, INK, "start", 400, .4)
     title(1112, 312, 18, "MIDI")
-    window(1132, 38, 216, 54)
-    vfd(1142, 47, "IN  JX-10 IN    CH 1", 20, 9.8)
-    vfd(1142, 70, "OUT JX-10 OUT", 20, 9.8)
+    window(1132, 38, round(2 * STATE_PADDING + 20 * STATE_CELL), STATE_HEIGHT)
+    vfd(1132 + STATE_PADDING, 47, "IN  JX-10 IN    CH 1", 20, STATE_CELL)
+    vfd(1132 + STATE_PADDING, 47 + STATE_PITCH, "OUT JX-10 OUT", 20, STATE_CELL)
     led(1115, 51, True, "green")
     led(1115, 74, True, "green")
     text(1396.5, 36, "TRANSPORT", 8, weight=700, spacing=0)
@@ -409,7 +401,7 @@ def commands():
 
 DEFS = f"""<defs>
 <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.panelLight$"/><stop offset=".45" stop-color="$surface.panel$"/><stop offset="1" stop-color="$surface.panelDark$"/></linearGradient>
-<radialGradient id="light" cx=".3" cy="-.05" r="1"><stop offset="0" stop-color="$text.primary$" stop-opacity=".09"/><stop offset="1" stop-color="$text.primary$" stop-opacity="0"/></radialGradient>
+<radialGradient id="light" cx=".3" cy="-.05" r="1"><stop offset="0" stop-color="$text.primary$" stop-opacity="{SHEEN}"/><stop offset="1" stop-color="$text.primary$" stop-opacity="0"/></radialGradient>
 <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity="0"/><stop offset=".45" stop-color="$text.primary$" stop-opacity=".13"/><stop offset="1" stop-color="$surface.groove$" stop-opacity=".5"/></linearGradient>
 <linearGradient id="strip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.stripLight$"/><stop offset=".5" stop-color="$surface.strip$"/><stop offset="1" stop-color="$surface.stripDark$"/></linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$display.glassTop$"/><stop offset="1" stop-color="$display.glass$"/></linearGradient>
@@ -441,7 +433,7 @@ def build():
         "<!-- Segment table: Copyright (c) 2017 David Madison, MIT licence -->")
     add(DEFS)
     add(f'<rect width="{W}" height="{H}" fill="url(#panel)"/><rect width="{W}" height="{H}" fill="url(#light)"/>'
-        f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity=".20"/>')
+        f'<rect width="{W}" height="{H}" filter="url(#grain)" opacity="{GRAIN}"/>')
     seam(676, 121, 670)
     seam(764, 121, 670)
     groove(118)
@@ -456,7 +448,7 @@ def build():
     add("</g>")
     add(f'<rect x="0" y="{H - 14}" width="{W}" height="14" fill="url(#edge)"/>'
         f'<rect width="{W}" height="1.5" fill="$border.control$" opacity=".4"/></svg>')
-    svg = re.sub(r"\$([A-Za-z.]+)\$", lambda m: GLOBAL[TOKENS[m[1]]], "\n".join(out) + "\n")
+    svg = re.sub(r"\$([A-Za-z.]+)\$", lambda m: TOKENS[m[1]], "\n".join(out) + "\n")
     OUT.write_text(svg, encoding="utf-8", newline="\n")
     print(OUT.name, OUT.stat().st_size, "bytes")
 

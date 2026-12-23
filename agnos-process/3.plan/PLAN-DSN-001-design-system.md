@@ -20,7 +20,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-001: Generate the token header
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: File `data/design-tokens.json` with all the values of section 2 and the component tokens of section 4, CMake script that resolves the references, and library `design` that gives them to the code as constants without JUCE.
 - **Requirement refs**: RQ-DSN-001, RQ-DSN-002, RQ-DSN-003, RQ-DSN-004, RQ-BLD-004
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-001 to DEC-DSN-004), ADR-BLD-001 (DEC-BLD-003)
@@ -32,8 +32,8 @@ This plan implements the tasks in the format specified below.
   - Given a colour changed in the token file, When `docs/mockup/build_window_mockup.py` runs, Then the mockup has the new colour, and the script holds no colour value.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 130 tests of the `core` preset passed, 0 skipped, in the project and in a clean copy: 2 scenarios compare the 123 constants with the tables of FTR-DSN-001, 20 cases run the script on valid and wrong files, each refusal naming its token or tier. Colour changed in the file only: constant rebuilt, comparison test failing on `accent.toneA`, then passing once restored; mockup redrawn with it. Code using a global token: refused by the compiler. Mockup from the file: same drawing. Review by another agent: 5 remarks, all corrected. Not verified on macOS (ADR-BLD-001).
+- **Assumptions**: Header included as `design/Tokens.hpp`, like the other layers. A second header, `design/TokenTable.hpp`, gives the names to the tests. Numbers are plain decimals, without exponent. The blur of the glow in the mockup is an approximation, not a token.
 
 ### TASK-DSN-002: Check the token values
 - **Tier**: M

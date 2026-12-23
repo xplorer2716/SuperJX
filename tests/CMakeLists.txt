@@ -14,6 +14,24 @@ target_compile_definitions(superjx_tests_structure PRIVATE
 target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
+add_executable(superjx_tests_design design/TokensTests.cpp)
+target_compile_definitions(superjx_tests_design PRIVATE
+    SUPERJX_DESIGN_DOCUMENT="${PROJECT_SOURCE_DIR}/agnos-process/1.requirements/FTR-DSN-001-design-system.md"
+    SUPERJX_TOKEN_HEADER="${SUPERJX_TOKEN_HEADER}")
+target_link_libraries(superjx_tests_design PRIVATE superjx_design superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_design PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+# The script that makes the token headers, on valid and wrong files (RQ-DSN-004, DEC-DSN-003)
+foreach(case IN ITEMS valid changed-value unknown-reference component-to-global component-to-component
+        semantic-to-semantic raw-value value-beside-reference malformed-colour malformed-number unknown-type
+        malformed-name same-constant duplicate-name duplicate-field duplicate-tier number-out-of-range
+        unknown-tier tier-not-object not-json)
+    add_test(NAME "Token script: ${case} [RQ-DSN-004]"
+        COMMAND "${CMAKE_COMMAND}" "-DSCRIPT=${SUPERJX_TOKEN_SCRIPT}" "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/token-script"
+                -DCASE=${case} -P "${CMAKE_CURRENT_SOURCE_DIR}/design/TokenScriptTest.cmake")
+    set_tests_properties("Token script: ${case} [RQ-DSN-004]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+endforeach()
+
 # Code of juce_core for the tests of the lower layers, compiled without our strict warnings
 add_library(superjx_juce_core STATIC)
 target_link_libraries(superjx_juce_core PRIVATE juce::juce_core superjx_juce_options)
