@@ -1,13 +1,13 @@
 # JX-10 photographs
 
-<!-- RQ-IDX-001, RQ-IDX-003, TASK-IDX-009, TASK-IDX-010: descriptions that make the photographs searchable -->
+<!-- RQ-IDX-001, RQ-IDX-003, TASK-IDX-009, TASK-IDX-010, TASK-IDX-011: descriptions that make the photographs searchable -->
 Written descriptions of the photographs of this folder, one section per subject, so that the fact index can find them.
-Each section names its files. All files are 1024 x 681 pixels, except `jx-10-display.jpg` (4032 x 2539) and
-`jx-10-back1.jpg` (4753 x 1242).
+Each section names its files. All files are 1024 x 681 pixels, except `jx-10-display.jpg` (4032 x 2539),
+`jx-10-back1.jpg` (4753 x 1242) and the eight files of the folder `display` (4000 x 1800).
 
 ## Origin and rights
-`jx-10-display.jpg` and `jx-10-back1.jpg` belong to the owner of the project (stated on 2026-12-23): what follows is about the
-others only. They carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two
+`jx-10-display.jpg`, `jx-10-back1.jpg` and the files of the folder `display` belong to the owner of the project (stated on
+2026-12-23): what follows is about the others only. They carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two
 Roland brochures. Their author agreed to their use here (owner of the project, 2026-12-23), in a repository that stays private. They are
 deleted once the design system is validated. They stay in the history of Git after that: it must be rewritten before any
 publication of the repository. They are documentation to look at: no part of them is to be copied into SuperJX.
@@ -15,8 +15,9 @@ publication of the repository. They are documentation to look at: no part of the
 ## Limits of the measurements
 Colours and lengths were measured on the photographs on 2026-12-23. Exposure, white balance, JPEG compression and angle
 change them: a hue is reliable to about 10 degrees, a lightness is not reliable at all (the same panel goes from a light
-to a dark grey between two files). Lengths of the display come from two photographs, where a
-character is 13 pixels wide (`screen-1024x681.jpg`) and about 45 (`jx-10-display.jpg`).
+to a dark grey between two files). Lengths of the display come from three photographs, where
+the step between two characters is 19 pixels (`screen-1024x681.jpg`), about 75 (`jx-10-display.jpg`) and about 505
+(`display/IMG_20261223_232458.jpg`).
 
 ## Fluorescent display, characters
 File `screen-1024x681.jpg`: display lit, seen almost from the front, showing `I-A1` on the left and `0`, `1`, `39`, `83.`
@@ -56,8 +57,9 @@ flat strip in the grey of the panel stands on the left and on the right of the g
 
 ## Lit display close-up, characters
 File `jx-10-display.jpg`: display lit, seen from the front and a little above, showing `I-A1 SYNTHI SPLIT1` from column 1,
-then `1` in column 28 and `48` in columns 31 and 32, with a point lit at the bottom right of the `8`. Each cell has fourteen segments: the
-top and bottom bars are each in one piece, without the gap that cuts the middle bar into two halves. Lit segments:
+then `1` in column 27 and `48` in columns 31 and 32, with a point lit at the bottom right of the `8`. Each cell has
+fourteen segments: the top and bottom bars are each in one piece, without the gap that cuts the middle bar into two
+halves. Lit segments:
 - `I`: top, bottom and both central verticals; `T`: the same without the bottom;
 - `S`: top, upper left diagonal, right half of the middle bar, lower right vertical, bottom; not the upper left vertical;
 - `Y`: both upper diagonals and the lower central vertical;
@@ -77,7 +79,9 @@ perspective:
 - width between the axes of the left and right segments: 0.58 on `P`, 0.63 on `8`;
 - height between the axes of the top and bottom segments: about 1.0;
 - thickness of a segment: about 0.11, enlarged by the overexposure;
-- slant to the right: 0.14 on the first `I`, 0.06 on the `4` of column 31, hence about 0.10 in the middle.
+- slant to the right: 0.14 on the first `I`, 0.06 on the `4` of column 31, hence about 0.10 in the middle;
+- lit point: centre 0.08 to 0.09 to the right of the lower right corner of the axes of the `8`, and about 0.10 below;
+  diameter 1.3 to 1.6 times the thickness of a segment.
 
 These values agree with those of `screen-1024x681.jpg`.
 
@@ -86,6 +90,61 @@ File `jx-10-display.jpg`. The centre of the lit segments is white, overexposed. 
 181 to 188 degrees from the brightest to the darkest, against 163 and 173 degrees in the two older photographs. The image
 looks sharpened and its contrast raised: this hue is not more reliable than theirs. The glow is wide and weak: it fills the
 cell and goes beyond the characters. The glass is almost black (`#121311`).
+
+## Owner's display photographs, texts
+Photographs of the lit display of the owner's JX-10, taken with a telephone on 2026-12-23. Whole line, from the front:
+- `display/IMG_20261223_232325.jpg`: `I-A2`, `BACK/FORTH CHASE`, `41`, `49` with the point lit;
+- `display/IMG_20261223_232347.jpg`: `I-B7`, `ORCHESTRATED FLUTE`, `88`, `69` with the point lit;
+- `display/IMG_20261223_232406.jpg`: `I-G2`, `E,BASS /E,PIANO`, `65`, `83` cut by the edge of the photograph;
+- `display/IMG_20261223_232426.jpg`: `I-H3`, `STRING/HORN X-FADE`, `88`, `1` with the point lit.
+
+Close-ups of the same texts: `display/IMG_20261223_232458.jpg` (end of `G`, `/HORN X-`),
+`display/IMG_20261223_232510.jpg` (`-H3 STRI`, start of `N`),
+`display/IMG_20261223_232540.jpg` and `display/IMG_20261223_232546.jpg` (`ORCHESTRA`).
+
+## Owner's display photographs, character shapes
+Files of the folder `display`. Lit segments of the characters, those of `I`, `N`, `P`, `T`, `1`, `4`, `8` and `-` being the same as
+in the section "Lit display close-up, characters":
+- `E`: top, bottom, both left verticals, both halves of the middle bar; `F`: the same without the bottom;
+- `7`: top, upper left vertical, both right verticals;
+- `B`: top, bottom, both central verticals, right half of the middle bar, both right verticals; `D`: the same without the
+  middle bar;
+- `G`: top, both left verticals, right half of the middle bar, lower right vertical, bottom;
+- `K`: both left verticals, left half of the middle bar, both right diagonals; `R`: as `P`, with the lower right diagonal;
+- `X`: the four diagonals; `/`: upper right and lower left diagonals; `,`: lower left diagonal alone;
+- `2`: top, upper right vertical, middle bar, lower left vertical, bottom; `3`: top, both right verticals, middle bar, bottom;
+- `5`: top, upper left vertical, middle bar, lower right vertical, bottom; `S` differs from it: upper left diagonal, and right
+  half only of the middle bar;
+- `6`: outer ring without the upper right vertical, and middle bar; `9`: outer ring without the lower left vertical, and
+  middle bar;
+- `C`, `O`, `U`, `L`, `A`, `H`: their usual shape, without diagonal; `O` has no slash.
+
+`0`, `J`, `M`, `Q`, `V`, `W`, `Y` and `Z` are not on these photographs.
+
+The `,` of `E,BASS /E,PIANO` is probably how the JX-10 draws a full stop: a sound chart writes this name `E.BASS/E.PIANO`
+(FACT-VEC-347), and the MKS-70 offers a full stop but no comma among the signs of a name (FACT-MKE-057, picture of the page).
+The JX-10 manual draws its signs as segments (picture of the page of FACT-VEC-119): `-`, `*`, `/`, `\`, `(`, `)`, a short lower
+stroke, which seems to lean the other way, and the space. The stored character is not known.
+
+The lit point does not belong to the text: it marks the Tone that can be edited (FACT-VEC-095) and, while a name is typed, the
+letter to change (FACT-VEC-119).
+
+## Owner's display photographs, segment geometry
+Files `display/IMG_20261223_232458.jpg` and `display/IMG_20261223_232540.jpg`. As fractions of the step between two characters,
+read by eye, enlarged by the overexposure:
+- diagonals are short and steep: on `N`, the upper left one starts 0.08 to 0.10 to the right of the left vertical and ends about
+  0.17 to the right of it, for 0.29 up to the centre of the cell. `X` is narrower than `O`;
+- the four diagonals differ: on `X`, their width is about 0.08 for the upper left one, 0.10 for the lower left one, 0.14 for the
+  lower right one and 0.18 for the upper right one;
+- the visible part of the left half of the middle bar is shorter than that of the right half: about 0.16 against 0.25 on `H`;
+- the inner edge of the bars is wavy; the top and bottom bars have cut corners, almost touching the verticals.
+
+## Owner's display photographs, colours
+Files of the folder `display`. Median hue of the bright pixels: 179 to 185 degrees, cyan, close to `jx-10-display.jpg` (181 to
+188) and further from the older photographs (163 and 173). The camera raises the contrast in a dark room: the real light is
+softer (owner of the project, 2026-12-23). The glow is a wide weak haze that fills the cells of a word. Behind and between the
+lit characters, the unlit segments and points can be made out: blue-green beside lit segments, dark grey further away. A
+thin horizontal reflection is above the characters.
 
 ## Panel finish
 Files `alpha-2-1024x681.jpg`, `screen-bevel-1024x681.jpg`, `Joint-1024x681.jpg`, `super-JX-1024x681.jpg`. Metallic grey

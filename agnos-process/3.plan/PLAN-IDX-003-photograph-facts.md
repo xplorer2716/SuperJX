@@ -41,3 +41,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 7 new facts, FACT-PHO-057 to FACT-PHO-063; none retired; 5 earlier descriptions changed in their text (FACT-PHO-005 to FACT-PHO-008, FACT-PHO-012), 20 others in their line numbers only; second run byte-identical. Both searches give the new descriptions. Tests of both skills: 49 of 49 passed, 0 skipped. The response time test (RQ-IDX-011) failed twice while the machine was at 100 % load, with the earlier index as slow as the new one, then passed on a calm machine.
 - **Assumptions**: FACT-PHO-012 now says that unlit segments are visible on a lit display; the design system, which says the opposite, is not changed by this task. Both photographs belong to the owner of the project.
+
+### TASK-IDX-011: Index the owner's display photographs
+- **Tier**: M
+- **Status**: Done
+- **Description**: Eight photographs of the lit display, folder `images/display`, added to the source `PHO` with their descriptions; corrected column and point measurements in the descriptions of TASK-IDX-010.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003, RQ-IDX-008, RQ-IDX-010
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-005, DEC-IDX-008)
+- **Acceptance Criteria**:
+  - Given the eight photographs, When the index is built, Then each one has an active fact and is named in at least one description.
+  - Given the earlier facts, When the index is rebuilt, Then none is retired, and a second run gives the same bytes.
+  - Given the words "display character shapes" or "segment geometry diagonals", When they are searched, Then a description of the new photographs is in the results.
+- **Dependencies**: TASK-IDX-010
+- **Assignee**: AI
+- **Verification**: 12 new facts, FACT-PHO-064 to FACT-PHO-075, none retired, second run byte-identical; the eight files are named in the descriptions, and both searches give them. Tests of both skills: 49 of 49 passed, 0 skipped. Descriptions compared with the photographs by a second agent: 8 remarks, all corrected.
+- **Assumptions**: The photographs belong to the owner of the project, who took them. The stored character of the full stop is to be checked on the hardware.
