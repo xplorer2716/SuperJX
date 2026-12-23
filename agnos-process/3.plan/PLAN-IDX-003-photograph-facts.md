@@ -26,3 +26,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 56 new facts, the 5594 earlier lines identical, second run byte-identical; the 31 photographs are named in the descriptions. The three searches give a `PHO` description. Tests of both skills: 49 OK, 0 skipped. Descriptions reviewed by a second agent on the 31 photographs: 10 remarks corrected.
 - **Assumptions**: Photographs are described in Markdown and not read by OCR, which gives neither shapes nor colours; no change of the generator.
+
+### TASK-IDX-010: Index two more photographs
+- **Tier**: M
+- **Status**: Done
+- **Description**: Photographs `jx-10-display.jpg` (lit display, close) and `jx-10-back1.jpg` (whole rear panel) added to the source `PHO`, with their descriptions, and the rebuilt index.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003, RQ-IDX-008, RQ-IDX-010
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-005, DEC-IDX-008)
+- **Acceptance Criteria**:
+  - Given both photographs, When the index is built, Then each one has an active fact and is named in at least one description.
+  - Given the earlier facts, When the index is rebuilt, Then none is retired, and a second run gives the same bytes.
+  - Given the words "lit display unlit segments" or "rear panel MIDI THRU PROTECT", When they are searched, Then a description of the new photographs is in the results.
+- **Dependencies**: TASK-IDX-009
+- **Assignee**: AI
+- **Verification**: 7 new facts, FACT-PHO-057 to FACT-PHO-063; none retired; 5 earlier descriptions changed in their text (FACT-PHO-005 to FACT-PHO-008, FACT-PHO-012), 20 others in their line numbers only; second run byte-identical. Both searches give the new descriptions. Tests of both skills: 49 of 49 passed, 0 skipped. The response time test (RQ-IDX-011) failed twice while the machine was at 100 % load, with the earlier index as slow as the new one, then passed on a calm machine.
+- **Assumptions**: FACT-PHO-012 now says that unlit segments are visible on a lit display; the design system, which says the opposite, is not changed by this task. Author and licence of both photographs not known.

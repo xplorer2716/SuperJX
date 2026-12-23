@@ -1,19 +1,22 @@
 # JX-10 photographs
 
-<!-- RQ-IDX-001, RQ-IDX-003, TASK-IDX-009: descriptions that make the photographs searchable -->
+<!-- RQ-IDX-001, RQ-IDX-003, TASK-IDX-009, TASK-IDX-010: descriptions that make the photographs searchable -->
 Written descriptions of the photographs of this folder, one section per subject, so that the fact index can find them.
-Each section names its files. All files are 1024 x 681 pixels.
+Each section names its files. All files are 1024 x 681 pixels, except `jx-10-display.jpg` (4032 x 2539) and
+`jx-10-back1.jpg` (4753 x 1242).
 
 ## Origin and rights
-All the photographs carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two Roland brochures.
-Their author agreed to their use here (owner of the project, 2026-12-23), in a repository that stays private. They are
+`jx-10-display.jpg` and `jx-10-back1.jpg`, added by the owner of the project on 2026-12-23, carry no mark: their author and
+licence are not known. All the others carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two
+Roland brochures. Their author agreed to their use here (owner of the project, 2026-12-23), in a repository that stays private. They are
 deleted once the design system is validated. They stay in the history of Git after that: it must be rewritten before any
 publication of the repository. They are documentation to look at: no part of them is to be copied into SuperJX.
 
 ## Limits of the measurements
 Colours and lengths were measured on the photographs on 2026-12-23. Exposure, white balance, JPEG compression and angle
 change them: a hue is reliable to about 10 degrees, a lightness is not reliable at all (the same panel goes from a light
-to a dark grey between two files). Lengths of the display come from one photograph, where a character is 13 pixels wide.
+to a dark grey between two files). Lengths of the display come from two photographs, where a
+character is 13 pixels wide (`screen-1024x681.jpg`) and about 45 (`jx-10-display.jpg`).
 
 ## Fluorescent display, characters
 File `screen-1024x681.jpg`: display lit, seen almost from the front, showing `I-A1` on the left and `0`, `1`, `39`, `83.`
@@ -42,12 +45,47 @@ black, slightly warm (`#20201F`). The glow around a segment is narrow, less than
 
 ## Fluorescent display, unlit cells
 File `near-screen-1024x681.jpg`: display off, seen at a low angle. The row of character cells can be made out behind the
-glass, very faint. In `screen-1024x681.jpg`, with the display lit and seen from the front, no unlit segment is visible.
+glass, very faint. In `screen-1024x681.jpg`, with the display lit and seen from the front, no unlit segment is visible;
+but in the larger `jx-10-display.jpg`, also lit, all the unlit cells can be seen (section "Lit display close-up, unlit
+segments").
 
 ## Fluorescent display, frame
 Files `bevel-low-1024x681.jpg`, `screen-bevel-1024x681.jpg`, `near-screen-1024x681.jpg`, `screen-1024x681.jpg`. Long
 rectangular frame raised above the panel, with wide bevelled edges in satin black and sharp corners. Inside the frame, a
 flat strip in the grey of the panel stands on the left and on the right of the glass. The glass is recessed.
+
+## Lit display close-up, characters
+File `jx-10-display.jpg`: display lit, seen from the front and a little above, showing `I-A1 SYNTHI SPLIT1` from column 1,
+then `1` in column 28 and `48` in columns 31 and 32, with a point lit at the bottom right of the `8`. Each cell has fourteen segments: the
+top and bottom bars are each in one piece, without the gap that cuts the middle bar into two halves. Lit segments:
+- `I`: top, bottom and both central verticals; `T`: the same without the bottom;
+- `S`: top, upper left diagonal, right half of the middle bar, lower right vertical, bottom; not the upper left vertical;
+- `Y`: both upper diagonals and the lower central vertical;
+- `N`: the four side verticals, upper left and lower right diagonals;
+- `1`: both right verticals and the upper right diagonal;
+- `4`: upper left vertical, both halves of the middle bar, both right verticals;
+- `A`, `H`, `P`, `L`, `8`, `-`: their usual shape, without diagonal; `A` has a flat top.
+
+## Lit display close-up, unlit segments
+File `jx-10-display.jpg`. Between and after the lit characters, all the unlit segments of the cells can be made out, dark
+grey, with the unlit point at the bottom right of each cell. They reflect the light of the room: grey on the left, reddish
+in the middle. A small mark, separate from the segments, is below each cell; its use is not known.
+
+## Lit display close-up, measured proportions
+File `jx-10-display.jpg`. As fractions of the step between two characters (about 75 pixels), without correction of the
+perspective:
+- width between the axes of the left and right segments: 0.58 on `P`, 0.63 on `8`;
+- height between the axes of the top and bottom segments: about 1.0;
+- thickness of a segment: about 0.11, enlarged by the overexposure;
+- slant to the right: 0.14 on the first `I`, 0.06 on the `4` of column 31, hence about 0.10 in the middle.
+
+These values agree with those of `screen-1024x681.jpg`.
+
+## Lit display close-up, colours
+File `jx-10-display.jpg`. The centre of the lit segments is white, overexposed. Their edges and the glow are cyan: hue of
+181 to 188 degrees from the brightest to the darkest, against 163 and 173 degrees in the two older photographs. The image
+looks sharpened and its contrast raised: this hue is not more reliable than theirs. The glow is wide and weak: it fills the
+cell and goes beyond the characters. The glass is almost black (`#121311`).
 
 ## Panel finish
 Files `alpha-2-1024x681.jpg`, `screen-bevel-1024x681.jpg`, `Joint-1024x681.jpg`, `super-JX-1024x681.jpg`. Metallic grey
@@ -140,6 +178,20 @@ Files `back-controls-1024x681.jpg`, `rear-1024x681.jpg`. Part of the rear panel,
 sockets, one of them marked IN; CONTROL ASSIGN: C2, C1, PEDAL SWITCH; HOLD PEDAL; PARALLEL OUTPUT: UPPER R and L (MONO),
 LOWER R (MONO) and L; PHONES; TOTAL MIX; OUTPUT LEVEL switch H, M, L. Brackets below link C1 and C2 to "EV-5", PEDAL SWITCH
 and HOLD PEDAL to "DP-2", UPPER R and LOWER L to "STEREO" (R and L). A socket marked "PG-800 IN" is near the logo of the rear panel.
+
+## Rear panel, whole view
+File `jx-10-back1.jpg`: whole instrument seen from the rear and from above, keyboard at the back. Captions of the rear panel, from
+left to right:
+- POWER switch, AC inlet, rating plate (AC 220V, serial number hidden), safety texts in English and French;
+- "Roland SUPER JX" in large letters;
+- PG-800: IN; PROTECT: three-position switch ON, OFF, ON;
+- MIDI: THRU, OUT, IN;
+- CONTROL ASSIGN: C2, C1, PEDAL SWITCH; HOLD PEDAL;
+- PARALLEL OUTPUT: UPPER R and L (MONO), LOWER R (MONO) and L; PHONES;
+- OUTPUT: TOTAL MIX, LEVEL switch H, M, L.
+
+A cartridge is in its slot, at the rear of the left block. The LFO caption of the pitch bender, the three sliders beside it
+and the frame of the display, higher than the panel, can also be seen.
 
 ## General views
 Files `top-angle-3-1024x681.jpg` (whole instrument), `Left-side-1024x681.jpg` and `across-left-1024x681.jpg` (left half),
