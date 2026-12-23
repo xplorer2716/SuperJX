@@ -7,9 +7,8 @@ Each section names its files. All files are 1024 x 681 pixels.
 ## Origin and rights
 All the photographs carry the mark "copyright WOLF", except `brochures-1024x681.jpg`, which shows two Roland brochures.
 Their author agreed to their use here (owner of the project, 2026-12-23), in a repository that stays private. They are
-deleted once the design system is validated. Git ignores them, so that they do not stay in its history: a clone holds this
-file only, and an index rebuilt there marks the facts of the photographs as retired, not these descriptions. They are
-documentation to look at: no part of them is to be copied into SuperJX.
+deleted once the design system is validated. They stay in the history of Git after that: it must be rewritten before any
+publication of the repository. They are documentation to look at: no part of them is to be copied into SuperJX.
 
 ## Limits of the measurements
 Colours and lengths were measured on the photographs on 2026-12-23. Exposure, white balance, JPEG compression and angle

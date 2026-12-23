@@ -25,4 +25,4 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: None
 - **Assignee**: AI
 - **Verification**: 56 new facts, the 5594 earlier lines identical, second run byte-identical; the 31 photographs are named in the descriptions. The three searches give a `PHO` description. Tests of both skills: 49 OK, 0 skipped. Descriptions reviewed by a second agent on the 31 photographs: 10 remarks corrected.
-- **Assumptions**: Photographs are described in Markdown and not read by OCR, which gives neither shapes nor colours; no change of the generator. The photographs stay out of Git, since they are temporary.
+- **Assumptions**: Photographs are described in Markdown and not read by OCR, which gives neither shapes nor colours; no change of the generator.
