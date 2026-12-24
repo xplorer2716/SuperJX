@@ -70,3 +70,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 133 new facts, FACT-HWT-001 to FACT-HWT-133, none retired, second run byte-identical; the search "origin 51 bytes Patch Roland manual error" gives FACT-HWT-133 first. Tests of both skills: 49 of 49 passed, 0 skipped. The clean copy showed that `.gitignore` left both reports out: corrected.
 - **Assumptions**: The MKS-70 messages with the Roland ROM v1.08 come from a web page, cited and not copied; the bytes of its Patch message were counted again. Why Roland wrote 51 is not known.
+
+### TASK-IDX-013: Index the whole Patch report
+- **Tier**: M
+- **Status**: Done
+- **Description**: Third report of the owner's JX-10 in the source `HWT`, with what it shows and what it does not.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003, RQ-IDX-010
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-005)
+- **Acceptance Criteria**:
+  - Given the report, When the index is built, Then it has an active fact and its content can be searched.
+  - Given the earlier facts, When the index is rebuilt, Then none is retired, and a second run gives the same bytes.
+- **Dependencies**: TASK-IDX-012, TASK-MID-009
+- **Assignee**: AI
+- **Verification**: 61 new facts, none retired, among them FACT-HWT-134 and FACT-HWT-135 for the findings; second run byte-identical. Tests of both skills: 49 of 49 passed, 0 skipped.
+- **Assumptions**: The Patch edit mode comes from what the owner said after the test; the report does not hold it.

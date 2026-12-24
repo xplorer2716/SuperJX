@@ -1,6 +1,6 @@
 # Exchanges with the owner's JX-10
 
-<!-- RQ-IDX-001, RQ-IDX-003, RQ-SYX-004, TASK-IDX-012: what the reports of the hardware check show -->
+<!-- RQ-IDX-001, RQ-IDX-003, RQ-SYX-004, TASK-IDX-012, TASK-IDX-013: what the reports of the hardware check show -->
 Reports of the program `superjx_hardware_check` (TASK-MID-007), run by the owner on 2026-12-24 on a JX-10 with Vecoven firmware
 3.14 or 3.15, through the interface "Babyface Midi Port 1". MIDI menus: control channel 16, Upper 1, Lower 2; 17 TONE CC, 21
 SYSTEM EXCLUSIVE, 22 SYSEX APR and 23 SYSEX IPR on ON.
@@ -8,6 +8,8 @@ SYSTEM EXCLUSIVE, 22 SYSEX APR and 23 SYSEX IPR on ON.
 - `superjx-hardware-check-20261224-002553.txt`: first run, with six changes of Patch. No answer in it proves anything on
   NRPN: no note was held while the values were sent.
 - `superjx-hardware-check-20261224-002818.txt`: complete run.
+- `superjx-hardware-check-20261224-010100.txt`: sending of whole Patches (TASK-MID-009). The owner states that the JX-10 was still
+  in Patch edit mode after the second and third sendings: both answers "n" on the names prove nothing.
 
 ## Changes received by the JX-10
 The LPF cutoff of Tones A and B follows an IPR message on the control channel, and an NRPN change on the control channel:
@@ -22,7 +24,7 @@ When a Patch is chosen on the panel, the JX-10 sends, in this order: controller 
 the Patch, PGR then APR of Tone A, PGR then APR of Tone B, then a program change on the control channel. All of it takes about 80 ms.
 
 ## Whole Patch of 53 bytes
-The APR message of a Patch has 53 data bytes, 61 bytes in all, in the ten messages received, and not the 51 of the manual
+The APR message of a Patch has 53 data bytes, 61 bytes in all, in every message received, and not the 51 of the manual
 (FACT-VEC-205). The two more bytes are at the end, where the parameters `33H` and `34H` would be: the first is always `00H`, the
 second is `00H` or `01H`, as the 12-semitone bend range can be. That of a Tone has 59 data bytes, as in the manual.
 
@@ -50,3 +52,14 @@ channel). Steps can follow each other every 11 ms. Seen for DCO1 Range (`0BH`, c
 
 ## Full stop in a name
 The name of a Tone, `E.GRAND 1`, holds the character `2EH`: the full stop is stored in ASCII.
+
+## Whole Patches sent to the JX-10
+- With 53 data bytes, the Patch is accepted: its name, X-Fade (`33H` = `01H`) and the bend range of 12 (`34H` = `01H`) were shown. 40 ms
+  later, the JX-10 sent controller 7 on the Upper and Lower channels, as when a Patch is chosen on the panel.
+- With 51 data bytes, without `33H` and `34H`, X-Fade and 12 semitones were still shown: these two values are not reset. Whether the rest
+  of the message was accepted is unknown: the JX-10 was in Patch edit mode, and sent nothing after it.
+
+## Program number sent alone to the JX-10
+A PGR message of 10 bytes, sent alone with the number of the first Patch while the JX-10 was in Patch edit mode, did not bring this Patch
+back: 41 s later, the first step of the bend range on the panel went from 12 to 7, whereas the stored Patch has 2. The same message
+was not tried with the normal display, nor a program change (`CFH`) in its place.

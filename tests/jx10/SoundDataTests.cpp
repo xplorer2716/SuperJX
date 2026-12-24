@@ -274,7 +274,7 @@ SCENARIO("The messages of a real JX-10 are given back", "[RQ-SYX-001][RQ-SYX-003
         }
         THEN("each one is accepted and encoded with the same bytes")
         {
-            CHECK(countOfKind == std::map<std::size_t, int>{{0, 575}, {1, 30}, {2, 30}}); // IPR, PGR, APR
+            CHECK(countOfKind == std::map<std::size_t, int>{{0, 883}, {1, 36}, {2, 36}}); // IPR, PGR, APR
         }
     }
 }
