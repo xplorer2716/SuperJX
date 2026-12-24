@@ -2,29 +2,23 @@
 #pragma once
 
 #include "plugin/ui/EnvelopeShape.hpp"
-
-#include <juce_gui_basics/juce_gui_basics.h>
+#include "plugin/ui/PlotDisplay.hpp"
 
 namespace superjx::plugin::ui
 {
 
-/// Drawing of an envelope on a small glass. It is a mark: the pointer goes through it.
-class EnvelopeDisplay final : public juce::Component
+/// Drawing of an envelope.
+class EnvelopeDisplay final : public PlotDisplay
 {
 public:
-    EnvelopeDisplay();
+    EnvelopeDisplay() = default;
 
     /// Changes the values; the same ones again ask for no drawing.
     void show(const EnvelopeValues& values);
     [[nodiscard]] const EnvelopeValues& shown() const noexcept;
 
-    void paint(juce::Graphics& g) override;
-    void enablementChanged() override;
-
 private:
-    [[nodiscard]] juce::Rectangle<float> plot() const;
-    void paintGrid(juce::Graphics& g) const;
-    [[nodiscard]] juce::Image lineImage(float scale) const;
+    [[nodiscard]] std::vector<PlotPoint> points() const override;
 
     EnvelopeValues shownValues;
 

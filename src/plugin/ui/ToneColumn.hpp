@@ -17,6 +17,9 @@ public:
     [[nodiscard]] editor::Target target() const noexcept;
     [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls() const noexcept;
 
+    /// Drawing of the LFO.
+    [[nodiscard]] const std::vector<std::unique_ptr<LfoDisplay>>& lfos() const noexcept;
+
     /// Drawings of the envelopes 1 and 2.
     [[nodiscard]] const std::vector<std::unique_ptr<EnvelopeDisplay>>& envelopes() const noexcept;
 

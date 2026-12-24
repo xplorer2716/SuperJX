@@ -15,6 +15,7 @@
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/EnvelopeDisplay.hpp"
 #include "plugin/ui/Glass.hpp"
+#include "plugin/ui/LfoDisplay.hpp"
 #include "plugin/ui/Panel.hpp"
 #include "plugin/ui/SegmentDisplay.hpp"
 #include "plugin/ui/Wordmark.hpp"
@@ -163,6 +164,7 @@ public:
         addDisplays();
         addConnections();
         addEnvelopes();
+        addLfos();
     }
 
     void paintOverChildren(juce::Graphics& g) override
@@ -179,6 +181,7 @@ public:
         }
         drawDials(g);
         drawSections(g);
+        drawReversedCopyKey(g);
         const Rectangle plate{rightColumn, letterRow, design::sizeLetterPlate, design::sizeLetterPlate};
         look->drawLetter(g, "A", plate, design::accentToneA);
         look->drawLetter(g, "B", plate.translated(0, design::sizeLetterPlate + design::spaceLoose), design::accentToneB);
@@ -200,6 +203,14 @@ private:
             look->drawDial(g, {x, dialRow, design::sizeDialDiameter, design::sizeDialDiameter}, 0, named.state);
             x += design::sizeDialDiameter + 2 * design::spaceLoose;
         }
+    }
+
+    /// Copy key whose arrow points left, idle, beside the states (RQ-GUI-006).
+    void drawReversedCopyKey(juce::Graphics& g) const
+    {
+        const float x = leftColumn + statePitch * static_cast<float>(states.size());
+        look->drawKey(g, {x, commandRow, design::sizeCommandKeyWidth, design::sizeCopyKeyHeight},
+                      {"A", "B", design::accentTransfer, LightPlace::none, false, true, true}, {});
     }
 
     /// Title of a section in both its states (RQ-GUI-002, RQ-GUI-013).
@@ -286,6 +297,29 @@ private:
         }
     }
 
+    /// LFOs right of the envelopes, one for each wave, then an unavailable one (RQ-GUI-019).
+    void addLfos()
+    {
+        constexpr float width = 120; // about that of the LFO section
+        constexpr float pitch = 132;
+        constexpr float besideLetters = 40; // the letters of the Tones are at the start of the column
+        constexpr std::array<std::pair<LfoValues, bool>, 4> shown{{{{LfoWave::triangle, 0.6F, 0.4F}, true},
+                                                                   {{LfoWave::square, 0, 0.3F}, true},
+                                                                   {{LfoWave::random, 0.3F, 0.6F}, true},
+                                                                   {{LfoWave::triangle, 0.6F, 0.4F}, false}}};
+        for (std::size_t index = 0; index < shown.size(); ++index)
+        {
+            const auto& [values, isAvailable] = shown[index];
+            auto& lfo = *lfos.emplace_back(std::make_unique<LfoDisplay>());
+            const Rectangle area{rightColumn + besideLetters + pitch * static_cast<float>(index), envelopeRow, width,
+                                 design::sizeEnvelopeHeight};
+            lfo.setBounds(area.toNearestInt());
+            lfo.show(values);
+            lfo.setEnabled(isAvailable);
+            addAndMakeVisible(lfo);
+        }
+    }
+
     /// What never changes, in the image of the panel (DEC-DSN-010).
     void drawMarks(juce::Graphics& g) const
     {
@@ -295,6 +329,8 @@ private:
             display->paintSurroundings(g);
         for (const auto& envelope : envelopes)
             drawLineBelow(g, envelope->getBounds().toFloat());
+        for (const auto& lfo : lfos)
+            drawLineBelow(g, lfo->getBounds().toFloat());
     }
 
     juce::SharedResourcePointer<ControlLookAndFeel> look;
@@ -303,6 +339,7 @@ private:
     std::vector<std::unique_ptr<SegmentDisplay>> displays;
     std::vector<std::unique_ptr<Connection>> connections;
     std::vector<std::unique_ptr<EnvelopeDisplay>> envelopes;
+    std::vector<std::unique_ptr<LfoDisplay>> lfos;
     std::vector<std::pair<juce::String, Rectangle>> names;
 };
 

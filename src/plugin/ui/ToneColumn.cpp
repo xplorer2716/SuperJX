@@ -75,6 +75,12 @@ const std::vector<std::unique_ptr<EnvelopeDisplay>>& ToneColumn::envelopes() con
     return sections.envelopes();
 }
 
+// RQ-GUI-019
+const std::vector<std::unique_ptr<LfoDisplay>>& ToneColumn::lfos() const noexcept
+{
+    return sections.lfos();
+}
+
 // RQ-GUI-008
 SegmentDisplay& ToneColumn::nameDisplay() noexcept
 {
