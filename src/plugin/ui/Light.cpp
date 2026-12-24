@@ -1,0 +1,54 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#include "plugin/ui/Light.hpp"
+
+#include "design/Tokens.hpp"
+#include "plugin/ui/Colours.hpp"
+
+namespace superjx::plugin::ui
+{
+
+namespace
+{
+
+/// Colours of a lit light: its body and its bright centre (RQ-DSN-005, FACT-PHO-019).
+struct LitColours
+{
+    design::Colour body;
+    design::Colour core;
+};
+
+/// Colours of each lit state (section 2.1 of FTR-DSN-001).
+LitColours coloursOf(LightState state)
+{
+    if (state == LightState::open)
+        return {design::lightOpen, design::lightOpenCore};
+    return {state == LightState::failure ? design::lightFailure : design::lightOn, design::lightOnCore};
+}
+
+} // namespace
+
+// RQ-DSN-005, RQ-DSN-013, FACT-PHO-019
+void drawLight(juce::Graphics& g, juce::Point<float> corner, LightState state)
+{
+    const juce::Rectangle<float> frame{corner.x, corner.y, design::sizeLightWidth, design::sizeLightHeight};
+    const auto glass = frame.reduced(design::strokeBorder);
+    if (state == LightState::off)
+    {
+        g.setColour(toJuce(design::surfaceGroove));
+        g.fillRoundedRectangle(frame, design::radiusControl);
+        g.setColour(toJuce(design::lightOff));
+        g.fillRect(glass);
+        return;
+    }
+    const auto [body, core] = coloursOf(state);
+    g.setColour(toJuce(body).withAlpha(design::materialLightGlow));
+    g.fillRoundedRectangle(frame.expanded(design::strokeScaleCentre), design::strokeScaleCentre);
+    g.setColour(toJuce(design::surfaceGroove));
+    g.fillRoundedRectangle(frame, design::radiusControl);
+    g.setColour(toJuce(body));
+    g.fillRect(glass);
+    g.setColour(toJuce(core));
+    g.fillRect(glass.reduced(design::strokeBorder, 0).withHeight(design::strokeBorder));
+}
+
+} // namespace superjx::plugin::ui

@@ -23,9 +23,12 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/Canvas.cpp
     ui/CharacterPainter.cpp
     ui/ControlLayout.cpp
+    ui/ControlLookAndFeel.cpp
+    ui/Controls.cpp
     ui/DisplayLayout.cpp
     ui/EditorWindow.cpp
     ui/Fonts.cpp
+    ui/Light.cpp
     ui/Panel.cpp
     ui/PixelImage.cpp
     ui/SegmentDisplay.cpp

@@ -28,7 +28,7 @@ RQ-DAW-014|166-176||Audio thread load
 RQ-DAW-015|177-187||Delay of automated changes
 RQ-DAW-016|188-199||Acceptance by VST3 hosts
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-731||SuperJX design system
+FTR-DSN-001|1-745||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
@@ -230,7 +230,7 @@ PLAN-DSN-001|1-214||Design system tokens with drawn components
 TASK-DSN-001|22-38|Done|Generate the token header
 TASK-DSN-002|39-53|Done|Check the token values
 TASK-DSN-003|54-68|Done|Embed the typeface
-TASK-DSN-004|69-84|Not Started|Draw the standard controls
+TASK-DSN-004|69-84|Done|Draw the standard controls
 TASK-DSN-005|85-102|Done|Draw the fluorescent display
 TASK-DSN-006|103-121|Not Started|Draw the section components
 TASK-DSN-007|122-138|Not Started|Render the component sheet

@@ -412,6 +412,20 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.toggleWidth` | 36 | On/off key |
 | `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
+| `size.keyMargin` | 2 | Frame around the cap of a key, and free space on the right of a column of keys; value of the mockup |
+| `size.lightWidth` | 8 | Light; value of the mockup |
+| `size.lightHeight` | 5 | Light; value of the mockup |
+| `size.sliderCap` | 17 | Side of the cap of a slider; value of the mockup |
+| `size.sliderDot` | 3.5 | Diameter of its dot; value of the mockup |
+| `size.sliderEnd` | 11 | From each end of a slider to the middle of its cap at its limit; value of the mockup |
+| `size.slotWidth` | 14 | Slot of a slider; value of the mockup |
+| `size.railWidth` | 5.6 | Metal bottom of a slot; value of the mockup |
+| `size.scaleInset` | 2.5 | What a short line of a scale lacks at its end; value of the mockup |
+| `size.dialGroove` | 75 | Diameter of the groove around the disc of the dial; value of the mockup |
+| `size.dialDisc` | 71 | Diameter of its disc; value of the mockup |
+| `size.dialDimple` | 19 | Diameter of its hollow; value of the mockup |
+| `size.dialDimpleAcross` | 14 | From the middle of the dial to its hollow, across; value of the mockup |
+| `size.dialDimpleDown` | 17 | The same, down; value of the mockup |
 | `size.envelopeHeight` | 42 | Envelope display |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height

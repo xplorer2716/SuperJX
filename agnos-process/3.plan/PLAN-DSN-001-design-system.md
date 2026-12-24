@@ -68,7 +68,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-004: Draw the standard controls
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Single `LookAndFeel` for the slider, the step selector with its variants, the command key and the alpha dial, in all the states of section 3, with the materials of section 2.8 and the accent colour of their area.
 - **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-010, RQ-DSN-012, RQ-DSN-013, RQ-GUI-017
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005)
@@ -79,8 +79,8 @@ This plan implements the tasks in the format specified below.
   - Given the same control in Tones A and B, When both are drawn, Then the images differ only by `accent.toneA` and `accent.toneB`.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 224 of 224 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. States, colours, number of keys and columns, targets, and difference between both Tones checked on images drawn at 400 % (`ControlsTests.cpp`). Appearance not yet compared with the mockup by the owner.
+- **Assumptions**: New `size.*` tokens with the values of the mockup, listed in section 2.3 of FTR-DSN-001. Shadows and halos are drawn without blur. The dial and the command key are drawn here; their behaviour comes with TASK-GUI-011 and TASK-GUI-009. The ring shows for the Tab key only, not after a click. A press on the cap of a slider does not move it, a press elsewhere brings it there.
 
 ### TASK-DSN-005: Draw the fluorescent display
 - **Tier**: M
