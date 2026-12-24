@@ -4,8 +4,7 @@ What the next session needs and no other document says. It replaces that of the 
 its plan; the decisions of the owner are in the requirements and ADRs.
 
 ## State
-- Branch `feature/EDT`, from `dev`, pushed, with a pull request to `dev`. The session EDT is still open: tests `true`; its
-  counters are not written in `METRICS_LOG.md` yet.
+- Branch `feature/EDT`, from `dev`, pushed, with the pull request 4 to `dev`, open. The session EDT is closed.
 - Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-DSN-007, TASK-DSN-013, TASK-STA-002 to
   TASK-STA-004. Last results: `plugin` 280 tests, `core` 166, all passed, none skipped.
 - The window is complete: both Tones, Patch, names, commands, envelopes, waves of the LFOs and alpha dial.
@@ -16,7 +15,7 @@ its plan; the decisions of the owner are in the requirements and ADRs.
 ## Going on in the cloud
 - The process needs the AGNOS plugin: `agnos@agnos-marketplace`, from `https://github.com/spashx/agnos-marketplace.git`. The
   repository does not declare it: install it first, or `CLAUDE.md` asks to stop.
-- `agnos-process/_sessionstate/session.yaml` is not versioned: write it again with `agnos-session init --tri EDT --tests true`.
+- `agnos-process/_sessionstate/session.yaml` is not versioned: start a session, which writes it again.
 - Everything was built and tested on Windows with MSVC only. On Linux, start with the preset `core`: warnings are errors, and no
   other compiler was tried. The preset `plugin` also needs the system packages that JUCE lists for Linux.
 - Not possible there: the trial on the JX-10, the measure of RQ-GUI-016, and any look at the real window on Windows.
@@ -39,7 +38,6 @@ Questions:
   127). Is it what the owner expects?
 - The dial is drawn as unavailable until a first parameter is moved in the window. Is it clear enough?
 - Do the menus MIDI and Options hold every option that the owner wants?
-- Prototype of the VST3 for ADR-DAW-001: may it start, and in which hosts (two at least)?
 - Expected values of the tests taken from a requirement or from the mockup, never from a guess: this rule was proposed for
   `project-rules.md` and not chosen in this session.
 
@@ -47,7 +45,10 @@ Questions:
 1. What the trial on the JX-10 shows.
 2. The look: TASK-DSN-011 (display) and TASK-DSN-012 (colours of the parameter columns). The grain of the panel is weaker
    than on the mockup.
-3. ADR-DAW-001, approved by the owner on 2026-12-24: a prototype in at least two hosts, then the plan for FTR-DAW-001.
+3. ADR-DAW-001, approved by the owner on 2026-12-24: a prototype, then the plan for FTR-DAW-001. The owner chose its two hosts:
+   **FL Studio**, which does not handle SysEx, and **Cubase**, which does (both said by the owner, to be confirmed by the trial).
+   Both must behave in the same way, since the plugin opens the MIDI ports itself. Requirements and task are to be written first.
+   The prototype can be coded in the cloud, but both trials need the owner's computer.
 
 Of FTR-STA-001, only the menu bar and the saved settings were asked for (PLAN-STA-002). The rest, such as the controller input and
 the assignments, has no plan: the owner does not want it yet.
