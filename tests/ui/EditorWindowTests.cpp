@@ -115,6 +115,31 @@ SCENARIO("The panel is computed once for each size", "[RQ-DSN-013][RQ-DSN-008][D
     }
 }
 
+SCENARIO("A value that changes does not draw the panel again", "[RQ-DSN-013][RQ-GUI-016][DEC-DSN-010]")
+{
+    GIVEN("a panel below a component that is drawn several times")
+    {
+        const juce::ScopedJuceInitialiser_GUI gui;
+        int drawings = 0;
+        juce::Component parent;
+        Panel panel([&drawings](juce::Graphics&) { ++drawings; });
+        juce::Slider above;
+        parent.addAndMakeVisible(panel);
+        parent.addAndMakeVisible(above);
+        parent.setBounds(panel.getBounds());
+        above.setBounds(0, 0, panel.getWidth(), panel.getHeight() / 2);
+        for (const double value : {1.0, 2.0, 3.0})
+        {
+            above.setValue(value);
+            juce::ignoreUnused(parent.createComponentSnapshot(parent.getLocalBounds()));
+        }
+        THEN("its marks were drawn once, with its image")
+        {
+            CHECK(drawings == 1);
+        }
+    }
+}
+
 SCENARIO("The panel has the gradient and the grooves of the JX-10", "[RQ-DSN-013]")
 {
     GIVEN("the image of the panel")

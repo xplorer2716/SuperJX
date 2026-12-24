@@ -102,7 +102,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-006: Draw the section components
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Section title on its line, envelope drawing from four values, connection state with its lights and texts, letter of a Tone, wordmark, and the image of the panel.
 - **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, RQ-DSN-014, RQ-GUI-004
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005, DEC-DSN-010)
@@ -116,8 +116,8 @@ This plan implements the tasks in the format specified below.
   - Given a value that changes, When the window is drawn again, Then the image of the panel is not computed again.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 252 of 252 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Shape and same images: `EnvelopeDisplayTests.cpp`; unavailable title: `PatchAreaTests.cpp`; states of a port and names of 40 characters: `ConnectionPanelTests.cpp`; letter: `ToneColumnTests.cpp`; panel image drawn once: `EditorWindowTests.cpp`. Image of the wordmark compared by eye with the mockup: same place, shape and colour. The envelopes are not in the window yet: TASK-GUI-010 compares them.
+- **Assumptions**: New tokens with the values of the mockup, for the envelope and the wordmark (FTR-DSN-001). The outlines of the letters stay in `Wordmark.cpp`, as a drawing, not as tokens. Glass and blur are shared by both displays.
 
 ### TASK-DSN-007: Render the component sheet
 - **Tier**: M

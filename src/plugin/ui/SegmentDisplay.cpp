@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/Glass.hpp"
 #include "plugin/ui/PixelImage.hpp"
 
 #include <algorithm>
@@ -21,14 +22,6 @@ constexpr float reflectionTopStart = 0.60F;
 constexpr float reflectionTopEnd = 0.86F;
 constexpr float reflectionBottomStart = 0.48F;
 constexpr float reflectionBottomEnd = 0.74F;
-
-/// Fills an area with a gradient from top to bottom, that of the glass (RQ-DSN-007).
-void fillGlass(juce::Graphics& g, juce::Rectangle<float> area, float radius)
-{
-    g.setGradientFill(juce::ColourGradient::vertical(toJuce(design::displayGlassTop), area.getY(),
-                                                     toJuce(design::displayGlass), area.getBottom()));
-    g.fillRoundedRectangle(area, radius);
-}
 
 /// Fills a shape with four corners (RQ-DSN-013).
 void fillCorners(juce::Graphics& g, design::Colour colour, juce::Point<float> first, juce::Point<float> second,
@@ -118,9 +111,7 @@ void SegmentDisplay::paintSurroundings(juce::Graphics& g) const
             .drawForRectangle(g, getBounds());
         return;
     }
-    const auto bounds = getBounds().toFloat();
-    g.setColour(toJuce(design::borderControl).withAlpha(design::materialLip));
-    g.fillRect(bounds.withY(bounds.getBottom()).withHeight(design::strokeBorder));
+    drawLineBelow(g, getBounds().toFloat());
 }
 
 // RQ-DSN-007, RQ-DSN-013
@@ -239,17 +230,13 @@ void SegmentDisplay::paintRaisedFrame(juce::Graphics& g, float scale)
     g.setColour(toJuce(design::textPrimary).withAlpha(design::materialReflection));
     g.fillPath(band);
 
-    g.setColour(toJuce(design::borderControl).withAlpha(design::materialLip));
-    g.fillRect(inside.withY(inside.getBottom()).withHeight(design::strokeBorder));
+    drawLineBelow(g, inside);
 }
 
 // RQ-DSN-013, RQ-DSN-014: an edge without relief, that answers to the pointer.
 void SegmentDisplay::paintFlatFrame(juce::Graphics& g) const
 {
-    const auto bounds = getLocalBounds().toFloat();
-    g.setColour(toJuce(isPointerOver && isEnabled() ? design::textPrimary : design::surfaceGroove));
-    g.fillRoundedRectangle(bounds, design::radiusControl);
-    fillGlass(g, bounds.reduced(design::strokeBorder), design::radiusControl);
+    drawFlatGlass(g, getLocalBounds().toFloat(), isPointerOver && isEnabled());
 }
 
 // RQ-DSN-013, FACT-PHO-013: the gradient goes from one corner to the other, whatever the proportions of the strip.

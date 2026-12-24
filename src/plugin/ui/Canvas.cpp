@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/SoundText.hpp"
+#include "plugin/ui/Wordmark.hpp"
 
 namespace superjx::plugin::ui
 {
@@ -17,7 +18,7 @@ constexpr int editedValueLine = 1;
 
 // DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, DEC-DSN-010
 Canvas::Canvas(SessionRelay& sessionRelay)
-    : relay(sessionRelay), panel([this](juce::Graphics& g) { display.paintSurroundings(g); }), connectionPanel(sessionRelay),
+    : relay(sessionRelay), panel([this](juce::Graphics& g) { drawMarks(g); }), connectionPanel(sessionRelay),
       columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), commandStrip(sessionRelay),
       patchArea(sessionRelay)
 {
@@ -99,6 +100,13 @@ CommandStrip& Canvas::commands() noexcept
 PatchArea& Canvas::patch() noexcept
 {
     return patchArea;
+}
+
+// RQ-DSN-013, DEC-DSN-010
+void Canvas::drawMarks(juce::Graphics& g) const
+{
+    display.paintSurroundings(g);
+    drawWordmark(g);
 }
 
 // RQ-GUI-008: the same name again asks for no drawing.

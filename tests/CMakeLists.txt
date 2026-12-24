@@ -124,6 +124,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/ControlLayoutTests.cpp
         ui/ControlsTests.cpp
         ui/EditorWindowTests.cpp
+        ui/EnvelopeDisplayTests.cpp
         ui/FontsTests.cpp
         ui/NameEntryTests.cpp
         ui/DisplaysTests.cpp

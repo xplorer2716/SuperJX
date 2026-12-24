@@ -371,6 +371,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.captionMinimum` | `size.6-5` | 6.5 | Smallest caption, for a long step name such as TRIANGLE |
 | `type.label` | `size.10` | 10 | Section title and name of the dial; in the strong weight, caption of a command key and line below the wordmark |
 | `type.title` | `size.18` | 18, `type.weightStrong` | Letter and title of a column |
+| `type.wordmarkSpacing` | `size.2-4` | 2.4 | Added between two letters of the line below the wordmark; value of the mockup |
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |
 
 - **Dynamic-fit bounds**: a key caption shrinks from `type.caption` to `type.captionMinimum` to fit its cap; no other text does.
@@ -401,6 +402,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
 | `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
 | `layout.stateOffset` | 38 | From the top of the window to the display of the connection state; value of the mockup |
+| `layout.wordmarkInset` | 34 | From the left of the window to the wordmark; value of the mockup |
+| `layout.wordmarkOffset` | 32 | From the top of the window to the wordmark; value of the mockup |
+| `layout.wordmarkLineOffset` | 76 | From the top of the window to the base of the line below the wordmark; value of the mockup |
 | `layout.displayInset` | 372 | From the left of the window to the main display; value of the mockup |
 | `layout.displayOffset` | 17 | From the top of the window to the main display; value of the mockup |
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
@@ -413,6 +417,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
 | `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
 | `layout.linkOffset` | 291 | From the top of the strip of commands to the line of the title LINK; value of the mockup |
+| `layout.envelopeOffset` | 22 | From the top of a row to its envelopes; value of the mockup |
+| `layout.envelopeInset` | 2 | From each end of the controls of a section to its envelope; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
 | `size.controlHeight` | 104 | Slider, or four keys |
 | `size.keyPitch` | 26 | Height of one key with its frame |
@@ -440,6 +446,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.dialDimpleAcross` | 14 | From the middle of the dial to its hollow, across; value of the mockup |
 | `size.dialDimpleDown` | 17 | The same, down; value of the mockup |
 | `size.envelopeHeight` | 42 | Envelope display |
+| `size.envelopeMargin` | 7 | Glass above and below the line of an envelope; value of the mockup |
+| `size.wordmarkHeight` | 22.8 | Letters of the wordmark; value of the mockup |
 | `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
 | `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
@@ -460,6 +468,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `stroke.scaleCentre` | 2 | Middle line of a scale with a sign |
 | `stroke.focus` | 2 | Focus ring |
 | `stroke.envelope` | 1.5 | Envelope line |
+| `stroke.envelopeGlow` | 3 | Line that gives its glow, once blurred like that of a character; value of the mockup |
+| `stroke.envelopeGrid` | 0.7 | Grid of an envelope; value of the mockup |
+| `stroke.envelopeDash` | 1.5 | Dash of this grid; value of the mockup |
+| `stroke.envelopeDashGap` | 2.5 | Space between two dashes; value of the mockup |
 | `stroke.groove` | 1.8 | Dark line of a groove; value of the mockup |
 | `stroke.grooveEdge` | 6 | Rounded edge above a groove |
 
@@ -538,6 +550,7 @@ Deviations from the JX-10, all intended:
 | `material.stripGrain` | 0.16 | Strength on the strips of the main display |
 | `material.sheen` | 0.09 | Light on the top of the panel |
 | `material.edgeLight` | 0.13 | Light on the rounded edge above a groove; value of the mockup |
+| `material.envelopeGrid` | 0.13 | Strength of the grid of an envelope; value of the mockup |
 | `material.edgeShadow` | 0.50 | Shadow of this edge, against the groove; value of the mockup |
 | `material.shadow` | 0.32 | Strength of the cast shadows of keys, caps, dial and main display |
 | `material.highlight` | 0.50 | Strength of the lit upper edges of the caps |
@@ -658,7 +671,7 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | SUPER JX in wide letters, R and J clearly apart; below, EDITOR FOR THE JX-10 SYNTHESIZER |
 | States implemented | idle |
-| Tokens used | `text.primary`, `type.label`, `type.weightStrong` |
+| Tokens used | `text.primary`, `type.label`, `type.weightStrong`, `type.wordmarkSpacing`, `size.wordmarkHeight` |
 | Variants | none |
 | Behaviour owner | none: RQ-DSN-013 |
 

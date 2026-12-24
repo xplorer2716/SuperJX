@@ -20,6 +20,7 @@ juce_add_plugin(SuperJX
 set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
     SessionRelay.cpp
+    ui/Blur.cpp
     ui/Canvas.cpp
     ui/CharacterPainter.cpp
     ui/CommandStrip.cpp
@@ -33,7 +34,10 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/CopyMenu.cpp
     ui/DisplayLayout.cpp
     ui/EditorWindow.cpp
+    ui/EnvelopeDisplay.cpp
+    ui/EnvelopeShape.cpp
     ui/Fonts.cpp
+    ui/Glass.cpp
     ui/Light.cpp
     ui/NameEntry.cpp
     ui/Panel.cpp
@@ -43,7 +47,8 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/SegmentDisplay.cpp
     ui/SegmentShapes.cpp
     ui/SoundText.cpp
-    ui/ToneColumn.cpp)
+    ui/ToneColumn.cpp
+    ui/Wordmark.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")
 

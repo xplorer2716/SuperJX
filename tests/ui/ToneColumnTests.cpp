@@ -162,5 +162,24 @@ SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
             CHECK(count(design::surfacePlate) > 0);
             CHECK(column.getComponentAt(plate.getCentre().toInt()) == &column);
         }
+        THEN("the pointer over it, pressed or not, changes nothing")
+        {
+            const auto area = juce::Rectangle<float>{design::layoutLetterInset, design::layoutLetterOffset,
+                                                     design::sizeLetterPlate, design::sizeLetterPlate}
+                                  .toNearestInt();
+            const auto idle = column.createComponentSnapshot(area);
+            const auto place = area.getCentre().toFloat();
+            const juce::MouseEvent event{juce::Desktop::getInstance().getMainMouseSource(), place,
+                                         juce::ModifierKeys(juce::ModifierKeys::leftButtonModifier), 0, 0, 0, 0, 0, &column,
+                                         &column, juce::Time(), place, juce::Time(), 1, false};
+            column.mouseEnter(event);
+            column.mouseDown(event);
+            const auto pressed = column.createComponentSnapshot(area);
+            int differences = 0;
+            for (int y = 0; y < idle.getHeight(); ++y)
+                for (int x = 0; x < idle.getWidth(); ++x)
+                    differences += idle.getPixelAt(x, y) != pressed.getPixelAt(x, y) ? 1 : 0;
+            CHECK(differences == 0);
+        }
     }
 }

@@ -37,6 +37,7 @@ public:
     [[nodiscard]] PatchArea& patch() noexcept;
 
 private:
+    void drawMarks(juce::Graphics& g) const;
     void showPatchName();
     void refreshPatchNameEntry();
     void showEditedValue(const editor::SoundChange& change);
