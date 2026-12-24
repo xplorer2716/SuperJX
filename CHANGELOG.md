@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value.
 - Entry of the names on their displays, after a double click, in capitals as on the JX-10.
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
+- Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,
+  delay between messages and size of the window.
 
 <!--
 Sections to use under each version (only those that apply):

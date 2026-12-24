@@ -91,6 +91,7 @@ public:
     [[nodiscard]] std::optional<Unavailability> wholeUnavailability() const;
 
     void setDelay(midi::Duration delay);
+    [[nodiscard]] midi::Duration currentDelay() const;
     void chooseTransport(Transport transport);
     [[nodiscard]] Transport currentTransport() const;
 

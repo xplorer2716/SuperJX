@@ -111,6 +111,7 @@ public:
 
     /// Sets the pause after each message.
     void setDelay(midi::Duration delay);
+    [[nodiscard]] midi::Duration delay() const;
 
     /// Applies to the changes that wait too, except those that only SysEx can carry.
     void chooseTransport(Transport newTransport);

@@ -39,6 +39,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/EnvelopeShape.cpp
     ui/LfoDisplay.cpp
     ui/LfoShape.cpp
+    ui/MainMenu.cpp
     ui/PlotDisplay.cpp
     ui/Fonts.cpp
     ui/Glass.cpp
@@ -65,9 +66,19 @@ juce_add_binary_data(superjx_fontdata
     "${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}/OFL.txt")
 set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
+# Application and window of the standalone program, which replace those of JUCE and their audio device (RQ-STA-016,
+# RQ-STA-017, RQ-STA-018, DEC-STA-001, DEC-STA-005): compiled in this format only, so the VST3 plugin has none of this code
+set(SUPERJX_STANDALONE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/StandaloneApp.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ui/ApplicationContent.cpp")
+target_sources(SuperJX_Standalone PRIVATE ${SUPERJX_STANDALONE_SOURCES})
+target_compile_definitions(SuperJX_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
+
 # The sources of the JUCE modules are compiled in this target: strict warnings go to our files only (DEC-BLD-004)
 get_target_property(SUPERJX_WARNING_OPTIONS superjx_warnings INTERFACE_COMPILE_OPTIONS)
-set_source_files_properties(${SUPERJX_PLUGIN_SOURCES} PROPERTIES COMPILE_OPTIONS "${SUPERJX_WARNING_OPTIONS}")
+set_source_files_properties(${SUPERJX_PLUGIN_SOURCES} ${SUPERJX_STANDALONE_SOURCES}
+    TARGET_DIRECTORY SuperJX SuperJX_Standalone
+    PROPERTIES COMPILE_OPTIONS "${SUPERJX_WARNING_OPTIONS}")
 
 target_compile_definitions(SuperJX PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0

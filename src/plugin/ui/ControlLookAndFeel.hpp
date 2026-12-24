@@ -87,6 +87,20 @@ public:
 
     juce::Font getPopupMenuFont() override;
 
+    /// Rows of the menus are at least as high as the smallest target.
+    void getIdealPopupMenuItemSize(const juce::String& text, bool isSeparator, int standardMenuItemHeight, int& idealWidth,
+                                   int& idealHeight) override;
+
+    // Menu bar of the standalone program
+    int getDefaultMenuBarHeight() override;
+    juce::Font getMenuBarFont(juce::MenuBarComponent& menuBar, int itemIndex, const juce::String& itemText) override;
+    int getMenuBarItemWidth(juce::MenuBarComponent& menuBar, int itemIndex, const juce::String& itemText) override;
+    void drawMenuBarBackground(juce::Graphics& g, int width, int height, bool isMouseOverBar,
+                               juce::MenuBarComponent& menuBar) override;
+    void drawMenuBarItem(juce::Graphics& g, int width, int height, int itemIndex, const juce::String& itemText,
+                         bool isMouseOverItem, bool isMenuOpen, bool isMouseOverBar,
+                         juce::MenuBarComponent& menuBar) override;
+
 private:
     juce::SharedResourcePointer<Fonts> fonts;
 };

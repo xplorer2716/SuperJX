@@ -140,6 +140,12 @@ void EditorSession::setDelay(midi::Duration delay)
     wakeSending();
 }
 
+// RQ-STA-016, DEC-STA-002
+midi::Duration EditorSession::delay() const
+{
+    return core.currentDelay();
+}
+
 // RQ-MID-002
 void EditorSession::chooseTransport(Transport newTransport)
 {

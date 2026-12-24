@@ -1067,3 +1067,24 @@ SCENARIO("A change in the session does not wait for a blocked sending", "[RQ-MID
         }
     }
 }
+
+SCENARIO("The delay in use can be read", "[RQ-STA-016][RQ-MID-005][DEC-STA-002]")
+{
+    GIVEN("a new session")
+    {
+        Bench bench;
+        THEN("its delay is that of a JX-10")
+        {
+            CHECK(bench.session->delay() == midi::defaultDelay);
+        }
+        WHEN("another delay is set")
+        {
+            bench.session->setDelay(longDelay);
+            THEN("it is the one read")
+            {
+                CHECK(bench.session->delay() == midi::Duration{longDelay});
+            }
+        }
+    }
+}
+

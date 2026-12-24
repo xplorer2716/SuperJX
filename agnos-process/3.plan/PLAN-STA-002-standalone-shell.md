@@ -16,15 +16,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-002: Replace the standalone window of JUCE
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Application without audio, window with the menus MIDI and Options, and the choice of the delay in the relay.
 - **Requirement refs**: RQ-STA-016, RQ-STA-017
 - **ADR refs**: ADR-STA-001 (DEC-STA-001 to DEC-STA-003), ADR-GUI-001 (DEC-GUI-002, DEC-GUI-005), ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-STA-016 and RQ-STA-017.
 - **Dependencies**: TASK-GUI-009, TASK-DSN-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 271 of 271 passed, `core` 166 of 166, clean copy of `core` 166 of 166, none skipped. Menus, ticks, sizes and choices: `MainMenuTests.cpp`. The real program starts, resizes in its proportions, gives a canvas of 2160 x 1272 at 150 % and closes with exit code 0; images of its window and of the open menu read. No `AudioDeviceManager` in `src`, and none of the audio texts of JUCE in the program. **Not tried**: a computer without an audio device, macOS, a real host, real ports.
+- **Assumptions**: Title bar of the system. A size chosen in the menu moves the window back inside the screen. The pause between two messages rests on the tests of the queue (RQ-MID-005).
 
 ### TASK-STA-003: Keep the MIDI settings between two runs
 - **Tier**: L

@@ -107,6 +107,12 @@ void SessionRelay::chooseTransport(editor::Transport transport)
     tellConnection();
 }
 
+// RQ-STA-016, RQ-MID-005
+void SessionRelay::chooseDelay(midi::Duration delay)
+{
+    editingSession.setDelay(delay);
+}
+
 // RQ-MID-001, RQ-GUI-014
 bool SessionRelay::chooseChannel(int channel)
 {

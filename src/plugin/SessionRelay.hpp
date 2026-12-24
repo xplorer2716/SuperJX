@@ -71,6 +71,9 @@ public:
     void closePort(editor::PortDirection direction);
     void chooseTransport(editor::Transport transport);
 
+    /// Pause after each message. The listener is not told, since no window shows it.
+    void chooseDelay(midi::Duration delay);
+
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int channel);
 

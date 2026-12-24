@@ -20,6 +20,12 @@ void SendQueue::setDelay(Duration delay) noexcept
     pause = delay;
 }
 
+// RQ-STA-016
+Duration SendQueue::delay() const noexcept
+{
+    return pause;
+}
+
 // RQ-MID-006, DEC-MID-003
 void SendQueue::add(Key key)
 {

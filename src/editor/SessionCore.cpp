@@ -244,6 +244,13 @@ void SessionCore::setDelay(midi::Duration delay)
     queue.setDelay(delay);
 }
 
+// RQ-STA-016, DEC-STA-002
+midi::Duration SessionCore::currentDelay() const
+{
+    const std::lock_guard lock(mutex);
+    return queue.delay();
+}
+
 // RQ-MID-002: the messages are made when they leave, so that what waits needs no change
 void SessionCore::chooseTransport(Transport transport)
 {

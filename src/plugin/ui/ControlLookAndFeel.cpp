@@ -320,4 +320,48 @@ juce::Font ControlLookAndFeel::getPopupMenuFont()
     return fonts->label();
 }
 
+// RQ-STA-016, RQ-DSN-005
+void ControlLookAndFeel::getIdealPopupMenuItemSize(const juce::String& text, bool isSeparator, int standardMenuItemHeight,
+                                                   int& idealWidth, int& idealHeight)
+{
+    const int height = standardMenuItemHeight > 0 ? standardMenuItemHeight : static_cast<int>(design::sizeTargetMinimum);
+    LookAndFeel_V4::getIdealPopupMenuItemSize(text, isSeparator, height, idealWidth, idealHeight);
+}
+
+// RQ-STA-016, DEC-STA-003
+int ControlLookAndFeel::getDefaultMenuBarHeight()
+{
+    return static_cast<int>(design::sizeTargetMinimum);
+}
+
+// RQ-STA-016, RQ-DSN-009
+juce::Font ControlLookAndFeel::getMenuBarFont(juce::MenuBarComponent&, int, const juce::String&)
+{
+    return fonts->label();
+}
+
+// RQ-STA-016
+int ControlLookAndFeel::getMenuBarItemWidth(juce::MenuBarComponent&, int, const juce::String& itemText)
+{
+    return juce::roundToInt(juce::GlyphArrangement::getStringWidth(fonts->label(), itemText) + 2 * design::spaceDefault);
+}
+
+// RQ-STA-016, DEC-STA-003
+void ControlLookAndFeel::drawMenuBarBackground(juce::Graphics& g, int, int, bool, juce::MenuBarComponent&)
+{
+    g.fillAll(toJuce(design::surfacePanel));
+}
+
+// RQ-STA-016, RQ-DSN-005: the states of the menus of the window.
+void ControlLookAndFeel::drawMenuBarItem(juce::Graphics& g, int width, int height, int, const juce::String& itemText,
+                                         bool isMouseOverItem, bool isMenuOpen, bool, juce::MenuBarComponent& menuBar)
+{
+    const bool isEnabled = menuBar.isEnabled();
+    if (isEnabled && (isMouseOverItem || isMenuOpen))
+        g.fillAll(toJuce(design::surfaceKeyLight));
+    g.setColour(panelText(isEnabled));
+    g.setFont(fonts->label());
+    g.drawText(itemText, juce::Rectangle<int>(width, height), juce::Justification::centred, false);
+}
+
 } // namespace superjx::plugin::ui

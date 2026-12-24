@@ -15,6 +15,9 @@ class Processor final : public juce::AudioProcessor
 public:
     Processor();
 
+    /// Session and ports of this plugin, for the menus of the standalone program.
+    [[nodiscard]] SessionRelay& sessionRelay() noexcept;
+
     const juce::String getName() const override;
     void prepareToPlay(double sampleRate, int maximumBlockSize) override;
     void releaseResources() override;

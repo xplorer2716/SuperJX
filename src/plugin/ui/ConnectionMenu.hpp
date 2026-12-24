@@ -8,6 +8,12 @@
 namespace superjx::plugin::ui
 {
 
+/// Choices of the MIDI settings that the menu of the connection state and the menu bar share. The choices in use are ticked,
+/// and each item applies its choice to the relay, which must live longer than the menu.
+void addPortChoices(juce::PopupMenu& menu, SessionRelay& relay, editor::PortDirection direction);
+[[nodiscard]] juce::PopupMenu channelChoices(SessionRelay& relay);
+[[nodiscard]] juce::PopupMenu transportChoices(SessionRelay& relay);
+
 /// Menu of the MIDI settings, with the ports of the system now and the current choices ticked. Each item applies its choice
 /// to the relay, which must live longer than the menu.
 [[nodiscard]] juce::PopupMenu connectionMenu(SessionRelay& relay);

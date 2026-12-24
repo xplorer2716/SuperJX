@@ -21,6 +21,12 @@ Processor::Processor()
 {
 }
 
+// RQ-STA-016, DEC-STA-002
+SessionRelay& Processor::sessionRelay() noexcept
+{
+    return relay;
+}
+
 // RQ-BLD-002
 const juce::String Processor::getName() const
 {
