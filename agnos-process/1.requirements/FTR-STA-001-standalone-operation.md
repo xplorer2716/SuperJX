@@ -185,6 +185,46 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
 - **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-DSN-001
 
+### RQ-STA-016: Menu bar of the application
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE its window is open, the standalone application SHALL show a menu bar with the menus of the table below, tick the choice in use of each entry, and apply a new choice at once.
+
+| Menu | Entry | Choices |
+|---|---|---|
+| MIDI | Input | None, or one of the inputs of the system |
+| MIDI | Output | None, or one of the outputs of the system |
+| MIDI | Control channel | 1 to 16 |
+| MIDI | Transport | SysEx, NRPN |
+| MIDI | Delay between messages | 20, 30, 50 or 100 ms |
+| Options | Window size | 75, 100, 125, 150, 175 or 200 % |
+
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.label` and the control states.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.
+  - Given the menu MIDI, When another output, channel or transport is chosen, Then the session uses it, and the connection state of the window shows it.
+  - Given a port connected after the start, When MIDI > Input is opened, Then this port is listed.
+  - Given a delay of 50 ms chosen, When two messages are requested at the same time, Then the second one starts at least 50 ms after the end of the first one.
+  - Given a size of 150 % chosen, When the window is measured, Then its canvas is 2160 x 1272, whole and in its proportions, and the menu bar hides no part of it.
+  - Given a window resized by its corner to a size that is not in the list, When Options > Window size is opened, Then no size is ticked.
+  - Given a screen too small for a size, When this size is listed, Then it cannot be chosen.
+  - Given the VST3 plugin in a host, When its window is shown, Then it has no menu bar.
+- **Dependencies**: RQ-BLD-002, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-GUI-012, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, RQ-DSN-005, RQ-DSN-008, ADR-STA-001, ADR-DSN-001
+
+### RQ-STA-017: Absence of audio
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The standalone application SHALL open no audio device, and offer no audio setting: no device, sample rate, buffer size, test sound nor mute.
+- **Rationale**: Asked by the owner on 2026-12-24: SuperJX is a MIDI application, and makes no sound. The window supplied by JUCE for this format opens an audio device at its start and offers these settings, with MIDI inputs that would be opened a second time (RQ-STA-001).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the application running, When its menus and its window are read, Then none of these settings exists, and the window has no other button "Options".
+  - Given the application running, When its code is examined, Then no `AudioDeviceManager` is created.
+  - Given a computer without any audio device, When the application starts, Then its window opens without a message.
+  - Given the application running, When a port is chosen, Then it is opened once only.
+- **Dependencies**: RQ-BLD-002, RQ-STA-001, ADR-STA-001
+
 ---
 
 ## Non-Functional Requirements
