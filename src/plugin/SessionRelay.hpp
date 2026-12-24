@@ -2,6 +2,7 @@
 #pragma once
 
 #include "editor/EditorSession.hpp"
+#include "plugin/MidiSettings.hpp"
 
 #include <juce_events/juce_events.h>
 
@@ -77,6 +78,16 @@ public:
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int channel);
 
+    /// Settings that the user has chosen. A port that has failed or gone stays chosen.
+    [[nodiscard]] MidiSettings settings() const;
+
+    /// Restores settings, without sending a message to the synthesizer and without telling of a choice. A port is found by
+    /// its identifier, else by its name if one port only has it; else its side has failed, under the saved name.
+    void applySettings(const MidiSettings& saved);
+
+    /// Replaces the function called after each choice of a setting; an empty one stops the calls.
+    void onChoice(std::function<void()> function);
+
 private:
     /// Joins the requests of the other threads into one call on the message thread; cancels it at its destruction.
     class Dispatcher final : private juce::AsyncUpdater
@@ -97,12 +108,20 @@ private:
 
     [[nodiscard]] std::optional<midi::PortInfo>& failedPort(editor::PortDirection direction) noexcept;
     void tellConnection();
+    void tellChoice();
+    void open(editor::PortDirection direction, const std::string& identifier);
+    void close(editor::PortDirection direction);
+    void restore(editor::PortDirection direction, const std::optional<midi::PortInfo>& saved);
+    [[nodiscard]] std::optional<midi::PortInfo>& chosenPort(editor::PortDirection direction) noexcept;
 
     const jx10::ParameterSet& parameters;
     midi::Ports& ports;
     RelayListener* listener = nullptr;
     std::optional<midi::PortInfo> failedInput;
     std::optional<midi::PortInfo> failedOutput;
+    std::optional<midi::PortInfo> chosenInput;
+    std::optional<midi::PortInfo> chosenOutput;
+    std::function<void()> choiceMade;
     // The order of the members ends the session, hence its requests, before what receives them
     Dispatcher dispatcher;
     editor::EditorSession editingSession;

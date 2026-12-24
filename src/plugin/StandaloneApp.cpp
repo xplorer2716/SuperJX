@@ -2,6 +2,7 @@
 // Application of the standalone program (RQ-STA-016, RQ-STA-017, DEC-STA-001): it opens no audio device, and replaces that
 // of JUCE, whose window and settings are about audio.
 #include "plugin/Processor.hpp"
+#include "plugin/SettingsFile.hpp"
 #include "plugin/ui/ApplicationContent.hpp"
 #include "plugin/ui/Colours.hpp"
 
@@ -16,6 +17,7 @@ namespace
 {
 
 constexpr int quitRetryMilliseconds = 100;
+constexpr auto acknowledge = "OK";
 
 /// Window of the application, with the title bar of the system: the limits and the proportions of the editor, the menu bar
 /// and the frame added (RQ-STA-016, RQ-DSN-008, DEC-STA-001, DEC-STA-003).
@@ -120,6 +122,9 @@ public:
     void initialise(const juce::String&) override
     {
         processor = std::make_unique<Processor>();
+        // Restored before the window is shown, which then opens on these settings (RQ-STA-003)
+        keeper = std::make_unique<SettingsKeeper>(processor->sessionRelay(), SettingsFile::ofUser(),
+                                                  [this](const juce::String& fault) { report(fault); });
         window = std::make_unique<StandaloneWindow>(getApplicationName(), *processor);
     }
 
@@ -127,6 +132,7 @@ public:
     void shutdown() override
     {
         window.reset();
+        keeper.reset();
         processor.reset();
     }
 
@@ -143,8 +149,26 @@ public:
     }
 
 private:
+    // RQ-STA-004, DEC-GUI-005: shown once the window is, without waiting for the user.
+    void report(const juce::String& fault)
+    {
+        juce::MessageManager::callAsync([this, fault, alive = juce::WeakReference<StandaloneApp>(this)] {
+            if (alive != nullptr)
+                juce::NativeMessageBox::showForOptionsAsync(juce::MessageBoxOptions{}
+                                                      .withIconType(juce::MessageBoxIconType::WarningIcon)
+                                                      .withTitle(getApplicationName())
+                                                      .withMessage(fault)
+                                                      .withButton(acknowledge, 0)
+                                                      .withAssociatedComponent(window.get()),
+                                                  std::function<void(int)>{});
+        });
+    }
+
     std::unique_ptr<Processor> processor;
+    std::unique_ptr<SettingsKeeper> keeper;
     std::unique_ptr<StandaloneWindow> window;
+
+    JUCE_DECLARE_WEAK_REFERENCEABLE(StandaloneApp)
 };
 
 } // namespace

@@ -18,6 +18,7 @@ juce_add_plugin(SuperJX
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 set(SUPERJX_PLUGIN_SOURCES
+    MidiSettings.cpp
     Processor.cpp
     SessionRelay.cpp
     ui/AlphaDial.cpp
@@ -69,6 +70,7 @@ set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE
 # Application and window of the standalone program, which replace those of JUCE and their audio device (RQ-STA-016,
 # RQ-STA-017, RQ-STA-018, DEC-STA-001, DEC-STA-005): compiled in this format only, so the VST3 plugin has none of this code
 set(SUPERJX_STANDALONE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/SettingsFile.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/StandaloneApp.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/ui/ApplicationContent.cpp")
 target_sources(SuperJX_Standalone PRIVATE ${SUPERJX_STANDALONE_SOURCES})

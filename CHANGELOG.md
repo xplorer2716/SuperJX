@@ -23,6 +23,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 - Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,
   delay between messages and size of the window.
+- The standalone program restores its MIDI settings (ports, control channel, transport, delay) at its start, and saves them
+  at each choice.
 
 <!--
 Sections to use under each version (only those that apply):

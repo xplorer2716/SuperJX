@@ -28,12 +28,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-003: Keep the MIDI settings between two runs
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: MIDI settings as JSON text, restored at the start of the application and saved at each choice, whatever the menu or the key that made it; nothing of it in the plugin.
 - **Requirement refs**: RQ-STA-003, RQ-STA-004, RQ-STA-018
 - **ADR refs**: ADR-STA-001 (DEC-STA-004, DEC-STA-005), ADR-GUI-001 (DEC-GUI-002)
 - **Acceptance Criteria**: those of RQ-STA-003, RQ-STA-004 and RQ-STA-018.
 - **Dependencies**: TASK-STA-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 2026-12-24, `plugin` 278/278, `core` 166/166, clean copy 166/166, none skipped. RQ-STA-003 and RQ-STA-004: `tests/ui/SettingsTests.cpp`, one or more scenarios for each criterion, with simulated ports and a temporary folder; real program: channel 5, NRPN and 50 ms restored after the process was killed, message seen for a damaged file. RQ-STA-018: a plugin created, shown and deleted chooses no port (test); `settings.json` is in the binary of the application and not in that of the VST3. Not tried: real ports, macOS, a real host, the message for a folder that cannot be written in the real program.
+- **Assumptions**: A saved delay is accepted from 20 ms, since a shorter one can freeze a JX-10 (FACT-GBM-023), to 1000 ms. A port that fails to open when it is chosen is still the choice, and is saved. A port found by its name takes its new identifier, written at the next choice. Unknown keys are ignored; a file above 64 KiB is refused.

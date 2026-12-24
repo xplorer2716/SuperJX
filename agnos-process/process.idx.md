@@ -308,4 +308,4 @@ TASK-STA-001|16-28|Done|Write the standalone requirements
 @agnos-process/3.plan/PLAN-STA-002-standalone-shell.md
 PLAN-STA-002|1-39||Standalone application shell
 TASK-STA-002|17-28|Done|Replace the standalone window of JUCE
-TASK-STA-003|29-39|Not Started|Keep the MIDI settings between two runs
+TASK-STA-003|29-39|Done|Keep the MIDI settings between two runs
