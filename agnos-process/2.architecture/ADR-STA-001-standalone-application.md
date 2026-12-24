@@ -32,6 +32,10 @@ needs a menu bar (RQ-STA-016) and settings kept between two runs (RQ-STA-003). T
 - **Statement**: The build SHALL compile the application class, its window and the storage of its file in the standalone target only, for keeping them out of the plugin.
 - **Rationale**: The compiler then proves RQ-STA-018: the VST3 bundle has no code to read the file. What is shared, such as the menu model, the JSON text and the restoration of a port by its name, works on the relay it is given, without any static variable, since several plugins live in one process.
 
+### DEC-STA-006: Canvas width beside the MIDI settings
+- **Statement**: The application SHALL write the width of its canvas as an optional value of the same JSON text, half a second after the last change of size and when it quits, for restoring its window (RQ-STA-019).
+- **Rationale**: The width gives the scale, since the proportions are fixed. Dragging the corner gives tens of sizes per second, which are not worth a file each. The value is added by the storage of the application: the MIDI settings shared with the plugin do not know it (DEC-STA-005). It is optional, so that the number of the format does not change and the files already written stay valid.
+
 ## Consequences
 - **Easier**: adding the settings window of RQ-STA-013 in a class of the project; saving the MIDI settings in a project (RQ-DAW-007).
 - **Harder**: the project now has to follow the changes of JUCE in this format; the limits of the size of the window must count the bar.

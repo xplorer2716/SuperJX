@@ -245,6 +245,21 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given two plugins in one process, When the channel of one is changed, Then that of the other does not change.
 - **Dependencies**: RQ-BLD-002, RQ-DAW-007, RQ-DAW-010, RQ-DAW-013, RQ-DAW-016, ADR-STA-001, ADR-DAW-001
 
+### RQ-STA-019: Restoration of the window size
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the standalone application starts, SuperJX SHALL give its window the size that the user chose last, reduced to what the screen holds, and 100 % if none was chosen.
+- **Rationale**: Asked by the owner on 2026-12-24. The size is that of RQ-DSN-008, chosen in the menu Options (RQ-STA-016) or by the corner of the window. A reduction made for a smaller screen is not a choice: the size comes back with the larger screen. The place of the window is not kept, since the screen it was on can be gone: the window is centred. In a host, the size belongs to the host and to the project (RQ-STA-018).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given a size of 125 % chosen in the menu, When the application is closed then started, Then its canvas is 1800 x 1060.
+  - Given a window dragged by its corner to a canvas 1600 wide, When the application is closed then started, Then its canvas is 1600 wide, in its proportions.
+  - Given a size chosen and no other change for one second, When the application is stopped by the system, Then the next start restores this size.
+  - Given a saved size that the screen cannot hold, When the application starts, Then the whole window is on the screen, never below `canvas.scaleMinimum`, and the saved size is kept.
+  - Given a settings file without a size, When the application starts, Then the MIDI settings are restored and the window opens at 100 %.
+  - Given a settings file with a size outside of `canvas.scaleMinimum` to `canvas.scaleMaximum`, When the application starts, Then the file is refused as a whole, as in RQ-STA-004.
+- **Dependencies**: RQ-STA-003, RQ-STA-004, RQ-STA-016, RQ-STA-018, RQ-DSN-008, ADR-STA-001
+
 ---
 
 ## Non-Functional Requirements
