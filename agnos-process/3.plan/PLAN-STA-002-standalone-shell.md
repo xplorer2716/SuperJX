@@ -40,12 +40,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-004: Keep the window size between two runs
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Width of the canvas saved in the settings file of the application, and given to the window at the start within the limits of the screen.
 - **Requirement refs**: RQ-STA-019, RQ-STA-004, RQ-STA-018
 - **ADR refs**: ADR-STA-001 (DEC-STA-006, DEC-STA-005)
 - **Acceptance Criteria**: those of RQ-STA-019.
 - **Dependencies**: TASK-STA-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 2026-12-24, `plugin` 280/280, `core` 166/166, clean copy 166/166, none skipped. Each criterion: scenario "The size of the window is kept beside the MIDI settings" of `SettingsTests.cpp`, with a chosen screen and a temporary file. Real program: resized to 1201 x 707 of canvas, stopped by the system 1.2 s later, then started again at the same size; no file written at a start without a choice; exit code 0. **Not tried**: several screens, a screen with a scale other than 100 %, macOS.
+- **Assumptions**: The place of the window is not kept. A wrong size refuses the whole file, MIDI settings included, as RQ-STA-004 does for any wrong value.

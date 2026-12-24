@@ -313,4 +313,4 @@ TASK-STA-001|16-28|Done|Write the standalone requirements
 PLAN-STA-002|1-51||Standalone application shell
 TASK-STA-002|17-28|Done|Replace the standalone window of JUCE
 TASK-STA-003|29-40|Done|Keep the MIDI settings between two runs
-TASK-STA-004|41-51|Not Started|Keep the window size between two runs
+TASK-STA-004|41-51|Done|Keep the window size between two runs

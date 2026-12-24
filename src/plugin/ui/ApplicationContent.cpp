@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 
+#include <algorithm>
 #include <utility>
 
 namespace superjx::plugin::ui
@@ -35,6 +36,7 @@ ApplicationContent::ApplicationContent(Processor& owner, Room availableRoom)
     addAndMakeVisible(*bar);
 #endif
     addAndMakeVisible(*window);
+    shownWidth = window->getWidth();
     setSize(window->getWidth(), window->getHeight() + barHeight());
 }
 
@@ -74,6 +76,26 @@ int ApplicationContent::barHeight() const noexcept
     return bar == nullptr ? 0 : look->getDefaultMenuBarHeight();
 }
 
+// RQ-STA-019, RQ-DSN-008: an unknown screen, without any room, sets no limit.
+void ApplicationContent::restoreWidth(int width)
+{
+    constexpr float proportions = design::canvasWidth / design::canvasHeight;
+    if (const auto available = room(); !available.isEmpty())
+        width = std::min({width, available.getWidth(),
+                          static_cast<int>(static_cast<float>(available.getHeight() - barHeight()) * proportions)});
+    width = std::clamp(width, juce::roundToInt(design::canvasWidth * design::canvasScaleMinimum),
+                       juce::roundToInt(design::canvasWidth * design::canvasScaleMaximum));
+    const auto told = std::exchange(widthChanged, {});
+    window->setSize(width, juce::roundToInt(static_cast<float>(width) / proportions));
+    widthChanged = told;
+}
+
+// RQ-STA-019
+void ApplicationContent::onWidthChange(std::function<void(int)> function)
+{
+    widthChanged = std::move(function);
+}
+
 // RQ-STA-016, RQ-DSN-008, DEC-STA-003: the bar is outside of the scaled canvas.
 void ApplicationContent::resized()
 {
@@ -84,11 +106,14 @@ void ApplicationContent::resized()
     window->setBounds(area);
 }
 
-// RQ-DSN-008: the editor was resized by its corner or by the menu.
+// RQ-DSN-008, RQ-STA-019: the editor was resized by its corner, by the window or by the menu.
 void ApplicationContent::childBoundsChanged(juce::Component* child)
 {
-    if (child == window.get())
-        setSize(window->getWidth(), window->getHeight() + barHeight());
+    if (child != window.get())
+        return;
+    setSize(window->getWidth(), window->getHeight() + barHeight());
+    if (std::exchange(shownWidth, window->getWidth()) != window->getWidth() && widthChanged)
+        widthChanged(window->getWidth());
 }
 
 // RQ-STA-016

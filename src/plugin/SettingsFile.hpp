@@ -4,8 +4,10 @@
 #include "plugin/SessionRelay.hpp"
 
 #include <juce_core/juce_core.h>
+#include <juce_events/juce_events.h>
 
 #include <functional>
+#include <optional>
 #include <string>
 
 namespace superjx::plugin
@@ -15,10 +17,11 @@ namespace superjx::plugin
 struct LoadedSettings
 {
     MidiSettings settings;
+    std::optional<int> windowWidth; ///< Width of the canvas; none if the user has not chosen a size.
     std::string refusal; ///< Empty if the file was read, or if there is none.
 };
 
-/// File of the MIDI settings of the standalone application.
+/// File of the settings of the standalone application: MIDI settings and size of the window.
 class SettingsFile
 {
 public:
@@ -31,7 +34,7 @@ public:
     [[nodiscard]] LoadedSettings load() const;
 
     /// Replaces the file as a whole; false if it cannot be written, the earlier one then stays.
-    [[nodiscard]] bool save(const MidiSettings& settings) const;
+    [[nodiscard]] bool save(const MidiSettings& settings, std::optional<int> windowWidth = {}) const;
 
     [[nodiscard]] const juce::File& file() const noexcept;
 
@@ -40,7 +43,7 @@ private:
 };
 
 /// Restores the settings of a file in a relay, then saves them there at each choice of the user, until its destruction.
-class SettingsKeeper
+class SettingsKeeper final : private juce::Timer
 {
 public:
     /// Told in English, on the message thread; it must not wait for the user.
@@ -50,14 +53,22 @@ public:
     SettingsKeeper(SessionRelay& sessionRelay, juce::File settingsFile, Report reportFault);
     SettingsKeeper(const SettingsKeeper&) = delete;
     SettingsKeeper& operator=(const SettingsKeeper&) = delete;
-    ~SettingsKeeper();
+    ~SettingsKeeper() override;
+
+    /// Width of the canvas that the user chose last, if there is one.
+    [[nodiscard]] std::optional<int> windowWidth() const noexcept;
+
+    /// Keeps a new width of the canvas. It is saved once the size has stopped changing, and at the destruction.
+    void chooseWindowWidth(int width);
 
 private:
+    void timerCallback() override;
     void save();
 
     SessionRelay& relay;
     const SettingsFile file;
     const Report report;
+    std::optional<int> chosenWidth;
     bool isSavingFailureReported = false;
 };
 

@@ -4,6 +4,7 @@
 #include "plugin/Processor.hpp"
 #include "plugin/SessionRelay.hpp"
 #include "plugin/SettingsFile.hpp"
+#include "plugin/ui/ApplicationContent.hpp"
 #include "plugin/ui/Canvas.hpp"
 #include "plugin/ui/ConnectionMenu.hpp"
 #include "plugin/ui/EditorWindow.hpp"
@@ -417,7 +418,7 @@ SCENARIO("Without readable settings the application starts with the initial ones
             CHECK_FALSE(run.relay->session().input().has_value());
             CHECK_FALSE(run.relay->session().output().has_value());
             REQUIRE(run.reports.size() == 1);
-            CHECK(run.reports.front().startsWith("The saved MIDI settings were not restored: "));
+            CHECK(run.reports.front().startsWith("The saved settings were not restored: "));
             CHECK(folder.text() == text);
             REQUIRE(run.relay->chooseChannel(4));
             CHECK(savedIn(folder.file).channel == 4);
@@ -440,8 +441,121 @@ SCENARIO("Without readable settings the application starts with the initial ones
                 CHECK(run.relay->session().channel() == 4);
                 CHECK(run.relay->session().transport() == Transport::nrpn);
                 REQUIRE(run.reports.size() == 1);
-                CHECK(run.reports.front().startsWith("The MIDI settings cannot be saved in "));
+                CHECK(run.reports.front().startsWith("The settings cannot be saved in "));
             }
+        }
+    }
+}
+
+SCENARIO("The size of the window is kept beside the MIDI settings", "[RQ-STA-019][DEC-STA-006]")
+{
+    const juce::ScopedJuceInitialiser_GUI gui;
+    const Folder folder;
+
+    GIVEN("a first run whose window follows the choices of the user")
+    {
+        const auto large = [] { return juce::Rectangle<int>{0, 0, 4000, 3000}; };
+        const int chosenWidth = 1600;
+        {
+            Run first;
+            first.start(folder.file);
+            CHECK_FALSE(first.keeper->windowWidth().has_value());
+            Processor processor;
+            ApplicationContent content(processor, large);
+            content.onWidthChange([&first](int width) { first.keeper->chooseWindowWidth(width); });
+            choose(content.menu().getMenuForIndex(1, {}), "125 %");
+            CHECK(first.keeper->windowWidth() == 1800);
+            content.editor().setBoundsConstrained(content.editor().getBounds().withWidth(chosenWidth));
+            CHECK_FALSE(folder.file.exists()); // the size can still change
+        }
+        WHEN("a second run starts, on the same screen")
+        {
+            Run second;
+            second.start(folder.file);
+            Processor processor;
+            ApplicationContent content(processor, large);
+            REQUIRE(second.keeper->windowWidth() == chosenWidth);
+            content.restoreWidth(chosenWidth);
+            THEN("the canvas has the width of the corner, in its proportions, and the MIDI settings are the initial ones")
+            {
+                CHECK(content.editor().getWidth() == chosenWidth);
+                CHECK(content.editor().getHeight() == 942);
+                CHECK(content.getHeight() == 942 + content.barHeight());
+                CHECK(second.relay->settings() == MidiSettings{});
+                CHECK(second.reports.empty());
+            }
+        }
+    }
+    GIVEN("a size that has just been chosen")
+    {
+        Run run;
+        run.start(folder.file);
+        run.keeper->chooseWindowWidth(1800);
+        WHEN("one second passes, without any other change nor end of the program")
+        {
+            juce::Timer::callAfterDelay(1000, [] { juce::MessageManager::getInstance()->stopDispatchLoop(); });
+            juce::MessageManager::getInstance()->runDispatchLoop();
+            THEN("it is in the file, and a MIDI choice keeps it")
+            {
+                CHECK(SettingsFile(folder.file).load().windowWidth == 1800);
+                REQUIRE(run.relay->chooseChannel(5));
+                CHECK(SettingsFile(folder.file).load().windowWidth == 1800);
+                CHECK(savedIn(folder.file).channel == 5);
+            }
+        }
+    }
+    GIVEN("a saved size that the screen cannot hold")
+    {
+        REQUIRE(SettingsFile(folder.file).save(chosen, 2880));
+        const auto before = folder.text();
+        const auto screen = GENERATE(juce::Rectangle<int>{0, 0, 1920, 1000}, juce::Rectangle<int>{0, 0, 1500, 3000},
+                                     juce::Rectangle<int>{0, 0, 800, 600});
+        CAPTURE(screen.getWidth());
+        {
+            Run run;
+            run.start(folder.file);
+            Processor processor;
+            ApplicationContent content(processor, [screen] { return screen; });
+            content.onWidthChange([&run](int width) { run.keeper->chooseWindowWidth(width); });
+            content.restoreWidth(*run.keeper->windowWidth());
+            THEN("the window is reduced to the screen, but not below the smallest size, and the choice is kept")
+            {
+                const int smallest = 1080;
+                CHECK(content.editor().getWidth() >= smallest);
+                if (screen.getWidth() > smallest)
+                    CHECK(screen.contains(content.getLocalBounds()));
+                else
+                    CHECK(content.editor().getWidth() == smallest);
+                CHECK(run.keeper->windowWidth() == 2880);
+            }
+        }
+        CHECK(folder.text() == before);
+    }
+    GIVEN("a file whose size is not one of the canvas")
+    {
+        REQUIRE(SettingsFile(folder.file).save(chosen, 1440));
+        const auto valid = folder.text();
+        const auto wrong = GENERATE("1079", "2881", "-1", "\"1440\"", "null", "1440.5", "99999999999");
+        CAPTURE(wrong);
+        folder.write(std::string{valid}.replace(valid.find("1440"), 4, wrong));
+        THEN("it is refused as a whole, with a reason")
+        {
+            Run run;
+            run.start(folder.file);
+            CHECK(run.relay->settings() == MidiSettings{});
+            CHECK_FALSE(run.keeper->windowWidth().has_value());
+            CHECK(run.reports.size() == 1);
+        }
+    }
+    GIVEN("a file written before the size was kept")
+    {
+        folder.write(toJson(chosen));
+        THEN("the MIDI settings are read, without any size")
+        {
+            const auto loaded = SettingsFile(folder.file).load();
+            CHECK(loaded.refusal.empty());
+            CHECK(loaded.settings == chosen);
+            CHECK_FALSE(loaded.windowWidth.has_value());
         }
     }
 }

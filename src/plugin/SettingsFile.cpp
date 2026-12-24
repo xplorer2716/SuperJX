@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-// Storage of the MIDI settings (RQ-STA-003, RQ-STA-004, DEC-STA-004): in the standalone program only (RQ-STA-018, DEC-STA-005).
+// Storage of the settings (RQ-STA-003, RQ-STA-004, RQ-STA-019, DEC-STA-004, DEC-STA-006): in the standalone program only (RQ-STA-018, DEC-STA-005).
 #include "plugin/SettingsFile.hpp"
 
+#include "design/Tokens.hpp"
+
+#include <string_view>
 #include <utility>
 
 namespace superjx::plugin
@@ -18,8 +21,21 @@ constexpr auto macFolder = "Application Support";
 /// Far above the size of the settings: a larger file is not one.
 constexpr juce::int64 largestSize = 65536;
 constexpr auto unreadable = "the file cannot be read";
-constexpr auto refusedStart = "The saved MIDI settings were not restored: ";
-constexpr auto savingFailed = "The MIDI settings cannot be saved in ";
+constexpr auto refusedStart = "The saved settings were not restored: ";
+constexpr auto savingFailed = "The settings cannot be saved in ";
+constexpr auto widthKey = "windowWidth";
+constexpr auto wrongWidth = "the value of \"windowWidth\" is wrong";
+/// Time without a change after which the size of the window is saved (DEC-STA-006).
+constexpr int settledMilliseconds = 500;
+
+/// Tells whether a value is a width that the canvas can have (RQ-STA-019, RQ-DSN-008).
+bool isCanvasWidth(const juce::var& value)
+{
+    if (!value.isInt())
+        return false;
+    const auto width = static_cast<float>(static_cast<int>(value));
+    return width >= design::canvasWidth * design::canvasScaleMinimum && width <= design::canvasWidth * design::canvasScaleMaximum;
+}
 
 } // namespace
 
@@ -36,31 +52,45 @@ juce::File SettingsFile::ofUser()
     return folder.getChildFile(folderName).getChildFile(fileName);
 }
 
-// RQ-STA-003, RQ-STA-004
+// RQ-STA-003, RQ-STA-004, RQ-STA-019, DEC-STA-006
 LoadedSettings SettingsFile::load() const
 {
     if (!target.exists())
         return {};
     juce::FileInputStream stream(target);
     if (!target.existsAsFile() || !stream.openedOk() || stream.getTotalLength() > largestSize)
-        return {{}, unreadable};
+        return {{}, {}, unreadable};
     juce::MemoryBlock content;
     stream.readIntoMemoryBlock(content);
-    const auto result = midiSettingsFromJson({static_cast<const char*>(content.getData()), content.getSize()});
+    const std::string_view text{static_cast<const char*>(content.getData()), content.getSize()};
+    const auto result = midiSettingsFromJson(text);
     if (const auto* refusal = std::get_if<SettingsRefusal>(&result))
-        return {{}, refusal->reason};
-    return {std::get<MidiSettings>(result), {}};
+        return {{}, {}, refusal->reason};
+    std::optional<int> width;
+    if (const auto root = juce::JSON::parse(content.toString()); root.hasProperty(widthKey))
+    {
+        if (!isCanvasWidth(root[widthKey]))
+            return {{}, {}, wrongWidth};
+        width = static_cast<int>(root[widthKey]);
+    }
+    return {std::get<MidiSettings>(result), width, {}};
 }
 
-// RQ-STA-003, DEC-STA-004: written beside, then renamed, so that an abrupt end leaves one whole file.
-bool SettingsFile::save(const MidiSettings& settings) const
+// RQ-STA-003, RQ-STA-019, DEC-STA-004, DEC-STA-006: written beside, then renamed, so that an abrupt end leaves one whole file.
+bool SettingsFile::save(const MidiSettings& settings, std::optional<int> windowWidth) const
 {
     if (target.getParentDirectory().createDirectory().failed())
         return false;
+    auto text = toJson(settings);
+    if (windowWidth)
+    {
+        const auto root = juce::JSON::fromString(juce::String::fromUTF8(text.c_str()));
+        root.getDynamicObject()->setProperty(widthKey, *windowWidth);
+        text = juce::JSON::toString(root).toStdString();
+    }
     const juce::TemporaryFile temporary(target);
     {
         juce::FileOutputStream stream(temporary.getFile());
-        const auto text = toJson(settings);
         if (!stream.openedOk() || !stream.write(text.data(), text.size()))
             return false;
         stream.flush();
@@ -82,21 +112,46 @@ SettingsKeeper::SettingsKeeper(SessionRelay& sessionRelay, juce::File settingsFi
 {
     const auto loaded = file.load();
     relay.applySettings(loaded.settings);
+    chosenWidth = loaded.windowWidth;
     if (!loaded.refusal.empty())
         report(refusedStart + juce::String::fromUTF8(loaded.refusal.c_str()) + ".");
     relay.onChoice([this] { save(); });
 }
 
-// DEC-STA-005
+// DEC-STA-005, DEC-STA-006: a size that has just changed is saved now.
 SettingsKeeper::~SettingsKeeper()
 {
     relay.onChoice({});
+    if (isTimerRunning())
+        timerCallback();
 }
 
-// RQ-STA-003, RQ-STA-004: the failure is told once for the whole run.
+// RQ-STA-019
+std::optional<int> SettingsKeeper::windowWidth() const noexcept
+{
+    return chosenWidth;
+}
+
+// RQ-STA-019, DEC-STA-006
+void SettingsKeeper::chooseWindowWidth(int width)
+{
+    if (chosenWidth == width)
+        return;
+    chosenWidth = width;
+    startTimer(settledMilliseconds);
+}
+
+// RQ-STA-019, DEC-STA-006
+void SettingsKeeper::timerCallback()
+{
+    stopTimer();
+    save();
+}
+
+// RQ-STA-003, RQ-STA-004, RQ-STA-019: the failure is told once for the whole run.
 void SettingsKeeper::save()
 {
-    if (file.save(relay.settings()) || isSavingFailureReported)
+    if (file.save(relay.settings(), chosenWidth) || isSavingFailureReported)
         return;
     isSavingFailureReported = true;
     report(savingFailed + file.file().getFullPathName() + ".");

@@ -24,8 +24,8 @@ constexpr auto acknowledge = "OK";
 class StandaloneWindow final : public juce::DocumentWindow
 {
 public:
-    // RQ-STA-016, RQ-STA-017, DEC-STA-001
-    StandaloneWindow(const juce::String& title, Processor& processor)
+    // RQ-STA-016, RQ-STA-017, RQ-STA-019, DEC-STA-001: the size is restored before the window is shown, then followed.
+    StandaloneWindow(const juce::String& title, Processor& processor, SettingsKeeper& keeper)
         : DocumentWindow(title, ui::toJuce(design::surfacePanelDark),
                          DocumentWindow::minimiseButton | DocumentWindow::closeButton),
           content(processor, [this] { return screenRoom(); }), constrainer(content)
@@ -34,8 +34,11 @@ public:
         setContentNonOwned(&content, true);
         setConstrainer(&constrainer);
         setResizable(true, false);
+        if (const auto width = keeper.windowWidth())
+            content.restoreWidth(*width);
         centreWithSize(getWidth(), getHeight());
         setVisible(true);
+        content.onWidthChange([&keeper](int width) { keeper.chooseWindowWidth(width); });
     }
 
     // DEC-STA-001
@@ -125,7 +128,7 @@ public:
         // Restored before the window is shown, which then opens on these settings (RQ-STA-003)
         keeper = std::make_unique<SettingsKeeper>(processor->sessionRelay(), SettingsFile::ofUser(),
                                                   [this](const juce::String& fault) { report(fault); });
-        window = std::make_unique<StandaloneWindow>(getApplicationName(), *processor);
+        window = std::make_unique<StandaloneWindow>(getApplicationName(), *processor, *keeper);
     }
 
     // DEC-STA-001: the editor, in the window, goes before the processor.

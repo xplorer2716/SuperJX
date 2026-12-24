@@ -32,6 +32,13 @@ public:
     /// Height of the bar in the window.
     [[nodiscard]] int barHeight() const noexcept;
 
+    /// Gives the canvas a width, reduced to the room of the screen but not below the smallest size. It is not a choice of
+    /// the user: the function of onWidthChange() is not called.
+    void restoreWidth(int width);
+
+    /// Replaces the function called with the new width of the canvas after each change of size.
+    void onWidthChange(std::function<void(int)> function);
+
     void resized() override;
     void childBoundsChanged(juce::Component* child) override;
 
@@ -46,6 +53,8 @@ private:
     MainMenu mainMenu;
     std::unique_ptr<juce::MenuBarComponent> bar;
     std::unique_ptr<juce::AudioProcessorEditor> window;
+    std::function<void(int)> widthChanged;
+    int shownWidth = 0;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ApplicationContent)
 };

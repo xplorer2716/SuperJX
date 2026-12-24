@@ -1,25 +1,36 @@
-# Checkpoint of 2026-12-24, end of the second session EDT
+# Checkpoint of 2026-12-24, second session EDT, to go on in the cloud
 
 What the next session needs and no other document says. It replaces that of the first session EDT. The state of each task is in
 its plan; the decisions of the owner are in the requirements and ADRs.
 
 ## State
-- Branch `feature/EDT`, from `dev`, not pushed.
-- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-DSN-007, TASK-STA-002, TASK-STA-003. Last results:
-  `plugin` 279 tests, `core` 166, all passed, none skipped.
+- Branch `feature/EDT`, from `dev`, pushed, with a pull request to `dev`. The session EDT is still open: tests `true`; its
+  counters are not written in `METRICS_LOG.md` yet.
+- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-DSN-007, TASK-DSN-013, TASK-STA-002 to
+  TASK-STA-004. Last results: `plugin` 280 tests, `core` 166, all passed, none skipped.
 - The window is complete: both Tones, Patch, names, commands, envelopes, waves of the LFOs and alpha dial.
-- The standalone program has a menu bar (MIDI, Options), no audio, and keeps its MIDI settings in `SuperJX/settings.json`. The
-  plugin has none of this (RQ-STA-018), and saves nothing in the project yet (ADR-DAW-001).
+- The standalone program has a menu bar (MIDI, Options), no audio, and keeps its MIDI settings and the size of its window in
+  `SuperJX/settings.json`. The plugin has none of this (RQ-STA-018), and saves nothing in the project yet (ADR-DAW-001).
 - Program to look at: `build/plugin/src/plugin/SuperJX_artefacts/Release/Standalone/SuperJX.exe`.
 
+## Going on in the cloud
+- The process needs the AGNOS plugin: `agnos@agnos-marketplace`, from `https://github.com/spashx/agnos-marketplace.git`. The
+  repository does not declare it: install it first, or `CLAUDE.md` asks to stop.
+- `agnos-process/_sessionstate/session.yaml` is not versioned: write it again with `agnos-session init --tri EDT --tests true`.
+- Everything was built and tested on Windows with MSVC only. On Linux, start with the preset `core`: warnings are errors, and no
+  other compiler was tried. The preset `plugin` also needs the system packages that JUCE lists for Linux.
+- Not possible there: the trial on the JX-10, the measure of RQ-GUI-016, and any look at the real window on Windows.
+- `rtk`, if it is not installed, is not needed.
+- Way of working asked by the owner: very short messages, in French; the files in English. Agents only for work that is really
+  parallel or for the review of risky code, with a model chosen for each.
+
 ## Waiting for the owner
-Three tasks are written and tested, but stay In Progress until the owner has done their last criterion:
+Two tasks are written and tested, but stay In Progress until the owner has done their last criterion:
 1. **TASK-GUI-005, trial on the JX-10**: move controls on both sides, each side must follow the other. Everything done since
    was only tried with simulated ports.
 2. **TASK-GUI-007, measure of RQ-GUI-016** (100 ms for 95 % of the changes): with the screen in use, run
    `build/plugin/tools/window_timing/Release/superjx_window_timing.exe` for a minute, without covering its window. On the
    unattended virtual machine it answered that it cannot measure: an empty window was drawn about 4 times per second.
-3. **TASK-DSN-013, menu texts**: enlarged from 10 to 14 since the owner found them blurred at 100 %. Are they sharp enough now?
 
 Questions:
 - The main display does not react to the pointer, although a double click on it starts the entry of the name of the Patch.
@@ -28,7 +39,7 @@ Questions:
   127). Is it what the owner expects?
 - The dial is drawn as unavailable until a first parameter is moved in the window. Is it clear enough?
 - Do the menus MIDI and Options hold every option that the owner wants?
-- Must the program also keep the size of its window? Only the MIDI settings are kept today.
+- Prototype of the VST3 for ADR-DAW-001: may it start, and in which hosts (two at least)?
 - Expected values of the tests taken from a requirement or from the mockup, never from a guess: this rule was proposed for
   `project-rules.md` and not chosen in this session.
 
@@ -46,7 +57,8 @@ the assignments, has no plan: the owner does not want it yet.
   value is submitted to the owner.
 - Requirements, decisions and tasks written and committed before any implementation is handed to an agent.
 - What is made for the application must respect the constraints of a plugin when a host runs SuperJX.
-- One commit for each finished and tested task on the session branch, without asking; no push.
+- One commit for each finished and tested task on the session branch, without asking. The push and the pull request of
+  2026-12-24 were asked for: ask again before another push.
 
 ## Checks on the hardware
 The requirements mark theirs "Hardware" or "to be validated on the hardware". In addition:
@@ -63,6 +75,7 @@ The requirements mark theirs "Hardware" or "to be validated on the hardware". In
   components.
 - Dial with a real mouse, wheel or touchpad.
 - Restoration of real ports at the start, and the message for a settings folder that cannot be written.
+- The size of the window with several screens, or with a screen scale other than 100 %.
 - The program on a computer without any audio device.
 - Any host, macOS, a Debug build, compilers other than MSVC.
 
