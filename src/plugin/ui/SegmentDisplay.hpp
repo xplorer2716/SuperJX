@@ -20,6 +20,7 @@ public:
 
     /// Changes one line, from 0. What goes beyond the last column is not shown.
     void setLine(int line, const juce::String& text);
+    [[nodiscard]] juce::String line(int line) const;
 
     /// Draws on the parent, around the bounds of this component: shadow of the main display, lit line below a flat one.
     void paintSurroundings(juce::Graphics& g) const;

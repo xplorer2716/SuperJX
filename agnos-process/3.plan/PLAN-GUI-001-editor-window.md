@@ -74,7 +74,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-004: Connect the connection state
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Display of the ports with its lights, menu of the ports and of the channel, keys SYSEX and NRPN.
 - **Requirement refs**: RQ-GUI-012, RQ-GUI-014, RQ-GUI-015, RQ-GUI-018, RQ-MID-001, RQ-MID-002, RQ-MID-010, RQ-DSN-005
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-002, DEC-GUI-005), ADR-DSN-001 (DEC-DSN-005)
@@ -86,8 +86,8 @@ This plan implements the tasks in the format specified below.
   - Given the window closed then opened, When the display is read, Then it shows the same state.
 - **Dependencies**: TASK-GUI-001, TASK-GUI-002, TASK-DSN-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 228 of 228 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Texts and lights of the three states, name of 40 characters that failed, choices of the menu, key NRPN, and window closed then opened checked with simulated ports (`ConnectionPanelTests.cpp`). The menu was not opened on a screen: the tests run the action of its items.
+- **Assumptions**: New tokens with the values of the mockup: `layout.connectionWidth`, `layout.headerTitleOffset`, `layout.stateOffset`, `size.transportWidth`. A character of a port name that the display does not have is shown as `?`. The menu opens with the mouse only; the keyboard focus of the displays comes with TASK-GUI-008.
 
 ### TASK-GUI-005: Connect the Tone columns
 - **Tier**: L

@@ -22,6 +22,9 @@ set(SUPERJX_PLUGIN_SOURCES
     SessionRelay.cpp
     ui/Canvas.cpp
     ui/CharacterPainter.cpp
+    ui/ConnectionMenu.cpp
+    ui/ConnectionPanel.cpp
+    ui/ConnectionText.cpp
     ui/ControlLayout.cpp
     ui/ControlLookAndFeel.cpp
     ui/Controls.cpp

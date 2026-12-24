@@ -78,6 +78,12 @@ void SegmentDisplay::setLine(int line, const juce::String& text)
     repaint();
 }
 
+// RQ-GUI-008, RQ-GUI-012
+juce::String SegmentDisplay::line(int line) const
+{
+    return lines[line];
+}
+
 // RQ-DSN-013, DEC-DSN-010: light from the upper left (section 2.4 of FTR-DSN-001).
 void SegmentDisplay::paintSurroundings(juce::Graphics& g) const
 {

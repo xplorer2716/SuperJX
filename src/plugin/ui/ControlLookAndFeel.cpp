@@ -147,6 +147,16 @@ ControlState ControlState::of(const juce::Component& component)
             component.hasKeyboardFocus(true)};
 }
 
+// RQ-DSN-003, RQ-GUI-014: the menus are drawn by JUCE, with the colours of the keys.
+ControlLookAndFeel::ControlLookAndFeel()
+{
+    setColour(juce::PopupMenu::backgroundColourId, toJuce(design::surfaceKeyEdge));
+    setColour(juce::PopupMenu::textColourId, toJuce(design::textPrimary));
+    setColour(juce::PopupMenu::headerTextColourId, toJuce(design::accentFunction));
+    setColour(juce::PopupMenu::highlightedBackgroundColourId, toJuce(design::surfaceKeyLight));
+    setColour(juce::PopupMenu::highlightedTextColourId, toJuce(design::textPrimary));
+}
+
 // RQ-GUI-003, RQ-DSN-005, RQ-DSN-013, DEC-DSN-005
 void ControlLookAndFeel::drawSlider(juce::Graphics& g, Rectangle area, const SliderFigure& figure, float proportion,
                                     ControlState state) const
@@ -221,6 +231,23 @@ void ControlLookAndFeel::drawCaption(juce::Graphics& g, const juce::String& text
     g.drawText(text, line, juce::Justification::centredBottom, false);
 }
 
+// RQ-GUI-002, RQ-DSN-005, FACT-PHO-016
+void ControlLookAndFeel::drawSectionTitle(juce::Graphics& g, const juce::String& title, Rectangle area, bool isEnabled) const
+{
+    const auto font = fonts->label();
+    const float width = juce::GlyphArrangement::getStringWidth(font, title);
+    const auto text = area.withSizeKeepingCentre(width + design::spaceDefault, design::typeTitle);
+    g.setColour(toJuce(isEnabled ? design::sectionTitle : design::textDisabled));
+    g.setFont(font);
+    g.drawText(title, text, juce::Justification::centred, false);
+    if (text.getX() <= area.getX())
+        return;
+    g.setColour(toJuce(isEnabled ? design::sectionLine : design::textDisabled));
+    const auto line = area.withSizeKeepingCentre(area.getWidth(), design::strokeBorder);
+    g.fillRect(line.withRight(text.getX()));
+    g.fillRect(line.withLeft(text.getRight()));
+}
+
 // RQ-GUI-017, RQ-DSN-005, RQ-DSN-013, FACT-PHO-023
 void ControlLookAndFeel::drawDial(juce::Graphics& g, Rectangle area, float angle, ControlState state) const
 {
@@ -273,6 +300,12 @@ juce::Slider::SliderLayout ControlLookAndFeel::getSliderLayout(juce::Slider& sli
     juce::Slider::SliderLayout layout;
     layout.sliderBounds = control.reduced(0, static_cast<int>(design::sizeSliderEnd));
     return layout;
+}
+
+// RQ-DSN-009, RQ-GUI-014
+juce::Font ControlLookAndFeel::getPopupMenuFont()
+{
+    return fonts->label();
 }
 
 } // namespace superjx::plugin::ui

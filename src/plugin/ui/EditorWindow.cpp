@@ -18,8 +18,9 @@ int scaled(float length, float scale)
 
 } // namespace
 
-// RQ-DSN-008, DEC-DSN-007
-EditorWindow::EditorWindow(juce::AudioProcessor& owner) : AudioProcessorEditor(owner)
+// RQ-DSN-008, DEC-DSN-007, DEC-GUI-002
+EditorWindow::EditorWindow(juce::AudioProcessor& owner, SessionRelay& sessionRelay)
+    : AudioProcessorEditor(owner), relay(sessionRelay), canvas(sessionRelay)
 {
     setOpaque(true);
     addAndMakeVisible(canvas);
@@ -30,6 +31,19 @@ EditorWindow::EditorWindow(juce::AudioProcessor& owner) : AudioProcessorEditor(o
                     scaled(design::canvasHeight, design::canvasScaleMinimum),
                     scaled(design::canvasWidth, design::canvasScaleMaximum),
                     scaled(design::canvasHeight, design::canvasScaleMaximum));
+    relay.setListener(this);
+}
+
+// DEC-GUI-002
+EditorWindow::~EditorWindow()
+{
+    relay.setListener(nullptr);
+}
+
+// DEC-DSN-007
+Canvas& EditorWindow::content() noexcept
+{
+    return canvas;
 }
 
 // RQ-DSN-013: what a host that ignores the proportions leaves around the canvas.
@@ -44,6 +58,15 @@ void EditorWindow::resized()
     const float scale = juce::jmin(static_cast<float>(getWidth()) / design::canvasWidth,
                                    static_cast<float>(getHeight()) / design::canvasHeight);
     canvas.setTransform(juce::AffineTransform::scale(scale));
+}
+
+// DEC-GUI-002, DEC-GUI-004
+void EditorWindow::soundChanged(const editor::SoundChange&) {}
+
+// RQ-GUI-012, DEC-GUI-002
+void EditorWindow::connectionChanged()
+{
+    canvas.connection().refresh();
 }
 
 } // namespace superjx::plugin::ui

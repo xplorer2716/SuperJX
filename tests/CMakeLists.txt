@@ -119,6 +119,7 @@ if(SUPERJX_BUILD_PLUGIN)
 
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
+        ui/ConnectionPanelTests.cpp
         ui/ControlLayoutTests.cpp
         ui/ControlsTests.cpp
         ui/EditorWindowTests.cpp
@@ -130,6 +131,7 @@ if(SUPERJX_BUILD_PLUGIN)
         SUPERJX_ARIMO_PATH="${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}")
     target_link_libraries(superjx_tests_ui PRIVATE
         superjx_design
+        superjx_editor
         superjx_fontdata
         superjx_jx10
         SuperJX

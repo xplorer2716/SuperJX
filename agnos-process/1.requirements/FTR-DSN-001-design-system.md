@@ -398,6 +398,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.envelopeRowHeight` | 208 | Row with the envelopes |
 | `layout.patchHeight` | 178 | Patch area |
 | `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
+| `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
+| `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
+| `layout.stateOffset` | 38 | From the top of the window to the display of the connection state; value of the mockup |
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
 | `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
 | `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
@@ -410,6 +413,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.stepWidth` | 58 | Column of keys |
 | `size.stepWideWidth` | 78 | Column of keys with long labels (key mode) |
 | `size.toggleWidth` | 36 | On/off key |
+| `size.transportWidth` | 66 | Key of the transport, with its light; value of the mockup |
 | `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
 | `size.keyMargin` | 2 | Frame around the cap of a key, and free space on the right of a column of keys; value of the mockup |

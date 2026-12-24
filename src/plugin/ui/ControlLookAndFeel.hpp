@@ -54,6 +54,8 @@ struct KeyFigure
 class ControlLookAndFeel final : public juce::LookAndFeel_V4
 {
 public:
+    ControlLookAndFeel();
+
     /// Slider with its caption above; the proportion goes from 0, at the bottom, to 1.
     void drawSlider(juce::Graphics& g, juce::Rectangle<float> area, const SliderFigure& figure, float proportion,
                     ControlState state) const;
@@ -67,6 +69,9 @@ public:
     /// Caption above a control, in the middle of an area that ends where the control starts.
     void drawCaption(juce::Graphics& g, const juce::String& text, juce::Rectangle<float> area, bool isEnabled) const;
 
+    /// Title in the middle of a thin line, which fills the width of an area; a title without room for its line has none.
+    void drawSectionTitle(juce::Graphics& g, const juce::String& title, juce::Rectangle<float> area, bool isEnabled) const;
+
     /// Alpha dial, turned by an angle in radians.
     void drawDial(juce::Graphics& g, juce::Rectangle<float> area, float angle, ControlState state) const;
 
@@ -75,6 +80,8 @@ public:
 
     /// Path of the middle of the cap of a slider.
     juce::Slider::SliderLayout getSliderLayout(juce::Slider& slider) override;
+
+    juce::Font getPopupMenuFont() override;
 
 private:
     juce::SharedResourcePointer<Fonts> fonts;

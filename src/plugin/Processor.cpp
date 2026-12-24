@@ -73,7 +73,7 @@ bool Processor::hasEditor() const
 // RQ-BLD-002, DEC-DSN-007
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new ui::EditorWindow(*this);
+    return new ui::EditorWindow(*this, relay);
 }
 
 // RQ-BLD-002: VST3 needs at least one program; the Patches of the JX-10 are not host programs.
