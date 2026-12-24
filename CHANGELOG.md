@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Editing of all the parameters of the Patch, except with NRPN, which cannot carry them.
 - Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value.
 - Entry of the names on their displays, after a double click.
+- Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 
 <!--
 Sections to use under each version (only those that apply):

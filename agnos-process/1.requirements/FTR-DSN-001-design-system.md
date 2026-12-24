@@ -410,6 +410,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.letterOffset` | 13 | From the top of a column to the plate of its letter; value of the mockup |
 | `layout.titleGap` | 15 | Between the plate, the title of a column and the start of its line; value of the mockup |
 | `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
+| `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
+| `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
+| `layout.linkOffset` | 291 | From the top of the strip of commands to the line of the title LINK; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
 | `size.controlHeight` | 104 | Slider, or four keys |
 | `size.keyPitch` | 26 | Height of one key with its frame |
@@ -437,6 +440,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.dialDimpleAcross` | 14 | From the middle of the dial to its hollow, across; value of the mockup |
 | `size.dialDimpleDown` | 17 | The same, down; value of the mockup |
 | `size.envelopeHeight` | 42 | Envelope display |
+| `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
+| `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
+| `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
 | `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height

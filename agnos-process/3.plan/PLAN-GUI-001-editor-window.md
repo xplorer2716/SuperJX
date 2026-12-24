@@ -156,7 +156,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-009: Connect the command strip
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Key of the A+B link with its light, and both copy keys with their confirmation.
 - **Requirement refs**: RQ-GUI-005, RQ-GUI-006, RQ-GUI-013, RQ-TON-002, RQ-TON-003
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-005), ADR-DSN-001 (DEC-DSN-005)
@@ -167,8 +167,8 @@ This plan implements the tasks in the format specified below.
   - Given NRPN chosen, When the copy keys are shown, Then they are unavailable, with the reason.
 - **Dependencies**: TASK-GUI-007
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 248 of 248 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Link, both copies accepted and refused, window closed while the question is shown, and NRPN are checked with simulated ports (`CommandStripTests.cpp`). Images of the strip, of the question and of the NRPN state compared by eye with the mockup.
+- **Assumptions**: New tokens with the values of the mockup: `size.40`, `size.46`, `size.141`, `size.291`, `layout.copyOffset`, `layout.copyKeyOffset`, `layout.linkOffset`, `size.commandKeyWidth`, `size.copyKeyHeight`, `size.linkKeyHeight`. The reason is written below the copy keys, on two lines. The link stays available with NRPN.
 
 ### TASK-GUI-010: Connect the envelopes
 - **Tier**: M

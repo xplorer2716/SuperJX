@@ -15,10 +15,11 @@ constexpr int editedValueLine = 1;
 
 } // namespace
 
-// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-007, RQ-GUI-008, RQ-GUI-012, DEC-DSN-010
+// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, DEC-DSN-010
 Canvas::Canvas(SessionRelay& sessionRelay)
     : relay(sessionRelay), panel([this](juce::Graphics& g) { display.paintSurroundings(g); }), connectionPanel(sessionRelay),
-      columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), patchArea(sessionRelay)
+      columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), commandStrip(sessionRelay),
+      patchArea(sessionRelay)
 {
     setLookAndFeel(&look.get()); // for the menus, which are its children (DEC-GUI-005)
     display.setTopLeftPosition(static_cast<int>(design::layoutDisplayInset), static_cast<int>(design::layoutDisplayOffset));
@@ -29,6 +30,7 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     addAndMakeVisible(connectionPanel);
     addAndMakeVisible(columnA);
     addAndMakeVisible(columnB);
+    addAndMakeVisible(commandStrip);
     addAndMakeVisible(patchArea);
     setSize(panel.getWidth(), panel.getHeight());
 }
@@ -57,6 +59,7 @@ void Canvas::connectionChanged()
     patchArea.refreshAvailability();
     columnA.refreshAvailability();
     columnB.refreshAvailability();
+    commandStrip.refreshAvailability();
     refreshPatchNameEntry();
 }
 
@@ -84,6 +87,12 @@ const std::vector<std::unique_ptr<ParameterControl>>& Canvas::controls(editor::T
 ToneColumn& Canvas::column(editor::Target tone) noexcept
 {
     return tone == editor::Target::toneA ? columnA : columnB;
+}
+
+// RQ-GUI-005, RQ-GUI-006
+CommandStrip& Canvas::commands() noexcept
+{
+    return commandStrip;
 }
 
 // RQ-GUI-007

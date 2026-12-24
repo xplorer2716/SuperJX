@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
+#include "plugin/ui/CommandStrip.hpp"
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/Panel.hpp"
 #include "plugin/ui/PatchArea.hpp"
@@ -32,6 +33,7 @@ public:
 
     /// Column of a Tone; only for a Tone.
     [[nodiscard]] ToneColumn& column(editor::Target tone) noexcept;
+    [[nodiscard]] CommandStrip& commands() noexcept;
     [[nodiscard]] PatchArea& patch() noexcept;
 
 private:
@@ -46,6 +48,7 @@ private:
     ConnectionPanel connectionPanel;
     ToneColumn columnA;
     ToneColumn columnB;
+    CommandStrip commandStrip;
     PatchArea patchArea;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Canvas)
