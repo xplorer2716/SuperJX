@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#pragma once
+
+#include "editor/EditorSession.hpp"
+
+#include <juce_events/juce_events.h>
+
+#include <functional>
+#include <optional>
+#include <string>
+#include <vector>
+
+namespace superjx::plugin
+{
+
+/// What a side of the connection does.
+enum class PortStatus
+{
+    notChosen,
+    open,
+    failed
+};
+
+/// State of one side of the connection, with the name of the port that is open or that failed, if it has one.
+struct PortState
+{
+    PortStatus status = PortStatus::notChosen;
+    midi::PortInfo port;
+
+    bool operator==(const PortState&) const = default;
+};
+
+/// Told by a relay, on the message thread. It can call the relay and remove itself, but not destroy the relay.
+class RelayListener
+{
+public:
+    RelayListener() = default;
+    RelayListener(const RelayListener&) = delete;
+    RelayListener& operator=(const RelayListener&) = delete;
+    virtual ~RelayListener() = default;
+
+    /// The sound has changed; the new values are read in the session.
+    virtual void soundChanged(const editor::SoundChange& change) = 0;
+
+    /// A port, the channel or the transport has changed.
+    virtual void connectionChanged() = 0;
+};
+
+/// Keeps the editing session while windows come and go: applies its messages on the message thread, remembers the state of the
+/// ports, and tells the window, if there is one. Every function belongs to the message thread.
+class SessionRelay final : private editor::SessionObserver
+{
+public:
+    /// The descriptions and the ports must live longer. No port is used before the first choice of one of them.
+    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts);
+
+    /// Replaces the listener; null for none.
+    void setListener(RelayListener* newListener);
+
+    /// Sound being edited. The connection is changed by the functions below only, so that the listener is told.
+    [[nodiscard]] editor::EditorSession& session() noexcept;
+    [[nodiscard]] const editor::EditorSession& session() const noexcept;
+
+    [[nodiscard]] const jx10::ParameterSet& descriptions() const noexcept;
+
+    /// Ports of the system now.
+    [[nodiscard]] std::vector<midi::PortInfo> availablePorts(editor::PortDirection direction) const;
+    [[nodiscard]] PortState portState(editor::PortDirection direction) const;
+
+    void choosePort(editor::PortDirection direction, const std::string& identifier);
+    void closePort(editor::PortDirection direction);
+    void chooseTransport(editor::Transport transport);
+
+    /// Channel from 1 to 16; another one is refused, with false.
+    [[nodiscard]] bool chooseChannel(int channel);
+
+private:
+    /// Joins the requests of the other threads into one call on the message thread; cancels it at its destruction.
+    class Dispatcher final : private juce::AsyncUpdater
+    {
+    public:
+        explicit Dispatcher(std::function<void()> action);
+        ~Dispatcher() override;
+        void request();
+
+    private:
+        void handleAsyncUpdate() override;
+
+        const std::function<void()> dispatch;
+    };
+
+    void soundChanged(const editor::SoundChange& change) override;
+    void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
+
+    [[nodiscard]] std::optional<midi::PortInfo>& failedPort(editor::PortDirection direction) noexcept;
+    void tellConnection();
+
+    const jx10::ParameterSet& parameters;
+    midi::Ports& ports;
+    RelayListener* listener = nullptr;
+    std::optional<midi::PortInfo> failedInput;
+    std::optional<midi::PortInfo> failedOutput;
+    // The order of the members ends the session, hence its requests, before what receives them
+    Dispatcher dispatcher;
+    editor::EditorSession editingSession;
+};
+
+} // namespace superjx::plugin

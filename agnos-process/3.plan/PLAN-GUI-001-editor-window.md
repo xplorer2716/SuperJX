@@ -1,0 +1,197 @@
+# PLAN-GUI-001: Editor window
+
+## Overview
+Window that edits both Tones and the Patch of a JX-10, in the plugin and in the standalone program. Functional work first,
+look later (owner, 2026-12-23): the panel has its colours and its grooves at once, its grain and its wordmark at the end.
+
+Order, in two sessions of at most ten tasks:
+1. Session EDT: TASK-GUI-001 to TASK-GUI-003, TASK-DSN-004 (PLAN-DSN-001), then TASK-GUI-004 to TASK-GUI-009. **First trial by
+   the owner on the JX-10 after TASK-GUI-005**, in the standalone program.
+2. Next session: TASK-DSN-006, TASK-GUI-010, TASK-GUI-011, TASK-DSN-007, then the look (TASK-DSN-011, TASK-DSN-012).
+
+What TASK-DSN-006 and TASK-DSN-007 describe and the window needs earlier is drawn here: canvas (TASK-GUI-002), connection state
+(TASK-GUI-004), section titles and Tone letters (TASK-GUI-005). These two tasks keep the rest.
+
+Not covered: saving of the MIDI settings (RQ-STA-003, RQ-DAW-007), so that the ports are chosen again at each start; host
+parameters (FTR-DAW-001); library.
+
+## References
+- **Requirements**: RQ-GUI-001 to RQ-GUI-018, RQ-DSN-005, RQ-DSN-006, RQ-DSN-008, RQ-DSN-012, RQ-DSN-014, RQ-MID-001, RQ-MID-002, RQ-MID-004, RQ-MID-010, RQ-TON-002 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-003, RQ-PAT-005
+- **ADRs**: ADR-GUI-001, ADR-DSN-001, ADR-MID-001, ADR-PRM-001, ADR-BLD-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-GUI-001: Host the editing session
+- **Tier**: L
+- **Status**: Done
+- **Description**: Relay owned by the processor, which holds the session, applies its messages on the message thread, remembers the state of both ports and tells one listener. The session gives its transport and its channel, which it only accepts today.
+- **Requirement refs**: RQ-MID-001, RQ-MID-002, RQ-MID-007, RQ-MID-010, RQ-MID-012, RQ-GUI-012
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-001, DEC-GUI-002), ADR-MID-001 (DEC-MID-002, DEC-MID-006)
+- **Acceptance Criteria**:
+  - Given a simulated input that receives a change, When the message loop runs, Then the listener is told once and the session holds the value.
+  - Given no listener, When an open output disappears, Then a listener set afterwards reads the failure with the name of the port.
+  - Given a request of `dispatch()` that waits, When the relay is destroyed, Then nothing is called afterwards.
+  - Given a processor created then destroyed, When the MIDI devices are looked at, Then none was used.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: `ctest --preset plugin`: 211 of 211 passed, `ctest --preset core`: 165 of 165, clean copy of `core`: all passed, none skipped. Relay told once for each change, on the message thread; failure read by a later listener with the name of its port; nothing told after the destruction (`SessionRelayTests.cpp`); no MIDI device used by a new processor (`ProcessorTests.cpp`).
+- **Assumptions**: The transport and the channel are told as changes of the connection, as the ports are, since the same display shows them.
+
+### TASK-GUI-002: Open the scaled window
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Window of the plugin with the logical canvas, its single transform, its limits of size, and a panel with its gradient and its grooves, drawn once for each size. It replaces the plain JUCE window.
+- **Requirement refs**: RQ-GUI-015, RQ-DSN-008, RQ-DSN-010, RQ-DSN-013
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-007, DEC-DSN-010), ADR-GUI-001
+- **Acceptance Criteria**:
+  - Given the window at 100 %, When its width is doubled, Then its height is doubled and the canvas keeps its logical size.
+  - Given a size requested below `canvas.scaleMinimum` or above `canvas.scaleMaximum`, When it is applied, Then the limit is used.
+  - Given the window drawn twice at the same size, When the panel is looked at, Then its image was computed once.
+- **Dependencies**: TASK-GUI-001
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-003: Compute the control layout
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Table of the controls of a Tone and of the Patch, with their kind, parameters, steps and rectangles, and of the section titles, from the descriptions and the tokens, by the rules of the mockup.
+- **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-GUI-007, RQ-DSN-012
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-003), ADR-PRM-001, ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given the descriptions, When the table of a Tone is computed, Then it holds 44 controls, each in the section of its parameter, inside the column and without overlap.
+  - Given both columns, When their rectangles are compared, Then they differ only by the distance between the columns.
+  - Given the descriptions, When the table of the Patch is computed, Then its 31 controls cover the 33 parameters, and that of the key mode has six steps.
+  - Given "LPF Cutoff", "DCO1 Waveform", "Upper Hold" and "Upper Chromatic Shift", When their kinds are read, Then they are a slider, a selector, a key and a slider.
+  - Given any control, When its pointer targets are read, Then none is narrower or lower than `size.targetMinimum`.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-004: Connect the connection state
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Display of the ports with its lights, menu of the ports and of the channel, keys SYSEX and NRPN.
+- **Requirement refs**: RQ-GUI-012, RQ-GUI-014, RQ-GUI-015, RQ-GUI-018, RQ-MID-001, RQ-MID-002, RQ-MID-010, RQ-DSN-005
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-002, DEC-GUI-005), ADR-DSN-001 (DEC-DSN-005)
+- **Acceptance Criteria**:
+  - Given a port open, not chosen and failed, When the three states are drawn, Then each has its own text and its own light: the port name, NO INPUT or NO OUTPUT, FAILED.
+  - Given a port name of 40 characters that failed, When its line is written, Then it holds its first 9 characters and FAILED, in 20 characters.
+  - Given the menu open, When another output or another channel is chosen, Then the session uses it and the display shows it.
+  - Given SysEx chosen, When the key NRPN is pressed, Then its light alone is on and the session uses NRPN.
+  - Given the window closed then opened, When the display is read, Then it shows the same state.
+- **Dependencies**: TASK-GUI-001, TASK-GUI-002, TASK-DSN-004
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-005: Connect the Tone columns
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Both columns with their letter, title, section titles and 44 controls each, which read and change the session. The place of the envelopes stays empty until TASK-GUI-010.
+- **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-DSN-006, RQ-DSN-014, RQ-TON-001
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
+- **Acceptance Criteria**:
+  - Given each control of each Tone, When it is moved, Then its parameter alone changes in the session, with a value of its description.
+  - Given a change received from the synthesizer, When it is told, Then the control shows it and nothing is sent.
+  - Given a raw value between two steps, When it is received, Then the light is that of the step that the JX-10 uses (RQ-PRM-004).
+  - Given a window that opens, When its controls are read, Then they show the values of the session.
+  - Given the standalone program and the JX-10, When the owner moves controls on both sides, Then each side follows the other.
+- **Dependencies**: TASK-GUI-003, TASK-GUI-004
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-006: Connect the Patch area
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: The 31 controls of the Patch, those of the key mode and of the bend range joining two parameters each, and the unavailable state of the area with NRPN.
+- **Requirement refs**: RQ-GUI-007, RQ-GUI-013, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-MID-004
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given the key mode control, When T-Voice is pressed, Then both its parameters are set in the session, and its light alone is on.
+  - Given a Patch whose extension values are unknown, When it is shown, Then the control shows the value that the known parameter gives.
+  - Given NRPN chosen, When the area is shown, Then its controls do not move, no light is on and "NOT AVAILABLE WITH NRPN" is written; and SysEx chosen again gives them back with their values.
+- **Dependencies**: TASK-GUI-005
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-007: Fill the fluorescent displays
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Patch name and last edited value on the main display, name of each Tone in its column, and measure of the time between a change and the end of its drawing.
+- **Requirement refs**: RQ-GUI-008, RQ-GUI-009, RQ-GUI-016, RQ-PRM-006
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-008)
+- **Acceptance Criteria**:
+  - Given "DCO1 LFO mod depth" of Tone B moved to the displayed value 80, or received with it, When the display is read, Then its second line holds `B DCO1 LFO MOD DEPTH` and `80`.
+  - Given a whole Tone received or copied, When it is told, Then its name changes and the second line does not.
+  - Given the link on, When a value is moved, Then the target on the second line is `A+B`.
+  - Given every parameter with each of its values, When its line is written, Then it holds in 32 characters.
+  - Given 50 changes per second for 60 seconds from a simulated input in the standalone program, When the times are read, Then 95 % are at most 100 ms.
+- **Dependencies**: TASK-GUI-005, TASK-GUI-006
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-008: Enter names on the displays
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Entry of the Patch name and of the Tone names at their place, with a cursor, the Enter key to apply and the Escape key to give up.
+- **Requirement refs**: RQ-GUI-011, RQ-GUI-013, RQ-TON-004, RQ-PAT-005, RQ-DSN-005
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-006), ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given a Tone name being typed, When an eleventh character or `é` is typed, Then it is not added.
+  - Given a name being typed, When Escape is pressed or the display loses the keyboard, Then the earlier name is shown and nothing is sent.
+  - Given a name being typed, When Enter is pressed, Then the session holds it, completed with spaces.
+  - Given NRPN chosen, When a Tone name is double-clicked, Then no entry opens.
+- **Dependencies**: TASK-GUI-007
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-009: Connect the command strip
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Key of the A+B link with its light, and both copy keys with their confirmation.
+- **Requirement refs**: RQ-GUI-005, RQ-GUI-006, RQ-GUI-013, RQ-TON-002, RQ-TON-003
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-005), ADR-DSN-001 (DEC-DSN-005)
+- **Acceptance Criteria**:
+  - Given the link off, When its key is pressed, Then its light is on and no value changes; and when the Resonance of A is then moved, that of B moves with it.
+  - Given "A > B" pressed, When the question is shown, Then it names Tone B; refused, no value changes; accepted, the column B shows the values and the name of A.
+  - Given the window closed while the question is shown, When it is destroyed, Then no copy is made.
+  - Given NRPN chosen, When the copy keys are shown, Then they are unavailable, with the reason.
+- **Dependencies**: TASK-GUI-007
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-010: Connect the envelopes
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Drawing of TASK-DSN-006 placed in the four envelope sections and drawn again at each change of its four values.
+- **Requirement refs**: RQ-GUI-004, RQ-GUI-016
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given an attack moved or received, When it is told, Then its envelope alone is drawn again.
+  - Given Tone A copied to Tone B, When the envelopes are compared, Then those of B are those of A.
+- **Dependencies**: TASK-GUI-005, TASK-DSN-006
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-GUI-011: Connect the alpha dial
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Dial that changes step by step the last parameter that the user changed in the window.
+- **Requirement refs**: RQ-GUI-017, RQ-GUI-009, RQ-GUI-013
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
+- **Acceptance Criteria**: those of RQ-GUI-017.
+- **Dependencies**: TASK-GUI-007, TASK-DSN-004
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:

@@ -19,6 +19,7 @@ juce_add_plugin(SuperJX
 
 set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
+    SessionRelay.cpp
     ui/CharacterPainter.cpp
     ui/DisplayLayout.cpp
     ui/Fonts.cpp
@@ -47,6 +48,7 @@ target_link_libraries(SuperJX
     PRIVATE
         juce::juce_audio_utils
         superjx_design
+        superjx_editor
         superjx_fontdata
         superjx_midi_juce
     PUBLIC superjx_juce_options)

@@ -251,6 +251,13 @@ void SessionCore::chooseTransport(Transport transport)
     chosenTransport = transport;
 }
 
+// RQ-MID-002, RQ-GUI-012
+Transport SessionCore::currentTransport() const
+{
+    const std::lock_guard lock(mutex);
+    return chosenTransport;
+}
+
 // RQ-MID-001
 bool SessionCore::chooseChannel(int number)
 {
@@ -259,6 +266,13 @@ bool SessionCore::chooseChannel(int number)
     const std::lock_guard lock(mutex);
     channel = number - lowestChannel;
     return true;
+}
+
+// RQ-MID-001, RQ-GUI-012
+int SessionCore::currentChannel() const
+{
+    const std::lock_guard lock(mutex);
+    return channel + lowestChannel;
 }
 
 // RQ-MID-001, RQ-MID-009

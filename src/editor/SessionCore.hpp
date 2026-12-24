@@ -92,9 +92,11 @@ public:
 
     void setDelay(midi::Duration delay);
     void chooseTransport(Transport transport);
+    [[nodiscard]] Transport currentTransport() const;
 
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int number);
+    [[nodiscard]] int currentChannel() const;
 
     /// Accepts the changes to send from now on. The sending thread of the previous output must have ended.
     void startOutput();

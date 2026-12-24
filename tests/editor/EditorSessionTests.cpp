@@ -315,6 +315,15 @@ SCENARIO("The list of ports is listened to from the first choice of a port", "[R
 
 SCENARIO("The settings of the session apply to the next messages", "[RQ-MID-001][RQ-MID-002][RQ-MID-004][RQ-MID-005]")
 {
+    GIVEN("a new session")
+    {
+        const Bench bench;
+        THEN("SysEx and channel 1 are chosen")
+        {
+            CHECK(bench.session->transport() == Transport::sysEx);
+            CHECK(bench.session->channel() == lowestChannel);
+        }
+    }
     GIVEN("a session with an open output")
     {
         Bench bench;
@@ -331,6 +340,8 @@ SCENARIO("The settings of the session apply to the next messages", "[RQ-MID-001]
             REQUIRE(bench.ports.waitUntilSent(first.identifier, expected.size(), timeLimit));
             THEN("only the first one is sent, by NRPN on this channel, and the other is unavailable with the reason")
             {
+                CHECK(bench.session->transport() == Transport::nrpn);
+                CHECK(bench.session->channel() == 2);
                 CHECK(isAccepted);
                 CHECK_FALSE(isUnknownAccepted);
                 CHECK(bench.sent(first) == expected);
