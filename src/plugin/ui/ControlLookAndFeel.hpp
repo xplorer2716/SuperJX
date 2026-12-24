@@ -72,6 +72,9 @@ public:
     /// Title in the middle of a thin line, which fills the width of an area; a title without room for its line has none.
     void drawSectionTitle(juce::Graphics& g, const juce::String& title, juce::Rectangle<float> area, bool isEnabled) const;
 
+    /// Letter of a Tone on its flat plate, which is the area.
+    void drawLetter(juce::Graphics& g, const juce::String& letter, juce::Rectangle<float> plate, design::Colour accent) const;
+
     /// Alpha dial, turned by an angle in radians.
     void drawDial(juce::Graphics& g, juce::Rectangle<float> area, float angle, ControlState state) const;
 

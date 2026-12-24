@@ -103,13 +103,10 @@ void ToneColumn::paint(juce::Graphics& g)
     const auto& identity = identityOf(shownTone);
     const juce::Rectangle<float> plate{design::layoutLetterInset, design::layoutLetterOffset, design::sizeLetterPlate,
                                        design::sizeLetterPlate};
-    g.setColour(toJuce(design::surfacePlate));
-    g.fillRoundedRectangle(plate, design::radiusControl);
+    look->drawLetter(g, identity.letter, plate, accentOf(shownTone));
+
     const auto font = fonts->title();
     g.setFont(font);
-    g.setColour(toJuce(accentOf(shownTone)));
-    g.drawText(identity.letter, plate, juce::Justification::centred, false);
-
     const float titleWidth = juce::GlyphArrangement::getStringWidth(font, identity.title);
     const auto title = plate.withX(plate.getRight() + design::layoutTitleGap).withWidth(titleWidth + design::strokeBorder);
     g.setColour(toJuce(design::textPrimary));

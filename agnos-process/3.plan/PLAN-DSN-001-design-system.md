@@ -121,7 +121,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-007: Render the component sheet
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Logical canvas with a single transform, and a development program, not distributed, that places every component in every state on it and writes images at 75 %, 100 % and 200 % for the review by the owner.
 - **Requirement refs**: RQ-DSN-005, RQ-DSN-006, RQ-DSN-007, RQ-DSN-008, RQ-DSN-013
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-007, DEC-DSN-010)
@@ -133,8 +133,8 @@ This plan implements the tasks in the format specified below.
   - Given the files included in the plugin, When they are listed, Then none is a photograph.
 - **Dependencies**: TASK-DSN-004, TASK-DSN-005, TASK-DSN-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 258 of 258 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Proportions and limits of the scale: `EditorWindowTests.cpp`. `superjx_component_sheet` writes the three images (1080 x 636, 1440 x 848, 2880 x 1696) and prints the time of the panel: 12 ms at 75 %, 21 ms at 100 %, 82 ms at 200 %; `ctest` runs it each time. Each component of section 4 was looked for by eye in the image at 100 %, in each state listed. The only files included in the plugin are the font and its licence, and no picture is versioned in `src` or `data`. **The fourth criterion, the comparison by the owner, is still to be done.**
+- **Assumptions**: Hover, press and focus are given to the drawing functions, or told to the components, since the program has no pointer. The main display does not react to the pointer (section 4 lists the hover for the names and the connection state), although a double click on it starts the entry of the name of the Patch: to be confirmed by the owner.
 
 ### TASK-DSN-008: Adjust the display values
 - **Tier**: M

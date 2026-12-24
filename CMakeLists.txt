@@ -85,6 +85,7 @@ if(SUPERJX_BUILD_PLUGIN)
 endif()
 add_subdirectory(tools/hardware_check)
 if(SUPERJX_BUILD_PLUGIN)
+    add_subdirectory(tools/component_sheet)
     add_subdirectory(tools/window_timing)
 endif()
 

@@ -233,7 +233,7 @@ TASK-DSN-003|54-68|Done|Embed the typeface
 TASK-DSN-004|69-84|Done|Draw the standard controls
 TASK-DSN-005|85-102|Done|Draw the fluorescent display
 TASK-DSN-006|103-121|Done|Draw the section components
-TASK-DSN-007|122-138|Not Started|Render the component sheet
+TASK-DSN-007|122-138|In Progress|Render the component sheet
 TASK-DSN-008|139-152|Done|Adjust the display values
 TASK-DSN-009|153-168|Done|Adopt the JX-10 appearance
 TASK-DSN-010|169-185|Done|Adopt the JX-10 character cell

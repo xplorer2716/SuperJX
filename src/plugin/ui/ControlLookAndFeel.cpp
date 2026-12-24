@@ -248,6 +248,16 @@ void ControlLookAndFeel::drawSectionTitle(juce::Graphics& g, const juce::String&
     g.fillRect(line.withLeft(text.getRight()));
 }
 
+// RQ-DSN-006, RQ-DSN-014
+void ControlLookAndFeel::drawLetter(juce::Graphics& g, const juce::String& letter, Rectangle plate, design::Colour accent) const
+{
+    g.setColour(toJuce(design::surfacePlate));
+    g.fillRoundedRectangle(plate, design::radiusControl);
+    g.setFont(fonts->title());
+    g.setColour(toJuce(accent));
+    g.drawText(letter, plate, juce::Justification::centred, false);
+}
+
 // RQ-GUI-017, RQ-DSN-005, RQ-DSN-013, FACT-PHO-023
 void ControlLookAndFeel::drawDial(juce::Graphics& g, Rectangle area, float angle, ControlState state) const
 {
