@@ -3,6 +3,7 @@
 
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/Panel.hpp"
+#include "plugin/ui/PatchArea.hpp"
 #include "plugin/ui/ToneColumn.hpp"
 
 namespace superjx::plugin::ui
@@ -16,10 +17,17 @@ public:
     explicit Canvas(SessionRelay& relay);
     ~Canvas() override;
 
+    /// Shows the new values of a change.
+    void soundChanged(const editor::SoundChange& change);
+
+    /// Shows the ports, the channel, the transport, and what this transport can send.
+    void connectionChanged();
+
     [[nodiscard]] ConnectionPanel& connection() noexcept;
 
     /// Column of a Tone; only for a Tone.
     [[nodiscard]] ToneColumn& column(editor::Target tone) noexcept;
+    [[nodiscard]] PatchArea& patch() noexcept;
 
 private:
     juce::SharedResourcePointer<ControlLookAndFeel> look;
@@ -27,6 +35,7 @@ private:
     ConnectionPanel connectionPanel;
     ToneColumn columnA;
     ToneColumn columnB;
+    PatchArea patchArea;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Canvas)
 };

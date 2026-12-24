@@ -222,6 +222,17 @@ SCENARIO("The description gives the kind of each control", "[RQ-GUI-003]")
             CHECK(shift.kind == ControlKind::slider);
             CHECK(shift.isSigned);
         }
+        THEN("its positions go from the lowest value shown to the highest one, with the zero in the middle")
+        {
+            const auto shift = controlNamed("Upper Chromatic Shift");
+            constexpr int farthest = 24;
+            constexpr int lowestRaw = 104; // -24 (FACT-VEC-227)
+            REQUIRE(shift.values.size() == 2 * farthest + 1);
+            for (int position = 0; position <= 2 * farthest; ++position)
+                CHECK(shift.values[static_cast<std::size_t>(position)] ==
+                      (position < farthest ? lowestRaw + position : position - farthest));
+            CHECK(controlNamed("LPF Cutoff").values.empty());
+        }
     }
 }
 

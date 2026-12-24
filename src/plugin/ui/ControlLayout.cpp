@@ -25,6 +25,7 @@ constexpr std::size_t longestNarrowLabel = 3;
 constexpr std::size_t longestPlainLabel = 9;
 constexpr std::string_view offLabel = "Off";
 constexpr std::string_view onLabel = "On";
+constexpr char minusSign = '-';
 /// End of the identifier of a parameter that holds the last steps of another one (RQ-GUI-007).
 constexpr std::string_view extensionSuffix = "Extension";
 /// Part of the free width on each side that the line of a title takes: that of the mockup (RQ-GUI-002).
@@ -55,7 +56,18 @@ bool hasSign(const Parameter& parameter)
 {
     if (parameter.steps.empty())
         return !parameter.scale.isNote && parameter.scale.from < 0;
-    return std::ranges::any_of(parameter.steps, [](const auto& step) { return step.label.starts_with('-'); });
+    return std::ranges::any_of(parameter.steps, [](const auto& step) { return step.label.starts_with(minusSign); });
+}
+
+/// Raw values of the steps of a slider in the order of what they show, the negative ones first (RQ-GUI-003, FACT-VEC-227).
+std::vector<int> valuesInOrder(const std::vector<jx10::Step>& steps)
+{
+    std::vector<int> values;
+    for (const bool isNegative : {true, false})
+        for (const auto& step : steps)
+            if (step.label.starts_with(minusSign) == isNegative)
+                values.push_back(step.value);
+    return values;
 }
 
 /// Width of one column of keys, from its longest name (RQ-GUI-003, section 2.3 of FTR-DSN-001).
@@ -79,6 +91,7 @@ ControlPlace controlOf(const Parameter& parameter, const Parameter* extension, A
     if (isSlider(parameter))
     {
         control.isSigned = hasSign(parameter);
+        control.values = valuesInOrder(parameter.steps);
         sized(units(design::sizeSliderWidth));
         control.targets = {{0, above, control.area.width, units(design::sizeControlHeight)}};
         return control;

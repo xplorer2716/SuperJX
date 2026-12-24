@@ -1,0 +1,46 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#pragma once
+
+#include "plugin/SessionRelay.hpp"
+#include "plugin/ui/ParameterControl.hpp"
+
+#include <memory>
+#include <vector>
+
+namespace superjx::plugin::ui
+{
+
+/// Colour that identifies a Tone; only for a Tone.
+[[nodiscard]] design::Colour accentOf(editor::Target tone) noexcept;
+
+/// Titled sections of a part of the window, with the controls of one target.
+class ControlSections final
+{
+public:
+    /// Adds the controls to a component, which must live longer, as the relay. The origin is the point of the places that is
+    /// the upper left corner of this component.
+    ControlSections(juce::Component& owner, SessionRelay& relay, editor::Target target, std::vector<SectionPlace> places,
+                    juce::Point<int> origin);
+
+    [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls() const noexcept;
+
+    /// Shows the new values of a change, if it is one of this target.
+    void refresh(const editor::SoundChange& change);
+
+    /// Greys the controls that the chosen transport cannot send.
+    void refreshAvailability();
+
+    /// Titles on their lines. A reason, if there is one, is written in each title, which is then greyed.
+    void paintTitles(juce::Graphics& g, const juce::String& reason) const;
+
+private:
+    [[nodiscard]] juce::String titleWith(const juce::String& reason, const SectionPlace& section) const;
+
+    const editor::Target shownTarget;
+    juce::SharedResourcePointer<ControlLookAndFeel> look;
+    juce::SharedResourcePointer<Fonts> fonts;
+    std::vector<SectionPlace> sections;
+    std::vector<std::unique_ptr<ParameterControl>> parameterControls;
+};
+
+} // namespace superjx::plugin::ui

@@ -246,7 +246,7 @@ TASK-GUI-002|43-57|Done|Open the scaled window
 TASK-GUI-003|58-74|Done|Compute the control layout
 TASK-GUI-004|75-91|Done|Connect the connection state
 TASK-GUI-005|92-108|Done|Connect the Tone columns
-TASK-GUI-006|109-123|Not Started|Connect the Patch area
+TASK-GUI-006|109-123|Done|Connect the Patch area
 TASK-GUI-007|124-140|Not Started|Fill the fluorescent displays
 TASK-GUI-008|141-156|Not Started|Enter names on the displays
 TASK-GUI-009|157-172|Not Started|Connect the command strip

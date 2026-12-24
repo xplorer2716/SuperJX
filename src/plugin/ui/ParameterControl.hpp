@@ -5,17 +5,18 @@
 #include "plugin/ui/Controls.hpp"
 
 #include <memory>
+#include <vector>
 
 namespace superjx::plugin::ui
 {
 
-/// Control of one parameter of the sound: it shows the value of the session and gives it the choices of the user. It holds
-/// no value of its own.
+/// Control of one parameter of the sound, or of two that belong together: it shows the value of the session and gives it the
+/// choices of the user. It holds no value of its own.
 class ParameterControl final
 {
 public:
     /// The session and the descriptions must live longer.
-    ParameterControl(editor::EditorSession& editingSession, const ControlPlace& place, editor::Target target,
+    ParameterControl(editor::EditorSession& editingSession, const ControlPlace& controlPlace, editor::Target target,
                      design::Colour accent);
     ParameterControl(const ParameterControl&) = delete;
     ParameterControl& operator=(const ParameterControl&) = delete;
@@ -24,16 +25,27 @@ public:
     /// What the window shows, placed on the canvas at first.
     [[nodiscard]] juce::Component& component() const noexcept;
 
+    /// Its parameter; the first one, if it has two.
     [[nodiscard]] const jx10::Parameter& parameter() const noexcept;
+
+    /// Tells whether one of these SysEx numbers is that of a parameter of this control.
+    [[nodiscard]] bool isConcernedBy(const std::vector<int>& numbers) const;
 
     /// Shows the value of the session, without any notification.
     void refresh();
 
+    /// Greys the control if the chosen transport cannot send its value.
+    void refreshAvailability();
+    [[nodiscard]] bool isAvailable() const;
+
 private:
-    void change(int value);
+    [[nodiscard]] int shownStep() const;
+    [[nodiscard]] int positionOf(int value) const;
+    void move(int position);
+    void choose(int step);
 
     editor::EditorSession& session;
-    const jx10::Parameter& description;
+    const ControlPlace place;
     const editor::ParameterId identifier;
     // One of them only
     std::unique_ptr<ValueSlider> slider;

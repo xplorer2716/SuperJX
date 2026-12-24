@@ -1,11 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
-#include "plugin/SessionRelay.hpp"
-#include "plugin/ui/ParameterControl.hpp"
-
-#include <memory>
-#include <vector>
+#include "plugin/ui/ControlSections.hpp"
 
 namespace superjx::plugin::ui
 {
@@ -27,10 +23,8 @@ public:
 
 private:
     const editor::Target shownTone;
-    juce::SharedResourcePointer<ControlLookAndFeel> look;
     juce::SharedResourcePointer<Fonts> fonts;
-    std::vector<SectionPlace> sections;
-    std::vector<std::unique_ptr<ParameterControl>> parameterControls;
+    ControlSections sections;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ToneColumn)
 };

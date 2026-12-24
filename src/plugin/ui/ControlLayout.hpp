@@ -47,6 +47,7 @@ struct ControlPlace
     const jx10::Parameter* extension = nullptr; ///< Holds the last steps of the same control, for two controls only.
     ControlKind kind = ControlKind::slider;
     std::vector<std::string> steps; ///< Names of the keys, those of the extension included; empty for a slider.
+    std::vector<int> values;        ///< Raw values of a slider with steps, from bottom to top; empty for any other control.
     bool isSigned = false;          ///< The middle of a slider is its zero.
     bool startsScale = false;       ///< No other slider on its left goes on with its scale.
     bool endsScale = false;         ///< No other slider on its right goes on with its scale.

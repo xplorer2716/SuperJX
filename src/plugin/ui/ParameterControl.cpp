@@ -1,28 +1,48 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/ui/ParameterControl.hpp"
 
+#include <algorithm>
+#include <string>
+#include <string_view>
+
 namespace superjx::plugin::ui
 {
 
 namespace
 {
+
 constexpr int noStep = -1;
+/// The other control with two parameters is that of the bend range (RQ-GUI-007).
+constexpr std::string_view keyModeId = "patch.common.keyMode";
+
+/// Last position of a slider, from its description or from its steps (RQ-GUI-003).
+int highestOf(const ControlPlace& place)
+{
+    return place.values.empty() ? place.parameter->maximum : static_cast<int>(place.values.size()) - 1;
+}
+
+/// First position of a slider (RQ-GUI-003).
+int lowestOf(const ControlPlace& place)
+{
+    return place.values.empty() ? place.parameter->minimum : 0;
+}
+
 } // namespace
 
 // RQ-GUI-003, DEC-GUI-003, DEC-GUI-004
-ParameterControl::ParameterControl(editor::EditorSession& editingSession, const ControlPlace& place, editor::Target target,
-                                   design::Colour accent)
-    : session(editingSession), description(*place.parameter), identifier{target, place.parameter->sysexNumber}
+ParameterControl::ParameterControl(editor::EditorSession& editingSession, const ControlPlace& controlPlace,
+                                   editor::Target target, design::Colour accent)
+    : session(editingSession), place(controlPlace), identifier{target, controlPlace.parameter->sysexNumber}
 {
     if (place.kind == ControlKind::slider)
     {
-        slider = std::make_unique<ValueSlider>(place, description.minimum, description.maximum);
-        slider->onValueChange = [this] { change(juce::roundToInt(slider->getValue())); };
+        slider = std::make_unique<ValueSlider>(place, lowestOf(place), highestOf(place));
+        slider->onValueChange = [this] { move(juce::roundToInt(slider->getValue())); };
     }
     else
     {
         selector = std::make_unique<StepSelector>(place, accent);
-        selector->onChoice = [this](int step) { change(description.steps[static_cast<std::size_t>(step)].value); };
+        selector->onChoice = [this](int step) { choose(step); };
     }
     refresh();
 }
@@ -38,23 +58,85 @@ juce::Component& ParameterControl::component() const noexcept
 // RQ-GUI-003
 const jx10::Parameter& ParameterControl::parameter() const noexcept
 {
-    return description;
+    return *place.parameter;
 }
 
-// RQ-PRM-004, RQ-MID-008, DEC-GUI-004: an unknown value lights no key, and leaves a slider at its lowest value.
+// RQ-GUI-007, DEC-GUI-004
+bool ParameterControl::isConcernedBy(const std::vector<int>& numbers) const
+{
+    const auto holds = [&numbers](const jx10::Parameter* parameter)
+    { return parameter != nullptr && std::ranges::find(numbers, parameter->sysexNumber) != numbers.end(); };
+    return holds(place.parameter) || holds(place.extension);
+}
+
+// RQ-PRM-004, RQ-MID-008, DEC-GUI-004: an unknown value lights no key, and leaves a slider at its lowest position.
 void ParameterControl::refresh()
 {
+    if (selector != nullptr)
+    {
+        selector->show(shownStep());
+        return;
+    }
     const auto value = session.value(identifier);
-    if (slider != nullptr)
-        slider->setValue(value.value_or(description.minimum), juce::dontSendNotification);
-    else
-        selector->show(value ? static_cast<int>(description.stepAt(*value)) : noStep);
+    slider->setValue(value ? positionOf(*value) : lowestOf(place), juce::dontSendNotification);
 }
 
-// RQ-TON-001, DEC-GUI-004: the session tells the change, which refreshes this control; a refused one gives the value back.
-void ParameterControl::change(int value)
+// RQ-GUI-013, RQ-MID-004
+void ParameterControl::refreshAvailability()
 {
+    component().setEnabled(isAvailable());
+}
+
+// RQ-GUI-013, RQ-MID-004
+bool ParameterControl::isAvailable() const
+{
+    return !session.unavailability(identifier).has_value();
+}
+
+// RQ-PRM-004, RQ-PAT-002, RQ-PAT-003: the first step of an extension, or an unknown one, lets the first parameter decide.
+int ParameterControl::shownStep() const
+{
+    if (place.extension != nullptr)
+    {
+        const auto value = session.value({identifier.target, place.extension->sysexNumber});
+        const auto step = value ? place.extension->stepAt(*value) : 0;
+        if (step > 0)
+            return static_cast<int>(place.parameter->steps.size() + step) - 1;
+    }
+    const auto value = session.value(identifier);
+    return value ? static_cast<int>(place.parameter->stepAt(*value)) : noStep;
+}
+
+// RQ-GUI-003, RQ-PRM-004: a value between two steps has the position of the step that the JX-10 uses.
+int ParameterControl::positionOf(int value) const
+{
+    if (place.values.empty())
+        return value;
+    const int stepValue = place.parameter->steps[place.parameter->stepAt(value)].value;
+    return static_cast<int>(std::ranges::find(place.values, stepValue) - place.values.begin());
+}
+
+// RQ-TON-001, RQ-PAT-001, DEC-GUI-004: the session tells the change, which refreshes this control; a refused one gives the
+// value back.
+void ParameterControl::move(int position)
+{
+    const int value = place.values.empty() ? position : place.values[static_cast<std::size_t>(position)];
     if (!session.change(identifier, value, editor::Origin::user))
+        refresh();
+}
+
+// RQ-TON-001, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003: the session knows which values two parameters take together.
+void ParameterControl::choose(int step)
+{
+    const auto index = static_cast<std::size_t>(step);
+    if (place.extension == nullptr)
+    {
+        if (!session.change(identifier, place.parameter->steps[index].value, editor::Origin::user))
+            refresh();
+    }
+    else if (place.parameter->id == keyModeId)
+        session.chooseKeyMode(static_cast<editor::KeyMode>(step));
+    else if (!session.chooseBendRange(std::stoi(place.steps[index])))
         refresh();
 }
 

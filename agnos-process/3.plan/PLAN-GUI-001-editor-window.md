@@ -108,7 +108,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-006: Connect the Patch area
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The 31 controls of the Patch, those of the key mode and of the bend range joining two parameters each, and the unavailable state of the area with NRPN.
 - **Requirement refs**: RQ-GUI-007, RQ-GUI-013, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-MID-004
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001
@@ -118,8 +118,8 @@ This plan implements the tasks in the format specified below.
   - Given NRPN chosen, When the area is shown, Then its controls do not move, no light is on and "NOT AVAILABLE WITH NRPN" is written; and SysEx chosen again gives them back with their values.
 - **Dependencies**: TASK-GUI-005
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 238 of 238 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The six key modes, the five bend ranges, an old Patch received without its last two values, the 29 other controls and the change to NRPN and back are checked with simulated ports (`PatchAreaTests.cpp`). Image of the window compared by eye with the mockup, with both transports.
+- **Assumptions**: The reason replaces the name of a section that is too narrow for both (PERFORMANCE, CHASE PLAY). The places of the chromatic shift go from -24 to +24, the zero in the middle. `ControlSections` holds what the columns and the Patch area share.
 
 ### TASK-GUI-007: Fill the fluorescent displays
 - **Tier**: M

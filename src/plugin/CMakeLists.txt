@@ -27,6 +27,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/ConnectionText.cpp
     ui/ControlLayout.cpp
     ui/ControlLookAndFeel.cpp
+    ui/ControlSections.cpp
     ui/Controls.cpp
     ui/DisplayLayout.cpp
     ui/EditorWindow.cpp
@@ -34,6 +35,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/Light.cpp
     ui/Panel.cpp
     ui/ParameterControl.cpp
+    ui/PatchArea.cpp
     ui/PixelImage.cpp
     ui/SegmentDisplay.cpp
     ui/SegmentShapes.cpp

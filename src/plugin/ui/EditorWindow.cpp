@@ -60,17 +60,16 @@ void EditorWindow::resized()
     canvas.setTransform(juce::AffineTransform::scale(scale));
 }
 
-// DEC-GUI-002, DEC-GUI-004: a column ignores a change of another target.
+// DEC-GUI-002, DEC-GUI-004
 void EditorWindow::soundChanged(const editor::SoundChange& change)
 {
-    canvas.column(editor::Target::toneA).refresh(change);
-    canvas.column(editor::Target::toneB).refresh(change);
+    canvas.soundChanged(change);
 }
 
 // RQ-GUI-012, DEC-GUI-002
 void EditorWindow::connectionChanged()
 {
-    canvas.connection().refresh();
+    canvas.connectionChanged();
 }
 
 } // namespace superjx::plugin::ui

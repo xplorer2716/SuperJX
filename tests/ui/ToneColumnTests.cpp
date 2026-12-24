@@ -1,93 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "design/Tokens.hpp"
-#include "midi/SimulatedPorts.hpp"
-#include "plugin/Processor.hpp"
-#include "plugin/SessionRelay.hpp"
-#include "plugin/ui/Canvas.hpp"
+#include "WindowBench.hpp"
 #include "plugin/ui/Colours.hpp"
-#include "plugin/ui/EditorWindow.hpp"
-#include "plugin/ui/ToneColumn.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
-#include <map>
-#include <memory>
-#include <optional>
-#include <vector>
+#include <tuple>
 
 namespace design = superjx::design;
 using namespace superjx;
-using namespace superjx::plugin;
+using namespace superjx::tests;
 using namespace superjx::plugin::ui;
-using editor::Origin;
-using editor::ParameterId;
-using editor::PortDirection;
 using editor::Target;
 
 namespace
 {
 
-const midi::PortInfo input{"in-1", "JX-10 IN"};
-const midi::PortInfo output{"out-1", "JX-10 OUT"};
 constexpr std::size_t toneControls = 44;
-
-/// Window on a relay with open simulated ports (RQ-GUI-001).
-struct Bench
-{
-    const juce::ScopedJuceInitialiser_GUI gui;
-    midi::SimulatedPorts ports;
-    Processor processor;
-    std::unique_ptr<SessionRelay> relay;
-    std::unique_ptr<EditorWindow> window;
-
-    /// Opens both ports, then the window (RQ-GUI-001).
-    Bench()
-    {
-        ports.addInput(input);
-        ports.addOutput(output);
-        relay = std::make_unique<SessionRelay>(jx10::ParameterSet::vecoven3(), ports);
-        relay->choosePort(PortDirection::input, input.identifier);
-        relay->choosePort(PortDirection::output, output.identifier);
-        window = std::make_unique<EditorWindow>(processor, *relay);
-    }
-
-    /// Control of a parameter (RQ-GUI-002).
-    [[nodiscard]] ParameterControl& control(Target tone, const std::string& identifier) const
-    {
-        for (const auto& control : window->content().column(tone).controls())
-            if (control->parameter().id == identifier)
-                return *control;
-        throw std::invalid_argument(identifier);
-    }
-
-    /// Every known value of both Tones (RQ-TON-001).
-    [[nodiscard]] std::map<std::pair<Target, std::string>, std::optional<int>> values() const
-    {
-        std::map<std::pair<Target, std::string>, std::optional<int>> found;
-        for (const auto tone : {Target::toneA, Target::toneB})
-            for (const auto& parameter : relay->descriptions().parameters())
-                if (parameter.level == jx10::Level::tone)
-                    found[{tone, parameter.id}] = relay->session().value({tone, parameter.sysexNumber});
-        return found;
-    }
-
-    /// Lets the message thread do all that was asked before; once for each bench (DEC-MID-006).
-    static void runPending()
-    {
-        auto* const manager = juce::MessageManager::getInstance();
-        manager->stopDispatchLoop();
-        manager->runDispatchLoop();
-    }
-};
-
-/// Value that a control shows: that of the slider, or the step whose light is on (RQ-GUI-003).
-int shown(const ParameterControl& control)
-{
-    if (const auto* slider = dynamic_cast<const ValueSlider*>(&control.component()))
-        return juce::roundToInt(slider->getValue());
-    return dynamic_cast<const StepSelector&>(control.component()).shownStep();
-}
 
 /// Value that a control must show for a raw one (RQ-PRM-004).
 int expected(const jx10::Parameter& parameter, int raw)
@@ -100,16 +30,15 @@ int expected(const jx10::Parameter& parameter, int raw)
 int move(ParameterControl& control)
 {
     const auto& parameter = control.parameter();
-    if (auto* slider = dynamic_cast<ValueSlider*>(&control.component()))
+    if (parameter.steps.empty())
     {
-        const int value = shown(control) == parameter.maximum ? parameter.minimum : parameter.maximum;
-        slider->setValue(value, juce::sendNotificationSync);
+        const int value = shownBy(control) == parameter.maximum ? parameter.minimum : parameter.maximum;
+        moveTo(control, value);
         return value;
     }
-    auto& selector = dynamic_cast<StepSelector&>(control.component());
     const std::size_t last = parameter.steps.size() - 1;
-    const std::size_t step = selector.shownStep() == static_cast<int>(last) ? 0 : last;
-    selector.keys()[selector.keys().size() == 1 ? 0 : step]->onClick();
+    const std::size_t step = shownBy(control) == static_cast<int>(last) ? 0 : last;
+    pressKey(control, step);
     return parameter.steps[step].value;
 }
 
@@ -119,12 +48,12 @@ SCENARIO("Both columns show the sound of the session", "[RQ-GUI-001][RQ-GUI-002]
 {
     GIVEN("a window that opens")
     {
-        const Bench bench;
+        const WindowBench bench;
         THEN("each column has 44 controls, which show the values of its Tone")
         {
             for (const auto tone : {Target::toneA, Target::toneB})
             {
-                const auto& controls = bench.window->content().column(tone).controls();
+                const auto& controls = bench.canvas().column(tone).controls();
                 CHECK(controls.size() == toneControls);
                 for (const auto& control : controls)
                 {
@@ -132,13 +61,13 @@ SCENARIO("Both columns show the sound of the session", "[RQ-GUI-001][RQ-GUI-002]
                     INFO(parameter.id);
                     const auto value = bench.relay->session().value({tone, parameter.sysexNumber});
                     REQUIRE(value.has_value());
-                    CHECK(shown(*control) == expected(parameter, *value));
+                    CHECK(shownBy(*control) == expected(parameter, *value));
                 }
             }
         }
         THEN("each control is at the same place in both columns, inside the window")
         {
-            auto& canvas = bench.window->content();
+            auto& canvas = bench.canvas();
             const auto& first = canvas.column(Target::toneA).controls();
             const auto& second = canvas.column(Target::toneB).controls();
             REQUIRE(first.size() == second.size());
@@ -159,20 +88,20 @@ SCENARIO("A control changes its own parameter only", "[RQ-TON-001][RQ-GUI-003][D
 {
     GIVEN("a window on the starting sound")
     {
-        const Bench bench;
+        const WindowBench bench;
         const auto tone = GENERATE(Target::toneA, Target::toneB);
         WHEN("each control of a Tone is moved in turn")
         {
             THEN("its value alone changes in the session, and the control shows it")
             {
-                for (const auto& control : bench.window->content().column(tone).controls())
+                for (const auto& control : bench.canvas().column(tone).controls())
                 {
                     INFO(control->parameter().id);
                     auto values = bench.values();
                     const int raw = move(*control);
                     values[{tone, control->parameter().id}] = raw;
                     CHECK(bench.values() == values);
-                    CHECK(shown(*control) == expected(control->parameter(), raw));
+                    CHECK(shownBy(*control) == expected(control->parameter(), raw));
                 }
             }
         }
@@ -183,24 +112,23 @@ SCENARIO("A control follows the synthesizer", "[RQ-MID-007][RQ-MID-008][RQ-PRM-0
 {
     GIVEN("a window with open ports")
     {
-        Bench bench;
+        WindowBench bench;
         const auto& waveform = bench.control(Target::toneB, "tone.dco1.waveform");
         const auto& other = bench.control(Target::toneA, "tone.dco1.waveform");
-        const int before = shown(other);
+        const int before = shownBy(other);
         constexpr int betweenPulseAndSquare = 0x5F;
         constexpr int pulse = 2;
         WHEN("a value between two steps is received")
         {
             const auto message = jx10::encode(jx10::ParameterMessage{
                 {0, jx10::Level::tone, jx10::Group::lower}, {{waveform.parameter().sysexNumber, betweenPulseAndSquare}}});
-            REQUIRE(bench.ports.receive(input.identifier, message));
-            Bench::runPending();
+            bench.receive(message);
             THEN("the light of the lower step is on, the value is kept, the other Tone does not change, and nothing is sent")
             {
-                CHECK(shown(waveform) == pulse);
+                CHECK(shownBy(waveform) == pulse);
                 CHECK(bench.relay->session().value({Target::toneB, waveform.parameter().sysexNumber}) == betweenPulseAndSquare);
-                CHECK(shown(other) == before);
-                CHECK(bench.ports.sent(output.identifier).empty());
+                CHECK(shownBy(other) == before);
+                CHECK(bench.ports.sent(WindowBench::output.identifier).empty());
             }
         }
     }
@@ -210,11 +138,11 @@ SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
 {
     GIVEN("a column")
     {
-        const Bench bench;
+        const WindowBench bench;
         const auto [tone, accent, otherAccent] =
             GENERATE(std::tuple{Target::toneA, design::accentToneA, design::accentToneB},
                      std::tuple{Target::toneB, design::accentToneB, design::accentToneA});
-        auto& column = bench.window->content().column(tone);
+        auto& column = bench.canvas().column(tone);
         THEN("the plate holds the accent of its Tone only, and no component takes the pointer there")
         {
             constexpr float scale = 4;
