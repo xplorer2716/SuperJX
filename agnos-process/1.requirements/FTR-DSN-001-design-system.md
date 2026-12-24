@@ -165,6 +165,21 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Acceptance Criteria**: Given the window at 100 %, When the bounds of all the controls are read, Then none is narrower or lower than 24.
 - **Dependencies**: RQ-DSN-003
 
+### RQ-DSN-015: Menu text size
+- **Category**: Non-Functional
+- **NFR Type**: Usability
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL draw the texts of its menu bar and of its menus at the size `type.menu`.
+- **Rationale**: The owner found these texts blurred at 100 % on 2026-12-24, and asked for a larger font. At `type.label`, a stroke of a small letter is thinner than a pixel and spreads over two. The other texts of the window are in capitals, which stay legible at this size. Compared from 10 to 14 on a screen at 96 dpi: 14 is the clearest, and an entry of `size.targetMinimum` holds it without any reduction.
+- **Metric**: `type.menu`, 14 units, at a window size of 100 %
+- **Measurement Method**: Automated test on the fonts that the menus use and on the height of their entries; look on the screen by the owner
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a menu open at 100 %, When its fonts are read, Then those of the bar and of the entries have the size `type.menu`.
+  - Given an entry of the lowest height, When its text is drawn, Then its font is not reduced.
+  - Given the longest title of the bar, When the bar is drawn, Then the title is whole.
+- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-016
+
 ---
 
 ## 0. Agent Operating Rules (read this first)
@@ -370,6 +385,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.caption` | `size.8` | 8, `type.weightStrong` | Caption of a control or of a key |
 | `type.captionMinimum` | `size.6-5` | 6.5 | Smallest caption, for a long step name such as TRIANGLE |
 | `type.label` | `size.10` | 10 | Section title and name of the dial; in the strong weight, caption of a command key and line below the wordmark |
+| `type.menu` | `size.14` | 14 | Menu bar of the application and all the menus (RQ-DSN-015); asked for by the owner, not on the mockup |
 | `type.title` | `size.18` | 18, `type.weightStrong` | Letter and title of a column |
 | `type.wordmarkSpacing` | `size.2-4` | 2.4 | Added between two letters of the line below the wordmark; value of the mockup |
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |

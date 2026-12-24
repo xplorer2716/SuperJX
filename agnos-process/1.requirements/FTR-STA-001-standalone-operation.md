@@ -207,7 +207,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Delay between messages | 20, 30, 50 or 100 ms |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
 
-- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.label` and the control states.
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.

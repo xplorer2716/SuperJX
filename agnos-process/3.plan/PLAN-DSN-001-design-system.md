@@ -11,7 +11,7 @@ the look only: they come after the functional work (owner, 2026-12-23). The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
-- **Requirements**: RQ-DSN-001 to RQ-DSN-014, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
+- **Requirements**: RQ-DSN-001 to RQ-DSN-015, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
 - **ADRs**: ADR-DSN-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.
@@ -209,6 +209,18 @@ This plan implements the tasks in the format specified below.
   - Given the mockup, When it is built, Then PART A and PART B differ only by the colours of their Tone, and no key common to both Tones uses one of them.
   - Given the token tables of FTR-DSN-001, When the tests run, Then they equal the token file and each documented pair keeps its contrast.
 - **Dependencies**: TASK-DSN-010
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
+
+### TASK-DSN-013: Enlarge the menu texts
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Token `type.menu` and its font, used by the menu bar and by every menu in place of `type.label`.
+- **Requirement refs**: RQ-DSN-015, RQ-STA-016
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-009)
+- **Acceptance Criteria**: those of RQ-DSN-015; and, Given the program at 100 %, When the owner opens its menus, Then they find the texts sharp enough.
+- **Dependencies**: TASK-STA-002
 - **Assignee**: AI
 - **Verification**:
 - **Assumptions**:
