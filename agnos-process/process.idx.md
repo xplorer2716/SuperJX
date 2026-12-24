@@ -160,7 +160,7 @@ DEC-BLD-004|27-30||C++20 with warnings as errors
 DEC-BLD-005|31-34||Namespace superjx for all the code
 DEC-BLD-006|35-38||Catch2 with CTest for tests
 @agnos-process/2.architecture/ADR-DAW-001-host-integration.md
-ADR-DAW-001|1-174|Proposed|Host integration
+ADR-DAW-001|1-174|Accepted|Host integration
 DEC-DAW-001|36-39||External instrument with silent output
 DEC-DAW-002|40-43||Infinite tail for continuous processing
 DEC-DAW-003|44-47||JUCE parameters without value tree
@@ -244,7 +244,7 @@ TASK-DSN-003|54-68|Done|Embed the typeface
 TASK-DSN-004|69-84|Done|Draw the standard controls
 TASK-DSN-005|85-102|Done|Draw the fluorescent display
 TASK-DSN-006|103-121|Done|Draw the section components
-TASK-DSN-007|122-138|In Progress|Render the component sheet
+TASK-DSN-007|122-138|Done|Render the component sheet
 TASK-DSN-008|139-152|Done|Adjust the display values
 TASK-DSN-009|153-168|Done|Adopt the JX-10 appearance
 TASK-DSN-010|169-185|Done|Adopt the JX-10 character cell

@@ -1,7 +1,7 @@
 # ADR-DAW-001: Host integration
 
 ## Status
-Proposed
+Accepted
 
 ## Context
 The plugin makes no sound, yet a VST3 host must load it, automate it (RQ-DAW-001 to RQ-DAW-005), save its complete
