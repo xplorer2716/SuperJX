@@ -28,7 +28,7 @@ RQ-DAW-014|166-176||Audio thread load
 RQ-DAW-015|177-187||Delay of automated changes
 RQ-DAW-016|188-199||Acceptance by VST3 hosts
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-754||SuperJX design system
+FTR-DSN-001|1-756||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
@@ -245,9 +245,9 @@ TASK-GUI-001|27-42|Done|Host the editing session
 TASK-GUI-002|43-57|Done|Open the scaled window
 TASK-GUI-003|58-74|Done|Compute the control layout
 TASK-GUI-004|75-91|Done|Connect the connection state
-TASK-GUI-005|92-108|Done|Connect the Tone columns
+TASK-GUI-005|92-108|In Progress|Connect the Tone columns
 TASK-GUI-006|109-123|Done|Connect the Patch area
-TASK-GUI-007|124-140|Not Started|Fill the fluorescent displays
+TASK-GUI-007|124-140|In Progress|Fill the fluorescent displays
 TASK-GUI-008|141-156|Not Started|Enter names on the displays
 TASK-GUI-009|157-172|Not Started|Connect the command strip
 TASK-GUI-010|173-186|Not Started|Connect the envelopes

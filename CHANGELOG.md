@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Editor window that can be resized from 75 % to 200 %, with the choice of the MIDI ports, of the control channel and of the
   transport (SysEx or NRPN).
 - Editing of all the parameters of both Tones, side by side, which follows the changes made on the synthesizer.
+- Editing of all the parameters of the Patch, except with NRPN, which cannot carry them.
+- Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value.
 
 <!--
 Sections to use under each version (only those that apply):

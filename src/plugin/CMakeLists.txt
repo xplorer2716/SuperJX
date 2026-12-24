@@ -39,6 +39,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/PixelImage.cpp
     ui/SegmentDisplay.cpp
     ui/SegmentShapes.cpp
+    ui/SoundText.cpp
     ui/ToneColumn.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")

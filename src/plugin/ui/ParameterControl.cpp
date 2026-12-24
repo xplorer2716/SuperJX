@@ -61,6 +61,18 @@ const jx10::Parameter& ParameterControl::parameter() const noexcept
     return *place.parameter;
 }
 
+// RQ-GUI-009, RQ-PRM-006, RQ-PAT-002, RQ-PAT-003
+std::string ParameterControl::valueText() const
+{
+    if (selector != nullptr)
+    {
+        const int step = shownStep();
+        return step == noStep ? std::string{} : place.steps[static_cast<std::size_t>(step)];
+    }
+    const auto value = session.value(identifier);
+    return value ? place.parameter->displayText(*value) : std::string{};
+}
+
 // RQ-GUI-007, DEC-GUI-004
 bool ParameterControl::isConcernedBy(const std::vector<int>& numbers) const
 {

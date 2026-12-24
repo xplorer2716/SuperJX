@@ -1,16 +1,30 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/ui/Canvas.hpp"
 
+#include "design/Tokens.hpp"
+#include "plugin/ui/SoundText.hpp"
+
 namespace superjx::plugin::ui
 {
 
-// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-007, RQ-GUI-012
-Canvas::Canvas(SessionRelay& relay)
-    : connectionPanel(relay), columnA(relay, editor::Target::toneA), columnB(relay, editor::Target::toneB),
-      patchArea(relay)
+namespace
+{
+
+constexpr int nameLine = 0;
+constexpr int editedValueLine = 1;
+
+} // namespace
+
+// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-007, RQ-GUI-008, RQ-GUI-012, DEC-DSN-010
+Canvas::Canvas(SessionRelay& sessionRelay)
+    : relay(sessionRelay), panel([this](juce::Graphics& g) { display.paintSurroundings(g); }), connectionPanel(sessionRelay),
+      columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), patchArea(sessionRelay)
 {
     setLookAndFeel(&look.get()); // for the menus, which are its children (DEC-GUI-005)
+    display.setTopLeftPosition(static_cast<int>(design::layoutDisplayInset), static_cast<int>(design::layoutDisplayOffset));
+    showPatchName();
     addAndMakeVisible(panel);
+    addAndMakeVisible(display);
     addAndMakeVisible(connectionPanel);
     addAndMakeVisible(columnA);
     addAndMakeVisible(columnB);
@@ -30,6 +44,9 @@ void Canvas::soundChanged(const editor::SoundChange& change)
     columnA.refresh(change);
     columnB.refresh(change);
     patchArea.refresh(change);
+    if (change.target == editor::Target::patch)
+        showPatchName();
+    showEditedValue(change);
 }
 
 // RQ-GUI-012, RQ-GUI-013, DEC-GUI-002
@@ -45,6 +62,20 @@ ConnectionPanel& Canvas::connection() noexcept
     return connectionPanel;
 }
 
+// RQ-GUI-008
+const SegmentDisplay& Canvas::mainDisplay() const noexcept
+{
+    return display;
+}
+
+// RQ-GUI-002, RQ-GUI-007
+const std::vector<std::unique_ptr<ParameterControl>>& Canvas::controls(editor::Target target) const noexcept
+{
+    if (target == editor::Target::patch)
+        return patchArea.controls();
+    return target == editor::Target::toneA ? columnA.controls() : columnB.controls();
+}
+
 // RQ-GUI-001
 ToneColumn& Canvas::column(editor::Target tone) noexcept
 {
@@ -55,6 +86,30 @@ ToneColumn& Canvas::column(editor::Target tone) noexcept
 PatchArea& Canvas::patch() noexcept
 {
     return patchArea;
+}
+
+// RQ-GUI-008: the same name again asks for no drawing.
+void Canvas::showPatchName()
+{
+    display.setLine(nameLine, nameOf(relay.session(), relay.descriptions(), editor::Target::patch));
+}
+
+// RQ-GUI-009: a whole Tone or Patch concerns several controls, and a name none: the line then stays as it is.
+void Canvas::showEditedValue(const editor::SoundChange& change)
+{
+    const ParameterControl* edited = nullptr;
+    for (const auto& control : controls(change.target))
+        if (control->isConcernedBy(change.numbers))
+        {
+            if (edited != nullptr)
+                return;
+            edited = control.get();
+        }
+    if (edited == nullptr)
+        return;
+    const bool isForBoth = change.origin == editor::Origin::user && relay.session().isLinked();
+    display.setLine(editedValueLine,
+                    editedLine(labelOf(change.target, isForBoth), edited->parameter().name, edited->valueText()));
 }
 
 } // namespace superjx::plugin::ui

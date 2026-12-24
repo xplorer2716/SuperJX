@@ -3,7 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
-#include "plugin/ui/DisplayLayout.hpp"
+#include "plugin/ui/SoundText.hpp"
 
 namespace superjx::plugin::ui
 {
@@ -40,10 +40,15 @@ juce::Rectangle<int> firstColumn()
 } // namespace
 
 // RQ-GUI-001, RQ-GUI-002, DEC-GUI-003: both columns come from the same table, at the same places in the column.
-ToneColumn::ToneColumn(SessionRelay& relay, Target tone)
-    : shownTone(tone), sections(*this, relay, tone, toneSections(relay.descriptions()), firstColumn().getPosition())
+ToneColumn::ToneColumn(SessionRelay& sessionRelay, Target tone)
+    : relay(sessionRelay), shownTone(tone),
+      sections(*this, sessionRelay, tone, toneSections(sessionRelay.descriptions()), firstColumn().getPosition())
 {
     setBounds(firstColumn().translated(tone == Target::toneA ? 0 : columnDistance(), 0));
+    name.setTopRightPosition(getWidth() - static_cast<int>(design::layoutNameInset),
+                             static_cast<int>(design::layoutLetterOffset));
+    addAndMakeVisible(name);
+    showName();
 }
 
 // RQ-GUI-001
@@ -58,10 +63,19 @@ const std::vector<std::unique_ptr<ParameterControl>>& ToneColumn::controls() con
     return sections.controls();
 }
 
-// DEC-GUI-004
+// RQ-GUI-008
+const SegmentDisplay& ToneColumn::nameDisplay() const noexcept
+{
+    return name;
+}
+
+// DEC-GUI-004, RQ-GUI-008
 void ToneColumn::refresh(const editor::SoundChange& change)
 {
+    if (change.target != shownTone)
+        return;
     sections.refresh(change);
+    showName();
 }
 
 // RQ-GUI-001, RQ-GUI-002, RQ-DSN-006, RQ-DSN-014: the letter is a mark, so it is flat.
@@ -84,11 +98,17 @@ void ToneColumn::paint(juce::Graphics& g)
 
     // The line goes from the title to the name of the Tone
     const float lineStart = title.getRight() + design::layoutTitleGap;
-    const float lineEnd = design::layoutColumnWidth - design::layoutNameInset - measuresOf(DisplayKind::toneName).width() -
-                          design::spaceLoose;
+    const float lineEnd = static_cast<float>(name.getX()) - design::spaceLoose;
     g.fillRect(juce::Rectangle<float>{lineStart, plate.getCentreY(), lineEnd - lineStart, design::strokeBorder});
 
+    name.paintSurroundings(g);
     sections.paintTitles(g, {});
+}
+
+// RQ-GUI-008: the same name again asks for no drawing.
+void ToneColumn::showName()
+{
+    name.setLine(0, nameOf(relay.session(), relay.descriptions(), shownTone));
 }
 
 } // namespace superjx::plugin::ui

@@ -5,6 +5,8 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/PixelImage.hpp"
 
+#include <utility>
+
 namespace superjx::plugin::ui
 {
 
@@ -70,7 +72,7 @@ void paintSeam(juce::Graphics& g, float x)
 } // namespace
 
 // RQ-DSN-008: the size is that of the logical canvas.
-Panel::Panel()
+Panel::Panel(std::function<void(juce::Graphics&)> drawMarks) : marks(std::move(drawMarks))
 {
     setSize(static_cast<int>(design::canvasWidth), static_cast<int>(design::canvasHeight));
     setOpaque(true);
@@ -94,6 +96,8 @@ juce::Image Panel::imageAt(float scale)
         const float leftSeam = design::spaceLoose + design::layoutColumnWidth + design::spaceTight;
         paintSeam(g, leftSeam);
         paintSeam(g, design::canvasWidth - leftSeam);
+        if (marks)
+            marks(g);
     }
     image = juce::NativeImageType().convert(drawing);
     imageScale = scale;

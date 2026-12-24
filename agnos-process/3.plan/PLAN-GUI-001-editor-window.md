@@ -91,7 +91,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-005: Connect the Tone columns
 - **Tier**: L
-- **Status**: Done
+- **Status**: In Progress
 - **Description**: Both columns with their letter, title, section titles and 44 controls each, which read and change the session. The place of the envelopes stays empty until TASK-GUI-010.
 - **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-DSN-006, RQ-DSN-014, RQ-TON-001
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
@@ -104,7 +104,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-GUI-003, TASK-GUI-004
 - **Assignee**: AI
 - **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. **The last criterion, the trial on the JX-10, is still to be done by the owner.**
-- **Assumptions**: New tokens with the values of the mockup: `layout.letterInset`, `layout.letterOffset`, `layout.titleGap`, `layout.nameInset`, `size.letterPlate`. Marked Done before the trial, since the owner asked on 2026-12-24 to go on without them.
+- **Assumptions**: New tokens with the values of the mockup: `layout.letterInset`, `layout.letterOffset`, `layout.titleGap`, `layout.nameInset`, `size.letterPlate`. The next tasks started before the trial, since the owner asked on 2026-12-24 to go on without them.
 
 ### TASK-GUI-006: Connect the Patch area
 - **Tier**: M
@@ -123,7 +123,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-007: Fill the fluorescent displays
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Patch name and last edited value on the main display, name of each Tone in its column, and measure of the time between a change and the end of its drawing.
 - **Requirement refs**: RQ-GUI-008, RQ-GUI-009, RQ-GUI-016, RQ-PRM-006
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-008)
@@ -135,8 +135,8 @@ This plan implements the tasks in the format specified below.
   - Given 50 changes per second for 60 seconds from a simulated input in the standalone program, When the times are read, Then 95 % are at most 100 ms.
 - **Dependencies**: TASK-GUI-005, TASK-GUI-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 242 of 242 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports (`DisplaysTests.cpp`), the fourth with every value of the 77 parameters. **The last criterion is not verified**: `superjx_window_timing` (new, not distributed) answers that it cannot measure, since an empty window was drawn 3.9 times per second only on the unattended virtual machine (4 s try: 95 % at 690 ms). To run on a screen in use: `build/plugin/tools/window_timing/Release/superjx_window_timing.exe`. As an indication, JUCE by software needs 3 ms on average to draw one change, 17 ms at most.
+- **Assumptions**: New tokens with the values of the mockup: `size.372`, `layout.displayInset`, `layout.displayOffset`. The value is at the right end of the line. A key mode or a bend range is shown as one parameter. The time is counted from the reception, a little before the notification.
 
 ### TASK-GUI-008: Enter names on the displays
 - **Tier**: M

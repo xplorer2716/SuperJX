@@ -14,7 +14,7 @@ class Canvas final : public juce::Component
 {
 public:
     /// The relay must live longer.
-    explicit Canvas(SessionRelay& relay);
+    explicit Canvas(SessionRelay& sessionRelay);
     ~Canvas() override;
 
     /// Shows the new values of a change.
@@ -25,13 +25,23 @@ public:
 
     [[nodiscard]] ConnectionPanel& connection() noexcept;
 
+    [[nodiscard]] const SegmentDisplay& mainDisplay() const noexcept;
+
+    /// Controls of a target.
+    [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls(editor::Target target) const noexcept;
+
     /// Column of a Tone; only for a Tone.
     [[nodiscard]] ToneColumn& column(editor::Target tone) noexcept;
     [[nodiscard]] PatchArea& patch() noexcept;
 
 private:
+    void showPatchName();
+    void showEditedValue(const editor::SoundChange& change);
+
+    SessionRelay& relay;
     juce::SharedResourcePointer<ControlLookAndFeel> look;
     Panel panel;
+    SegmentDisplay display{DisplayKind::main};
     ConnectionPanel connectionPanel;
     ToneColumn columnA;
     ToneColumn columnB;

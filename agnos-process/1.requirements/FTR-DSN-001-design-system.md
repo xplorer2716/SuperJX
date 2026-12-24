@@ -401,6 +401,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
 | `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
 | `layout.stateOffset` | 38 | From the top of the window to the display of the connection state; value of the mockup |
+| `layout.displayInset` | 372 | From the left of the window to the main display; value of the mockup |
+| `layout.displayOffset` | 17 | From the top of the window to the main display; value of the mockup |
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
 | `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
 | `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |

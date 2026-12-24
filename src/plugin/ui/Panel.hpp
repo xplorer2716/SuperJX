@@ -3,6 +3,8 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <functional>
+
 namespace superjx::plugin::ui
 {
 
@@ -11,7 +13,8 @@ namespace superjx::plugin::ui
 class Panel final : public juce::Component
 {
 public:
-    Panel();
+    /// The function, if one is given, adds to the image the marks that never change, in units of the canvas.
+    explicit Panel(std::function<void(juce::Graphics&)> drawMarks = {});
 
     /// The panel in physical pixels, at a scale.
     [[nodiscard]] juce::Image imageAt(float scale);
@@ -19,6 +22,7 @@ public:
     void paint(juce::Graphics& g) override;
 
 private:
+    const std::function<void(juce::Graphics&)> marks;
     juce::Image image;
     float imageScale = 0;
 

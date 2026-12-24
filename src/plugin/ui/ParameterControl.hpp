@@ -5,6 +5,7 @@
 #include "plugin/ui/Controls.hpp"
 
 #include <memory>
+#include <string>
 #include <vector>
 
 namespace superjx::plugin::ui
@@ -27,6 +28,9 @@ public:
 
     /// Its parameter; the first one, if it has two.
     [[nodiscard]] const jx10::Parameter& parameter() const noexcept;
+
+    /// Value as the JX-10 shows it, or nothing if it is unknown.
+    [[nodiscard]] std::string valueText() const;
 
     /// Tells whether one of these SysEx numbers is that of a parameter of this control.
     [[nodiscard]] bool isConcernedBy(const std::vector<int>& numbers) const;

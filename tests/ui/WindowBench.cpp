@@ -36,8 +36,7 @@ plugin::ui::Canvas& WindowBench::canvas() const
 // RQ-GUI-002, RQ-GUI-007
 ParameterControl& WindowBench::control(Target target, const std::string& identifier) const
 {
-    const auto& controls = target == Target::patch ? canvas().patch().controls() : canvas().column(target).controls();
-    for (const auto& control : controls)
+    for (const auto& control : canvas().controls(target))
         if (control->parameter().id == identifier)
             return *control;
     throw std::invalid_argument(identifier);
