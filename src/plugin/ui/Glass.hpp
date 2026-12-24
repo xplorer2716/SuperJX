@@ -9,6 +9,10 @@ namespace superjx::plugin::ui
 /// Fills an area with the glass of a display.
 void fillGlass(juce::Graphics& g, juce::Rectangle<float> area, float radius);
 
+/// Dust and smears on the glass of the main display, for a size in physical pixels: always the same ones, at the same places
+/// of the glass at every scale.
+[[nodiscard]] juce::Image glassTexture(int width, int height, float scale);
+
 /// Glass of a small display with its thin edge, which is lit under the pointer.
 void drawFlatGlass(juce::Graphics& g, juce::Rectangle<float> bounds, bool isEdgeLit);
 

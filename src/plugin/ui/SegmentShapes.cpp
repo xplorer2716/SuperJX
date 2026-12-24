@@ -36,8 +36,8 @@ namespace
 // docs/mockup/build_window_mockup.py reads both tables below, written as they are here: one line of eight masks after the
 // other, then one line for each character that differs.
 
-/// Segments of each character from the space on, bit 0 for the first one of the array axes; bit 14 is the point
-/// (RQ-GUI-010, DEC-DSN-008).
+/// Segments of each character from the space on, bit 0 for the first one of the array axes; bit 14 is the point, which the
+/// characters of the array differences do without (RQ-GUI-010, DEC-DSN-008).
 constexpr std::array<std::uint16_t, lastCharacter - firstCharacter + 1> segmentMasks{
     0x0000, 0x4006, 0x0202, 0x12CE, 0x12ED, 0x3FE4, 0x2359, 0x0200,
     0x2400, 0x0900, 0x3FC0, 0x12C0, 0x0800, 0x00C0, 0x4000, 0x0C00,
@@ -51,7 +51,6 @@ constexpr std::array<std::uint16_t, lastCharacter - firstCharacter + 1> segmentM
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
     0x0000, 0x0000, 0x0000, 0x0949, 0x1200, 0x2489, 0x0CC0};
-constexpr std::uint16_t pointMask = 0x4000;
 
 /// Character whose segments are not those of the table.
 struct Difference
@@ -63,6 +62,9 @@ struct Difference
 /// Characters drawn as the JX-10 does, then those that must differ from another one (RQ-GUI-010, DEC-DSN-008). The digit 0
 /// has no slash on the JX-10 (FACT-PHO-009): that of the table is kept, to tell it from the letter O.
 constexpr std::array differences{
+    Difference{'!', 0x0006}, // without the point, kept for the edit mark (FACT-PHO-064)
+    Difference{'.', 0x0800}, // lower left diagonal, as the comma (FACT-PHO-065)
+    Difference{'?', 0x1083}, // without the point
     Difference{'3', 0x00CF}, // both halves of the middle bar (FACT-PHO-009)
     Difference{'5', 0x00ED}, // squared like the other digits, without the diagonal of the table (FACT-PHO-065)
     Difference{'7', 0x0027}, // upper left vertical added (FACT-PHO-065)
@@ -131,9 +133,23 @@ Stroke slanted(const Stroke& axis)
     return {start.x, start.y, end.x, end.y};
 }
 
+/// Diagonal from a corner of the cell to its centre, steeper and shorter than its axis: it leaves the vertical and the bar of
+/// the corner, and stops before the centre (RQ-DSN-007, FACT-PHO-066).
+Stroke diagonalOn(const Stroke& axis)
+{
+    const float startX = axis.startX + std::copysign(design::displayDiagonalSide, axis.endX - axis.startX);
+    const float startY = axis.startY + std::copysign(design::displayDiagonalBar, axis.endY - axis.startY);
+    const float width = axis.endX - startX;
+    const float height = axis.endY - startY;
+    const float share = design::displayDiagonalCentre / std::hypot(width, height);
+    return slanted({startX, startY, axis.endX - width * share, axis.endY - height * share});
+}
+
 /// Segment of an axis: shortened at each end, then slanted (RQ-DSN-007, FACT-XPC-1176).
 Stroke segmentOn(const Stroke& axis)
 {
+    if (axis.startX != axis.endX && axis.startY != axis.endY)
+        return diagonalOn(axis);
     const float width = axis.endX - axis.startX;
     const float height = axis.endY - axis.startY;
     const float share = design::displaySegmentGap / std::hypot(width, height);
@@ -142,6 +158,12 @@ Stroke segmentOn(const Stroke& axis)
 }
 
 } // namespace
+
+// RQ-DSN-007, FACT-PHO-059, FACT-PHO-064
+Shape editMark()
+{
+    return {{}, {point()}};
+}
 
 // RQ-DSN-007, FACT-PHO-058
 Shape wholeCell()
@@ -175,8 +197,6 @@ Shape shapeOf(char character)
     for (std::size_t bit = 0; bit < axes.size(); ++bit)
         if ((mask >> bit & 1) != 0)
             shape.strokes.push_back(segmentOn(axes[bit]));
-    if ((mask & pointMask) != 0)
-        shape.dots.push_back(point());
     return shape;
 }
 

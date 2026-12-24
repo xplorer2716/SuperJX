@@ -76,12 +76,14 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 ### RQ-DSN-007: Appearance of the fluorescent display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphor` on `display.glass`, with the unlit segments visible at `display.unlit`, and with lengths expressed as fractions of the character cell.
-- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009, FACT-PHO-057). Its unlit segments can be seen while it is lit (FACT-PHO-058). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
+- **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphorCore` on `display.glass`, with a narrow glow and a wide haze in `display.phosphor`, with the unlit segments visible at `display.unlit` and `display.unlitVeil`, with a fixed texture of dust and smears on the glass of the main display, and with lengths expressed as fractions of the character cell.
+- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009, FACT-PHO-057). Its unlit segments can be seen while it is lit (FACT-PHO-058). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777). Glow, haze, colours and texture are those that the owner retained beside the photographs of their JX-10 (2026-12-23; FACT-PHO-066, FACT-PHO-067). The point marks an edited cell, as on the JX-10 (FACT-PHO-059, FACT-PHO-064).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
   - Given the scale doubled, When the display is drawn, Then the segment thickness and the glow radius in pixels are doubled, to within one pixel.
+  - Given two texts with a character in common at the same place, When both are drawn, Then the texture of the glass is the same.
+  - Given a cell marked as edited, When it is drawn, Then its point is lit, whatever its character; no character lights it.
 - **Dependencies**: RQ-DSN-003, RQ-DSN-008
 
 ### RQ-DSN-008: Uniform scaling of the window
@@ -92,7 +94,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the window at 100 %, When its width is doubled, Then its height, texts and strokes are doubled and no control moves relative to the others.
-  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings, without the glow of their neighbours, are identical to the pixel.
+  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings, without the glow of their neighbours nor the texture of the glass, are identical to the pixel.
 - **Dependencies**: RQ-DSN-003
 
 ### RQ-DSN-009: Typeface independent of the system
@@ -322,8 +324,9 @@ fractions of section 2.7.
 | `colour.red.200` | `#FFC2BD` |
 | `colour.green.500` | `#4FE07B` |
 | `colour.green.200` | `#D6FFE0` |
-| `colour.phosphor.400` | `#3DF0C4` |
-| `colour.phosphor.200` | `#A9F7E8` |
+| `colour.phosphor.400` | `#25C9CD` |
+| `colour.phosphor.300` | `#7FB4B4` |
+| `colour.phosphor.200` | `#BDF8F8` |
 
 `metal` holds the warm greys of the panel, `black` the neutral ones of the keys. The hues come from the photographs
 (FACT-PHO-011, FACT-PHO-018, FACT-PHO-019); the lightnesses are chosen by eye, since the photographs do not give them.
@@ -369,8 +372,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `light.openCore` | `green.200` | Its bright centre |
 | `light.failure` | `red.500` | Port that failed |
 | `slider.dot` | `vermilion.500` | Dot on the cap of a slider |
-| `display.phosphor` | `phosphor.400` | Glow, unlit segments |
+| `display.phosphor` | `phosphor.400` | Glow, haze, unlit segments |
 | `display.phosphorCore` | `phosphor.200` | Lit segments, envelope line |
+| `display.unlitSegment` | `phosphor.300` | Veil over the unlit segments |
 | `display.glassTop` | `glass.950` | Glass, top |
 | `display.glass` | `glass.900` | Glass, bottom |
 
@@ -474,7 +478,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
 | `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
-| `size.partPlate` | 14 | Side of the plate of the letter in the title of PART A or PART B; chosen in TASK-DSN-012, submitted to the owner |
+| `size.partPlate` | 14 | Side of the plate of the letter in the title of PART A or PART B; chosen in TASK-DSN-012, approved by the owner |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
   118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
@@ -520,7 +524,7 @@ piece, the middle bar in two halves, four side verticals, two central ones and f
 
 Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. The proportions agree with two
 photographs of the JX-10 display (FACT-PHO-010, FACT-PHO-059): 0.64 between the left and right segments for 0.58 to 0.63
-measured, 1.02 between the top and bottom ones for about 1.0, a thickness of 0.09 for about 0.11, enlarged by the
+measured, 1.02 between the top and bottom ones for about 1.0, a thickness of 0.105 for about 0.11, enlarged by the
 overexposure. The slant is the measured one, 0.10 in the middle of the display. A character is about 45 pixels wide on the
 larger photograph, so a second decimal is partly a choice.
 
@@ -546,24 +550,33 @@ place and this size are close to those measured on the larger photograph (FACT-P
 | `display.segmentRight` | 0.82 | Right segments |
 | `display.segmentTop` | 0.14 | Top segments |
 | `display.segmentBottom` | 1.16 | Bottom segments |
-| `display.segmentStroke` | 0.09 | Thickness |
-| `display.segmentGap` | 0.03 | Shortening at each end |
+| `display.segmentStroke` | 0.105 | Thickness |
+| `display.segmentGap` | 0.03 | Shortening at each end, diagonals excepted |
+| `display.diagonalSide` | 0.055 | From the axis of the outer vertical to the outer end of a diagonal |
+| `display.diagonalBar` | 0.02 | From the axis of the top or bottom bar to this end |
+| `display.diagonalCentre` | 0.115 | From the centre of the cell to the inner end of a diagonal |
 | `display.slant` | 0.10 | Horizontal shift per unit of height |
-| `display.unlit` | 0.06 | Light of an unlit segment, relative to a lit one |
-| `display.glowRadius` | 0.12 | Radius of the glow |
-| `display.glowLevel` | 0.60 | Strength of the glow |
+| `display.unlit` | 0.06 | Light of the phosphor in an unlit segment |
+| `display.unlitVeil` | 0.11 | Strength of `display.unlitSegment` over it |
+| `display.glowWidth` | 0.20 | Thickness of the segments that give the glow |
+| `display.glowRadius` | 0.113 | Blur of the glow |
+| `display.glowLevel` | 0.80 | Strength of the glow |
+| `display.hazeWidth` | 0.55 | Thickness of the segments that give the haze |
+| `display.hazeRadius` | 0.28 | Blur of the haze |
+| `display.hazeLevel` | 0.42 | Strength of the haze |
 
 Lines are centred in the height of their glass. Widths follow: main display 2 x (7 + 16 + 13) + 32 x 15 = 552, Tone name
 2 x 13 + 10 x 15 = 176, connection state 2 x 10 + 20 x 9.8 = 216.
 
 Deviations from the JX-10, all intended:
 - **Unlit segments**: on a lit JX-10 display they reflect the light of the room, grey or reddish (FACT-PHO-012,
-  FACT-PHO-058). SuperJX draws them in the colour of the phosphor, very dark, always visible (RQ-DSN-007).
+  FACT-PHO-058). SuperJX draws them in a dark blue-grey, always visible (RQ-DSN-007).
 - **Digit 0**: it has no slash on the JX-10 (FACT-PHO-009). SuperJX gives it one, to draw it differently from the letter O
   (RQ-GUI-010).
 - **Mark below each cell**: its use is not known (FACT-PHO-058). SuperJX does not draw it.
 - **Two lines**: the JX-10 has one (RQ-GUI-008).
-- **Glow**: chosen by eye, since the photographs do not allow it to be measured.
+- **Glow and haze**: chosen by eye by the owner, since the photographs do not allow them to be measured.
+- **Diagonals**: the four are the same, while those of the JX-10 differ (FACT-PHO-066).
 
 ### 2.8 Materials
 
@@ -579,6 +592,8 @@ Deviations from the JX-10, all intended:
 | `material.highlight` | 0.50 | Strength of the lit upper edges of the caps |
 | `material.lip` | 0.55 | Strength of the lit edge below and on the right of a frame |
 | `material.lightGlow` | 0.38 | Strength of the halo of a light |
+| `material.dust` | 0.10 | Greatest strength of a speck of dust on the glass of the main display |
+| `material.smear` | 0.13 | Greatest strength of a smear on this glass |
 | `material.reflection` | 0.028 | Strength of the reflection on the glass of the main display; value of the mockup |
 
 The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23); grain and gradients keep their
@@ -590,6 +605,8 @@ strength.
 - **Main display**: four bevels in different blacks, two strips in the grey of the panel, a recessed glass with a faint
   reflection (FACT-PHO-013).
 - **Reflection of the main glass**: slanted band from 0.60 to 0.86 of the width of the glass at its top, 0.48 to 0.74 at its bottom.
+- **Texture of the main glass**: specks of dust and a few smears, always the same ones at every scale, below the characters and
+  the reflection. The small displays have none.
 - **Small displays**: flat glass with a thin dark edge and a thin lit line below. No bevel, no shadow around, no reflection.
 
 ## 3. Component Interaction States
@@ -674,9 +691,9 @@ A component token refers to the semantic token shown.
 ### Fluorescent display
 | Field | Value |
 |---|---|
-| Anatomy | glass, unlit segments and points, glow, lit segments and points; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
+| Anatomy | glass, its texture (main display), unlit segments and points, haze, glow, lit segments, lit point of an edited cell; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
 | States implemented | idle, hover (names and connection state), focused (name entry), disabled |
-| Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.glass` |
+| Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.unlitSegment`, `display.glass`, `material.dust`, `material.smear` |
 | Variants | main display, raised, of two lines of 32 characters; small flat displays: Tone name of one line of 10 characters, connection state of two lines of 20 |
 | Behaviour owner | RQ-GUI-008 to RQ-GUI-012 |
 
@@ -723,7 +740,7 @@ A component token refers to the semantic token shown.
 | `text.primary` | `surface.panelLight` / `surface.panel` / `surface.panelDark` | 4.5 | 4.6 / 5.5 / 7.0 |
 | `accent.toneA` / `accent.toneB` / `accent.patch` / `accent.transfer` | `surface.key` | 4.5 | 6.7 / 6.8 / 10.4 / 5.4 |
 | `accent.toneA` / `accent.toneB` | `surface.plate` | 4.5 | 9.0 / 9.1 |
-| `display.phosphorCore` | `display.glass` | 4.5 | 14.7 |
+| `display.phosphorCore` | `display.glass` | 4.5 | 15.4 |
 | `border.control` | `surface.panelLight` / `surface.panel` / `surface.groove` | 3 | 3.1 / 3.7 / 10.9 |
 | `text.disabled` | `surface.panelLight` / `surface.panel` | 3 | 3.1 / 3.7 |
 | `text.disabledKey` | `surface.key` | 3 | 4.7 |
@@ -731,7 +748,7 @@ A component token refers to the semantic token shown.
 
   Captions of keys are measured on the middle of the gradient, where they are printed. Accents that share a value with
   another one are not repeated.
-  An unlit segment has 1.1:1 on the glass and 13:1 with a lit one: just visible, and never read as a character.
+  An unlit segment has 1.3:1 on the glass and 11:1 with a lit one: just visible, and never read as a character.
 - **Minimum hit target size**: `size.targetMinimum` (RQ-DSN-012).
 - **Resizability**: RQ-DSN-008.
 - **Never colour alone**: a Tone has its letter; a chosen step has its light, much lighter than the others; an unavailable

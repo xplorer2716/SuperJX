@@ -6,7 +6,9 @@ the JX-10 (FACT-PHO-009 to FACT-PHO-024); no image is copied. Run from the root:
 import json
 import re
 from html import escape
+from math import copysign, hypot
 from pathlib import Path
+from random import Random
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).with_name("superjx-window-v2.svg")
@@ -69,8 +71,11 @@ MASKS.update((c[-1], int(m, 16)) for c, m in entries(
     "differences", rf"Difference\s*\{{\s*{CHARACTER}\s*,\s*{HEX}\s*\}}"))
 for drawn_apart in ":x":  # the code does not take their shapes from the table; the mockup has no text with them
     del MASKS[drawn_apart]
-L, R, T, B, GAP, SLANT, STROKE, UNLIT = (TOKENS["display." + n] for n in (
-    "segmentLeft", "segmentRight", "segmentTop", "segmentBottom", "segmentGap", "slant", "segmentStroke", "unlit"))
+L, R, T, B, GAP, SLANT, STROKE, UNLIT, VEIL = (TOKENS["display." + n] for n in (
+    "segmentLeft", "segmentRight", "segmentTop", "segmentBottom", "segmentGap", "slant", "segmentStroke", "unlit", "unlitVeil"))
+SIDE, BAR, CENTRE = (TOKENS["display.diagonal" + n] for n in ("Side", "Bar", "Centre"))
+LIGHTS = [tuple(TOKENS[f"display.{layer}{n}"] for n in ("Width", "Radius", "Level")) for layer in ("haze", "glow")]
+DUST, SMEAR = TOKENS["material.dust"], TOKENS["material.smear"]
 C, M = (L + R) / 2, (T + B) / 2
 SEGMENTS = [(L, T, R, T), (R, T, R, M), (R, M, R, B), (L, B, R, B), (L, M, L, B), (L, T, L, M), (L, M, C, M), (C, M, R, M),
             (L, T, C, M), (C, T, C, M), (R, T, C, M), (L, B, C, M), (C, M, C, B), (R, B, C, M)]
@@ -83,9 +88,13 @@ def segment_path(mask, x, y, cell):
     parts = []
     for bit, (x0, y0, x1, y1) in enumerate(SEGMENTS):
         if mask >> bit & 1:
-            length = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** .5
-            dx, dy = (x1 - x0) / length * GAP * 1.6, (y1 - y0) / length * GAP * 1.6
-            ends = [(x0 + dx, y0 + dy), (x1 - dx, y1 - dy)]
+            diagonal = x0 != x1 and y0 != y1
+            if diagonal:  # it leaves the corner and stops before the centre (FACT-PHO-066)
+                x0, y0 = x0 + copysign(SIDE, x1 - x0), y0 + copysign(BAR, y1 - y0)
+            length = hypot(x1 - x0, y1 - y0)
+            start, end = (0, CENTRE) if diagonal else (GAP, GAP)
+            ends = [(x0 + (x1 - x0) * start / length, y0 + (y1 - y0) * start / length),
+                    (x1 - (x1 - x0) * end / length, y1 - (y1 - y0) * end / length)]
             (a, b), (c, d) = [(x + (px + SLANT * (M - py)) * cell, y + py * cell) for px, py in ends]
             parts.append(f"M{a:.2f} {b:.2f}L{c:.2f} {d:.2f}")
     if mask & POINT:  # circle as wide as the gap: with the thickness of the stroke, a disc
@@ -95,21 +104,42 @@ def segment_path(mask, x, y, cell):
 
 
 def vfd(x, y, value, count, cell):
-    """One line of characters: unlit cells, glow, lit segments (RQ-DSN-007)."""
+    """One line of characters: unlit cells, haze, glow, lit segments (RQ-DSN-007)."""
     unlit = "".join(segment_path(WHOLE_CELL, x + i * cell, y, cell) for i in range(count))
     lit = "".join(segment_path(MASKS[c], x + i * cell, y, cell) for i, c in enumerate(value[:count]))
     width = f'stroke-width="{STROKE * cell:.2f}"'
-    add(f'<g fill="none" stroke-linecap="round" aria-label="{escape(value.strip())}">'
+    add(f'<g fill="none" aria-label="{escape(value.strip())}">'
         f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity="{UNLIT}" {width}/>'
-        f'<path d="{lit}" stroke="$display.phosphor$" stroke-opacity=".75" stroke-width="{.17 * cell:.2f}" filter="url(#glow)"/>'
-        f'<path d="{lit}" stroke="$display.phosphorCore$" {width}/></g>')
+        f'<path d="{unlit}" stroke="$display.unlitSegment$" stroke-opacity="{VEIL}" {width}/>')
+    for index, (thickness, radius, level) in enumerate(LIGHTS):
+        name = f"light-{index}-{cell}".replace(".", "-")
+        add(f'<filter id="{name}" filterUnits="userSpaceOnUse" x="{x - cell}" y="{y - cell}" width="{(count + 2) * cell}" height="{4 * cell}">'
+            f'<feGaussianBlur stdDeviation="{radius * cell:.3f}"/></filter>'
+            f'<path d="{lit}" stroke="$display.phosphor$" opacity="{level}" stroke-width="{thickness * cell:.2f}" filter="url(#{name})"/>')
+    add(f'<path d="{lit}" stroke="$display.phosphorCore$" {width}/></g>')
+
+
+def texture(x, y, w, h):
+    """Dust and smears of the main glass, always the same; not at the places of the code (RQ-DSN-013)."""
+    random = Random(10)
+    add(f'<svg x="{x}" y="{y}" width="{w}" height="{h}" fill="$text.primary$"><g opacity="{SMEAR}" filter="url(#soft)">')
+    for _ in range(7):
+        a, b, half = random.uniform(0, w), random.uniform(0, h), random.uniform(15, 45)
+        add(f'<ellipse cx="{a:.1f}" cy="{b:.1f}" rx="{half:.1f}" ry="2.5" opacity="{random.random():.2f}" '
+            f'transform="rotate({random.uniform(-20, 20):.1f} {a:.1f} {b:.1f})"/>')
+    add("</g>")
+    for _ in range(260):
+        add(f'<circle cx="{random.uniform(0, w):.1f}" cy="{random.uniform(0, h):.1f}" r="{random.uniform(.25, .6):.2f}" '
+            f'opacity="{random.random() * random.random() * DUST:.3f}"/>')
+    add("</svg>")
 
 
 def glass(x, y, w, h):
     """Recessed glass of the main display, with its reflection (RQ-DSN-013)."""
     add(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="url(#glass)"/>'
-        f'<rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#glassShade)"/>'
-        f'<path d="M{x + w * .60} {y}H{x + w * .86}L{x + w * .74} {y + h}H{x + w * .48}Z" fill="$text.primary$" opacity=".028"/>')
+        f'<rect x="{x}" y="{y}" width="{w}" height="5" fill="url(#glassShade)"/>')
+    texture(x, y, w, h)
+    add(        f'<path d="M{x + w * .60} {y}H{x + w * .86}L{x + w * .74} {y + h}H{x + w * .48}Z" fill="$text.primary$" opacity=".028"/>')
 
 
 def bezel(x, y, w, h, bevel, strip=0):
@@ -244,7 +274,7 @@ def envelope(x, y, w, h, values):
     grid = "".join(f"M{left + i * unit:.1f} {top}V{bottom}" for i in range(5)) + f"M{left} {bottom}H{right}"
     line = f"M{left} {bottom}L{a:.1f} {top}L{d:.1f} {level:.1f}H{s:.1f}L{r:.1f} {bottom}"
     add(f'<path d="{grid}" stroke="$display.phosphor$" stroke-width=".7" opacity=".13" stroke-dasharray="1.5 2.5"/>'
-        f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="$display.phosphor$" stroke-width="3" opacity=".7" filter="url(#glow)"/>'
+        f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="$display.phosphor$" stroke-width="3" opacity="{LIGHTS[1][2]}" filter="url(#glow)"/>'
         f'<path d="{line}" stroke="$display.phosphorCore$" stroke-width="{ENVELOPE_LINE}"/></g>')
 
 
@@ -455,7 +485,7 @@ DEFS = f"""<defs>
 <linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.disc$"/><stop offset=".4" stop-color="$surface.key$"/><stop offset="1" stop-color="$surface.keyEdge$"/></linearGradient>
 <radialGradient id="dimple" cx=".55" cy=".68" r=".62"><stop offset="0" stop-color="$surface.dimple$"/><stop offset=".45" stop-color="$surface.keyDark$"/><stop offset="1" stop-color="$surface.groove$"/></radialGradient>
 <filter id="grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.15" numOctaves="2" seed="10" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .98  0 0 0 0 .93  3.2 0 0 0 -1.62" result="w"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 3.2 0 0 -1.62" result="b"/><feMerge><feMergeNode in="w"/><feMergeNode in="b"/></feMerge></filter>
-<filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="1.9"/></filter>
+<filter id="glow" x="-5%" y="-40%" width="110%" height="180%"><feGaussianBlur stdDeviation="{LIGHTS[1][1] * CELL:.3f}"/></filter>
 <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
 <filter id="tiny" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.3"/></filter>
 <g id="led"><rect width="8" height="5" rx="1.3" fill="$surface.groove$"/><rect x=".8" y=".8" width="6.4" height="3.4" rx=".8" fill="$light.off$"/><path d="M1.4 1.5H6.6" stroke="$border.highlight$" stroke-width=".6" opacity=".7"/><path d="M.8 5.5H7.6" stroke="$border.control$" stroke-width=".6" opacity=".45"/></g>

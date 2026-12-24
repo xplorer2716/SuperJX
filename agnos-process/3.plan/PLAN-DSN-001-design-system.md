@@ -185,10 +185,10 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-011: Apply the retained display look
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Look of the display closer to the photographs of the owner's JX-10, retained by the owner on 2026-12-23 after comparison at 100 %, to be refined later. Values of the trial, as fractions of the cell: `display.phosphor` `#25C9CD`, `display.phosphorCore` `#BDF8F8`; thickness 0.105; narrow glow of width 0.20, blur 0.113 and level 0.80; wide haze of width 0.55, blur 0.28 and level 0.42; unlit segments `#7FB4B4` at 0.11 over the phosphor at 0.06; dust on the glass at 0.10 and smears at 0.13, as a fixed texture; diagonals whose ends are at 0.055 from the vertical and 0.02 from the bar on one side, at 0.115 from the centre on the other. The point is kept for the edit mark: `.` becomes the lower left diagonal, as `,`, and `!` and `?` no longer light it.
 - **Requirement refs**: RQ-DSN-007, RQ-DSN-008, RQ-DSN-013, RQ-GUI-010
-- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, to be amended)
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, amended)
 - **Acceptance Criteria**:
   - Given the token file, When the display is drawn, Then its colours, glow, haze, unlit segments and texture come from tokens with the values above.
   - Given two texts with a character in common at the same place, When both are drawn, Then the texture of the glass is the same, and RQ-DSN-008 still holds.
@@ -196,8 +196,8 @@ This plan implements the tasks in the format specified below.
   - Given a cell marked as edited, When it is drawn, Then its point is lit, whatever its character.
 - **Dependencies**: TASK-DSN-010, TASK-IDX-011
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. `plugin` 285 of 285 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. (1) token tables compared with the file, glow, haze and unlit colour measured on the images; (2) common part of two texts identical at 75, 100 and 200 %; (3) and (4) point looked at for the 95 characters, marked and not. The code was written before these tests, against the test-first rule: they were then run on a version with the haze, the marks, the diagonals and the clipping removed, and 6 scenarios failed. Mockup built again; the look was compared by eye with the photographs. Not built with MSVC.
+- **Assumptions**: The distances of the diagonals are measured from the axes of the strokes, before the slant; the one from the centre is along the diagonal. Dust and smears are on the main display alone; their number, sizes and places, chosen by eye, are constants of `Glass.cpp` and not tokens: to be approved by the owner. The mockup has other places for them. The glow of the envelopes and of the LFO waves follows the narrow glow, without haze. The haze stops at the edge of the glass. No requirement says yet when a cell is edited: the window marks none.
 
 ### TASK-DSN-012: Colour the parameter columns by Tone
 - **Tier**: M
@@ -211,7 +211,7 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-DSN-010
 - **Assignee**: AI
 - **Verification**: GCC on Linux. Layout test changed first, for the new accents, and one new scenario: both failed, then `plugin` 281 of 281 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. The token tables and contrasts are checked by these tests. Mockup built again and compared by eye with a capture of the standalone program: same colours, plates and lines. Not built with MSVC.
-- **Assumptions**: The window follows the mockup in the same task, since it exists now. New token `size.partPlate` = 14, not taken from an earlier mockup: to be approved by the owner. The coloured line of a title is a decoration, so it has no row in the contrast table.
+- **Assumptions**: The window follows the mockup in the same task, since it exists now. New token `size.partPlate` = 14, not taken from an earlier mockup: approved by the owner afterwards. The coloured line of a title is a decoration, so it has no row in the contrast table.
 
 ### TASK-DSN-013: Enlarge the menu texts
 - **Tier**: M

@@ -3,7 +3,6 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Blur.hpp"
-#include "plugin/ui/SegmentShapes.hpp"
 
 #include <cmath>
 
@@ -60,15 +59,16 @@ char characterAt(const juce::String& line, int column)
 
 } // namespace
 
-// RQ-DSN-007: the glow starts at half of its thickness from the axis of a segment.
+// RQ-DSN-007: the haze goes further than the glow.
 int CharacterPainter::marginFor(int cellWidth)
 {
-    return blurReach(design::displayGlowRadius * static_cast<float>(cellWidth));
+    return blurReach(design::displayHazeRadius * static_cast<float>(cellWidth));
 }
 
-// RQ-DSN-007, RQ-DSN-008, RQ-GUI-010, DEC-DSN-008: all the glows are below all the lit segments.
-juce::Image CharacterPainter::paint(const juce::StringArray& lines, const DisplayMeasures& measures, const CellGrid& grid,
-                                    const SegmentColours& newColours)
+// RQ-DSN-007, RQ-DSN-008, RQ-GUI-010, DEC-DSN-008: all the hazes are below all the glows, and these below all the lit
+// segments.
+juce::Image CharacterPainter::paint(const juce::StringArray& lines, const std::vector<juce::Point<int>>& marks,
+                                    const DisplayMeasures& measures, const CellGrid& grid, const SegmentColours& newColours)
 {
     if (cellWidth != grid.cellWidth || colours != newColours)
     {
@@ -76,37 +76,51 @@ juce::Image CharacterPainter::paint(const juce::StringArray& lines, const Displa
         colours = newColours;
         glyphs.clear();
         unlitCell = cellImage(wholeCell(), design::displaySegmentStroke, colours.unlit, cellWidth);
+        mark = glyphFrom(editMark());
     }
     const int margin = marginFor(cellWidth);
     auto image = emptyImage(juce::Image::ARGB, grid.width + 2 * margin, grid.height + 2 * margin);
     juce::Graphics g(image);
-    const auto drawCells = [&](auto&& imageOf) {
+    const auto drawAt = [&](const juce::Image& cell, int row, int column)
+    { g.drawImageAt(cell, column * grid.cellWidth, row * grid.linePitch); };
+    const auto drawLayer = [&](juce::Image Glyph::*layer)
+    {
         for (int row = 0; row < measures.rows; ++row)
             for (int column = 0; column < measures.columns; ++column)
-                g.drawImageAt(imageOf(characterAt(lines[row], column)), column * grid.cellWidth, row * grid.linePitch);
+                drawAt(glyphOf(characterAt(lines[row], column)).*layer, row, column);
+        for (const auto& place : marks)
+            drawAt(mark.*layer, place.y, place.x);
     };
-    drawCells([this](char) { return unlitCell; });
-    drawCells([this](char character) { return glyphOf(character).glow; });
-    drawCells([this](char character) { return glyphOf(character).lit; });
+    for (int row = 0; row < measures.rows; ++row)
+        for (int column = 0; column < measures.columns; ++column)
+            drawAt(unlitCell, row, column);
+    for (const auto layer : {&Glyph::haze, &Glyph::glow, &Glyph::lit})
+        drawLayer(layer);
     return image;
 }
 
-// RQ-DSN-007, RQ-GUI-016: the glow is the light of the segments, spread by its radius and blurred by it.
+// RQ-DSN-007: haze and glow are the light of the segments, spread and blurred.
+CharacterPainter::Glyph CharacterPainter::glyphFrom(const Shape& shape) const
+{
+    Glyph glyph;
+    if (shape.strokes.empty() && shape.dots.empty())
+        return glyph;
+    const auto blurred = [&](float thickness, float radius, juce::Colour colour)
+    {
+        return colour.isTransparent() ? juce::Image{}
+                                      : cellImage(shape, thickness, colour, cellWidth, radius * static_cast<float>(cellWidth));
+    };
+    glyph.haze = blurred(design::displayHazeWidth, design::displayHazeRadius, colours.haze);
+    glyph.glow = blurred(design::displayGlowWidth, design::displayGlowRadius, colours.glow);
+    glyph.lit = cellImage(shape, design::displaySegmentStroke, colours.lit, cellWidth);
+    return glyph;
+}
+
+// RQ-GUI-016
 const CharacterPainter::Glyph& CharacterPainter::glyphOf(char character)
 {
     const auto found = glyphs.find(character);
-    if (found != glyphs.end())
-        return found->second;
-    Glyph glyph;
-    const auto shape = shapeOf(character);
-    if (!shape.strokes.empty() || !shape.dots.empty())
-    {
-        if (!colours.glow.isTransparent())
-            glyph.glow = cellImage(shape, design::displaySegmentStroke + design::displayGlowRadius, colours.glow,
-                                   cellWidth, design::displayGlowRadius * static_cast<float>(cellWidth));
-        glyph.lit = cellImage(shape, design::displaySegmentStroke, colours.lit, cellWidth);
-    }
-    return glyphs.emplace(character, glyph).first->second;
+    return found != glyphs.end() ? found->second : glyphs.emplace(character, glyphFrom(shapeOf(character))).first->second;
 }
 
 } // namespace superjx::plugin::ui

@@ -9,6 +9,7 @@
 
 #include <functional>
 #include <optional>
+#include <vector>
 
 namespace superjx::plugin::ui
 {
@@ -26,6 +27,9 @@ public:
     /// at the end of the entry.
     void setLine(int line, const juce::String& text);
     [[nodiscard]] juce::String line(int line) const;
+
+    /// Lights or not the point of a cell, whatever its character: the mark of an edited value on the JX-10.
+    void setEditMark(int line, int column, bool isMarked);
 
     /// Lets the user type another name on the first line after a double click on it. The Enter key gives the name to the
     /// function, without completing it; the Escape key and the loss of the keyboard give it up. A length of 0 allows none.
@@ -50,6 +54,7 @@ public:
 
 private:
     [[nodiscard]] bool isRaised() const;
+    [[nodiscard]] juce::Rectangle<float> glassArea() const;
     void paintRaisedFrame(juce::Graphics& g, float scale);
     void paintFlatFrame(juce::Graphics& g) const;
     void paintStrip(juce::Graphics& g, juce::Rectangle<float> area, float scale);
@@ -63,6 +68,7 @@ private:
 
     const DisplayMeasures measures;
     juce::StringArray lines;
+    std::vector<juce::Point<int>> editMarks;
     bool isPointerOver = false;
 
     std::optional<NameEntry> nameEntry;
@@ -73,6 +79,7 @@ private:
     juce::Image characters;
     float charactersScale = 0;
     juce::Image grain;
+    juce::Image texture;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SegmentDisplay)
 };

@@ -79,6 +79,22 @@ juce::String SegmentDisplay::line(int line) const
     return lines[line];
 }
 
+// RQ-DSN-007, RQ-GUI-016, FACT-PHO-064
+void SegmentDisplay::setEditMark(int line, int column, bool isMarked)
+{
+    jassert(line >= 0 && line < measures.rows && column >= 0 && column < measures.columns);
+    const juce::Point<int> cell{column, line};
+    const auto found = std::ranges::find(editMarks, cell);
+    if ((found != editMarks.end()) == isMarked)
+        return;
+    if (isMarked)
+        editMarks.push_back(cell);
+    else
+        editMarks.erase(found);
+    characters = {};
+    repaint();
+}
+
 // RQ-GUI-011, RQ-GUI-013, DEC-GUI-006
 void SegmentDisplay::allowEntry(std::size_t greatestLength, std::function<void(const std::string&)> whenEntered)
 {
@@ -204,6 +220,13 @@ bool SegmentDisplay::isRaised() const
     return measures.bevel > 0;
 }
 
+// RQ-DSN-007, RQ-DSN-013: what the characters light, without the frame.
+juce::Rectangle<float> SegmentDisplay::glassArea() const
+{
+    const auto bounds = getLocalBounds().toFloat();
+    return isRaised() ? bounds.reduced(measures.bevel + measures.strip, measures.bevel) : bounds.reduced(design::strokeBorder);
+}
+
 // RQ-DSN-013, FACT-PHO-013: four bevels, two strips, and a glass with a faint reflection.
 void SegmentDisplay::paintRaisedFrame(juce::Graphics& g, float scale)
 {
@@ -218,10 +241,18 @@ void SegmentDisplay::paintRaisedFrame(juce::Graphics& g, float scale)
     g.setColour(toJuce(design::borderHighlight).withAlpha(design::materialHighlight));
     g.fillRect(frame.withHeight(design::strokeBorder));
 
-    auto glass = inside;
-    paintStrip(g, glass.removeFromLeft(measures.strip), scale);
-    paintStrip(g, glass.removeFromRight(measures.strip), scale);
+    paintStrip(g, inside.withWidth(measures.strip), scale);
+    paintStrip(g, inside.withLeft(inside.getRight() - measures.strip), scale);
+    const auto glass = glassArea();
     fillGlass(g, glass, 0);
+    const auto pixels = (glass * scale).getSmallestIntegerContainer();
+    if (texture.getWidth() != pixels.getWidth() || texture.getHeight() != pixels.getHeight())
+        texture = glassTexture(pixels.getWidth(), pixels.getHeight(), scale);
+    {
+        const juce::Graphics::ScopedSaveState state(g);
+        g.reduceClipRegion(glass.toNearestInt());
+        drawPixels(g, texture, glass.getPosition() * scale, scale);
+    }
 
     const auto across = [&glass](float share) { return glass.getX() + share * glass.getWidth(); };
     juce::Path band;
@@ -267,13 +298,17 @@ void SegmentDisplay::paintCharacters(juce::Graphics& g, float scale)
     if (characters.isNull() || !juce::approximatelyEqual(charactersScale, scale))
     {
         const auto phosphor = toJuce(design::displayPhosphor);
-        const SegmentColours colours{phosphor.withAlpha(design::displayUnlit),
-                                     phosphor.withAlpha(isEnabled() ? design::displayGlowLevel : 0),
+        const auto light = [&](float level) { return phosphor.withAlpha(isEnabled() ? level : 0); };
+        const SegmentColours colours{phosphor.withAlpha(design::displayUnlit)
+                                         .overlaidWith(toJuce(design::displayUnlitSegment).withAlpha(design::displayUnlitVeil)),
+                                     light(design::displayHazeLevel), light(design::displayGlowLevel),
                                      toJuce(isEnabled() ? design::displayPhosphorCore : design::textDisabled)};
-        characters = painter.paint(shownLines(), measures, grid, colours);
+        characters = painter.paint(shownLines(), editMarks, measures, grid, colours);
         charactersScale = scale;
     }
     const int margin = CharacterPainter::marginFor(grid.cellWidth);
+    const juce::Graphics::ScopedSaveState state(g);
+    g.reduceClipRegion(glassArea().toNearestInt()); // the haze lights neither the frame nor the edge
     drawPixels(g, characters, juce::Point<int>(grid.left - margin, grid.top - margin).toFloat(), scale);
 }
 

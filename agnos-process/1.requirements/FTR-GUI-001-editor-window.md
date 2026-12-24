@@ -138,11 +138,11 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-010: Character coverage of the display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL draw on its fluorescent displays each character from `20H` to `7EH` except the lower case letters, all with different shapes, and each lower case letter as its capital.
-- **Rationale**: These characters are allowed in names (RQ-TON-004, RQ-PAT-005). The JX-10 writes letters in capitals only (FACT-VEC-119; owner, 2026-12-24); files written by software hold lower case letters (FACT-SXT-001, FACT-SXT-003), which are shown as capitals without changing the data. In Xplorer, the first display left 44 of them blank (FACT-XPR-247).
+- **Statement**: SuperJX SHALL draw on its fluorescent displays each character from `20H` to `7EH` except the lower case letters, all with different shapes except the full stop, which has that of the comma, and each lower case letter as its capital.
+- **Rationale**: These characters are allowed in names (RQ-TON-004, RQ-PAT-005). The JX-10 writes letters in capitals only (FACT-VEC-119; owner, 2026-12-24); files written by software hold lower case letters (FACT-SXT-001, FACT-SXT-003), which are shown as capitals without changing the data. In Xplorer, the first display left 44 of them blank (FACT-XPR-247). The JX-10 probably draws a full stop as a comma (FACT-PHO-065), and keeps the point of a cell for the edit mark (RQ-DSN-007).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the 69 characters other than the lower case letters, When their shapes are compared, Then the space alone is empty and no two shapes are the same.
+  - Given the 69 characters other than the lower case letters, When their shapes are compared, Then the space alone is empty, no two shapes are the same except those of `.` and `,`, and none lights the point.
   - Given a name received or a port name with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
 - **Dependencies**: RQ-DSN-007, ADR-DSN-001
 

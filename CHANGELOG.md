@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PART A and PART B of the Patch in the colours of their Tone; the keys that concern both Tones are white.
 - Drawing of the envelopes and of the LFO waves of both Tones.
 - Alpha dial, which changes the last parameter moved in the window, step by step.
-- Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value.
+- Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value, in the look of a lit
+  JX-10: blue-green light with a wide haze, visible unlit segments, dust on the glass.
 - Entry of the names on their displays, after a double click, in capitals as on the JX-10.
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 - Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,

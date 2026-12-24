@@ -34,6 +34,9 @@ struct Shape
 inline constexpr char firstCharacter = ' ';
 inline constexpr char lastCharacter = '~';
 
+/// The point of a cell, which marks an edited value: no character lights it.
+[[nodiscard]] Shape editMark();
+
 /// Everything that a cell can light: its fourteen segments and its point.
 [[nodiscard]] Shape wholeCell();
 
