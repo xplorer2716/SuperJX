@@ -107,3 +107,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: GCC 13.3, Ubuntu 24.04: `plugin` 280 of 280 tests passed under Xvfb, `core` 166 of 166 in a clean copy, 0 skipped. No new test: the existing ones are the check. Not rebuilt with MSVC. The VST3 plugin and the program were linked, not run.
 - **Assumptions**: Archives given to the linker as a group, on Linux only, since the code of JUCE is linked before the layers that need it.
+
+### TASK-BLD-004: Gather the Linux checks
+- **Tier**: M
+- **Status**: Done
+- **Description**: The temporary commands of a cloud session become the project skill `linux-checks`: test suites, clean copy check, captures of the program and of the mockup, images side by side. Asked by the owner on 2026-12-24.
+- **Requirement refs**: RQ-BLD-001, RQ-BLD-002, RQ-BLD-003, RQ-DSN-001
+- **ADR refs**: ADR-BLD-001
+- **Acceptance Criteria**:
+  - Given a Linux computer with both presets built, When each command of the skill runs, Then it does its check or writes its image, and gives an exit code other than 0 on a failure.
+  - Given a folder that is not empty and was not made by the command, When the clean copy is asked there, Then it is refused and nothing in it changes.
+- **Dependencies**: TASK-BLD-003
+- **Assignee**: AI
+- **Verification**: Each command run once: `tests` 166 of 166 and 285 of 285, 0 skipped; `clean` 166 of 166, twice in the same folder; `window` identical to the pixel to the earlier capture; `mockup` and `beside` images written; folder `docs` refused, without change in Git. No automatic test: the script only calls the existing checks.
+- **Assumptions**: A project skill rather than `tools/`, which holds compiled programs. The packages of JUCE stay to be installed by hand.
