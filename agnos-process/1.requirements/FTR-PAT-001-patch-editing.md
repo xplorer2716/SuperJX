@@ -55,7 +55,7 @@ parameters. Source: `spec_jx10_editor_vst3.md` section 4.2 (P1).
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user names a Patch, SuperJX SHALL accept up to 18 characters from `20H` to `7EH`, complete the name with spaces and send it.
-- **Rationale**: FACT-VEC-116, FACT-VEC-212, FACT-VEC-298.
+- **Rationale**: FACT-VEC-116, FACT-VEC-212, FACT-VEC-298. A lower case letter typed in the window is entered as its capital (RQ-GUI-011, FACT-VEC-119; owner, 2026-12-24).
 - **Priority**: Must
 - **Acceptance Criteria**: Given a name of 19 characters, When it is set, Then it is refused and the earlier name is kept.
 - **Dependencies**: RQ-PAT-001

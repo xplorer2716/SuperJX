@@ -179,7 +179,7 @@ void ControlLookAndFeel::drawSlider(juce::Graphics& g, Rectangle area, const Sli
         drawFocus(g, control.reduced(design::strokeFocus));
 }
 
-// RQ-GUI-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, DEC-DSN-005
+// RQ-GUI-003, RQ-GUI-006, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, DEC-DSN-005
 void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFigure& figure, ControlState state) const
 {
     const auto frame = frameOf(area, figure.light);
@@ -200,7 +200,7 @@ void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFig
         g.setFont(fonts->labelStrong());
     else
         g.setFont(fonts->caption(fonts->captionSizeFitting(figure.text, room.getWidth()).value_or(design::typeCaptionMinimum)));
-    if (figure.copyTarget.isEmpty())
+    if (figure.afterArrow.isEmpty())
     {
         g.drawText(figure.text, room, juce::Justification::centred, false);
         return;
@@ -208,10 +208,12 @@ void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFig
     // The arrow is as wide and as high as the space between two controls
     const auto arrow = circleIn(cap, design::spaceDefault);
     g.drawText(figure.text, room.withRight(arrow.getX() - design::spaceTight), juce::Justification::centredRight, false);
-    g.drawText(figure.copyTarget, room.withLeft(arrow.getRight() + design::spaceTight), juce::Justification::centredLeft,
+    g.drawText(figure.afterArrow, room.withLeft(arrow.getRight() + design::spaceTight), juce::Justification::centredLeft,
                false);
     juce::Path path;
-    path.addTriangle(arrow.getTopLeft(), {arrow.getRight(), arrow.getCentreY()}, arrow.getBottomLeft());
+    const float base = figure.isArrowLeft ? arrow.getRight() : arrow.getX();
+    const float tip = figure.isArrowLeft ? arrow.getX() : arrow.getRight();
+    path.addTriangle({base, arrow.getY()}, {tip, arrow.getCentreY()}, {base, arrow.getBottom()});
     g.fillPath(path);
 }
 

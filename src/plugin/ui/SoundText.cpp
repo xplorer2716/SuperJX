@@ -2,6 +2,7 @@
 #include "plugin/ui/SoundText.hpp"
 
 #include "plugin/ui/DisplayLayout.hpp"
+#include "plugin/ui/SegmentShapes.hpp"
 
 #include <algorithm>
 
@@ -14,15 +15,6 @@ namespace
 using editor::Target;
 
 constexpr char space = ' ';
-constexpr int firstCharacter = 0x20;
-constexpr int lastCharacter = 0x7E;
-
-/// Capital of an ASCII letter, as the JX-10 writes its parameters (RQ-GUI-009, FACT-VEC-095).
-char capital(char character)
-{
-    constexpr char toCapital = 'A' - 'a';
-    return character >= 'a' && character <= 'z' ? static_cast<char>(character + toCapital) : character;
-}
 
 } // namespace
 
@@ -55,14 +47,15 @@ std::string_view labelOf(Target target, bool isLinked)
     return target == Target::toneA ? "A" : "B";
 }
 
-// RQ-GUI-009: the longest texts of the description leave a space before the value, which a test checks.
+// RQ-GUI-009, FACT-VEC-095: in capitals, as the JX-10 writes its parameters. The longest texts of the description leave a space
+// before the value, which a test checks.
 std::string editedLine(std::string_view target, std::string_view name, std::string_view value)
 {
     const auto columns = static_cast<std::size_t>(measuresOf(DisplayKind::main).columns);
     std::string line = std::string{target} + space + std::string{name};
     line.resize(std::max(line.size() + 1, columns - std::min(columns, value.size())), space);
     line += value;
-    std::ranges::transform(line, line.begin(), capital);
+    std::ranges::transform(line, line.begin(), capitalOf);
     return line;
 }
 

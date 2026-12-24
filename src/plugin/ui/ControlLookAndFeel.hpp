@@ -42,11 +42,12 @@ enum class LightPlace
 struct KeyFigure
 {
     juce::String text;
-    juce::String copyTarget; ///< Printed after an arrow; empty for any other key.
+    juce::String afterArrow; ///< Printed after an arrow; empty for a key without arrow.
     design::Colour accent{}; ///< Colour of the caption.
     LightPlace light = LightPlace::none;
     bool isLit = false;
-    bool isCommand = false; ///< Larger caption.
+    bool isCommand = false;   ///< Larger caption.
+    bool isArrowLeft = false; ///< The arrow points to the text before it.
 };
 
 /// Draws every control in every state, from the design tokens. Areas are in units of the logical canvas.

@@ -15,9 +15,6 @@ using editor::Target;
 constexpr auto copyTitle = "COPY";
 constexpr auto linkTitle = "LINK";
 constexpr auto linkLabel = "A + B";
-// The strip is too narrow for the reason on one line
-constexpr auto reasonFirstLine = "NOT AVAILABLE";
-constexpr auto reasonSecondLine = "WITH NRPN";
 
 /// Whole units of a token (RQ-DSN-008).
 constexpr int units(float length)
@@ -25,10 +22,11 @@ constexpr int units(float length)
     return static_cast<int>(length);
 }
 
-/// Key of a copy, with an arrow between both letters (RQ-GUI-006).
-KeyFigure copyFigure(const char* source, const char* destination)
+/// Key of a copy, with an arrow between both letters. Tone A is on the left as in the window, so the arrow of the copy of B
+/// points left (RQ-GUI-006).
+KeyFigure copyFigure(Target source)
 {
-    return {source, destination, design::accentTransfer, LightPlace::none, false, true};
+    return {"A", "B", design::accentTransfer, LightPlace::none, false, true, source == Target::toneB};
 }
 
 /// Title in the middle of a line at a height of the strip (RQ-GUI-005, RQ-GUI-006).
@@ -42,7 +40,7 @@ juce::Rectangle<float> titleArea(float y)
 
 // RQ-GUI-005, RQ-GUI-006, section 2.3 of FTR-DSN-001
 CommandStrip::CommandStrip(SessionRelay& sessionRelay)
-    : relay(sessionRelay), copyFromA(copyFigure("A", "B")), copyFromB(copyFigure("B", "A")),
+    : relay(sessionRelay), copyFromA(copyFigure(Target::toneA)), copyFromB(copyFigure(Target::toneB)),
       link({linkLabel, {}, design::accentFunction, LightPlace::above, sessionRelay.session().isLinked(), true})
 {
     setBounds(units(design::spaceLoose + design::layoutColumnWidth + design::spaceDefault), units(design::layoutHeaderHeight),
@@ -81,17 +79,11 @@ void CommandStrip::refreshAvailability()
     repaint();
 }
 
-// RQ-GUI-005, RQ-GUI-006, RQ-GUI-013
+// RQ-GUI-005, RQ-GUI-006, RQ-GUI-013: unavailable copies are greyed without a written reason.
 void CommandStrip::paint(juce::Graphics& g)
 {
-    const bool isCopyAvailable = copyFromA.isEnabled();
-    look->drawSectionTitle(g, copyTitle, titleArea(design::layoutCopyOffset), isCopyAvailable);
+    look->drawSectionTitle(g, copyTitle, titleArea(design::layoutCopyOffset), copyFromA.isEnabled());
     look->drawSectionTitle(g, linkTitle, titleArea(design::layoutLinkOffset), true);
-    if (isCopyAvailable)
-        return;
-    auto reason = getLocalBounds().toFloat().withTop(static_cast<float>(copyFromB.getBottom()));
-    for (const auto* line : {reasonFirstLine, reasonSecondLine})
-        look->drawCaption(g, line, reason.removeFromTop(design::typeCaption + design::spaceTight), false);
 }
 
 // RQ-GUI-006, section 2.3 of FTR-DSN-001

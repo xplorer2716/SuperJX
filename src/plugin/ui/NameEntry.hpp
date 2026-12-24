@@ -18,7 +18,8 @@ public:
     [[nodiscard]] const std::string& text() const noexcept;
     [[nodiscard]] std::size_t cursor() const noexcept;
 
-    /// Inserts a character at the cursor; nothing changes if the name is full or if the JX-10 does not have it.
+    /// Inserts a character at the cursor, a lower case letter as its capital; nothing changes if the name is full or if the
+    /// JX-10 does not have it.
     void type(char32_t character);
 
     void eraseBefore();

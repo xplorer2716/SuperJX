@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The table segmentMasks below is that of the project LED-Segment-ASCII, file 14-Segment-ASCII_HEX.txt, revision
-// 497bffc (https://github.com/dmadison/LED-Segment-ASCII), under the MIT licence (RQ-BLD-006, DEC-DSN-008):
+// 497bffc (https://github.com/dmadison/LED-Segment-ASCII), under the MIT licence (RQ-BLD-006, DEC-DSN-008). Its lower case
+// letters are left empty, since the JX-10 writes capitals only (RQ-GUI-010, FACT-VEC-119):
 //
 //   Copyright (c) 2017 David Madison
 //
@@ -46,10 +47,10 @@ constexpr std::array<std::uint16_t, lastCharacter - firstCharacter + 1> segmentM
     0x00F6, 0x1209, 0x001E, 0x2470, 0x0038, 0x0536, 0x2136, 0x003F,
     0x00F3, 0x203F, 0x20F3, 0x00ED, 0x1201, 0x003E, 0x0C30, 0x2836,
     0x2D00, 0x00EE, 0x0C09, 0x0039, 0x2100, 0x000F, 0x2800, 0x0008,
-    0x0100, 0x1058, 0x2078, 0x00D8, 0x088E, 0x0858, 0x14C0, 0x048E,
-    0x1070, 0x1000, 0x0A10, 0x3600, 0x0030, 0x10D4, 0x1050, 0x00DC,
-    0x0170, 0x0486, 0x0050, 0x2088, 0x0078, 0x001C, 0x0810, 0x2814,
-    0x2D00, 0x028E, 0x0848, 0x0949, 0x1200, 0x2489, 0x0CC0};
+    0x0100, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
+    0x0000, 0x0000, 0x0000, 0x0949, 0x1200, 0x2489, 0x0CC0};
 constexpr std::uint16_t pointMask = 0x4000;
 
 /// Character whose segments are not those of the table.
@@ -152,8 +153,14 @@ Shape wholeCell()
     return shape;
 }
 
-// RQ-GUI-010, DEC-DSN-008: the segments cannot draw the two dots of a colon, and the table gives the same shape to both
-// cases of X (FACT-XPR-776).
+// RQ-GUI-010, RQ-GUI-011, FACT-VEC-119
+char capitalOf(char character) noexcept
+{
+    constexpr char toCapital = 'A' - 'a';
+    return character >= 'a' && character <= 'z' ? static_cast<char>(character + toCapital) : character;
+}
+
+// RQ-GUI-010, DEC-DSN-008: the segments cannot draw the two dots of a colon.
 Shape shapeOf(char character)
 {
     Shape shape;
@@ -164,12 +171,7 @@ Shape shapeOf(char character)
         shape.dots = {slantedDot(centre, (top + middle) / 2), slantedDot(centre, (middle + bottom) / 2)};
         return shape;
     }
-    if (character == 'x')
-    {
-        shape.strokes = {segmentOn({left, middle, right, bottom}), segmentOn({right, middle, left, bottom})};
-        return shape;
-    }
-    const auto mask = maskOf(character);
+    const auto mask = maskOf(capitalOf(character));
     for (std::size_t bit = 0; bit < axes.size(); ++bit)
         if ((mask >> bit & 1) != 0)
             shape.strokes.push_back(segmentOn(axes[bit]));

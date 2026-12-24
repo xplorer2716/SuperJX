@@ -485,7 +485,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 ### 2.5 Iconography and Imagery
 
 - **Style, format**: vector shapes drawn by code, no raster image, so that every scale stays sharp.
-- **Shapes**: the wordmark and the arrow of the copy keys. Waveforms are written, not drawn.
+- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes and the waves of the LFOs. The keys of the waveforms are written, not drawn.
 - **Sourcing policy**: drawn for SuperJX; nothing comes from an existing editor.
 
 ### 2.6 Motion and Timing
@@ -581,7 +581,7 @@ strength.
 | Hover | pointer over | Upper edge of the cap in `text.primary`; for a display that can be clicked, its whole edge | Marks and envelopes do not react |
 | Pressed | button down or dragging | Cap darker (`surface.keyDark`), without its shadow | The display shows the value |
 | Focused | keyboard focus | Ring of `stroke.focus` in `text.primary`, outside the control | Visible without a pointer |
-| Disabled | function unavailable | Captions in `text.disabled` or `text.disabledKey`, lights off, dot of the slider in `light.off` | The reason is written in the title of the section |
+| Disabled | function unavailable | Captions in `text.disabled` or `text.disabledKey`, lights off, dot of the slider in `light.off` | The reason is written in the title of the section; the copy keys have none (RQ-GUI-013) |
 | Selected | chosen step, link on | Light in `light.on` beside or above the key | Differs by its lightness, not only by its hue |
 | Error | failed port | Light in `light.failure`, and the word FAILED | |
 
@@ -622,13 +622,13 @@ A component token refers to the semantic token shown.
 | Anatomy | small flat display, faint grid, line with its glow |
 | States implemented | idle, disabled |
 | Tokens used | `envelope.fill` = `display.glass`; `envelope.line` = `display.phosphorCore`; `envelope.glow` = `display.phosphor` |
-| Variants | none; the same in both Tones |
-| Behaviour owner | RQ-GUI-004 |
+| Variants | envelope, or LFO: the same glass, grid, line and glow, with the wave of the LFO after its delay; the same in both Tones |
+| Behaviour owner | RQ-GUI-004, RQ-GUI-019 |
 
 ### Command key
 | Field | Value |
 |---|---|
-| Anatomy | key alone in its frame; light above for the link |
+| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B |
 | States implemented | idle, hover, pressed, focused, selected (link only), disabled |
 | Tokens used | those of the step selector; caption = `accent.transfer` for a copy, `accent.function` for the link |
 | Variants | none |
@@ -673,7 +673,7 @@ A component token refers to the semantic token shown.
 ### Wordmark
 | Field | Value |
 |---|---|
-| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, EDITOR FOR THE JX-10 SYNTHESIZER |
+| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, ROLAND SUPER JX-10 EDITOR |
 | States implemented | idle |
 | Tokens used | `text.primary`, `type.label`, `type.weightStrong`, `type.wordmarkSpacing`, `size.wordmarkHeight` |
 | Variants | none |
@@ -741,6 +741,14 @@ Selected: value of the parameter. Error: state of the port.
 
 `docs/mockup/build_window_mockup.py` writes the reference mockup. It reads its colours, and the sizes and strengths it shares with
 the window, from `data/design-tokens.json`. Any other mockup is not kept in the repository.
+
+Intended deviations from the mockup, which stays as it is (owner, 2026-12-24):
+
+- the line below the wordmark reads ROLAND SUPER JX-10 EDITOR (owner, 2026-12-24);
+- the copy key of B reads A, arrow to the left, B, instead of B, arrow, A (owner, 2026-12-24);
+- no reason is written below the unavailable copy keys (owner, 2026-12-24);
+- each LFO section has a drawing of its wave at the height of the envelopes (owner, 2026-12-24);
+- lower case letters are drawn as capitals (owner, 2026-12-24).
 
 ## 8. Testability
 

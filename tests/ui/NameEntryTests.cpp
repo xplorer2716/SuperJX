@@ -87,7 +87,7 @@ SCENARIO("A name is typed character by character", "[RQ-GUI-011][RQ-TON-004][DEC
             entry.eraseBefore();
             THEN("each one is at the cursor")
             {
-                CHECK(entry.text() == "xA D");
+                CHECK(entry.text() == "XA D");
                 CHECK(entry.cursor() == 3);
             }
         }
@@ -102,6 +102,19 @@ SCENARIO("A name is typed character by character", "[RQ-GUI-011][RQ-TON-004][DEC
             {
                 CHECK(entry.text() == "AB CD");
                 CHECK(entry.cursor() == 0);
+            }
+        }
+    }
+    GIVEN("a name received with lower case letters")
+    {
+        NameEntry entry("Pad", toneNameLength);
+        WHEN("lower case letters are typed")
+        {
+            for (const char32_t typed : {U'a', U'z'})
+                entry.type(typed);
+            THEN("they are entered as capitals, and the others stay as received")
+            {
+                CHECK(entry.text() == "PadAZ");
             }
         }
     }
@@ -159,7 +172,7 @@ SCENARIO("A name is entered on its display", "[RQ-GUI-011][RQ-TON-004][RQ-PAT-00
             press(display, juce::KeyPress::returnKey);
             THEN("the session holds it, completed with spaces, and the display shows it")
             {
-                std::string expected = "Pad #2";
+                std::string expected = "PAD #2";
                 expected.resize(earlier.size(), ' ');
                 CHECK(nameIn(bench, target) == expected);
                 CHECK(display.line(0).toStdString() == expected);

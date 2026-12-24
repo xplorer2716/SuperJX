@@ -35,7 +35,7 @@ constexpr std::array letters{
 constexpr float letterHeight = 19;
 constexpr float letterThickness = 4.6F;
 
-constexpr auto lineBelow = "EDITOR FOR THE JX-10 SYNTHESIZER";
+constexpr auto lineBelow = "ROLAND SUPER JX-10 EDITOR";
 
 /// Outline of the whole word, in the units of the letters (RQ-DSN-013).
 juce::Path wordOutline()

@@ -37,7 +37,11 @@ inline constexpr char lastCharacter = '~';
 /// Everything that a cell can light: its fourteen segments and its point.
 [[nodiscard]] Shape wholeCell();
 
-/// Lit parts of a character from firstCharacter to lastCharacter; none for the space and for any other character.
+/// Capital of a lower case letter, and any other character as it is: the JX-10 has capitals only.
+[[nodiscard]] char capitalOf(char character) noexcept;
+
+/// Lit parts of a character from firstCharacter to lastCharacter, those of its capital for a lower case letter; none for the
+/// space and for any other character.
 [[nodiscard]] Shape shapeOf(char character);
 
 } // namespace superjx::plugin::ui

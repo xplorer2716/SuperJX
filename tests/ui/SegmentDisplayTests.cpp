@@ -179,7 +179,7 @@ int rowOfDash(DisplayKind kind, int line, float scale)
 
 /// Shapes drawn by hand, independently of the table of masks (RQ-GUI-010, FACT-PHO-009, FACT-PHO-057). A character takes
 /// five columns, then one for its point; its rows are the top bar, the upper half, the middle bar, the lower half and the
-/// bottom bar. The colon and the small x, which are not made of the segments, have their own scenarios.
+/// bottom bar. The colon, which is not made of the segments, has its own scenarios.
 struct Drawing
 {
     std::string_view characters;
@@ -228,24 +228,6 @@ constexpr Drawing drawings[]{
       "   -                                       -             -   - -  ",
       "|     | |      \\      |  / \\               /      |      \\   /    ",
       "  -     -           -           -           -           -         "}},
-    {"abcdefghi",
-     {"                                                      ",
-      "      |               |          /     /| |           ",
-      " -     -     - -     -   -     - -     -   -          ",
-      "| |   |  \\  |      /  | |/      |       | | |     |   ",
-      "  -     -     -     -     -           -               "}},
-    {"jklmnopqr",
-     {"                                                      ",
-      "  |     |/  |                       |\\       /|       ",
-      "                   - -   -     - -   -       -   -    ",
-      "|/      |\\  |     | | | | |   |   | |         | |     ",
-      "                                -                     "}},
-    {"stuvwyz",
-     {"                                          ",
-      "      |                         | |       ",
-      "   -   -                         -   -    ",
-      "   \\  |     |   | |/    |/ \\|     |  /    ",
-      "  -     -     -                 -     -   "}},
 };
 
 /// Centre of an element of a cell, in the rows and the columns of a drawing (RQ-DSN-007).
@@ -516,43 +498,20 @@ SCENARIO("The dots of a colon are in the middle of each half of the cell", "[RQ-
     }
 }
 
-SCENARIO("A small x is a cross in the lower half of the cell", "[RQ-GUI-010][DEC-DSN-008]")
+SCENARIO("A lower case letter is shown as its capital", "[RQ-GUI-010][DEC-DSN-008]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
-    GIVEN("a small x on the Tone name")
+    GIVEN("the Tone name")
     {
-        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
-        const auto width = static_cast<float>(grid.cellWidth);
-        const auto cell = cellOf(drawnText(DisplayKind::toneName, "x", doubleScale), grid, 0, 0);
-        constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
-        // Place in the lower half, from 0 to 1 from the left and from the top of this half
-        const auto isLitAt = [&](float across, float down) {
-            const float height = middle + down * (design::displaySegmentBottom - middle);
-            const float x = design::displaySegmentLeft + across * (design::displaySegmentRight - design::displaySegmentLeft)
-                            + design::displaySlant * (middle - height);
-            return isLit(cell.getPixelAt(static_cast<int>(x * width), static_cast<int>(height * width)));
-        };
-        THEN("its centre and its four arms are lit, and nothing between them")
+        WHEN("it is given lower case letters")
         {
-            constexpr float near = 0.25F;
-            constexpr float far = 0.75F;
-            CHECK(isLitAt(0.5F, 0.5F));
-            for (const float across : {near, far})
-                for (const float down : {near, far})
-                    CHECK(isLitAt(across, down));
-            CHECK_FALSE(isLitAt(0.5F, 0));
-            CHECK_FALSE(isLitAt(0.5F, 1));
-            CHECK_FALSE(isLitAt(0, 0.5F));
-            CHECK_FALSE(isLitAt(1, 0.5F));
-        }
-        THEN("the upper half and the point are unlit")
-        {
-            for (const auto& place : places)
-                if (place.row < 2 || place.column == drawingWidth - 1)
-                {
-                    INFO("row " << place.row << ", column " << place.column);
-                    CHECK_FALSE(isLit(cell.getPixelAt(pixelOf(place, grid).x, pixelOf(place, grid).y)));
-                }
+            SegmentDisplay display(DisplayKind::toneName);
+            display.setLine(0, "brassxyz");
+            THEN("it shows the capitals, and keeps the text that it was given")
+            {
+                CHECK(distance(drawn(display, fullScale), drawnText(DisplayKind::toneName, "BRASSXYZ", fullScale)) == 0);
+                CHECK(display.line(0) == "brassxyz");
+            }
         }
     }
 }
@@ -678,27 +637,32 @@ SCENARIO("The segments lean to the right", "[RQ-DSN-007]")
     }
 }
 
-SCENARIO("The characters from 20H to 7EH all have their own shape", "[RQ-GUI-010][DEC-DSN-008]")
+SCENARIO("The characters from 20H to 7EH, lower case apart, have their own shape", "[RQ-GUI-010][DEC-DSN-008]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
     // A difference that an eye can see, on a display whose lit segments are above 240
     constexpr int visible = 64;
     const auto kind = GENERATE(from_range(smallKinds));
     const float scale = GENERATE(design::canvasScaleMinimum, fullScale, doubleScale);
-    GIVEN("the image of each of the 95 characters")
+    GIVEN("the image of each of the 69 characters")
     {
         const auto grid = gridAt(measuresOf(kind), scale);
         const auto unlit = cellOf(drawnText(kind, "", scale), grid, 0, 0);
         std::vector<juce::Image> shapes;
+        std::string characters;
         for (char character = firstCharacter; character <= lastCharacter; ++character)
-            shapes.push_back(cellOf(drawnText(kind, juce::String::charToString(character), scale), grid, 0, 0));
-        REQUIRE(shapes.size() == 95);
+            if (capitalOf(character) == character)
+            {
+                characters += character;
+                shapes.push_back(cellOf(drawnText(kind, juce::String::charToString(character), scale), grid, 0, 0));
+            }
+        REQUIRE(shapes.size() == 69);
 
         THEN("the space alone is empty")
         {
             for (std::size_t index = 0; index < shapes.size(); ++index)
             {
-                INFO("character " << static_cast<char>(firstCharacter + static_cast<char>(index)));
+                INFO("character " << characters[index]);
                 const int difference = distance(shapes[index], unlit);
                 CHECK((index == 0 ? difference == 0 : difference >= visible));
             }
@@ -708,8 +672,7 @@ SCENARIO("The characters from 20H to 7EH all have their own shape", "[RQ-GUI-010
             for (std::size_t first = 0; first < shapes.size(); ++first)
                 for (std::size_t second = first + 1; second < shapes.size(); ++second)
                     if (distance(shapes[first], shapes[second]) < visible)
-                        FAIL_CHECK("same shape: " << static_cast<char>(firstCharacter + static_cast<char>(first)) << " and "
-                                                  << static_cast<char>(firstCharacter + static_cast<char>(second)));
+                        FAIL_CHECK("same shape: " << characters[first] << " and " << characters[second]);
         }
     }
 }

@@ -16,7 +16,7 @@ Not covered: saving of the MIDI settings (RQ-STA-003, RQ-DAW-007), so that the p
 parameters (FTR-DAW-001); library.
 
 ## References
-- **Requirements**: RQ-GUI-001 to RQ-GUI-018, RQ-DSN-005, RQ-DSN-006, RQ-DSN-008, RQ-DSN-012, RQ-DSN-014, RQ-MID-001, RQ-MID-002, RQ-MID-004, RQ-MID-010, RQ-TON-002 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-003, RQ-PAT-005
+- **Requirements**: RQ-GUI-001 to RQ-GUI-019, RQ-DSN-005, RQ-DSN-006, RQ-DSN-008, RQ-DSN-012, RQ-DSN-014, RQ-MID-001, RQ-MID-002, RQ-MID-004, RQ-MID-010, RQ-TON-002 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-003, RQ-PAT-005
 - **ADRs**: ADR-GUI-001, ADR-DSN-001, ADR-MID-001, ADR-PRM-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.
@@ -195,3 +195,27 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `ctest`: `plugin` 257 of 257 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Each criterion of RQ-GUI-017 has its case in `AlphaDialTests.cpp`: one step from 80 gives 81 on the display and the slider and in the message sent; a received value does not change what the dial edits; a step starts from a copied value; nothing at a limit, before a first change, nor when unavailable. Turned with the pointer, the wheel and the arrow keys. Image compared by eye with the mockup: same place and look.
 - **Assumptions**: A step goes to the next value that the JX-10 shows, since 28 of the 100 shown values stand for two values of the MIDI range. 36 steps for a turn. The dial is drawn as unavailable before the first change of the window, since it would do nothing (RQ-DSN-014). With the link on, it edits the parameter that was moved, and the other Tone follows. New tokens with the values of the mockup: `layout.dialInset`, `layout.dialOffset`, `layout.dialNameInset`, `layout.dialNameOffset`.
+
+### TASK-GUI-012: Apply the owner's window corrections
+- **Tier**: L
+- **Status**: Done
+- **Description**: Capitals only on the displays and in name entry, no reason below the copy keys, arrow to the left on the copy key of B, new line below the wordmark.
+- **Requirement refs**: RQ-GUI-006, RQ-GUI-010, RQ-GUI-011, RQ-GUI-013, RQ-TON-004, RQ-PAT-005, RQ-DSN-013
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-008)
+- **Acceptance Criteria**: those of RQ-GUI-006, RQ-GUI-010, RQ-GUI-011 and RQ-GUI-013.
+- **Dependencies**: TASK-GUI-011
+- **Assignee**: AI
+- **Verification**: `ctest`: `plugin` 263 of 263 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Window and component sheet images read at 100 %, SysEx and NRPN.
+- **Assumptions**: Capitals are made by the drawing, so names and port names keep their data. A lower case letter already in an edited name is sent back as it was. The lower case entries of the segment table are zeros, so that its indexes and the mockup script stay valid.
+
+### TASK-GUI-013: Draw the LFO waves
+- **Tier**: M
+- **Status**: Done
+- **Description**: Drawing of the wave of the LFO above the LFO section of each Tone, sharing the glass, grid and line of the envelopes.
+- **Requirement refs**: RQ-GUI-019, RQ-GUI-004, RQ-GUI-016
+- **ADR refs**: ADR-DSN-001, ADR-GUI-001 (DEC-GUI-004)
+- **Acceptance Criteria**: those of RQ-GUI-019.
+- **Dependencies**: TASK-GUI-010
+- **Assignee**: AI
+- **Verification**: `ctest`: `plugin` 263 of 263 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. `LfoDisplayTests.cpp` covers the criteria; images read at 100 %.
+- **Assumptions**: The width of a period follows the rate alone, so a long delay leaves less than one period at the lowest rate. Random has two steps for each period. The tokens of the envelopes are used as they are.

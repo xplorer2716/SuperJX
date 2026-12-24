@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/ui/NameEntry.hpp"
 
+#include "plugin/ui/SegmentShapes.hpp"
+
 namespace superjx::plugin::ui
 {
 
 namespace
 {
-
-constexpr char32_t firstCharacter = 0x20;
-constexpr char32_t lastCharacter = 0x7E;
 
 /// Name without its final spaces, which only complete it (RQ-TON-004, RQ-PAT-005).
 std::string_view withoutFinalSpaces(std::string_view name)
@@ -36,12 +35,13 @@ std::size_t NameEntry::cursor() const noexcept
     return place;
 }
 
-// RQ-GUI-011, RQ-TON-004, RQ-PAT-005
+// RQ-GUI-011, RQ-TON-004, RQ-PAT-005, FACT-VEC-119
 void NameEntry::type(char32_t character)
 {
-    if (characters.size() >= capacity || character < firstCharacter || character > lastCharacter)
+    if (characters.size() >= capacity || character < static_cast<char32_t>(firstCharacter)
+        || character > static_cast<char32_t>(lastCharacter))
         return;
-    characters.insert(place, 1, static_cast<char>(character));
+    characters.insert(place, 1, capitalOf(static_cast<char>(character)));
     ++place;
 }
 

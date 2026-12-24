@@ -102,6 +102,37 @@ SCENARIO("The link key links both Tones", "[RQ-GUI-005][RQ-TON-003]")
     }
 }
 
+SCENARIO("A copy key shows its direction", "[RQ-GUI-006]")
+{
+    GIVEN("the copy keys")
+    {
+        const WindowBench bench;
+        auto& strip = bench.canvas().commands();
+        // Columns of the red pixels of the arrow, in the middle of a key, and the highest of each: the base of a triangle
+        const auto baseIsLeft = [&strip](Target source)
+        {
+            constexpr float scale = 4;
+            auto& key = strip.copyKey(source);
+            const auto image = key.createComponentSnapshot(key.getLocalBounds(), true, scale);
+            const int middle = image.getWidth() / 2;
+            const int reach = static_cast<int>(design::spaceDefault * scale) / 2 - 1;
+            const auto heightOf = [&image](int x)
+            {
+                int found = 0;
+                for (int y = 0; y < image.getHeight(); ++y)
+                    found += image.getPixelAt(x, y) == toJuce(design::accentTransfer) ? 1 : 0;
+                return found;
+            };
+            return heightOf(middle - reach) > heightOf(middle + reach);
+        };
+        THEN("A is on the left of both, and the arrow of the copy of B alone points left")
+        {
+            CHECK(baseIsLeft(Target::toneA));
+            CHECK_FALSE(baseIsLeft(Target::toneB));
+        }
+    }
+}
+
 SCENARIO("A copy is confirmed first", "[RQ-GUI-006][RQ-TON-002][RQ-GUI-015][DEC-GUI-005]")
 {
     GIVEN("two different Tones")
@@ -175,18 +206,31 @@ SCENARIO("The copies are unavailable with NRPN", "[RQ-GUI-013][RQ-MID-004]")
                     found += image.getPixelAt(x, y) == toJuce(colour) ? 1 : 0;
             return found;
         };
+        // Painted pixels between the lower copy key and the title LINK, where no text is (RQ-GUI-013)
+        const auto pixelsBelowCopies = [&strip]
+        {
+            const auto image = strip.createComponentSnapshot(strip.getLocalBounds(), true, 1);
+            const int from = strip.copyKey(Target::toneB).getBottom();
+            const int to = static_cast<int>(design::layoutLinkOffset - design::typeLabel);
+            int found = 0;
+            for (int y = from; y < to; ++y)
+                for (int x = 0; x < image.getWidth(); ++x)
+                    found += image.getPixelAt(x, y).isTransparent() ? 0 : 1;
+            return found;
+        };
         CHECK(shownPixels(design::accentTransfer) > 0);
         CHECK(shownPixels(design::textDisabled) == 0);
         WHEN("NRPN is chosen")
         {
             bench.relay->chooseTransport(Transport::nrpn);
-            THEN("the copy keys alone cannot be used, and a grey text says why")
+            THEN("the copy keys alone cannot be used, with their title in grey and no written reason")
             {
                 CHECK_FALSE(strip.copyKey(Target::toneA).isEnabled());
                 CHECK_FALSE(strip.copyKey(Target::toneB).isEnabled());
                 CHECK(strip.linkKey().isEnabled());
                 CHECK(shownPixels(design::accentTransfer) == 0);
                 CHECK(shownPixels(design::textDisabled) > 0);
+                CHECK(pixelsBelowCopies() == 0);
             }
             AND_WHEN("SysEx is chosen again")
             {

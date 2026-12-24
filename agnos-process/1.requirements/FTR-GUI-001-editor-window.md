@@ -60,6 +60,21 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given an attack that increases, When the envelope is redrawn, Then its highest point moves to the right.
 - **Dependencies**: RQ-PRM-002, RQ-DSN-003, RQ-DSN-007, ADR-DSN-001
 
+### RQ-GUI-019: Drawing of the LFOs
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the waveform, the delay or the rate of the LFO of a Tone changes, SuperJX SHALL redraw its shape above the controls of the LFO section of this Tone, with the appearance and the height of the envelopes of the same row.
+- **Rationale**: Asked by the owner on 2026-12-24. The waveforms are Random (`00H`), Square (`20H`) and Triangle (`40H`) (FACT-VEC-282); the delay is a pause before the modulation starts and the rate is its frequency (FACT-VEC-105), both from 0 to 127 (FACT-VEC-283, FACT-VEC-284). No document gives a duration nor a frequency: as for RQ-GUI-004, the drawing shows proportions and no time unit.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given any values, When the LFO is drawn, Then a flat part at the middle level comes first, longer for a longer delay and at most one third of the width, then the wave up to the right end.
+  - Given a delay of 0, When the rate goes from 0 to 127, Then the periods in the width go from one to eight.
+  - Given the square wave, When it is drawn, Then its changes of level are vertical.
+  - Given the random wave with the same three values in both Tones, When both are drawn, Then both drawings are identical.
+  - Given a waveform value between two steps, When it is received, Then the wave of the step below is drawn.
+  - Given a parameter other than these three, When it changes, Then no LFO is redrawn.
+- **Dependencies**: RQ-GUI-004, RQ-PRM-004, RQ-DSN-003, RQ-DSN-005, RQ-DSN-014, ADR-DSN-001
+
 ### RQ-GUI-005: Link command
 - **Category**: Functional
 - **EARS Type**: Event-driven
@@ -74,10 +89,11 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-006: Copy commands
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user presses the button "A > B" or "B > A" and confirms the replacement of the other Tone, SuperJX SHALL copy the Tone in this direction.
-- **Rationale**: Specification E3, and N1: no sound is lost without confirmation, and the replaced Tone cannot be recovered.
+- **Statement**: WHEN the user presses the button "A > B" or "A < B" and confirms the replacement of the other Tone, SuperJX SHALL copy the Tone in this direction.
+- **Rationale**: Specification E3, and N1: no sound is lost without confirmation, and the replaced Tone cannot be recovered. Both keys read A then B, as the columns of the window, and the arrow gives the direction (owner, 2026-12-24).
 - **Priority**: Must
 - **Acceptance Criteria**:
+  - Given the copy keys, When they are read, Then both show A on the left and B on the right, and the arrow of the copy of B to A points left.
   - Given "A > B" pressed, When the question is shown, Then it names the Tone that will be replaced.
   - Given the question shown, When the user refuses, Then no value changes and no message is sent.
   - Given the question shown, When the user accepts, Then the column B shows the values and the name of A.
@@ -122,20 +138,23 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-010: Character coverage of the display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL draw on its fluorescent displays each character from `20H` to `7EH`, all with different shapes.
-- **Rationale**: These characters are allowed in names (RQ-TON-004, RQ-PAT-005). In Xplorer, the first display left 44 of them blank (FACT-XPR-247).
+- **Statement**: SuperJX SHALL draw on its fluorescent displays each character from `20H` to `7EH` except the lower case letters, all with different shapes, and each lower case letter as its capital.
+- **Rationale**: These characters are allowed in names (RQ-TON-004, RQ-PAT-005). The JX-10 writes letters in capitals only (FACT-VEC-119; owner, 2026-12-24); files written by software hold lower case letters (FACT-SXT-001, FACT-SXT-003), which are shown as capitals without changing the data. In Xplorer, the first display left 44 of them blank (FACT-XPR-247).
 - **Priority**: Must
-- **Acceptance Criteria**: Given the 95 characters, When their shapes are compared, Then the space alone is empty and no two shapes are the same.
+- **Acceptance Criteria**:
+  - Given the 69 characters other than the lower case letters, When their shapes are compared, Then the space alone is empty and no two shapes are the same.
+  - Given a name received or a port name with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
 - **Dependencies**: RQ-DSN-007, ADR-DSN-001
 
 ### RQ-GUI-011: Name entry on the display
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user double-clicks a name on a display, SuperJX SHALL let them type a new one at this place, apply it with the Enter key and give it up with the Escape key.
+- **Statement**: WHEN the user double-clicks a name on a display, SuperJX SHALL let them type a new one at this place, apply it with the Enter key and give it up with the Escape key, a typed lower case letter being entered as its capital.
 - **Rationale**: Specification E5. The allowed characters and lengths are those of RQ-TON-004 and RQ-PAT-005.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a Tone name being typed, When an eleventh character or a character outside `20H` to `7EH` is typed, Then it is not added.
+  - Given a name being typed, When a lower case letter is typed, Then its capital is added (FACT-VEC-119).
   - Given a name being typed, When Escape is pressed, Then the earlier name is shown and nothing is sent.
 - **Dependencies**: RQ-TON-004, RQ-PAT-005, RQ-GUI-008, RQ-DSN-005, ADR-DSN-001
 
@@ -154,12 +173,13 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-013: Unavailable functions greyed
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE a function is reported as unavailable with the chosen transport, SuperJX SHALL draw its controls in the unavailable state, ignore the pointer and the keyboard on them, and write the reason next to them.
-- **Rationale**: Specification M6. Grey alone does not say what to do to use the function again.
+- **Statement**: WHILE a function is reported as unavailable with the chosen transport, SuperJX SHALL draw its controls in the unavailable state, ignore the pointer and the keyboard on them, and write the reason next to them, except next to the copy keys.
+- **Rationale**: Specification M6. Grey alone does not say what to do to use the function again. Exception decided by the owner on 2026-12-24: between the columns, the message was too close to the control, so the copy keys and their title are only greyed; the titles of the Patch area and of the Tone names keep their reason.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given NRPN chosen, When the Patch area is shown, Then its captions use `text.disabled` and `text.disabledKey`, its lights `light.off`, its controls do not move, and the text "NOT AVAILABLE WITH NRPN" is shown.
   - Given NRPN chosen, When a Tone name is double-clicked, Then no entry opens.
+  - Given NRPN chosen, When the strip of commands is shown, Then the copy keys and the title COPY are greyed and no reason is written there.
   - Given SysEx chosen again, When the window is shown, Then all the controls are available with their earlier values.
 - **Dependencies**: RQ-MID-004, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
 
