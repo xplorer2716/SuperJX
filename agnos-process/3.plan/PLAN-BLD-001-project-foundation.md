@@ -95,3 +95,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 5 scenarios; with the stub, 5 failed, then 5 of 5 passed, 0 skipped. Over the 113 supplied SysEx files: the 4 in format 24 are identical once decoded and encoded, the 109 others are refused for their format, no crash. No real Patch message nor bulk dump is available: both are tested on messages built from the documentation.
 - **Assumptions**: None
+
+### TASK-BLD-003: Compile with GCC on Linux
+- **Tier**: M
+- **Status**: Done
+- **Description**: Both presets compile, link and pass their tests with GCC on Linux, for development in the cloud. Linux is not a target of the product.
+- **Requirement refs**: RQ-BLD-002, RQ-BLD-003, RQ-BLD-005
+- **ADR refs**: ADR-BLD-001 (DEC-BLD-003, DEC-BLD-004)
+- **Acceptance Criteria**: Given a Linux computer with GCC and the packages that JUCE lists, When the presets `core` and `plugin` are built and tested, Then there is no warning and every test passes.
+- **Dependencies**: TASK-BLD-002
+- **Assignee**: AI
+- **Verification**: GCC 13.3, Ubuntu 24.04: `plugin` 280 of 280 tests passed under Xvfb, `core` 166 of 166 in a clean copy, 0 skipped. No new test: the existing ones are the check. Not rebuilt with MSVC. The VST3 plugin and the program were linked, not run.
+- **Assumptions**: Archives given to the linker as a group, on Linux only, since the code of JUCE is linked before the layers that need it.

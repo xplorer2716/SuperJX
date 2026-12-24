@@ -99,7 +99,7 @@ void ConnectionPanel::paint(juce::Graphics& g)
                            area.withY(design::layoutHeaderTitleOffset - design::typeLabel / 2).withHeight(design::typeLabel),
                            true);
     display.paintSurroundings(g);
-    for (const auto [direction, row] : {std::pair{PortDirection::input, inputRow}, {PortDirection::output, outputRow}})
+    for (const auto& [direction, row] : {std::pair{PortDirection::input, inputRow}, {PortDirection::output, outputRow}})
     {
         const float fromMiddle = (static_cast<float>(row) - static_cast<float>(outputRow) / 2) * design::displayStateLinePitch;
         const float y = display.getBounds().toFloat().getCentreY() + fromMiddle - design::sizeLightHeight / 2;

@@ -55,7 +55,7 @@ void MainMenu::menuItemSelected(int, int) {}
 juce::PopupMenu MainMenu::midiMenu() const
 {
     juce::PopupMenu menu;
-    for (const auto [direction, title] : {std::pair{PortDirection::input, inputTitle}, {PortDirection::output, outputTitle}})
+    for (const auto& [direction, title] : {std::pair{PortDirection::input, inputTitle}, {PortDirection::output, outputTitle}})
     {
         juce::PopupMenu ports;
         addPortChoices(ports, relay, direction);

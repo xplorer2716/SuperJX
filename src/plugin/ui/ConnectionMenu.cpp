@@ -45,7 +45,7 @@ juce::PopupMenu channelChoices(SessionRelay& relay)
 juce::PopupMenu transportChoices(SessionRelay& relay)
 {
     juce::PopupMenu transports;
-    for (const auto [transport, name] : {std::pair{editor::Transport::sysEx, sysExName}, {editor::Transport::nrpn, nrpnName}})
+    for (const auto& [transport, name] : {std::pair{editor::Transport::sysEx, sysExName}, {editor::Transport::nrpn, nrpnName}})
         transports.addItem(name, true, relay.session().transport() == transport,
                            [&relay, chosen = transport] { relay.chooseTransport(chosen); });
     return transports;

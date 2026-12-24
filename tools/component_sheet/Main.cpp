@@ -269,7 +269,7 @@ private:
     /// Connection state: idle without and with its ports, failed, and under the pointer with a focused key (RQ-GUI-012).
     void addConnections()
     {
-        for (const auto [isChosen, isFailing] : {std::pair{false, false}, {true, false}, {true, true}, {true, false}})
+        for (const auto& [isChosen, isFailing] : {std::pair{false, false}, {true, false}, {true, true}, {true, false}})
         {
             const auto index = connections.size();
             auto& connection = *connections.emplace_back(std::make_unique<Connection>(isChosen, isFailing))->panel;
