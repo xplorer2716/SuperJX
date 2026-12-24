@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
+#include "plugin/ui/AlphaDial.hpp"
 #include "plugin/ui/CommandStrip.hpp"
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/Panel.hpp"
@@ -28,6 +29,8 @@ public:
 
     [[nodiscard]] SegmentDisplay& mainDisplay() noexcept;
 
+    [[nodiscard]] AlphaDial& alphaDial() noexcept;
+
     /// Controls of a target.
     [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls(editor::Target target) const noexcept;
 
@@ -41,6 +44,8 @@ private:
     void showPatchName();
     void refreshPatchNameEntry();
     void showEditedValue(const editor::SoundChange& change);
+    void connectDial();
+    void refreshDial();
 
     SessionRelay& relay;
     juce::SharedResourcePointer<ControlLookAndFeel> look;
@@ -51,6 +56,8 @@ private:
     ToneColumn columnB;
     CommandStrip commandStrip;
     PatchArea patchArea;
+    AlphaDial dial;
+    ParameterControl* lastEdited = nullptr; ///< One of the controls, which live as long as the canvas.
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Canvas)
 };

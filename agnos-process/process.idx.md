@@ -28,7 +28,7 @@ RQ-DAW-014|166-176||Audio thread load
 RQ-DAW-015|177-187||Delay of automated changes
 RQ-DAW-016|188-199||Acceptance by VST3 hosts
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-775||SuperJX design system
+FTR-DSN-001|1-779||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
@@ -251,7 +251,7 @@ TASK-GUI-007|124-140|In Progress|Fill the fluorescent displays
 TASK-GUI-008|141-156|Done|Enter names on the displays
 TASK-GUI-009|157-172|Done|Connect the command strip
 TASK-GUI-010|173-186|Done|Connect the envelopes
-TASK-GUI-011|187-197|Not Started|Connect the alpha dial
+TASK-GUI-011|187-197|Done|Connect the alpha dial
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core

@@ -186,12 +186,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-011: Connect the alpha dial
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Dial that changes step by step the last parameter that the user changed in the window.
 - **Requirement refs**: RQ-GUI-017, RQ-GUI-009, RQ-GUI-013
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
 - **Acceptance Criteria**: those of RQ-GUI-017.
 - **Dependencies**: TASK-GUI-007, TASK-DSN-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 257 of 257 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Each criterion of RQ-GUI-017 has its case in `AlphaDialTests.cpp`: one step from 80 gives 81 on the display and the slider and in the message sent; a received value does not change what the dial edits; a step starts from a copied value; nothing at a limit, before a first change, nor when unavailable. Turned with the pointer, the wheel and the arrow keys. Image compared by eye with the mockup: same place and look.
+- **Assumptions**: A step goes to the next value that the JX-10 shows, since 28 of the 100 shown values stand for two values of the MIDI range. 36 steps for a turn. The dial is drawn as unavailable before the first change of the window, since it would do nothing (RQ-DSN-014). With the link on, it edits the parameter that was moved, and the other Tone follows. New tokens with the values of the mockup: `layout.dialInset`, `layout.dialOffset`, `layout.dialNameInset`, `layout.dialNameOffset`.

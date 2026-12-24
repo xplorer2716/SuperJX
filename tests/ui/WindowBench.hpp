@@ -51,6 +51,24 @@ struct WindowBench
     static void runPending();
 };
 
+/// Counts how many times a component asks to be drawn (RQ-GUI-016).
+struct DrawingCounter final : juce::CachedComponentImage
+{
+    int requests = 0;
+
+    /// Counter of a component, which owns it; nothing is counted yet.
+    static DrawingCounter& on(juce::Component& component);
+
+    void paint(juce::Graphics&) override {}
+    bool invalidateAll() override
+    {
+        ++requests;
+        return true;
+    }
+    bool invalidate(const juce::Rectangle<int>&) override { return invalidateAll(); }
+    void releaseResources() override {}
+};
+
 /// Position that a control shows: that of the slider, or the step whose light is on (RQ-GUI-003).
 [[nodiscard]] int shownBy(const plugin::ui::ParameterControl& control);
 

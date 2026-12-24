@@ -81,6 +81,30 @@ bool ParameterControl::isConcernedBy(const std::vector<int>& numbers) const
     return holds(place.parameter) || holds(place.extension);
 }
 
+// RQ-GUI-017, RQ-GUI-013: several values of the MIDI range can have the same text, and a step must be seen on the display.
+void ParameterControl::step(int direction)
+{
+    if (!isAvailable())
+        return;
+    if (selector != nullptr)
+    {
+        const int shown = shownStep();
+        if (shown != noStep && juce::isPositiveAndBelow(shown + direction, static_cast<int>(place.steps.size())))
+            choose(shown + direction);
+        return;
+    }
+    const auto value = session.value(identifier);
+    if (!value)
+        return;
+    const auto shown = valueText();
+    for (int next = positionOf(*value) + direction; next >= lowestOf(place) && next <= highestOf(place); next += direction)
+        if (place.parameter->displayText(valueAt(next)) != shown)
+        {
+            move(next);
+            return;
+        }
+}
+
 // RQ-PRM-004, RQ-MID-008, DEC-GUI-004: an unknown value lights no key, and leaves a slider at its lowest position.
 void ParameterControl::refresh()
 {
@@ -128,13 +152,20 @@ int ParameterControl::positionOf(int value) const
     return static_cast<int>(std::ranges::find(place.values, stepValue) - place.values.begin());
 }
 
+// RQ-GUI-003
+int ParameterControl::valueAt(int position) const
+{
+    return place.values.empty() ? position : place.values[static_cast<std::size_t>(position)];
+}
+
 // RQ-TON-001, RQ-PAT-001, DEC-GUI-004: the session tells the change, which refreshes this control; a refused one gives the
 // value back.
 void ParameterControl::move(int position)
 {
-    const int value = place.values.empty() ? position : place.values[static_cast<std::size_t>(position)];
-    if (!session.change(identifier, value, editor::Origin::user))
+    if (!session.change(identifier, valueAt(position), editor::Origin::user))
         refresh();
+    if (onEdit)
+        onEdit();
 }
 
 // RQ-TON-001, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003: the session knows which values two parameters take together.
@@ -150,6 +181,8 @@ void ParameterControl::choose(int step)
         session.chooseKeyMode(static_cast<editor::KeyMode>(step));
     else if (!session.chooseBendRange(std::stoi(place.steps[index])))
         refresh();
+    if (onEdit)
+        onEdit();
 }
 
 } // namespace superjx::plugin::ui

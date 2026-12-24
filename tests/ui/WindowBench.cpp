@@ -74,6 +74,15 @@ void WindowBench::runPending()
     manager->runDispatchLoop();
 }
 
+// RQ-GUI-016
+DrawingCounter& DrawingCounter::on(juce::Component& component)
+{
+    auto* const counter = new DrawingCounter;
+    component.setCachedComponentImage(counter); // it owns it from now on, and asks for a drawing
+    counter->requests = 0;
+    return *counter;
+}
+
 // RQ-GUI-003
 int shownBy(const ParameterControl& control)
 {

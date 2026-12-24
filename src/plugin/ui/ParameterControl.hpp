@@ -4,6 +4,7 @@
 #include "editor/EditorSession.hpp"
 #include "plugin/ui/Controls.hpp"
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
@@ -35,6 +36,13 @@ public:
     /// Tells whether one of these SysEx numbers is that of a parameter of this control.
     [[nodiscard]] bool isConcernedBy(const std::vector<int>& numbers) const;
 
+    /// Goes to the next value that the JX-10 shows, up with 1 or down with -1, as a move of the user. Nothing happens at a limit,
+    /// or if the control is unavailable or its value unknown.
+    void step(int direction);
+
+    /// Told of each value that the user gives with this control, step() included.
+    std::function<void()> onEdit;
+
     /// Shows the value of the session, without any notification.
     void refresh();
 
@@ -45,6 +53,7 @@ public:
 private:
     [[nodiscard]] int shownStep() const;
     [[nodiscard]] int positionOf(int value) const;
+    [[nodiscard]] int valueAt(int position) const;
     void move(int position);
     void choose(int step);
 

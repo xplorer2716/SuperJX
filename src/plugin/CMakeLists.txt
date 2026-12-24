@@ -20,6 +20,7 @@ juce_add_plugin(SuperJX
 set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
     SessionRelay.cpp
+    ui/AlphaDial.cpp
     ui/Blur.cpp
     ui/Canvas.cpp
     ui/CharacterPainter.cpp

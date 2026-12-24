@@ -16,7 +16,7 @@ constexpr int editedValueLine = 1;
 
 } // namespace
 
-// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, DEC-DSN-010
+// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, RQ-GUI-017, DEC-DSN-010
 Canvas::Canvas(SessionRelay& sessionRelay)
     : relay(sessionRelay), panel([this](juce::Graphics& g) { drawMarks(g); }), connectionPanel(sessionRelay),
       columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), commandStrip(sessionRelay),
@@ -28,11 +28,13 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     refreshPatchNameEntry();
     addAndMakeVisible(panel);
     addAndMakeVisible(display);
+    addAndMakeVisible(dial);
     addAndMakeVisible(connectionPanel);
     addAndMakeVisible(columnA);
     addAndMakeVisible(columnB);
     addAndMakeVisible(commandStrip);
     addAndMakeVisible(patchArea);
+    connectDial();
     setSize(panel.getWidth(), panel.getHeight());
 }
 
@@ -62,6 +64,7 @@ void Canvas::connectionChanged()
     columnB.refreshAvailability();
     commandStrip.refreshAvailability();
     refreshPatchNameEntry();
+    refreshDial();
 }
 
 // RQ-GUI-012
@@ -74,6 +77,12 @@ ConnectionPanel& Canvas::connection() noexcept
 SegmentDisplay& Canvas::mainDisplay() noexcept
 {
     return display;
+}
+
+// RQ-GUI-017
+AlphaDial& Canvas::alphaDial() noexcept
+{
+    return dial;
 }
 
 // RQ-GUI-002, RQ-GUI-007
@@ -106,6 +115,7 @@ PatchArea& Canvas::patch() noexcept
 void Canvas::drawMarks(juce::Graphics& g) const
 {
     display.paintSurroundings(g);
+    dial.paintSurroundings(g);
     drawWordmark(g);
 }
 
@@ -142,6 +152,30 @@ void Canvas::showEditedValue(const editor::SoundChange& change)
     const bool isForBoth = change.origin == editor::Origin::user && relay.session().isLinked();
     display.setLine(editedValueLine,
                     editedLine(labelOf(change.target, isForBoth), edited->parameter().name, edited->valueText()));
+}
+
+// RQ-GUI-017: only the controls of the window tell what the user edits; with the link on, it is the one that was moved.
+void Canvas::connectDial()
+{
+    for (const auto target : {editor::Target::toneA, editor::Target::toneB, editor::Target::patch})
+        for (const auto& control : controls(target))
+            control->onEdit = [this, edited = control.get()]
+            {
+                lastEdited = edited;
+                refreshDial();
+            };
+    dial.onStep = [this](int direction)
+    {
+        if (lastEdited != nullptr)
+            lastEdited->step(direction);
+    };
+    refreshDial();
+}
+
+// RQ-GUI-017, RQ-GUI-013, RQ-DSN-014: a dial that would change nothing is drawn as unavailable.
+void Canvas::refreshDial()
+{
+    dial.setEnabled(lastEdited != nullptr && lastEdited->isAvailable());
 }
 
 } // namespace superjx::plugin::ui

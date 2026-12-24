@@ -407,6 +407,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.wordmarkLineOffset` | 76 | From the top of the window to the base of the line below the wordmark; value of the mockup |
 | `layout.displayInset` | 372 | From the left of the window to the main display; value of the mockup |
 | `layout.displayOffset` | 17 | From the top of the window to the main display; value of the mockup |
+| `layout.dialInset` | 970 | From the left of the window to the alpha dial; value of the mockup |
+| `layout.dialOffset` | 14 | From the top of the window to the alpha dial; value of the mockup |
+| `layout.dialNameInset` | 1056 | From the left of the window to the name of the dial; value of the mockup |
+| `layout.dialNameOffset` | 21 | From the top of the window to the base of this name; value of the mockup |
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
 | `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
 | `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
