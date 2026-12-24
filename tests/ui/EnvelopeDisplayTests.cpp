@@ -20,21 +20,6 @@ namespace
 constexpr int width = 154; // that of ENV-1 on the mockup
 constexpr EnvelopeValues values{0.3F, 0.5F, 0.6F, 0.4F};
 
-/// Counts how many times a component asks to be drawn (RQ-GUI-016).
-struct DrawingCounter final : juce::CachedComponentImage
-{
-    int requests = 0;
-
-    void paint(juce::Graphics&) override {}
-    bool invalidateAll() override
-    {
-        ++requests;
-        return true;
-    }
-    bool invalidate(const juce::Rectangle<int>&) override { return invalidateAll(); }
-    void releaseResources() override {}
-};
-
 /// Image of an envelope, drawn at 200 % (RQ-GUI-004).
 juce::Image imageOf(const EnvelopeValues& shown)
 {
@@ -120,6 +105,36 @@ SCENARIO("The same values give the same drawing", "[RQ-GUI-004][RQ-DSN-007]")
     }
 }
 
+SCENARIO("An unavailable envelope has no light", "[RQ-GUI-004][RQ-DSN-005]")
+{
+    GIVEN("an envelope that becomes unavailable")
+    {
+        const juce::ScopedJuceInitialiser_GUI gui;
+        EnvelopeDisplay display;
+        display.setSize(width, static_cast<int>(design::sizeEnvelopeHeight));
+        display.show(values);
+        display.setVisible(true);
+        const auto& counter = superjx::tests::DrawingCounter::on(display);
+        display.setEnabled(false);
+        CHECK(counter.requests > 0);
+        display.setCachedComponentImage(nullptr);
+        const auto image = display.createComponentSnapshot(display.getLocalBounds(), true, 2);
+        THEN("its line has the colour of an unavailable caption, without any glow")
+        {
+            const auto count = [&image](juce::Colour colour)
+            {
+                int found = 0;
+                for (int y = 0; y < image.getHeight(); ++y)
+                    for (int x = 0; x < image.getWidth(); ++x)
+                        found += image.getPixelAt(x, y) == colour ? 1 : 0;
+                return found;
+            };
+            CHECK(count(toJuce(design::textDisabled)) > 0);
+            CHECK(count(toJuce(design::envelopeLine)) == 0);
+        }
+    }
+}
+
 SCENARIO("An envelope is a mark", "[RQ-DSN-014]")
 {
     GIVEN("an envelope in a component")
@@ -141,6 +156,7 @@ SCENARIO("An envelope is a mark", "[RQ-DSN-014]")
 SCENARIO("The envelopes of the window follow the sound", "[RQ-GUI-004][RQ-GUI-016][RQ-TON-002]")
 {
     using superjx::editor::Target;
+    using superjx::tests::DrawingCounter;
     using superjx::tests::WindowBench;
     constexpr int movedValue = 100;
     GIVEN("a window")
@@ -162,11 +178,7 @@ SCENARIO("The envelopes of the window follow the sound", "[RQ-GUI-004][RQ-GUI-01
             std::vector<DrawingCounter*> counters;
             for (const auto* envelopes : {&ofA, &ofB})
                 for (const auto& envelope : *envelopes)
-                {
-                    counters.push_back(new DrawingCounter);
-                    envelope->setCachedComponentImage(counters.back()); // which owns it
-                    counters.back()->requests = 0;                      // this call asks for a drawing
-                }
+                    counters.push_back(&DrawingCounter::on(*envelope));
             const auto requests = [&counters]
             {
                 std::vector<int> found;

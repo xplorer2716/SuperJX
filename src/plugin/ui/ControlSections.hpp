@@ -34,8 +34,9 @@ public:
     /// Greys the controls that the chosen transport cannot send.
     void refreshAvailability();
 
-    /// Titles on their lines. A reason, if there is one, is written in each title, which is then greyed.
-    void paintTitles(juce::Graphics& g, const juce::String& reason) const;
+    /// What the sections add to the panel: titles on their lines, and the lit line below each envelope. A reason, if there is
+    /// one, is written in each title, which is then greyed.
+    void paintSurroundings(juce::Graphics& g, const juce::String& reason) const;
 
 private:
     [[nodiscard]] EnvelopeValues valuesOf(const EnvelopePlace& envelope) const;

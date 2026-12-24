@@ -61,7 +61,7 @@ void PatchArea::refreshAvailability()
 // RQ-GUI-007, RQ-GUI-013
 void PatchArea::paint(juce::Graphics& g)
 {
-    sections.paintTitles(g, shownReason);
+    sections.paintSurroundings(g, shownReason);
 }
 
 } // namespace superjx::plugin::ui

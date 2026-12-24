@@ -2,6 +2,7 @@
 #include "plugin/ui/ControlSections.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/Glass.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -117,9 +118,11 @@ void ControlSections::refreshAvailability()
         control->refreshAvailability();
 }
 
-// RQ-GUI-002, RQ-GUI-013, RQ-DSN-005
-void ControlSections::paintTitles(juce::Graphics& g, const juce::String& reason) const
+// RQ-GUI-002, RQ-GUI-004, RQ-GUI-013, RQ-DSN-005, RQ-DSN-013
+void ControlSections::paintSurroundings(juce::Graphics& g, const juce::String& reason) const
 {
+    for (const auto& envelope : envelopeDisplays)
+        drawLineBelow(g, envelope->getBounds().toFloat());
     for (const auto& section : sections)
     {
         const auto& line = section.titleLine;

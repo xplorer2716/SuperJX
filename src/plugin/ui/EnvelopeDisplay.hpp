@@ -19,6 +19,7 @@ public:
     [[nodiscard]] const EnvelopeValues& shown() const noexcept;
 
     void paint(juce::Graphics& g) override;
+    void enablementChanged() override;
 
 private:
     [[nodiscard]] juce::Rectangle<float> plot() const;

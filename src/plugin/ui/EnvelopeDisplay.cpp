@@ -53,6 +53,12 @@ void EnvelopeDisplay::paint(juce::Graphics& g)
     drawPixels(g, lineImage(scale), {}, scale);
 }
 
+// RQ-DSN-005
+void EnvelopeDisplay::enablementChanged()
+{
+    repaint();
+}
+
 // RQ-GUI-004
 juce::Rectangle<float> EnvelopeDisplay::plot() const
 {
@@ -75,7 +81,8 @@ void EnvelopeDisplay::paintGrid(juce::Graphics& g) const
     draw({area.getBottomLeft(), area.getBottomRight()});
 }
 
-// RQ-GUI-004, RQ-DSN-007: a line and its glow, with the strength and the blur of those of the characters.
+// RQ-GUI-004, RQ-DSN-005, RQ-DSN-007: a line and its glow, with the strength and the blur of those of the characters. As them,
+// an unavailable one has no light.
 juce::Image EnvelopeDisplay::lineImage(float scale) const
 {
     const auto area = plot();
@@ -99,9 +106,9 @@ juce::Image EnvelopeDisplay::lineImage(float scale) const
 
     auto image = emptyImage(juce::Image::ARGB, width, height);
     juce::Graphics g(image);
-    g.setColour(toJuce(design::envelopeGlow).withAlpha(design::displayGlowLevel));
+    g.setColour(toJuce(design::envelopeGlow).withAlpha(isEnabled() ? design::displayGlowLevel : 0));
     g.drawImageAt(glow, 0, 0, true);
-    g.setColour(toJuce(design::envelopeLine));
+    g.setColour(toJuce(isEnabled() ? design::envelopeLine : design::textDisabled));
     g.strokePath(line, strokeOf(design::strokeEnvelope), toPixels);
     return image;
 }

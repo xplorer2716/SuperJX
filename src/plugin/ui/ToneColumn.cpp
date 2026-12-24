@@ -125,7 +125,7 @@ void ToneColumn::paint(juce::Graphics& g)
         look->drawSectionTitle(g, juce::String{unavailableName} + unavailableWithNrpn, line, false);
 
     name.paintSurroundings(g);
-    sections.paintTitles(g, {});
+    sections.paintSurroundings(g, {});
 }
 
 // RQ-GUI-008: the same name again asks for no drawing.
