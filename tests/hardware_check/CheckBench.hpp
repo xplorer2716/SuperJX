@@ -102,7 +102,7 @@ struct CheckBench
 /// Steps one after the other.
 [[nodiscard]] Steps join(const std::vector<Steps>& parts);
 
-/// Choice of the first input, the first output and these channels.
+/// Choice of the first input, the first output, these channels and the check of the LPF cutoff.
 [[nodiscard]] Steps choices(int control = 1, int upper = 2, int lower = 3);
 
 /// Answers about one Tone: to the SysEx question, then to each NRPN question.

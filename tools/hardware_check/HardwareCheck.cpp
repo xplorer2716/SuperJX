@@ -41,6 +41,28 @@ constexpr std::chrono::milliseconds loopTurn{20};
 constexpr int untilEnter = 0;
 constexpr int longestListening = 600;
 
+// Whole Patches (RQ-SYX-004, RQ-PAT-004). Without 33H and 34H, the values of 17H and 18H mean 2 semitones and Dual; with them,
+// 12 semitones and X-Fade (FACT-VEC-218, FACT-VEC-219, FACT-VEC-246).
+constexpr auto bendRangeId = "patch.common.bendRange";
+constexpr auto keyModeId = "patch.common.keyMode";
+constexpr auto keyModeExtensionId = "patch.common.keyModeExtension";
+constexpr auto bendRangeExtensionId = "patch.common.bendRangeExtension";
+constexpr std::uint8_t twoSemitones = 0;
+constexpr std::uint8_t dualMode = 0;
+constexpr std::uint8_t xFadeMode = 1;
+constexpr std::uint8_t twelveSemitones = 1;
+constexpr std::size_t patchNameSize = 18;
+
+/// Time for a Patch that was just chosen on the JX-10 to arrive.
+constexpr std::chrono::seconds arrivalLimit{1};
+
+// Answers to the question on the key mode, and names of the modes
+constexpr int firstKeyModeAnswer = 1;
+constexpr std::array<std::string_view, 3> keyModeAnswers{"DUAL", "X-FADE", "another one"};
+constexpr int xFadeAnswer = 2;
+constexpr int lowestBenderRange = 2;
+constexpr int highestBenderRange = 12;
+
 constexpr std::string_view stopAnswer = "q";
 constexpr auto separatorLine = "------------------------------------------------------------";
 
@@ -108,6 +130,26 @@ std::string_view textOf(Event event)
     return "received  ";
 }
 
+/// Number of data bytes of a whole Patch, for the user (RQ-SYX-004).
+std::string sizeText(std::size_t dataSize)
+{
+    return "Patch of " + std::to_string(dataSize) + " data bytes";
+}
+
+/// Name of a whole Patch, without the spaces around it (RQ-SYX-004).
+std::string patchNameOf(const jx10::SoundMessage& patch)
+{
+    const std::string name(patch.data.begin(), patch.data.begin() + patchNameSize);
+    const auto first = name.find_first_not_of(' ');
+    return first == std::string::npos ? std::string() : name.substr(first, name.find_last_not_of(' ') - first + 1);
+}
+
+/// Name of the test Patch of this size, which the display of the JX-10 must show (RQ-SYX-004).
+std::string testNameOf(std::size_t dataSize)
+{
+    return "SUPERJX TEST " + std::to_string(dataSize);
+}
+
 /// Result of a step for the user (RQ-MID-002, RQ-MID-003).
 std::string_view textOf(bool isHeard)
 {
@@ -149,7 +191,7 @@ HardwareCheck::HardwareCheck(const jx10::ParameterSet& parameterDescriptions, mi
     write(start, "SuperJX, check on a real JX-10, " + date + ". The times are in seconds from here.");
 }
 
-// RQ-MID-001 to RQ-MID-003, RQ-MID-007, RQ-MID-010
+// RQ-MID-001 to RQ-MID-003, RQ-MID-007, RQ-MID-010, RQ-SYX-004
 Ending HardwareCheck::run()
 {
     auto ending = Ending::complete;
@@ -157,9 +199,13 @@ Ending HardwareCheck::run()
     {
         introduce();
         openPorts();
-        checkTone(editor::Target::toneA);
-        if (askYesOrNo("Check Tone B too?"))
-            checkTone(editor::Target::toneB);
+        if (askYesOrNo("Check the LPF cutoff, by SysEx then by NRPN?"))
+        {
+            checkTone(editor::Target::toneA);
+            if (askYesOrNo("Check Tone B too?"))
+                checkTone(editor::Target::toneB);
+        }
+        checkPatches();
         listen();
     }
     catch (const Stop& stop)
@@ -184,7 +230,7 @@ void HardwareCheck::portFailed(editor::PortDirection direction, const midi::Port
 void HardwareCheck::introduce()
 {
     say("This program checks the MIDI exchange of SuperJX with a real JX-10.");
-    say("It only moves the LPF cutoff of Tone A, and of Tone B if you agree.");
+    say("It moves the LPF cutoff of the Tones, then sends whole Patches: each part only if you agree.");
     say("The changes are temporary: do not press WRITE on the JX-10 during the check, or they will be stored.");
     say("On the JX-10, look at these MIDI menus first:");
     say("  15, 13, 14  CONTROL CHANNEL, UPPER CHANNEL, LOWER CHANNEL: you will be asked for them.");
@@ -237,8 +283,7 @@ void HardwareCheck::checkTone(editor::Target target)
     checkNrpn(result);
 }
 
-// RQ-MID-002, RQ-MID-003, RQ-MID-010, DEC-MID-002: the first way is the one of the session. The others go straight to the
-// output, which the session closes before, since an output is never opened twice.
+// RQ-MID-002, RQ-MID-003: the first way is the one of the session, the others go straight to the output
 void HardwareCheck::checkNrpn(ToneResult& result)
 {
     const auto variants = nrpnVariants(*channels);
@@ -253,29 +298,19 @@ void HardwareCheck::checkNrpn(ToneResult& result)
     if (tryVariant(result, assumed, sendAssumed))
         return;
 
-    session.closeOutput();
-    {
-        auto opened = ports.openOutput(output->identifier);
-        if (const auto* failure = std::get_if<midi::PortFailure>(&opened))
-            portFailed(editor::PortDirection::output, *failure);
-        stopIfFailed();
-        auto& port = *std::get<std::unique_ptr<midi::OutputPort>>(opened);
-        for (std::size_t i = 1; i < variants.size() && !result.heardVariant; ++i)
+    withOutput(
+        [&](const SendMessage& send)
         {
-            const auto sendToPort = [&](int value)
+            for (std::size_t i = 1; i < variants.size() && !result.heardVariant; ++i)
             {
-                for (const auto& message : nrpnMessages(result.target, variants[i], value))
-                    if (!port.send(message))
-                    {
-                        portFailed(editor::PortDirection::output, {*output, midi::FailureReason::disconnected});
-                        stopIfFailed();
-                    }
-            };
-            static_cast<void>(tryVariant(result, variants[i], sendToPort)); // Kept in the result
-        }
-    }
-    session.chooseOutput(output->identifier);
-    stopIfFailed();
+                const auto sendVariant = [&](int value)
+                {
+                    for (const auto& message : nrpnMessages(result.target, variants[i], value))
+                        send(message);
+                };
+                static_cast<void>(tryVariant(result, variants[i], sendVariant)); // Kept in the result
+            }
+        });
     if (!result.heardVariant)
         say("No NRPN way was heard.");
 }
@@ -289,6 +324,103 @@ bool HardwareCheck::tryVariant(ToneResult& result, const NrpnVariant& variant, c
     result.heardVariant = variant;
     say("NRPN works with the value in " + textOf(variant) + ".");
     return true;
+}
+
+// RQ-SYX-004, RQ-SYX-005, RQ-PAT-004: the first message sets X-Fade and 12 semitones, so that the second one, without 33H and
+// 34H, shows whether the JX-10 keeps the values that it does not receive. The memory is safe: a received Patch is only edited
+// (FACT-VEC-064, FACT-VEC-112).
+void HardwareCheck::checkPatches()
+{
+    say(separatorLine);
+    if (!input)
+    {
+        say("The sending of whole Patches needs an input: it is left out.");
+        return;
+    }
+    if (!askYesOrNo("Check the sending of whole Patches?"))
+        return;
+    say("Two changed copies of a Patch are sent, then its number, to come back to it. Nothing is stored, unless you press WRITE.");
+    say("For more safety, set the memory PROTECT switch of the rear panel to ON.");
+    if (!receivePatch())
+        return;
+
+    // Kept here, since the JX-10 can send another Patch during the step
+    const auto program = *receivedProgram;
+    const auto patchName = patchNameOf(*receivedPatch);
+    auto large = *receivedPatch;
+    large.data.resize(jx10::soundSize(jx10::Level::patch));
+    const auto valueOf = [&](std::string_view identifier) -> std::uint8_t&
+    { return large.data[static_cast<std::size_t>(descriptions.find(identifier)->sysexNumber)]; };
+    valueOf(bendRangeId) = twoSemitones;
+    valueOf(keyModeId) = dualMode;
+    valueOf(keyModeExtensionId) = xFadeMode;
+    valueOf(bendRangeExtensionId) = twelveSemitones;
+    auto small = large;
+    small.data.resize(jx10::documentedPatchSize);
+
+    withOutput(
+        [&](const SendMessage& send)
+        {
+            const auto result = checkPatch(send, large);
+            if (!result.isNameShown || result.keyModeAnswer != xFadeAnswer || result.benderRange != highestBenderRange)
+                static_cast<void>(ask("For the next sending, set 17 KEY MODE to X-FADE and 16 BENDER RANGE to 12 on the JX-10. "
+                                      "Press Enter then."));
+            static_cast<void>(checkPatch(send, small)); // Kept in the results
+            checkProgramNumber(send, program, patchName);
+        });
+}
+
+// RQ-SYX-004, FACT-HWT-005: the JX-10 sends its number and its values when a Patch is chosen. False if the user gives up.
+bool HardwareCheck::receivePatch()
+{
+    do
+    {
+        receivedPatch.reset();
+        receivedProgram.reset();
+        say("Choose a Patch on the JX-10 now, another one than the present one, so that the JX-10 sends it.");
+        static_cast<void>(ask("Press Enter when it is chosen."));
+        if (waitUntil([this] { return receivedPatch && receivedProgram; }, arrivalLimit))
+        {
+            say("Received: \"" + patchNameOf(*receivedPatch) + "\", " + std::to_string(receivedPatch->data.size()) + " data bytes.");
+            return true;
+        }
+        say("No whole Patch was received on the control channel. Look at the menus 21 and 22 of the JX-10.");
+    } while (askYesOrNo("Try again?"));
+    return false;
+}
+
+// RQ-SYX-004, RQ-PAT-004: factors of FACT-VEC-067
+HardwareCheck::PatchResult HardwareCheck::checkPatch(const SendMessage& send, const jx10::SoundMessage& patch)
+{
+    const auto dataSize = patch.data.size();
+    const auto name = testNameOf(dataSize);
+    auto message = patch;
+    std::fill_n(message.data.begin(), patchNameSize, static_cast<std::uint8_t>(' '));
+    std::ranges::copy(name, message.data.begin());
+
+    say(sizeText(dataSize) + ":");
+    static_cast<void>(ask("Press Enter when the display shows the name of a Patch, not a parameter: the message leaves then."));
+    send(jx10::encode(message));
+
+    PatchResult result{.dataSize = dataSize};
+    result.isNameShown = askYesOrNo("Does the display show the name \"" + name + "\"?");
+    say("Now press PATCH in the EDIT section, and call the parameters 17 and 16 without changing them.");
+    std::string choices;
+    for (int answer = firstKeyModeAnswer; const auto mode : keyModeAnswers)
+        choices += (choices.empty() ? "" : ", ") + std::to_string(answer++) + " = " + std::string(mode);
+    result.keyModeAnswer = askNumber("17 KEY MODE shown (" + choices + "):", firstKeyModeAnswer, static_cast<int>(keyModeAnswers.size()));
+    result.benderRange = askNumber("16 BENDER RANGE shown, in semitones:", lowestBenderRange, highestBenderRange);
+    patchResults.push_back(result);
+    return result;
+}
+
+// RQ-SYX-005
+void HardwareCheck::checkProgramNumber(const SendMessage& send, const jx10::ProgramMessage& program, const std::string& patchName)
+{
+    say("Number of the first Patch, to come back to it:");
+    static_cast<void>(ask("Press Enter when the display shows the name of a Patch, not a parameter: the message leaves then."));
+    send(jx10::encode(program));
+    isProgramFollowed = askYesOrNo("Does the display show the name \"" + patchName + "\" again?");
 }
 
 // RQ-MID-007
@@ -348,10 +480,16 @@ void HardwareCheck::conclude(Ending ending)
             say(name + ", NRPN: " + std::string(textOf(false)) + ", tried: " + tried);
         }
     }
+    for (const auto& result : patchResults)
+        say(sizeText(result.dataSize) + ": name " + (result.isNameShown ? "shown" : "not shown") + ", key mode "
+            + std::string(keyModeAnswers[static_cast<std::size_t>(result.keyModeAnswer - firstKeyModeAnswer)]) + ", bender range "
+            + std::to_string(result.benderRange));
+    if (isProgramFollowed)
+        say("Program number of 10 bytes: " + std::string(*isProgramFollowed ? "followed" : "not followed"));
     say("Received: " + std::to_string(receivedCount) + " messages, of which " + std::to_string(possibleRepetitionCount)
         + " possible repetitions (at most " + std::to_string(repetitionWindow.count()) + " ms after a sending)");
     say("To restore the sound, choose the Patch again on the JX-10, without WRITE.");
-    say("SuperJX does not know the cutoff that the sound had before, so it cannot restore it.");
+    say("SuperJX does not know the sound that the JX-10 had before, so it cannot restore it.");
 }
 
 // RQ-MID-002, RQ-MID-003
@@ -365,6 +503,29 @@ bool HardwareCheck::isHeard(const std::string& way, const SendValue& send)
         static_cast<void>(waitUntil([] { return false; }, listeningPause));
     }
     return askYesOrNo("Did the sound become dark, then bright, then in between?");
+}
+
+// RQ-MID-010, DEC-MID-002: sends straight to the output, which the session closes before, since an output is never opened twice
+void HardwareCheck::withOutput(const std::function<void(const SendMessage&)>& work)
+{
+    session.closeOutput();
+    {
+        auto opened = ports.openOutput(output->identifier);
+        if (const auto* failure = std::get_if<midi::PortFailure>(&opened))
+            portFailed(editor::PortDirection::output, *failure);
+        stopIfFailed();
+        auto& port = *std::get<std::unique_ptr<midi::OutputPort>>(opened);
+        work(
+            [&](const midi::Bytes& message)
+            {
+                if (port.send(message))
+                    return;
+                portFailed(editor::PortDirection::output, {*output, midi::FailureReason::disconnected});
+                stopIfFailed();
+            });
+    }
+    session.chooseOutput(output->identifier);
+    stopIfFailed();
 }
 
 // RQ-MID-002, RQ-MID-006, RQ-MID-010: the next value would replace this one if it had not left
@@ -508,6 +669,21 @@ void HardwareCheck::write(midi::TimePoint time, const std::string& text)
     report << prefix.data() << text << std::endl;
 }
 
+// RQ-SYX-004, RQ-SYX-005, FACT-HWT-005: last Patch that the JX-10 has sent on its control channel, with its number
+void HardwareCheck::keepPatch(const midi::Bytes& bytes)
+{
+    const auto decoded = jx10::decode(bytes);
+    const auto* message = std::get_if<jx10::Message>(&decoded);
+    if (message == nullptr || !channels)
+        return;
+    const auto isWanted = [this](const jx10::Address& address)
+    { return address.level == jx10::Level::patch && address.channel == channels->control - editor::lowestChannel; };
+    if (const auto* patch = std::get_if<jx10::SoundMessage>(message); patch != nullptr && isWanted(patch->address))
+        receivedPatch = *patch;
+    if (const auto* program = std::get_if<jx10::ProgramMessage>(message); program != nullptr && isWanted(program->address))
+        receivedProgram = *program;
+}
+
 // RQ-MID-007, RQ-MID-008, DEC-MID-007
 void HardwareCheck::writeMessages()
 {
@@ -515,6 +691,8 @@ void HardwareCheck::writeMessages()
     {
         const bool isReceived = entry.event == Event::received;
         receivedCount += isReceived ? 1 : 0;
+        if (isReceived)
+            keepPatch(entry.bytes);
         possibleRepetitionCount += entry.isPossibleRepetition ? 1 : 0;
         const auto text = std::string(textOf(entry.event)) + hexOf(entry.bytes) + "  " + describe(entry.bytes, descriptions)
                           + (entry.isPossibleRepetition ? "  (possible repetition)" : "");

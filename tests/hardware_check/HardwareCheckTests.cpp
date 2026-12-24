@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "CheckBench.hpp"
 #include "editor/SoundMessages.hpp"
+#include "jx10/SysEx.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -29,6 +30,7 @@ constexpr std::size_t variantCount = 6;
 constexpr std::chrono::seconds timeLimit{10};
 
 const Steps noToneB{{"Check Tone B too", "n", {}}};
+const Steps noPatches{{"Check the sending of whole Patches", "n", {}}};
 const Steps noListening{{"Listen to the JX-10", "n", {}}};
 
 /// Messages of the SysEx step, on a channel from 1 to 16 (RQ-MID-002).
@@ -106,6 +108,7 @@ SCENARIO("The whole check sends changes of the LPF cutoff only", "[RQ-MID-002][R
                                                 toneAnswers("n", never),
                                                 {{"Check Tone B too", "y", {}}},
                                                 toneAnswers("n", never),
+                                                noPatches,
                                                 noListening}));
             THEN("only the announced values leave, by IPR messages then by each NRPN way")
             {
@@ -139,7 +142,7 @@ SCENARIO("The SysEx step moves the cutoff of Tone A on the control channel", "[R
 
         WHEN("the user hears the SysEx step, then the first NRPN way")
         {
-            const auto ending = bench.run(join({choices(5, 2, 3), toneAnswers("y", {"y"}), noToneB, noListening}));
+            const auto ending = bench.run(join({choices(5, 2, 3), toneAnswers("y", {"y"}), noToneB, noPatches, noListening}));
             THEN("the announced values leave on this channel, by SysEx then by NRPN")
             {
                 CHECK(ending == Ending::complete);
@@ -164,7 +167,7 @@ SCENARIO("The SysEx step moves the cutoff of Tone A on the control channel", "[R
                 CHECK(bench.reported("control 5, Upper 2, Lower 3").size() == 1);
                 CHECK(bench.reported("Tone A (Upper), SysEx: change heard").size() == 1);
                 CHECK(bench.reported("Tone A (Upper), NRPN: change heard with the value in controller 6 on channel 5").size() == 1);
-                CHECK(bench.reported("Answer: y").size() == 2);
+                CHECK(bench.reported("Answer: y").size() == 3);
                 CHECK(hasSummary(bench));
             }
         }
@@ -182,7 +185,7 @@ SCENARIO("The NRPN step stops at the first way that is heard", "[RQ-MID-003]")
         {
             std::vector<std::string> answers(heard, "n");
             answers.push_back("y");
-            const auto ending = bench.run(join({choices(), toneAnswers("y", answers), noToneB, noListening}));
+            const auto ending = bench.run(join({choices(), toneAnswers("y", answers), noToneB, noPatches, noListening}));
             THEN("the ways are tried until this one, which is stated")
             {
                 std::vector<Messages> expected{sysExMoves(cutoffA, 1)};
@@ -212,6 +215,7 @@ SCENARIO("Tone B is sent by SysEx again after the NRPN step of Tone A", "[RQ-MID
                                                 toneAnswers("y", answers),
                                                 {{"Check Tone B too", "y", {}}},
                                                 toneAnswers("y", {"y"}),
+                                                noPatches,
                                                 noListening}));
             THEN("the last messages are those of Tone B, by SysEx then by NRPN")
             {
@@ -242,6 +246,7 @@ SCENARIO("Everything received is reported, at any time", "[RQ-MID-007][RQ-MID-00
             const auto ending = bench.run(join({choices(),
                                                 toneA,
                                                 noToneB,
+                                                noPatches,
                                                 {{"Listen to the JX-10", "y", {}},
                                                  {"How many seconds", "2", [&]
                                                   {
@@ -281,7 +286,7 @@ SCENARIO("The user ends the listening step", "[RQ-MID-007]")
     GIVEN("a listening step until Enter is pressed")
     {
         CheckBench bench;
-        const auto before = join({choices(), toneAnswers("y", {"y"}), noToneB, {{"Listen to the JX-10", "y", {}}}});
+        const auto before = join({choices(), toneAnswers("y", {"y"}), noToneB, noPatches, {{"Listen to the JX-10", "y", {}}}});
 
         WHEN("messages arrive, then Enter is pressed")
         {
@@ -311,6 +316,133 @@ SCENARIO("The user ends the listening step", "[RQ-MID-007]")
             THEN("the user has stopped the check")
             {
                 CHECK(ending == Ending::stoppedByUser);
+                CHECK(hasSummary(bench));
+            }
+        }
+    }
+}
+
+SCENARIO("Whole Patches are sent in both sizes, then the first Patch is chosen again", "[RQ-SYX-004][RQ-SYX-005][RQ-PAT-004]")
+{
+    GIVEN("a user who checks the whole Patches only, and a JX-10 that sends the Patch that is chosen")
+    {
+        CheckBench bench;
+        auto before = choices(16, 1, 2);
+        before.back().answer = "n";
+        auto original = jx10::SoundMessage{{15, jx10::Level::patch, jx10::Group::upper}, jx10::Bytes(patchSize, 3)};
+        const std::string originalName = "CHORUSED PIANO    ";
+        std::ranges::copy(originalName, original.data.begin());
+        const auto sendPatch = [&]
+        {
+            bench.receive(pgr(editor::Target::patch, 11, 15));
+            bench.receive(jx10::encode(original));
+        };
+        const auto altered = [&](const std::string& name, std::size_t size)
+        {
+            auto message = original;
+            std::ranges::copy(name, message.data.begin());
+            message.data[0x17] = 0;
+            message.data[0x18] = 0;
+            message.data[0x33] = 1;
+            message.data[0x34] = 1;
+            message.data.resize(size);
+            return jx10::encode(message);
+        };
+        const auto sendAnotherPatch = [&]
+        {
+            bench.receive(pgr(editor::Target::patch, 40, 15));
+            bench.receive(apr(editor::Target::patch, 0x41, 15));
+            bench.terminal.show("another Patch was sent"); // The user answers after it
+        };
+        const Messages expected{altered("SUPERJX TEST 53   ", 53), altered("SUPERJX TEST 51   ", 51),
+                                {0xF0, 0x41, 0x34, 0x0F, 0x24, 0x30, 0x01, 0x0B, 0x00, 0xF7}};
+
+        WHEN("the JX-10 follows everything, and keeps X-Fade and 12 semitones after the short Patch")
+        {
+            const auto ending = bench.run(join({before,
+                                                {{"Check the sending of whole Patches", "y", {}},
+                                                 {"Choose a Patch", std::nullopt, sendPatch},
+                                                 {"Press Enter when", "", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"SUPERJX TEST 53", "y", {}},
+                                                 {"17 KEY MODE", "2", {}},
+                                                 {"16 BENDER RANGE", "12", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"SUPERJX TEST 51", "y", {}},
+                                                 {"17 KEY MODE", "2", {}},
+                                                 {"16 BENDER RANGE", "12", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"CHORUSED PIANO", "y", {}}},
+                                                noListening}));
+            THEN("only the two Patches, made from the received one, and its number leave")
+            {
+                CHECK(ending == Ending::complete);
+                CHECK(bench.terminal.steps.empty());
+                CHECK(bench.sent() == expected);
+            }
+            THEN("the summary says what the JX-10 showed")
+            {
+                CHECK(bench.reported("Patch of 53 data bytes: name shown, key mode X-FADE, bender range 12").size() == 1);
+                CHECK(bench.reported("Patch of 51 data bytes: name shown, key mode X-FADE, bender range 12").size() == 1);
+                CHECK(bench.reported("Program number of 10 bytes: followed").size() == 1);
+                CHECK(hasSummary(bench));
+            }
+        }
+        WHEN("the JX-10 ignores the Patch of 53 data bytes")
+        {
+            const auto ending = bench.run(join({before,
+                                                {{"Check the sending of whole Patches", "y", {}},
+                                                 {"Choose a Patch", std::nullopt, sendPatch},
+                                                 {"Press Enter when", "", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"SUPERJX TEST 53", "n", {}},
+                                                 {"17 KEY MODE", std::nullopt, sendAnotherPatch},
+                                                 {"another Patch was sent", "3", {}},
+                                                 {"16 BENDER RANGE", "7", {}},
+                                                 {"set 17 KEY MODE to X-FADE and 16 BENDER RANGE to 12 on", "", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"SUPERJX TEST 51", "y", {}},
+                                                 {"17 KEY MODE", "1", {}},
+                                                 {"16 BENDER RANGE", "2", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"CHORUSED PIANO", "n", {}}},
+                                                noListening}));
+            THEN("the user sets X-Fade and 12 semitones, and a Patch received meanwhile does not replace the first one")
+            {
+                CHECK(ending == Ending::complete);
+                CHECK(bench.terminal.steps.empty());
+                CHECK(bench.sent() == expected);
+                CHECK(bench.reported("Patch of 53 data bytes: name not shown, key mode another one, bender range 7").size() == 1);
+                CHECK(bench.reported("Patch of 51 data bytes: name shown, key mode DUAL, bender range 2").size() == 1);
+                CHECK(bench.reported("Program number of 10 bytes: not followed").size() == 1);
+            }
+        }
+        WHEN("no Patch is received, and the user gives up")
+        {
+            const auto ending = bench.run(join({before,
+                                                {{"Check the sending of whole Patches", "y", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"Try again", "y", {}},
+                                                 {"Press Enter when", "", {}},
+                                                 {"Try again", "n", {}}},
+                                                noListening}));
+            THEN("nothing is sent")
+            {
+                CHECK(ending == Ending::complete);
+                CHECK(bench.terminal.steps.empty());
+                CHECK(bench.sent().empty());
+            }
+        }
+        WHEN("the output fails when a Patch is sent")
+        {
+            const auto ending = bench.run(join({before,
+                                                {{"Check the sending of whole Patches", "y", {}},
+                                                 {"Choose a Patch", std::nullopt, sendPatch},
+                                                 {"Press Enter when", "", [&] { bench.ports.failSending(CheckBench::port.identifier); }},
+                                                 {"Press Enter when", "", {}}}}));
+            THEN("the check ends with its report")
+            {
+                CHECK(ending == Ending::portFailure);
                 CHECK(hasSummary(bench));
             }
         }
@@ -362,12 +494,14 @@ SCENARIO("A wrong answer is asked again", "[RQ-MID-001]")
                                                  {"CONTROL CHANNEL", " 16 ", {}},
                                                  {"UPPER CHANNEL", "2", {}},
                                                  {"LOWER CHANNEL", "3", {}},
+                                                 {"Check the LPF cutoff", "y", {}},
                                                  {"Press Enter when", "", {}},
                                                  {"Did the sound", "", {}},
                                                  {"Did the sound", "maybe", {}},
                                                  {"Did the sound", "Y", {}},
                                                  {"Did the sound", "Yes", {}}},
                                                 noToneB,
+                                                noPatches,
                                                 noListening}));
             THEN("the right ones are used")
             {
@@ -447,6 +581,7 @@ SCENARIO("A port that disappears ends the check with its report", "[RQ-MID-010][
             const auto ending = bench.run(join({choices(),
                                                 toneAnswers("y", {"y"}),
                                                 noToneB,
+                                                noPatches,
                                                 {{"Listen to the JX-10", "y", {}},
                                                  {"How many seconds", "0", [&] { bench.ports.removeInput(identifier); }}}}));
             THEN("the program ends")
@@ -503,6 +638,7 @@ SCENARIO("The user can stop at every question", "[RQ-MID-010]")
                                  toneAnswers("n", {"n", "n", "n", "n", "n", "n"}),
                                  {{"Check Tone B too", "y", {}}},
                                  toneAnswers("n", {"y"}),
+                                 noPatches,
                                  {{"Listen to the JX-10", "y", {}}, {"How many seconds", "1", {}}}});
         const auto last = GENERATE_COPY(range(std::size_t{0}, whole.size()));
         CheckBench bench;

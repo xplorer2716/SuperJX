@@ -7,7 +7,7 @@ for the design system. The points marked "to be validated on the hardware" in th
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
 TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window,
-and TASK-MID-008, from what it showed.
+then TASK-MID-008 and TASK-MID-009, from what it showed.
 
 ## References
 - **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
@@ -197,3 +197,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: The 11 scenarios concerned failed on the earlier code. `plugin` preset: 206 of 206 tests pass; `core` preset on a clean copy: 164 of 164; 0 skipped. The 635 SysEx messages of the reports (575 IPR, 30 PGR, 30 APR) come back identical. Not tried on the JX-10: the sending.
 - **Assumptions**: The two sizes are the only ones accepted for a Patch. That the JX-10 accepts what is sent is not tried yet.
+
+### TASK-MID-009: Add whole Patches to the hardware check
+- **Tier**: M
+- **Status**: Done
+- **Description**: A step of the hardware check program, before the listening, sends a Patch of 53 data bytes, one of 51, then the number of the first Patch, and asks what the display of the JX-10 shows. Each part of the check can be left out.
+- **Requirement refs**: RQ-SYX-004, RQ-SYX-005, RQ-PAT-004, RQ-MID-010
+- **ADR refs**: ADR-MID-001 (DEC-MID-002)
+- **Acceptance Criteria**:
+  - Given a Patch received from the JX-10, When the step runs, Then only three messages leave: this Patch with another name, X-Fade and 12 semitones, in 53 data bytes; the same one without `33H` and `34H`; and its number in 10 bytes.
+  - Given a JX-10 that ignores the Patch of 53 data bytes, When the step goes on, Then the user is asked to set X-Fade and 12 semitones before the second Patch.
+  - Given no input, or no Patch received, When the step runs, Then nothing is sent.
+  - Given the answers of the user, When the check ends, Then the summary gives the name, the key mode and the bender range shown after each Patch.
+- **Dependencies**: TASK-MID-008
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 207 of 207 tests pass; `core` preset on a clean copy: 165 of 165; 0 skipped. One new scenario with four cases, one or more for each criterion except the absence of an input, seen in an earlier scenario. One fault put in on purpose, another Patch replacing the first one, is detected. Not tried yet on the JX-10.
+- **Assumptions**: The display follows a received Patch. A received Patch is only edited, not stored, as an edit of the panel (FACT-VEC-064, FACT-VEC-112): the program advises the PROTECT switch.

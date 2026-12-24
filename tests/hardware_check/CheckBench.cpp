@@ -166,7 +166,8 @@ Steps choices(int control, int upper, int lower)
             {"Number of the MIDI output", "1", {}},
             {"CONTROL CHANNEL", std::to_string(control), {}},
             {"UPPER CHANNEL", std::to_string(upper), {}},
-            {"LOWER CHANNEL", std::to_string(lower), {}}};
+            {"LOWER CHANNEL", std::to_string(lower), {}},
+            {"Check the LPF cutoff", "y", {}}};
 }
 
 // RQ-MID-002, RQ-MID-003, RQ-MID-012

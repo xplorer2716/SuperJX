@@ -6,6 +6,7 @@
 #include "hardware_check/RecordingPorts.hpp"
 #include "hardware_check/Surroundings.hpp"
 #include "jx10/ParameterSet.hpp"
+#include "jx10/SysEx.hpp"
 
 #include <atomic>
 #include <cstddef>
@@ -13,6 +14,7 @@
 #include <optional>
 #include <ostream>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace superjx::hardware_check
@@ -46,7 +48,8 @@ struct NrpnVariant
 /// Ways to try, in their order: the one of the editing session first, and each of them once.
 [[nodiscard]] std::vector<NrpnVariant> nrpnVariants(const Channels& channels);
 
-/// Questions and messages of the check on a real JX-10. It changes the LPF cutoff only, one value for each change.
+/// Questions and messages of the check on a real JX-10. It changes the LPF cutoff, one value for each change,
+/// then sends whole Patches, each part if the user agrees.
 /// Every function belongs to the message thread, which it never blocks while it waits.
 class HardwareCheck final : private editor::SessionObserver
 {
@@ -70,7 +73,17 @@ private:
         std::optional<NrpnVariant> heardVariant;
     };
 
+    /// What the JX-10 showed after the sending of a whole Patch.
+    struct PatchResult
+    {
+        std::size_t dataSize = 0;
+        bool isNameShown = false;
+        int keyModeAnswer = 0;
+        int benderRange = 0;
+    };
+
     using SendValue = std::function<void(int value)>;
+    using SendMessage = std::function<void(const midi::Bytes& message)>;
 
     void soundChanged(const editor::SoundChange& change) override;
     void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
@@ -82,11 +95,16 @@ private:
     void checkTone(editor::Target target);
     void checkNrpn(ToneResult& result);
     [[nodiscard]] bool tryVariant(ToneResult& result, const NrpnVariant& variant, const SendValue& send);
+    void checkPatches();
+    [[nodiscard]] bool receivePatch();
+    [[nodiscard]] PatchResult checkPatch(const SendMessage& send, const jx10::SoundMessage& patch);
+    void checkProgramNumber(const SendMessage& send, const jx10::ProgramMessage& program, const std::string& patchName);
     void listen();
     void conclude(Ending ending);
 
     // Sending
     [[nodiscard]] bool isHeard(const std::string& way, const SendValue& send);
+    void withOutput(const std::function<void(const SendMessage&)>& work);
     void sendBySession(editor::ParameterId parameter, int value, std::size_t messageCount);
     [[nodiscard]] std::vector<midi::Bytes> nrpnMessages(editor::Target target, const NrpnVariant& variant, int value) const;
 
@@ -107,6 +125,7 @@ private:
     void say(const std::string& text);
     void write(midi::TimePoint time, const std::string& text);
     void writeMessages();
+    void keepPatch(const midi::Bytes& bytes);
 
     const jx10::ParameterSet& descriptions;
     const jx10::Parameter& cutoff;
@@ -123,6 +142,10 @@ private:
     std::optional<midi::PortInfo> output;
     std::optional<Channels> channels;
     std::vector<ToneResult> results;
+    std::optional<jx10::SoundMessage> receivedPatch;
+    std::optional<jx10::ProgramMessage> receivedProgram;
+    std::vector<PatchResult> patchResults;
+    std::optional<bool> isProgramFollowed;
     std::size_t receivedCount = 0;
     std::size_t possibleRepetitionCount = 0;
     editor::EditorSession session; // Last member: it uses the others until its end
