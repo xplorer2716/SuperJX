@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/Processor.hpp"
 
+#include "plugin/ui/EditorWindow.hpp"
+
 #include <limits>
 
 namespace superjx::plugin
@@ -68,10 +70,10 @@ bool Processor::hasEditor() const
     return true;
 }
 
-// RQ-BLD-002: plain JUCE window, until the design system is in place (ADR-DSN-001).
+// RQ-BLD-002, DEC-DSN-007
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new juce::GenericAudioProcessorEditor(*this);
+    return new ui::EditorWindow(*this);
 }
 
 // RQ-BLD-002: VST3 needs at least one program; the Patches of the JX-10 are not host programs.

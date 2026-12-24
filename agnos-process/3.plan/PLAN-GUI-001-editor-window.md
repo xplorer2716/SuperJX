@@ -42,7 +42,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-002: Open the scaled window
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Window of the plugin with the logical canvas, its single transform, its limits of size, and a panel with its gradient and its grooves, drawn once for each size. It replaces the plain JUCE window.
 - **Requirement refs**: RQ-GUI-015, RQ-DSN-008, RQ-DSN-010, RQ-DSN-013
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-007, DEC-DSN-010), ADR-GUI-001
@@ -52,8 +52,8 @@ This plan implements the tasks in the format specified below.
   - Given the window drawn twice at the same size, When the panel is looked at, Then its image was computed once.
 - **Dependencies**: TASK-GUI-001
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 214 of 214 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Doubled width gives doubled height and an unchanged logical canvas; sizes at 10 % and 500 % give 75 % and 200 %; the same image is returned for the same scale (`EditorWindowTests.cpp`).
+- **Assumptions**: New tokens with the values of the mockup: `stroke.groove` 1.8, `material.edgeLight` 0.13, `material.edgeShadow` 0.50. The vertical grooves take the thickness and the lit edge of the horizontal ones (1.6 and 0.35 in the mockup). The grain and the rounded lower edge of the panel wait for the work on the look.
 
 ### TASK-GUI-003: Compute the control layout
 - **Tier**: M

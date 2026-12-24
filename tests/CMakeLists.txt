@@ -119,6 +119,7 @@ if(SUPERJX_BUILD_PLUGIN)
 
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
+        ui/EditorWindowTests.cpp
         ui/FontsTests.cpp
         ui/SegmentDisplayTests.cpp)
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)

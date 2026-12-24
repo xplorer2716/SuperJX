@@ -20,9 +20,13 @@ juce_add_plugin(SuperJX
 set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
     SessionRelay.cpp
+    ui/Canvas.cpp
     ui/CharacterPainter.cpp
     ui/DisplayLayout.cpp
+    ui/EditorWindow.cpp
     ui/Fonts.cpp
+    ui/Panel.cpp
+    ui/PixelImage.cpp
     ui/SegmentDisplay.cpp
     ui/SegmentShapes.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})

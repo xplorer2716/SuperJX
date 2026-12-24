@@ -424,6 +424,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `stroke.scaleCentre` | 2 | Middle line of a scale with a sign |
 | `stroke.focus` | 2 | Focus ring |
 | `stroke.envelope` | 1.5 | Envelope line |
+| `stroke.groove` | 1.8 | Dark line of a groove; value of the mockup |
 | `stroke.grooveEdge` | 6 | Rounded edge above a groove |
 
 - **Elevation model**: light from the upper left. Keys, caps, dial and main display are raised and cast a short shadow to the
@@ -500,6 +501,8 @@ Deviations from the JX-10, all intended:
 | `material.grain` | 0.20 | Strength of the fine grain of the panel |
 | `material.stripGrain` | 0.16 | Strength on the strips of the main display |
 | `material.sheen` | 0.09 | Light on the top of the panel |
+| `material.edgeLight` | 0.13 | Light on the rounded edge above a groove; value of the mockup |
+| `material.edgeShadow` | 0.50 | Shadow of this edge, against the groove; value of the mockup |
 | `material.shadow` | 0.32 | Strength of the cast shadows of keys, caps, dial and main display |
 | `material.highlight` | 0.50 | Strength of the lit upper edges of the caps |
 | `material.lip` | 0.55 | Strength of the lit edge below and on the right of a frame |

@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/PixelImage.hpp"
 
 #include <cmath>
 
@@ -35,16 +36,6 @@ void fillCorners(juce::Graphics& g, design::Colour colour, juce::Point<float> fi
     path.addQuadrilateral(first.x, first.y, second.x, second.y, third.x, third.y, fourth.x, fourth.y);
     g.setColour(toJuce(colour));
     g.fillPath(path);
-}
-
-/// Copies an image made of physical pixels, one for one: the nearest pixels are taken, never a mean (RQ-DSN-008,
-/// FACT-XPR-824).
-void drawPixels(juce::Graphics& g, const juce::Image& image, juce::Point<float> corner, float scale)
-{
-    const juce::Graphics::ScopedSaveState state(g);
-    g.setImageResamplingQuality(juce::Graphics::lowResamplingQuality);
-    g.setOpacity(1); // otherwise JUCE gives the image the transparency of the last colour
-    g.drawImageTransformed(image, juce::AffineTransform::translation(corner).scaled(1 / scale));
 }
 
 /// Image of light and dark specks, one for each pixel, always the same for a size (RQ-DSN-013, FACT-PHO-013).

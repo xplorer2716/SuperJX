@@ -28,6 +28,7 @@ BEVEL, STRIP, PADDING, GLASS_HEIGHT = (TOKENS["display." + n] for n in ("bevel",
 CELL, LINE_PITCH, NAME_HEIGHT = (TOKENS["display." + n] for n in ("cellWidth", "linePitch", "nameHeight"))
 STATE_CELL, STATE_PITCH, STATE_PADDING, STATE_HEIGHT = (
     TOKENS["display.state" + n] for n in ("CellWidth", "LinePitch", "Padding", "Height"))
+GROOVE, EDGE_LIGHT, EDGE_SHADOW = TOKENS["stroke.groove"], TOKENS["material.edgeLight"], TOKENS["material.edgeShadow"]
 GROOVE_EDGE, COLUMN = TOKENS["stroke.grooveEdge"], TOKENS["layout.columnWidth"]
 ROW, ENVELOPE_LINE = TOKENS["layout.rowHeight"], TOKENS["stroke.envelope"]
 FIRST_ROW = TOKENS["layout.headerHeight"] + TOKENS["layout.toneHeaderHeight"]
@@ -144,8 +145,8 @@ def plate(x, y, size, letter, colour):
 def groove(y):
     """Horizontal groove with a rounded edge (RQ-DSN-013, FACT-PHO-014)."""
     add(f'<rect x="0" y="{y - GROOVE_EDGE}" width="{W}" height="{GROOVE_EDGE}" fill="url(#edge)"/>'
-        f'<rect x="0" y="{y}" width="{W}" height="1.8" fill="$surface.groove$"/>'
-        f'<rect x="0" y="{y + 1.8}" width="{W}" height="1.3" fill="$border.control$" opacity=".5"/>')
+        f'<rect x="0" y="{y}" width="{W}" height="{GROOVE}" fill="$surface.groove$"/>'
+        f'<rect x="0" y="{y + GROOVE}" width="{W}" height="1.3" fill="$border.control$" opacity=".5"/>')
 
 
 def seam(x, y0, y1):
@@ -426,7 +427,7 @@ def commands():
 DEFS = f"""<defs>
 <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.panelLight$"/><stop offset=".45" stop-color="$surface.panel$"/><stop offset="1" stop-color="$surface.panelDark$"/></linearGradient>
 <radialGradient id="light" cx=".3" cy="-.05" r="1"><stop offset="0" stop-color="$text.primary$" stop-opacity="{SHEEN}"/><stop offset="1" stop-color="$text.primary$" stop-opacity="0"/></radialGradient>
-<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity="0"/><stop offset=".45" stop-color="$text.primary$" stop-opacity=".13"/><stop offset="1" stop-color="$surface.groove$" stop-opacity=".5"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity="0"/><stop offset=".45" stop-color="$text.primary$" stop-opacity="{EDGE_LIGHT}"/><stop offset="1" stop-color="$surface.groove$" stop-opacity="{EDGE_SHADOW}"/></linearGradient>
 <linearGradient id="strip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="$surface.stripLight$"/><stop offset=".5" stop-color="$surface.strip$"/><stop offset="1" stop-color="$surface.stripDark$"/></linearGradient>
 <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$display.glassTop$"/><stop offset="1" stop-color="$display.glass$"/></linearGradient>
 <linearGradient id="glassShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="$surface.groove$" stop-opacity=".9"/><stop offset="1" stop-color="$surface.groove$" stop-opacity="0"/></linearGradient>
