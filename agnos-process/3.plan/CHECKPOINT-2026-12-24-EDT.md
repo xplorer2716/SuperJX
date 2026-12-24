@@ -5,9 +5,11 @@ its plan; the decisions of the owner are in the requirements and ADRs.
 
 ## State
 - Branch `feature/EDT`, from `dev`, not pushed.
-- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-011, TASK-DSN-006. Last results: `plugin` 258 tests, `core` 165, all
-  passed, none skipped.
-- The window is complete: both Tones, Patch, names, commands, envelopes and alpha dial.
+- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-STA-002, TASK-STA-003. Last results:
+  `plugin` 278 tests, `core` 166, all passed, none skipped.
+- The window is complete: both Tones, Patch, names, commands, envelopes, waves of the LFOs and alpha dial.
+- The standalone program has a menu bar (MIDI, Options), no audio, and keeps its MIDI settings in `SuperJX/settings.json`. The
+  plugin has none of this (RQ-STA-018), and saves nothing in the project yet (ADR-DAW-001).
 - Program to look at: `build/plugin/src/plugin/SuperJX_artefacts/Release/Standalone/SuperJX.exe`.
 
 ## Waiting for the owner
@@ -27,6 +29,8 @@ Questions:
 - One step of the alpha dial goes to the next value that the JX-10 shows (0 to 99), not to the next one of the MIDI range (0 to
   127). Is it what the owner expects?
 - The dial is drawn as unavailable until a first parameter is moved in the window. Is it clear enough?
+- Do the menus MIDI and Options hold every option that the owner wants?
+- Must the program also keep the size of its window? Only the MIDI settings are kept today.
 - Expected values of the tests taken from a requirement or from the mockup, never from a guess: this rule was proposed for
   `project-rules.md` and not chosen in this session.
 
@@ -36,11 +40,14 @@ Questions:
    than on the mockup.
 3. Approval of ADR-DAW-001 (Proposed), then a prototype in at least two hosts, before the plan for FTR-DAW-001.
 
-FTR-STA-001 stays without a plan: the owner does not want its implementation yet.
+Of FTR-STA-001, only the menu bar and the saved settings were asked for (PLAN-STA-002). The rest, such as the controller input and
+the assignments, has no plan: the owner does not want it yet.
 
 ## Agreements of the owner in session EDT, to be confirmed for the next one
 - New tokens without asking when their value is that of the mockup, with their row in FTR-DSN-001 in the same commit; any other
   value is submitted to the owner.
+- Requirements, decisions and tasks written and committed before any implementation is handed to an agent.
+- What is made for the application must respect the constraints of a plugin when a host runs SuperJX.
 - One commit for each finished and tested task on the session branch, without asking; no push.
 
 ## Checks on the hardware
@@ -57,6 +64,8 @@ The requirements mark theirs "Hardware" or "to be validated on the hardware". In
 - Keyboard focus in a real window or host: entry of a name, Tab key, arrows on the dial. The tests give the keys to the
   components.
 - Dial with a real mouse, wheel or touchpad.
+- Restoration of real ports at the start, and the message for a settings folder that cannot be written.
+- The program on a computer without any audio device.
 - Any host, macOS, a Debug build, compilers other than MSVC.
 
 ## Practical notes
