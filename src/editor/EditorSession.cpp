@@ -98,12 +98,14 @@ bool EditorSession::chooseBendRange(int semitones)
     return sendAndTell(core.chooseBendRange(semitones));
 }
 
-// RQ-PAT-004: no value changes, so that there is nothing to tell
+// RQ-PAT-004: there is something to tell only if unknown values were completed
 bool EditorSession::sendPatch()
 {
-    if (!core.sendPatch())
+    const auto changes = core.sendPatch();
+    if (!changes)
         return false;
-    wakeSending();
+    if (!sendAndTell(*changes))
+        wakeSending();
     return true;
 }
 

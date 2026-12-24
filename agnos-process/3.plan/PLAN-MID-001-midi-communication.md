@@ -7,7 +7,7 @@ for the design system. The points marked "to be validated on the hardware" in th
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
 TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window,
-then TASK-MID-008 and TASK-MID-009, from what it showed.
+then TASK-MID-008 to TASK-MID-010, from what it showed.
 
 ## References
 - **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
@@ -213,3 +213,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `plugin` preset: 207 of 207 tests pass; `core` preset on a clean copy: 165 of 165; 0 skipped. One new scenario with four cases, one or more for each criterion except the absence of an input, seen in an earlier scenario. One fault put in on purpose, another Patch replacing the first one, is detected. Not tried yet on the JX-10.
 - **Assumptions**: The display follows a received Patch. A received Patch is only edited, not stored, as an edit of the panel (FACT-VEC-064, FACT-VEC-112): the program advises the PROTECT switch.
+
+### TASK-MID-010: Complete old Patches when sent
+- **Tier**: L
+- **Status**: Done
+- **Description**: A Patch received with 51 data bytes gets `00H` for `33H` and `34H` when it is sent, so that the JX-10 does not keep the X-Fade and the bend range of its earlier Patch. It replaces the sending of 51 data bytes of TASK-MID-008.
+- **Requirement refs**: RQ-PAT-004, RQ-SYX-004, RQ-MID-006, RQ-MID-011
+- **ADR refs**: ADR-MID-001 (DEC-MID-003, DEC-MID-007)
+- **Acceptance Criteria**:
+  - Given a Patch received with 51 data bytes, When it is sent, Then both values become `00H`, the observer is told, and one message of 53 data bytes leaves.
+  - Given one of both values set before, When the Patch is sent, Then this value is kept.
+  - Given a refused sending, When it is asked, Then both values stay unknown.
+- **Dependencies**: TASK-MID-009, TASK-IDX-013
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 207 of 207 tests pass; `core` preset on a clean copy: 165 of 165; 0 skipped; one or more cases for each criterion. The 955 SysEx messages received in the three reports come back identical. The completed Patch itself was not sent to the JX-10, which accepted another one of 53 data bytes.
+- **Assumptions**: `00H` for both values, announced to the owner before the test. Whether the JX-10 takes the rest of a message of 51 data bytes is unknown, and no longer matters.

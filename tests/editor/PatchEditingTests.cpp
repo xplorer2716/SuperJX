@@ -5,6 +5,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <cstddef>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -149,10 +151,11 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
 
         WHEN("it is sent again")
         {
-            const bool isSent = bench.core.sendPatch();
-            THEN("the same APR message leaves, and nothing else")
+            const auto changes = bench.core.sendPatch();
+            THEN("the same APR message leaves, and nothing is told")
             {
-                CHECK(isSent);
+                REQUIRE(changes);
+                CHECK(changes->empty());
                 CHECK(bench.sendAll() == Messages{apr(Target::patch, 5)});
             }
         }
@@ -192,7 +195,7 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
                 bench.core.chooseTransport(Transport::nrpn);
             else
                 bench.core.stopOutput();
-            const bool isSent = bench.core.sendPatch();
+            const bool isSent = bench.core.sendPatch().has_value();
             bench.core.startOutput();
             THEN("the sending is refused")
             {
@@ -203,59 +206,78 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
     }
 }
 
-SCENARIO("A Patch received without 33H and 34H is sent", "[RQ-PAT-004][RQ-MID-006][RQ-SYX-004]")
+SCENARIO("A Patch received without 33H and 34H is completed when it is sent", "[RQ-PAT-004][RQ-MID-006][RQ-SYX-004]")
 {
-    GIVEN("a Patch received with 51 data bytes")
+    GIVEN("a Patch received with 51 data bytes, as in old files")
     {
         OpenBench bench;
         bench.receive(documentedPatchApr(5));
         REQUIRE(bench.apply().size() == 1);
-
-        WHEN("it is sent again")
+        const auto completed = [](int keyModeValue, int bendRangeValue)
         {
-            REQUIRE(bench.core.sendPatch());
-            THEN("the same APR message leaves, and no value is made up for 33H and 34H")
+            auto message = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
+            message.data[static_cast<std::size_t>(keyModeExtension.number)] = static_cast<std::uint8_t>(keyModeValue);
+            message.data[static_cast<std::size_t>(bendRangeExtension.number)] = static_cast<std::uint8_t>(bendRangeValue);
+            return jx10::encode(message);
+        };
+
+        WHEN("it is sent")
+        {
+            const auto changes = bench.core.sendPatch();
+            THEN("33H and 34H become 00H, which is told, and leave in the only message")
             {
-                CHECK(bench.sendAll() == Messages{documentedPatchApr(5)});
+                REQUIRE(changes);
+                CHECK(*changes
+                      == std::vector{SoundChange{Target::patch, Origin::user, {keyModeExtension.number, bendRangeExtension.number}}});
+                CHECK(bench.core.value(keyModeExtension) == 0);
+                CHECK(bench.core.value(bendRangeExtension) == 0);
+                CHECK(bench.sendAll() == Messages{completed(0, 0)});
             }
         }
         WHEN("it is sent twice with 33H known before the first message leaves")
         {
             bench.userSets(keyModeExtension, 1);
+            const auto changes = bench.core.sendPatch();
             REQUIRE(bench.core.sendPatch());
-            REQUIRE(bench.core.sendPatch());
-            THEN("two messages leave, the APR message first")
+            THEN("the known value is kept, only 34H is told, and one message leaves")
             {
-                CHECK(bench.sendAll() == Messages{documentedPatchApr(5), ipr(keyModeExtension, 1)});
+                REQUIRE(changes);
+                CHECK(*changes == std::vector{SoundChange{Target::patch, Origin::user, {bendRangeExtension.number}}});
+                CHECK(bench.sendAll() == Messages{completed(1, 0)});
             }
         }
-        WHEN("it is sent, then the JX-10 answers with the same Patch in 53 data bytes")
+        WHEN("it is sent, then the JX-10 gives its own Patch in 53 data bytes")
         {
             REQUIRE(bench.core.sendPatch());
-            REQUIRE(bench.sendAll() == Messages{documentedPatchApr(5)});
-            auto answer = jx10::SoundMessage{addressOf(Target::patch, 0), jx10::Bytes(patchSize, 5)};
-            answer.data[static_cast<std::size_t>(keyModeExtension.number)] = 0;
-            answer.data[static_cast<std::size_t>(bendRangeExtension.number)] = 1;
-            bench.receive(jx10::encode(answer));
+            REQUIRE(bench.sendAll().size() == 1);
+            bench.receive(completed(2, 1));
             REQUIRE(bench.apply().size() == 1);
-            THEN("33H and 34H become known, nothing is sent back, and the next sending has 53 data bytes")
+            THEN("33H and 34H take its values, and nothing is sent back")
             {
-                CHECK(bench.core.value(keyModeExtension) == 0);
+                CHECK(bench.core.value(keyModeExtension) == 2);
                 CHECK(bench.core.value(bendRangeExtension) == 1);
                 CHECK(bench.core.value(portamentoTime) == 5);
                 CHECK(bench.sendAll().empty());
-                REQUIRE(bench.core.sendPatch());
-                CHECK(bench.sendAll() == Messages{jx10::encode(answer)});
             }
         }
-        WHEN("33H, then 34H, are set while the whole Patch waits")
+        WHEN("the same old Patch is received again while the completed one waits")
         {
             REQUIRE(bench.core.sendPatch());
-            bench.userSets(keyModeExtension, 5);
-            bench.userSets(bendRangeExtension, 5);
-            THEN("one APR message holds both")
+            bench.receive(documentedPatchApr(7));
+            bench.apply();
+            THEN("the completed Patch leaves, with all its values")
             {
-                CHECK(bench.sendAll() == Messages{apr(Target::patch, 5)});
+                CHECK(bench.sendAll() == Messages{completed(0, 0)});
+            }
+        }
+        WHEN("NRPN is chosen, so that the sending is refused")
+        {
+            bench.core.chooseTransport(Transport::nrpn);
+            THEN("33H and 34H stay unknown")
+            {
+                CHECK_FALSE(bench.core.sendPatch());
+                CHECK(bench.core.value(keyModeExtension) == std::nullopt);
+                CHECK(bench.core.value(bendRangeExtension) == std::nullopt);
             }
         }
     }

@@ -50,7 +50,7 @@ for a Patch.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a whole Patch is sent or received, the codec SHALL convert it to or from an APR message (`35`) with 53 data bytes, the parameters `00H` to `34H`; it SHALL also accept 51 data bytes, and then report that `33H` and `34H` are not in the message.
-- **Rationale**: The JX-10 sends 53 bytes (FACT-HWT-006), as does an MKS-70 with the ROM of Roland; the 51 of the manuals (FACT-VEC-205, FACT-MKE-083) are an error of Roland, whose own table has 53 parameters (FACT-HWT-133). Messages of 51 bytes made by programs that follow the manuals are accepted. That the JX-10 receives 53 bytes is to be validated on the hardware.
+- **Rationale**: The JX-10 sends 53 bytes (FACT-HWT-006), as does an MKS-70 with the ROM of Roland; the 51 of the manuals (FACT-VEC-205, FACT-MKE-083) are an error of Roland, whose own table has 53 parameters (FACT-HWT-133). Messages of 51 bytes made by programs that follow the manuals are accepted. The JX-10 also accepts 53 bytes (FACT-HWT-134).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given each message received from the JX-10 in the reports of the hardware check, When it is decoded then encoded, Then the bytes are identical.
@@ -62,7 +62,7 @@ for a Patch.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a Tone or Patch number is sent or received, the codec SHALL convert it to or from a PGR message (`34`).
-- **Rationale**: The JX-10 sends 10 bytes (FACT-HWT-007), as the Vecoven manual shows (FACT-VEC-204, FACT-VEC-206, FACT-VEC-208). The MKS-70 manual (FACT-MKE-083, FACT-MKE-084, OCR text) and the 62 PGR messages of the supplied JX-8P files (FACT-SXJ-001) have 11, with `00` before the number. SuperJX sends 10 and accepts both. That the JX-10 receives them is to be validated on the hardware. The panel numbers the Tones from 1 to 100, the messages from 0 to 99 (FACT-MKE-079).
+- **Rationale**: The JX-10 sends 10 bytes (FACT-HWT-007), as the Vecoven manual shows (FACT-VEC-204, FACT-VEC-206, FACT-VEC-208). The MKS-70 manual (FACT-MKE-083, FACT-MKE-084, OCR text) and the 62 PGR messages of the supplied JX-8P files (FACT-SXJ-001) have 11, with `00` before the number. SuperJX sends 10 and accepts both. A number sent alone did not bring a Patch back on a JX-10 in Patch edit mode (FACT-HWT-135): the choice of a Patch from SuperJX, by this message or by a program change, is still to be validated on the hardware. The panel numbers the Tones from 1 to 100, the messages from 0 to 99 (FACT-MKE-079).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the Tone number 12 for Tone B on control channel 1, When it is encoded, Then the message is `F0 41 34 00 24 20 02 0C 00 F7`.
