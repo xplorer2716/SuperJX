@@ -39,3 +39,12 @@ Rules of this project, added to the AGNOS process.
 - **Slash options in Git Bash**: an argument or variable that starts with `/` becomes a path. Write `-MP4`, not `/MP4`.
 - **Folder names**: never name a source or test folder `build`, which `.gitignore` excludes everywhere.
 - **Current folder**: a `cd` stays in effect for the next commands. Use a subshell, `( cd <folder> && ... )`.
+
+## C++ and JUCE compilation traps (RQ-BLD-005, TASK-PRC-002)
+
+- **`<iterator>`** is needed for `std::back_inserter`.
+- **Deprecated functions are errors**: `AffineTransform::getScaleFactor()` is one.
+- **`juce::Slider::SliderLayout`** is written in full in a `LookAndFeel`.
+- **Colour channels**: the difference of two channels is an `int`; cast it before it becomes a `float`.
+- **Raw visual values**: the test of RQ-DSN-010 refuses `x / 2` inside a drawing call; name the result first.
+- **Errors of the editor on new C++ files** ("file not found") come from its missing include paths: only the build counts.
