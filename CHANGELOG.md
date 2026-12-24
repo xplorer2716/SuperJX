@@ -11,7 +11,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial project structure.
 - CMake build with strict warnings and tests that need no MIDI device.
-- VST3 plugin and standalone program that open, without any function yet.
+- VST3 plugin and standalone program.
+- Editor window that can be resized from 75 % to 200 %, with the choice of the MIDI ports, of the control channel and of the
+  transport (SysEx or NRPN). The parameters are not in the window yet.
 
 <!--
 Sections to use under each version (only those that apply):
