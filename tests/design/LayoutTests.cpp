@@ -75,6 +75,7 @@ SCENARIO("No token makes a pointer target too small", "[RQ-DSN-012][DEC-DSN-006]
             {"size.stepWidth", design::sizeStepWidth},
             {"size.stepWideWidth", design::sizeStepWideWidth},
             {"size.toggleWidth", design::sizeToggleWidth},
+            {"size.toggleHeight", design::sizeToggleHeight},
             {"size.dialDiameter", design::sizeDialDiameter},
             {"display.nameHeight", design::displayNameHeight},
             {"display.stateHeight", design::displayStateHeight},

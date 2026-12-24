@@ -397,6 +397,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.rowHeight` | 146 | Row of sections |
 | `layout.envelopeRowHeight` | 208 | Row with the envelopes |
 | `layout.patchHeight` | 178 | Patch area |
+| `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
+| `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
+| `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
+| `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
 | `size.controlHeight` | 104 | Slider, or four keys |
 | `size.keyPitch` | 26 | Height of one key with its frame |
@@ -406,6 +410,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.stepWidth` | 58 | Column of keys |
 | `size.stepWideWidth` | 78 | Column of keys with long labels (key mode) |
 | `size.toggleWidth` | 36 | On/off key |
+| `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
 | `size.envelopeHeight` | 42 | Envelope display |
 

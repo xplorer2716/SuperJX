@@ -57,7 +57,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-003: Compute the control layout
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Table of the controls of a Tone and of the Patch, with their kind, parameters, steps and rectangles, and of the section titles, from the descriptions and the tokens, by the rules of the mockup.
 - **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-GUI-007, RQ-DSN-012
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003), ADR-PRM-001, ADR-DSN-001
@@ -69,8 +69,8 @@ This plan implements the tasks in the format specified below.
   - Given any control, When its pointer targets are read, Then none is narrower or lower than `size.targetMinimum`.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 218 of 218 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. 44 controls in the column and 31 in the Patch area for 33 parameters, no overlap, no target under 24 units, kinds of the four examples as written (`ControlLayoutTests.cpp`).
+- **Assumptions**: New tokens with the values of the mockup: `layout.patchOffset`, `layout.titleOffset`, `layout.controlOffset`, `layout.envelopeSpace`, `size.toggleHeight`. Both columns are one table and `columnDistance()`. Sections start on whole units. A key is operated with its light. One expectation of a new test was corrected: the scale of PART A and PART B is in two parts, on both sides of ASSIGN, as on the mockup.
 
 ### TASK-GUI-004: Connect the connection state
 - **Tier**: L
