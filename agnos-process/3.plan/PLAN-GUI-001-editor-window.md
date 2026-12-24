@@ -91,7 +91,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-005: Connect the Tone columns
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Both columns with their letter, title, section titles and 44 controls each, which read and change the session. The place of the envelopes stays empty until TASK-GUI-010.
 - **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-DSN-006, RQ-DSN-014, RQ-TON-001
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
@@ -103,8 +103,8 @@ This plan implements the tasks in the format specified below.
   - Given the standalone program and the JX-10, When the owner moves controls on both sides, Then each side follows the other.
 - **Dependencies**: TASK-GUI-003, TASK-GUI-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. **The last criterion, the trial on the JX-10, is still to be done by the owner.**
+- **Assumptions**: New tokens with the values of the mockup: `layout.letterInset`, `layout.letterOffset`, `layout.titleGap`, `layout.nameInset`, `size.letterPlate`. Marked Done before the trial, since the owner asked on 2026-12-24 to go on without them.
 
 ### TASK-GUI-006: Connect the Patch area
 - **Tier**: M

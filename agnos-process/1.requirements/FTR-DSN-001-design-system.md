@@ -404,6 +404,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
 | `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
 | `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
+| `layout.letterInset` | 9 | From the left of a column to the plate of its letter; value of the mockup |
+| `layout.letterOffset` | 13 | From the top of a column to the plate of its letter; value of the mockup |
+| `layout.titleGap` | 15 | Between the plate, the title of a column and the start of its line; value of the mockup |
+| `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
 | `size.controlHeight` | 104 | Slider, or four keys |
 | `size.keyPitch` | 26 | Height of one key with its frame |
@@ -431,6 +435,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.dialDimpleAcross` | 14 | From the middle of the dial to its hollow, across; value of the mockup |
 | `size.dialDimpleDown` | 17 | The same, down; value of the mockup |
 | `size.envelopeHeight` | 42 | Envelope display |
+| `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
   118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
@@ -618,7 +623,7 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | flat square plate with the letter A or B; no edge, gradient, shadow nor light |
 | States implemented | idle |
-| Tokens used | `surface.plate`, `type.title`, `accent.toneA`, `accent.toneB` |
+| Tokens used | `surface.plate`, `radius.control`, `size.letterPlate`, `layout.letterInset`, `layout.letterOffset`, `type.title`, `accent.toneA`, `accent.toneB` |
 | Variants | none |
 | Behaviour owner | none: it is a mark (RQ-DSN-006, RQ-DSN-014) |
 

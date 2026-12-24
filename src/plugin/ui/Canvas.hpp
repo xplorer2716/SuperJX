@@ -3,6 +3,7 @@
 
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/Panel.hpp"
+#include "plugin/ui/ToneColumn.hpp"
 
 namespace superjx::plugin::ui
 {
@@ -17,10 +18,15 @@ public:
 
     [[nodiscard]] ConnectionPanel& connection() noexcept;
 
+    /// Column of a Tone; only for a Tone.
+    [[nodiscard]] ToneColumn& column(editor::Target tone) noexcept;
+
 private:
     juce::SharedResourcePointer<ControlLookAndFeel> look;
     Panel panel;
     ConnectionPanel connectionPanel;
+    ToneColumn columnA;
+    ToneColumn columnB;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Canvas)
 };
