@@ -36,7 +36,9 @@ enum class ControlKind
 /// Colour family of the captions of the keys.
 enum class Accent
 {
-    tone,
+    tone, ///< that of the Tone being edited
+    toneA,
+    toneB,
     patch,
     function
 };
@@ -80,6 +82,7 @@ struct LfoPlace
 struct SectionPlace
 {
     std::string title;
+    Accent accent = Accent::tone; ///< That of its keys; the title of a part of the Patch has it too.
     Area titleLine; ///< Width of the line; its height is that of the text.
     std::vector<ControlPlace> controls;
     std::optional<EnvelopePlace> envelope;

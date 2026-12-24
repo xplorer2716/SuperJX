@@ -227,7 +227,7 @@ std::vector<SectionPlace> rowOf(const jx10::ParameterSet& descriptions, Level le
             width += control.area.width;
         widths.push_back(width);
         used += width;
-        sections.push_back({std::string{rule.title}, {}, std::move(controls), {}, {}});
+        sections.push_back({std::string{rule.title}, rule.accent, {}, std::move(controls), {}, {}});
     }
     const float gap = static_cast<float>(row.width - used) / static_cast<float>(rules.size());
     const int overhang = static_cast<int>(std::lround(gap * titleOverhang));
@@ -283,8 +283,8 @@ std::vector<SectionPlace> patchSections(const jx10::ParameterSet& descriptions)
     return rowOf(descriptions, Level::patch,
                  {{"KEYS", Accent::function, true},
                   {"PERFORMANCE", Accent::patch, true},
-                  {"PART A", Accent::patch},
-                  {"PART B", Accent::patch},
+                  {"PART A", Accent::toneA},
+                  {"PART B", Accent::toneB},
                   {"CHASE PLAY", Accent::function, true}},
                  row, 0);
 }

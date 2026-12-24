@@ -168,13 +168,16 @@ SCENARIO("The Patch area joins the parameters that belong together", "[RQ-GUI-00
         {
             const std::map<std::string, Accent> expected{{"KEYS", Accent::function},
                                                          {"PERFORMANCE", Accent::patch},
-                                                         {"PART A", Accent::patch},
-                                                         {"PART B", Accent::patch},
+                                                         {"PART A", Accent::toneA},
+                                                         {"PART B", Accent::toneB},
                                                          {"CHASE PLAY", Accent::function}};
             CHECK(sections.size() == expected.size());
             for (const auto& section : sections)
+            {
+                CHECK(section.accent == expected.at(section.title));
                 for (const auto& control : section.controls)
                     CHECK(control.accent == expected.at(section.title));
+            }
         }
     }
 }

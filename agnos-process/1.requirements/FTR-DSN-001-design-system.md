@@ -64,11 +64,12 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 ### RQ-DSN-006: Visual identity of each Tone
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL print the key captions of Tone A in `accent.toneA`, those of Tone B in `accent.toneB`, and show the letter A or B on a flat plate at the head of each column.
+- **Statement**: SuperJX SHALL print the key captions of Tone A and of PART A in `accent.toneA`, those of Tone B and of PART B in `accent.toneB`, and show the letter A or B on a flat plate at the head of each column and in the title of each part.
 - **Rationale**: With the same sections on both sides, editing the wrong Tone is the main risk of the window. Both colours are those of key captions of the JX-10 (FACT-PHO-018). Amber and blue stay distinct for the most common colour vision deficiencies, and the letter does not depend on colour.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given both columns, When they are drawn, Then the key captions of the left one use `accent.toneA`, those of the right one `accent.toneB`, and the plates at their heads show A and B.
+  - Given the Patch area, When it is drawn, Then the letter, the line of the title and the key captions of PART A use `accent.toneA`, those of PART B `accent.toneB`, and no other section of the area uses one of them.
   - Given the window shown in shades of grey, When a user looks at a column, Then its letter and its title tell which Tone it holds.
 - **Dependencies**: RQ-DSN-003
 
@@ -267,7 +268,8 @@ later, because it looks intentional.
   red lights, sliders with a red dot, titles in the middle of a thin line, blue-green display. The mockup
   `docs/mockup/superjx-window-v2.svg` is the reference. It replaces the first choice of a flat graphite style.
 - **Lights and positions give the values.** A red light shows the chosen step, the cap of a slider its value. A colour of
-  caption tells what a key belongs to, never a value: amber for Tone A, blue for Tone B and for functions, red for copies.
+  caption tells what a key belongs to, never a value: amber for Tone A, blue for Tone B, white
+  for what concerns both, red for copies.
 - **One raised display.** The main display has the bevelled frame of the JX-10. The small ones are flat glasses, so that the
   window is not overloaded (owner, 2026-12-23).
 - **What looks like a key is a key.** Relief means that an element can be operated; a mark is flat (RQ-DSN-014).
@@ -355,10 +357,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `text.primary` | `metal.100` | Titles, captions, scales |
 | `text.disabled` | `metal.150` | Captions of an unavailable control on the panel |
 | `text.disabledKey` | `metal.200` | Captions of an unavailable key |
-| `accent.toneA` | `amber.400` | Keys of Tone A (Upper) |
-| `accent.toneB` | `sky.400` | Keys of Tone B (Lower) |
+| `accent.toneA` | `amber.400` | Keys of Tone A (Upper) and of PART A |
+| `accent.toneB` | `sky.400` | Keys of Tone B (Lower) and of PART B |
 | `accent.patch` | `metal.100` | Keys of the Patch |
-| `accent.function` | `sky.400` | Keys of KEY MODE, CHASE PLAY, link and transport |
+| `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY, link and transport |
 | `accent.transfer` | `coral.400` | Keys that copy a Tone |
 | `light.off` | `metal.700` | Light off |
 | `light.on` | `red.500` | Light of a chosen step |
@@ -472,6 +474,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
 | `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
+| `size.partPlate` | 14 | Side of the plate of the letter in the title of PART A or PART B; chosen in TASK-DSN-012, submitted to the owner |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
   118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
@@ -628,8 +631,8 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | title in the middle of a thin line, as the groups of keys of the JX-10 (FACT-PHO-016); no frame |
 | States implemented | idle, disabled |
-| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary` |
-| Variants | with or without an envelope |
+| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary`; for a part of the Patch, `surface.plate`, `size.partPlate`, `accent.toneA`, `accent.toneB` |
+| Variants | with or without an envelope; PART A and PART B: the letter on a small flat plate, the letter and the line in the accent of the Tone |
 | Behaviour owner | RQ-GUI-002, RQ-GUI-007, RQ-GUI-013 |
 
 ### Envelope display

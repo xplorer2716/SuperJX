@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   transport (SysEx or NRPN).
 - Editing of all the parameters of both Tones, side by side, which follows the changes made on the synthesizer.
 - Editing of all the parameters of the Patch, except with NRPN, which cannot carry them.
+- PART A and PART B of the Patch in the colours of their Tone; the keys that concern both Tones are white.
 - Drawing of the envelopes and of the LFO waves of both Tones.
 - Alpha dial, which changes the last parameter moved in the window, step by step.
 - Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value.

@@ -73,6 +73,11 @@ public:
     /// Title in the middle of a thin line, which fills the width of an area; a title without room for its line has none.
     void drawSectionTitle(juce::Graphics& g, const juce::String& title, juce::Rectangle<float> area, bool isEnabled) const;
 
+    /// Title of a part of the Patch: a word, then the letter of its Tone on a small flat plate, in the middle of a line that
+    /// has the accent of this Tone.
+    void drawPartTitle(juce::Graphics& g, const juce::String& word, const juce::String& letter, juce::Rectangle<float> area,
+                       design::Colour accent) const;
+
     /// Letter of a Tone on its flat plate, which is the area.
     void drawLetter(juce::Graphics& g, const juce::String& letter, juce::Rectangle<float> plate, design::Colour accent) const;
 

@@ -3,6 +3,7 @@
 #include "design/Tokens.hpp"
 #include "jx10/SysEx.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/ControlLayout.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
@@ -224,6 +225,8 @@ SCENARIO("The Patch is unavailable with NRPN", "[RQ-GUI-013][RQ-MID-004][RQ-DSN-
             CHECK(area.reason() == "NOT AVAILABLE WITH NRPN");
             CHECK(count(area, design::lightOn) == 0);
             CHECK(count(area, design::accentFunction) == 0);
+            CHECK(count(area, design::accentToneA) == 0);
+            CHECK(count(area, design::accentToneB) == 0);
             CHECK(count(area, design::textDisabled) > 0);
         }
         THEN("the controls of the Tones can still be used")
@@ -250,6 +253,55 @@ SCENARIO("The Patch is unavailable with NRPN", "[RQ-GUI-013][RQ-MID-004][RQ-DSN-
             THEN("the area is still unavailable")
             {
                 CHECK_FALSE(bench.canvas().patch().reason().isEmpty());
+            }
+        }
+    }
+}
+
+SCENARIO("Each part of the Patch has the colour of its Tone", "[RQ-DSN-006][RQ-GUI-007]")
+{
+    GIVEN("the area of the Patch")
+    {
+        const WindowBench bench;
+        auto& area = bench.canvas().patch();
+        const auto sections = patchSections(bench.relay->descriptions());
+        constexpr float scale = 2;
+        const auto image = area.createComponentSnapshot(area.getLocalBounds(), true, scale);
+        // Pixels of a colour in the width of a section, from a height of the canvas to another one
+        const auto countIn = [&](const SectionPlace& section, int top, int bottom, design::Colour colour)
+        {
+            const auto place = (juce::Rectangle<int>{section.titleLine.x, top, section.titleLine.width, bottom - top}
+                                - area.getPosition())
+                                   .toFloat()
+                               * scale;
+            const auto inside = place.toNearestInt().getIntersection(image.getBounds());
+            int found = 0;
+            for (int y = inside.getY(); y < inside.getBottom(); ++y)
+                for (int x = inside.getX(); x < inside.getRight(); ++x)
+                    found += image.getPixelAt(x, y) == toJuce(colour) ? 1 : 0;
+            return found;
+        };
+        THEN("the title and the keys of a part use the accent of its Tone, and no other section uses one")
+        {
+            for (const auto& section : sections)
+            {
+                INFO(section.title);
+                const int keysTop = section.controls.front().area.y;
+                const int titleTop = area.getY();
+                for (const auto& [part, accent] : {std::pair{"PART A", design::accentToneA}, {"PART B", design::accentToneB}})
+                {
+                    CHECK((countIn(section, titleTop, keysTop, accent) > 0) == (section.title == part));
+                    CHECK((countIn(section, keysTop, area.getBottom(), accent) > 0) == (section.title == part));
+                }
+            }
+        }
+        THEN("the titles of the parts alone hold a letter plate")
+        {
+            for (const auto& section : sections)
+            {
+                INFO(section.title);
+                const bool isPart = section.title.starts_with("PART");
+                CHECK((countIn(section, area.getY(), section.controls.front().area.y, design::surfacePlate) > 0) == isPart);
             }
         }
     }

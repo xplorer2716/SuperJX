@@ -138,6 +138,14 @@ juce::ColourGradient diagonal(Rectangle area, design::Colour first, design::Colo
     return {toJuce(first), area.getTopLeft(), toJuce(last), area.getBottomRight(), false};
 }
 
+/// Thin line across an area, except where its title is (RQ-GUI-002, FACT-PHO-016).
+void fillAround(juce::Graphics& g, Rectangle area, Rectangle title)
+{
+    const auto line = area.withSizeKeepingCentre(area.getWidth(), design::strokeBorder);
+    g.fillRect(line.withRight(title.getX()));
+    g.fillRect(line.withLeft(title.getRight()));
+}
+
 } // namespace
 
 // RQ-DSN-005, section 7.3 of FTR-DSN-001
@@ -245,9 +253,25 @@ void ControlLookAndFeel::drawSectionTitle(juce::Graphics& g, const juce::String&
     if (text.getX() <= area.getX())
         return;
     g.setColour(toJuce(isEnabled ? design::sectionLine : design::textDisabled));
-    const auto line = area.withSizeKeepingCentre(area.getWidth(), design::strokeBorder);
-    g.fillRect(line.withRight(text.getX()));
-    g.fillRect(line.withLeft(text.getRight()));
+    fillAround(g, area, text);
+}
+
+// RQ-DSN-006, RQ-DSN-014, RQ-GUI-007
+void ControlLookAndFeel::drawPartTitle(juce::Graphics& g, const juce::String& word, const juce::String& letter, Rectangle area,
+                                       design::Colour accent) const
+{
+    const auto font = fonts->label();
+    const float width = juce::GlyphArrangement::getStringWidth(font, word) + design::strokeBorder;
+    const auto content = area.withSizeKeepingCentre(width + design::spaceTight + design::sizePartPlate, design::sizePartPlate);
+    const auto plate = content.withLeft(content.getRight() - design::sizePartPlate);
+    g.setFont(font);
+    g.setColour(toJuce(design::sectionTitle));
+    g.drawText(word, content.withWidth(width), juce::Justification::centredLeft, false);
+    g.setColour(toJuce(design::surfacePlate));
+    g.fillRoundedRectangle(plate, design::radiusControl);
+    g.setColour(toJuce(accent));
+    g.drawText(letter, plate, juce::Justification::centred, false);
+    fillAround(g, area, content.expanded(design::spaceTight, 0));
 }
 
 // RQ-DSN-006, RQ-DSN-014

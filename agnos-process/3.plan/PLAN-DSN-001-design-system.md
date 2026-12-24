@@ -201,17 +201,17 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-012: Colour the parameter columns by Tone
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: PART A and PART B of the lower area take the colours of Tones A and B, as accepted by the owner on 2026-12-23: letter on a black plate, line of the title and keys in `accent.toneA` or `accent.toneB`. The keys of KEY MODE, CHASE PLAY, the A+B link and SYSEX/NRPN become white, like `accent.patch`; COPY stays coral. Mockup, token file and tables follow.
-- **Requirement refs**: RQ-DSN-006, RQ-DSN-011
+- **Requirement refs**: RQ-DSN-006, RQ-DSN-011, RQ-GUI-007
 - **ADR refs**: ADR-DSN-001
 - **Acceptance Criteria**:
   - Given the mockup, When it is built, Then PART A and PART B differ only by the colours of their Tone, and no key common to both Tones uses one of them.
   - Given the token tables of FTR-DSN-001, When the tests run, Then they equal the token file and each documented pair keeps its contrast.
 - **Dependencies**: TASK-DSN-010
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. Layout test changed first, for the new accents, and one new scenario: both failed, then `plugin` 281 of 281 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. The token tables and contrasts are checked by these tests. Mockup built again and compared by eye with a capture of the standalone program: same colours, plates and lines. Not built with MSVC.
+- **Assumptions**: The window follows the mockup in the same task, since it exists now. New token `size.partPlate` = 14, not taken from an earlier mockup: to be approved by the owner. The coloured line of a title is a decoration, so it has no row in the contrast table.
 
 ### TASK-DSN-013: Enlarge the menu texts
 - **Tier**: M

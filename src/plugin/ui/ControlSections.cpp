@@ -22,6 +22,10 @@ design::Colour colourOf(Accent accent, Target target)
 {
     switch (accent)
     {
+        case Accent::toneA:
+            return design::accentToneA;
+        case Accent::toneB:
+            return design::accentToneB;
         case Accent::patch:
             return design::accentPatch;
         case Accent::function:
@@ -147,7 +151,7 @@ void ControlSections::refreshAvailability()
         control->refreshAvailability();
 }
 
-// RQ-GUI-002, RQ-GUI-004, RQ-GUI-013, RQ-GUI-019, RQ-DSN-005, RQ-DSN-013
+// RQ-GUI-002, RQ-GUI-004, RQ-GUI-007, RQ-GUI-013, RQ-GUI-019, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013
 void ControlSections::paintSurroundings(juce::Graphics& g, const juce::String& reason) const
 {
     for (const auto& envelope : envelopeDisplays)
@@ -157,8 +161,15 @@ void ControlSections::paintSurroundings(juce::Graphics& g, const juce::String& r
     for (const auto& section : sections)
     {
         const auto& line = section.titleLine;
-        look->drawSectionTitle(g, reason.isEmpty() ? juce::String{section.title} : titleWith(reason, section),
-                               juce::Rectangle<int>{line.x, line.y, line.width, line.height}.toFloat(), reason.isEmpty());
+        const auto area = juce::Rectangle<int>{line.x, line.y, line.width, line.height}.toFloat();
+        const juce::String title{section.title};
+        if (!reason.isEmpty())
+            look->drawSectionTitle(g, titleWith(reason, section), area, false);
+        else if (section.accent == Accent::toneA || section.accent == Accent::toneB)
+            look->drawPartTitle(g, title.upToLastOccurrenceOf(" ", false, false), title.getLastCharacters(1), area,
+                                colourOf(section.accent, shownTarget));
+        else
+            look->drawSectionTitle(g, title, area, true);
     }
 }
 

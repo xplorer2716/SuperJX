@@ -63,10 +63,10 @@
 <use href="#led" x="1359.8" y="52.4"/>
 <use href="#led-red" x="1359.8" y="52.4"/>
 <rect x="1371.0" y="44.0" width="49.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1372.0" y="44.8" width="46.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1372.4 45.0H1418.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1372.2 45.4V63.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1395.3" y="57.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">SYSEX</text>
+<text x="1395.3" y="57.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">SYSEX</text>
 <use href="#led" x="1359.8" y="78.4"/>
 <rect x="1371.0" y="70.0" width="49.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1372.0" y="70.8" width="46.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1372.4 71.0H1418.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1372.2 71.4V89.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1395.3" y="83.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">NRPN</text>
+<text x="1395.3" y="83.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">NRPN</text>
 </g>
 <g id="tone-a">
 <rect x="25" y="131" width="28" height="28" rx="1" fill="#1D1D1E"/>
@@ -794,7 +794,7 @@
 <use href="#led" x="716.0" y="422.0"/>
 <rect x="693.0" y="433.0" width="54.0" height="40.0" rx="1.2" fill="#0B0B0C"/><path d="M693.5 473.6H747.0M747.5 434.0V473.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="695.0" y="435.0" width="50.0" height="36.0" rx="1" fill="#1D1D1E"/><rect x="696.0" y="435.8" width="47.6" height="33.0" rx=".8" fill="url(#cap)"/><path d="M696.4 436.0H743.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M696.2 436.4V468.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="719.8" y="456.3" font-size="10" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">A + B</text>
+<text x="719.8" y="456.3" font-size="10" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">A + B</text>
 </g>
 <g id="patch">
 <path d="M20.2 691H154.4M193.6 691H327.8" stroke="#ECE9E0" stroke-width="1"/>
@@ -804,23 +804,23 @@
 <use href="#led" x="25.3" y="725.4"/>
 <use href="#led-red" x="25.3" y="725.4"/>
 <rect x="36.5" y="717.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="37.5" y="717.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M37.9 718.0H95.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M37.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="66.8" y="730.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">DUAL</text>
+<text x="66.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">DUAL</text>
 <use href="#led" x="25.3" y="751.4"/>
 <rect x="36.5" y="743.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="37.5" y="743.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M37.9 744.0H95.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M37.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="66.8" y="756.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">SPLIT</text>
+<text x="66.8" y="756.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">SPLIT</text>
 <use href="#led" x="25.3" y="777.4"/>
 <rect x="36.5" y="769.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="37.5" y="769.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M37.9 770.0H95.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M37.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="66.8" y="782.5" font-size="7.71" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">WHOLE UPPER</text>
+<text x="66.8" y="782.5" font-size="7.71" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">WHOLE UPPER</text>
 <rect x="112.5" y="715.0" width="65.0" height="78.0" rx="1.2" fill="#0B0B0C"/><path d="M113.0 793.6H177.5M178.0 716.0V793.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <use href="#led" x="103.3" y="725.4"/>
 <rect x="114.5" y="717.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="115.5" y="717.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M115.9 718.0H173.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M115.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="144.8" y="730.5" font-size="7.71" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">WHOLE LOWER</text>
+<text x="144.8" y="730.5" font-size="7.71" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">WHOLE LOWER</text>
 <use href="#led" x="103.3" y="751.4"/>
 <rect x="114.5" y="743.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="115.5" y="743.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M115.9 744.0H173.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M115.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="144.8" y="756.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">X-FADE</text>
+<text x="144.8" y="756.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">X-FADE</text>
 <use href="#led" x="103.3" y="777.4"/>
 <rect x="114.5" y="769.0" width="61.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="115.5" y="769.8" width="58.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M115.9 770.0H173.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M115.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="144.8" y="782.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">T-VOICE</text>
+<text x="144.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">T-VOICE</text>
 <text x="194.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">BAL</text>
 <text x="223.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">DET</text>
 <text x="252.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">SPLA</text>
@@ -863,8 +863,10 @@
 <use href="#slot" x="467.0" y="715"/><use href="#knob" x="467.0" y="783.4"/>
 <use href="#slot" x="496.0" y="715"/><use href="#knob" x="496.0" y="771.1"/>
 <use href="#slot" x="525.0" y="715"/><use href="#knob" x="525.0" y="799.8"/>
-<path d="M551.2 691H697.6M751.4 691H897.8" stroke="#ECE9E0" stroke-width="1"/>
-<text x="724.5" y="694.6" font-size="10" fill="#ECE9E0" text-anchor="middle" font-weight="400" letter-spacing="0.5">PART A</text>
+<path d="M551.2 691H696.9M752.1 691H897.8" stroke="#F3B062" stroke-width="1"/>
+<text x="700.9" y="694.6" font-size="10" fill="#ECE9E0" text-anchor="start" font-weight="400" letter-spacing="0.5">PART</text>
+<rect x="734.1" y="684.0" width="14" height="14" rx="1" fill="#1D1D1E"/>
+<text x="741.1" y="694.6" font-size="10" fill="#F3B062" text-anchor="middle" font-weight="400" letter-spacing="0">A</text>
 <text x="569.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">TONE</text>
 <text x="598.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">SHIFT</text>
 <path d="M555.5 726.0H611.5M558.0 734.2H609.0M558.0 742.4H609.0M558.0 750.6H609.0M558.0 758.8H609.0M555.5 767.0H611.5M558.0 775.2H609.0M558.0 783.4H609.0M558.0 791.6H609.0M558.0 799.8H609.0M555.5 808.0H611.5" stroke="#ECE9E0" stroke-width=".85" opacity=".85"/>
@@ -876,23 +878,23 @@
 <use href="#led" x="614.3" y="725.4"/>
 <use href="#led-red" x="614.3" y="725.4"/>
 <rect x="625.5" y="717.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="626.5" y="717.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M626.9 718.0H664.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M626.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="645.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 1</text>
+<text x="645.8" y="730.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 1</text>
 <use href="#led" x="614.3" y="751.4"/>
 <rect x="625.5" y="743.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="626.5" y="743.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M626.9 744.0H664.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M626.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="645.8" y="756.2" font-size="6.82" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 1</text>
+<text x="645.8" y="756.2" font-size="6.82" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 1</text>
 <use href="#led" x="614.3" y="777.4"/>
 <rect x="625.5" y="769.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="626.5" y="769.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M626.9 770.0H664.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M626.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="645.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 1</text>
+<text x="645.8" y="782.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 1</text>
 <rect x="681.5" y="715.0" width="45.0" height="78.0" rx="1.2" fill="#0B0B0C"/><path d="M682.0 793.6H726.5M727.0 716.0V793.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <use href="#led" x="672.3" y="725.4"/>
 <rect x="683.5" y="717.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="684.5" y="717.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M684.9 718.0H722.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M684.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="703.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 2</text>
+<text x="703.8" y="730.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 2</text>
 <use href="#led" x="672.3" y="751.4"/>
 <rect x="683.5" y="743.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="684.5" y="743.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M684.9 744.0H722.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M684.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="703.8" y="756.2" font-size="6.82" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 2</text>
+<text x="703.8" y="756.2" font-size="6.82" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 2</text>
 <use href="#led" x="672.3" y="777.4"/>
 <rect x="683.5" y="769.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="684.5" y="769.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M684.9 770.0H722.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M684.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="703.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 2</text>
+<text x="703.8" y="782.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 2</text>
 <text x="743.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">DET</text>
 <text x="772.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">LFO</text>
 <path d="M729.5 726.0H785.5M732.0 734.2H783.0M732.0 742.4H783.0M732.0 750.6H783.0M732.0 758.8H783.0M729.5 767.0H785.5M732.0 775.2H783.0M732.0 783.4H783.0M732.0 791.6H783.0M732.0 799.8H783.0M729.5 808.0H785.5" stroke="#ECE9E0" stroke-width=".85" opacity=".85"/>
@@ -903,18 +905,20 @@
 <use href="#led-red" x="800.5" y="706.0"/>
 <rect x="787.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M788.0 743.6H821.5M822.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="789.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="790.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M790.9 718.0H817.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M790.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="804.3" y="731.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">HOLD</text>
+<text x="804.3" y="731.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">HOLD</text>
 <use href="#led" x="836.5" y="706.0"/>
 <rect x="823.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M824.0 743.6H857.5M858.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="825.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="826.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M826.9 718.0H853.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M826.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="840.3" y="731.5" font-size="7.58" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">PORTA</text>
+<text x="840.3" y="731.5" font-size="7.58" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">PORTA</text>
 <use href="#led" x="872.5" y="706.0"/>
 <use href="#led-red" x="872.5" y="706.0"/>
 <rect x="859.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M860.0 743.6H893.5M894.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="861.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="862.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M862.9 718.0H889.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M862.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="876.3" y="731.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">BEND</text>
-<path d="M906.2 691H1052.6M1106.4 691H1252.8" stroke="#ECE9E0" stroke-width="1"/>
-<text x="1079.5" y="694.6" font-size="10" fill="#ECE9E0" text-anchor="middle" font-weight="400" letter-spacing="0.5">PART B</text>
+<text x="876.3" y="731.6" font-size="8" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0.2">BEND</text>
+<path d="M906.2 691H1051.9M1107.1 691H1252.8" stroke="#8CC4F6" stroke-width="1"/>
+<text x="1055.9" y="694.6" font-size="10" fill="#ECE9E0" text-anchor="start" font-weight="400" letter-spacing="0.5">PART</text>
+<rect x="1089.1" y="684.0" width="14" height="14" rx="1" fill="#1D1D1E"/>
+<text x="1096.1" y="694.6" font-size="10" fill="#8CC4F6" text-anchor="middle" font-weight="400" letter-spacing="0">B</text>
 <text x="924.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">TONE</text>
 <text x="953.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">SHIFT</text>
 <path d="M910.5 726.0H966.5M913.0 734.2H964.0M913.0 742.4H964.0M913.0 750.6H964.0M913.0 758.8H964.0M910.5 767.0H966.5M913.0 775.2H964.0M913.0 783.4H964.0M913.0 791.6H964.0M913.0 799.8H964.0M910.5 808.0H966.5" stroke="#ECE9E0" stroke-width=".85" opacity=".85"/>
@@ -926,23 +930,23 @@
 <use href="#led" x="969.3" y="725.4"/>
 <use href="#led-red" x="969.3" y="725.4"/>
 <rect x="980.5" y="717.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="981.5" y="717.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M981.9 718.0H1019.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M981.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1000.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 1</text>
+<text x="1000.8" y="730.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 1</text>
 <use href="#led" x="969.3" y="751.4"/>
 <rect x="980.5" y="743.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="981.5" y="743.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M981.9 744.0H1019.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M981.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1000.8" y="756.2" font-size="6.82" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 1</text>
+<text x="1000.8" y="756.2" font-size="6.82" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 1</text>
 <use href="#led" x="969.3" y="777.4"/>
 <rect x="980.5" y="769.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="981.5" y="769.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M981.9 770.0H1019.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M981.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1000.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 1</text>
+<text x="1000.8" y="782.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 1</text>
 <rect x="1036.5" y="715.0" width="45.0" height="78.0" rx="1.2" fill="#0B0B0C"/><path d="M1037.0 793.6H1081.5M1082.0 716.0V793.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <use href="#led" x="1027.3" y="725.4"/>
 <rect x="1038.5" y="717.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1039.5" y="717.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1039.9 718.0H1077.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1039.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1058.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 2</text>
+<text x="1058.8" y="730.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">POLY 2</text>
 <use href="#led" x="1027.3" y="751.4"/>
 <rect x="1038.5" y="743.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1039.5" y="743.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1039.9 744.0H1077.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1039.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1058.8" y="756.2" font-size="6.82" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 2</text>
+<text x="1058.8" y="756.2" font-size="6.82" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">UNISON 2</text>
 <use href="#led" x="1027.3" y="777.4"/>
 <rect x="1038.5" y="769.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1039.5" y="769.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1039.9 770.0H1077.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1039.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1058.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 2</text>
+<text x="1058.8" y="782.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">MONO 2</text>
 <text x="1098.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">DET</text>
 <text x="1127.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">LFO</text>
 <path d="M1084.5 726.0H1140.5M1087.0 734.2H1138.0M1087.0 742.4H1138.0M1087.0 750.6H1138.0M1087.0 758.8H1138.0M1084.5 767.0H1140.5M1087.0 775.2H1138.0M1087.0 783.4H1138.0M1087.0 791.6H1138.0M1087.0 799.8H1138.0M1084.5 808.0H1140.5" stroke="#ECE9E0" stroke-width=".85" opacity=".85"/>
@@ -953,16 +957,16 @@
 <use href="#led-red" x="1155.5" y="706.0"/>
 <rect x="1142.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M1143.0 743.6H1176.5M1177.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="1144.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="1145.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M1145.9 718.0H1172.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1145.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1159.3" y="731.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">HOLD</text>
+<text x="1159.3" y="731.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">HOLD</text>
 <use href="#led" x="1191.5" y="706.0"/>
 <rect x="1178.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M1179.0 743.6H1212.5M1213.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="1180.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="1181.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M1181.9 718.0H1208.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1181.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1195.3" y="731.5" font-size="7.58" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">PORTA</text>
+<text x="1195.3" y="731.5" font-size="7.58" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">PORTA</text>
 <use href="#led" x="1227.5" y="706.0"/>
 <use href="#led-red" x="1227.5" y="706.0"/>
 <rect x="1214.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M1215.0 743.6H1248.5M1249.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="1216.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="1217.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M1217.9 718.0H1244.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1217.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1231.3" y="731.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">BEND</text>
+<text x="1231.3" y="731.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">BEND</text>
 <path d="M1261.2 691H1299.0M1382.0 691H1419.8" stroke="#ECE9E0" stroke-width="1"/>
 <text x="1340.5" y="694.6" font-size="10" fill="#ECE9E0" text-anchor="middle" font-weight="400" letter-spacing="0.5">CHASE PLAY</text>
 <text x="1298.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">MODE</text>
@@ -970,13 +974,13 @@
 <use href="#led" x="1266.3" y="725.4"/>
 <use href="#led-red" x="1266.3" y="725.4"/>
 <rect x="1277.5" y="717.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1278.5" y="717.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1278.9 718.0H1316.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1278.7 718.4V736.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1297.8" y="730.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L</text>
+<text x="1297.8" y="730.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L</text>
 <use href="#led" x="1266.3" y="751.4"/>
 <rect x="1277.5" y="743.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1278.5" y="743.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1278.9 744.0H1316.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1278.7 744.4V762.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1297.8" y="756.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L-L-</text>
+<text x="1297.8" y="756.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L-L-</text>
 <use href="#led" x="1266.3" y="777.4"/>
 <rect x="1277.5" y="769.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1278.5" y="769.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1278.9 770.0H1316.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1278.7 770.4V788.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1297.8" y="782.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L-U-</text>
+<text x="1297.8" y="782.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">U-L-U-</text>
 <text x="1337.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">LEV</text>
 <text x="1366.0" y="710.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">TIME</text>
 <path d="M1323.5 726.0H1379.5M1326.0 734.2H1377.0M1326.0 742.4H1377.0M1326.0 750.6H1377.0M1326.0 758.8H1377.0M1323.5 767.0H1379.5M1326.0 775.2H1377.0M1326.0 783.4H1377.0M1326.0 791.6H1377.0M1326.0 799.8H1377.0M1323.5 808.0H1379.5" stroke="#ECE9E0" stroke-width=".85" opacity=".85"/>
@@ -985,6 +989,6 @@
 <use href="#led" x="1394.5" y="706.0"/>
 <rect x="1381.5" y="715.0" width="34.0" height="28.0" rx="1.2" fill="#0B0B0C"/><path d="M1382.0 743.6H1415.5M1416.0 716.0V743.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <rect x="1383.5" y="717.0" width="30.0" height="24.0" rx="1" fill="#1D1D1E"/><rect x="1384.5" y="717.8" width="27.6" height="21.0" rx=".8" fill="url(#cap)"/><path d="M1384.9 718.0H1411.7" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1384.7 718.4V738.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<text x="1398.3" y="731.6" font-size="8" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0.2">PLAY</text>
+<text x="1398.3" y="731.6" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0.2">PLAY</text>
 </g>
 <rect x="0" y="834" width="1440" height="14" fill="url(#edge)"/><rect width="1440" height="1.5" fill="#C4C1B8" opacity=".4"/></svg>

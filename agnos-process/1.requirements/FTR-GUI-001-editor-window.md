@@ -108,7 +108,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Acceptance Criteria**:
   - Given the parameter descriptions, When the window is built, Then the area holds 31 controls that cover the 33 Patch parameters.
   - Given the key mode control, When it is shown, Then it offers Dual, Split, Whole Upper, Whole Lower, X-Fade and T-Voice.
-  - Given the area, When it is drawn, Then the key captions of PERFORMANCE, PART A and PART B use `accent.patch`, and those of KEYS and CHASE PLAY `accent.function`.
+  - Given the area, When it is drawn, Then the key captions of PERFORMANCE use `accent.patch`, those of KEYS and CHASE PLAY `accent.function`, those of PART A `accent.toneA` and those of PART B `accent.toneB`.
 - **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-008: Names on the fluorescent display

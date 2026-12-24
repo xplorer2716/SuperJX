@@ -21,6 +21,8 @@ SHADOW, HIGHLIGHT, LIP, HALO, GRAIN, STRIP_GRAIN, SHEEN = (
 W, H = TOKENS["canvas.width"], TOKENS["canvas.height"]
 INK, ORANGE, BLUE, RED = "$text.primary$", "$accent.toneA$", "$accent.toneB$", "$accent.transfer$"
 PATCH_INK, FUNCTION = "$accent.patch$", "$accent.function$"
+PARTS = {"PART A": ORANGE, "PART B": BLUE}  # Parts of the Patch, in the colour of their Tone (RQ-DSN-006)
+PART_PLATE = TOKENS["size.partPlate"]
 SLIDER, WIDE, NARROW, KEYMODE, SWITCH = (
     TOKENS["size." + n] for n in ("sliderWidth", "stepWidth", "stepNarrowWidth", "stepWideWidth", "toggleWidth"))
 LED_SPACE, PITCH, CONTROL = (TOKENS["size." + n] for n in ("lightSpace", "keyPitch", "controlHeight"))
@@ -162,6 +164,17 @@ def title(x, w, y, value):
     if w / 2 > half + 3:
         add(f'<path d="M{x:.1f} {y}H{middle - half:.1f}M{middle + half:.1f} {y}H{x + w:.1f}" stroke="{INK}" stroke-width="1"/>')
     text(middle, y + 3.6, value, 10, spacing=.5, weight=400)
+
+
+def part_title(x, w, y, word, letter, colour):
+    """Title of a part of the Patch: line and letter in the colour of its Tone, the letter on a flat plate (RQ-DSN-006, RQ-DSN-014)."""
+    width = len(word) * 7.3
+    left = x + (w - width - 4 - PART_PLATE) / 2
+    right = left + width + 4 + PART_PLATE
+    add(f'<path d="M{x:.1f} {y}H{left - 4:.1f}M{right + 4:.1f} {y}H{x + w:.1f}" stroke="{colour}" stroke-width="1"/>')
+    text(left, y + 3.6, word, 10, anchor="start", spacing=.5, weight=400)
+    add(f'<rect x="{right - PART_PLATE:.1f}" y="{y - PART_PLATE / 2}" width="{PART_PLATE}" height="{PART_PLATE}" rx="1" fill="$surface.plate$"/>')
+    text(right - PART_PLATE / 2, y + 3.6, letter, 10, colour, spacing=0, weight=400)
 
 
 def led(x, y, lit, colour="red"):
@@ -316,7 +329,10 @@ def row(x, w, y, sections, level, values, colours, taller=0, envelopes=None):
     gap = (w - sum(widths)) / len(widths)
     left = x + gap / 2
     for (name, controls), width in zip(content, widths):
-        title(left - gap * .22, width + gap * .44, y + 9, name)
+        if name in PARTS:
+            part_title(left - gap * .22, width + gap * .44, y + 9, *name.split(), PARTS[name])
+        else:
+            title(left - gap * .22, width + gap * .44, y + 9, name)
         if envelopes and name in envelopes:
             envelope(round(left, 1), y + 20, width, 46, envelopes[name])
         draw_controls(left, y + 33 + taller, controls, values, colours.get(name, colours[""]))
@@ -469,7 +485,7 @@ def build():
     commands()
     add('<g id="patch">')
     row(16, 1408, 682, ["KEYS", "PERFORMANCE", "PART A", "PART B", "CHASE PLAY"], "patch", PATCH,
-        {"": PATCH_INK, "KEYS": FUNCTION, "CHASE PLAY": FUNCTION})
+        {"": PATCH_INK, "KEYS": FUNCTION, "CHASE PLAY": FUNCTION} | PARTS)
     add("</g>")
     add(f'<rect x="0" y="{H - 14}" width="{W}" height="14" fill="url(#edge)"/>'
         f'<rect width="{W}" height="1.5" fill="$border.control$" opacity=".4"/></svg>')

@@ -28,22 +28,22 @@ RQ-DAW-014|166-176||Audio thread load
 RQ-DAW-015|177-187||Delay of automated changes
 RQ-DAW-016|188-199||Acceptance by VST3 hosts
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-803||SuperJX design system
+FTR-DSN-001|1-806||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
 RQ-DSN-004|46-54||Rejection of an invalid token
 RQ-DSN-005|55-63||Shared control states
-RQ-DSN-006|64-74||Visual identity of each Tone
-RQ-DSN-007|75-85||Appearance of the fluorescent display
-RQ-DSN-008|86-96||Uniform scaling of the window
-RQ-DSN-009|97-105||Typeface independent of the system
-RQ-DSN-013|106-118||Appearance of the JX-10 panel
-RQ-DSN-014|119-132||Distinction between controls and marks
-RQ-DSN-010|135-145||Raw visual value count
-RQ-DSN-011|146-156||Contrast ratio of the texts
-RQ-DSN-012|157-167||Pointer target size
-RQ-DSN-015|168-184||Menu text size
+RQ-DSN-006|64-75||Visual identity of each Tone
+RQ-DSN-007|76-86||Appearance of the fluorescent display
+RQ-DSN-008|87-97||Uniform scaling of the window
+RQ-DSN-009|98-106||Typeface independent of the system
+RQ-DSN-013|107-119||Appearance of the JX-10 panel
+RQ-DSN-014|120-133||Distinction between controls and marks
+RQ-DSN-010|136-146||Raw visual value count
+RQ-DSN-011|147-157||Contrast ratio of the texts
+RQ-DSN-012|158-168||Pointer target size
+RQ-DSN-015|169-185||Menu text size
 @agnos-process/1.requirements/FTR-GUI-001-editor-window.md
 FTR-GUI-001|1-241||Editor window
 RQ-GUI-001|17-27||Display of both Tones side by side
@@ -253,7 +253,7 @@ TASK-DSN-008|139-152|Done|Adjust the display values
 TASK-DSN-009|153-168|Done|Adopt the JX-10 appearance
 TASK-DSN-010|169-185|Done|Adopt the JX-10 character cell
 TASK-DSN-011|186-201|Not Started|Apply the retained display look
-TASK-DSN-012|202-215|Not Started|Colour the parameter columns by Tone
+TASK-DSN-012|202-215|Done|Colour the parameter columns by Tone
 TASK-DSN-013|216-226|Done|Enlarge the menu texts
 @agnos-process/3.plan/PLAN-GUI-001-editor-window.md
 PLAN-GUI-001|1-221||Editor window
