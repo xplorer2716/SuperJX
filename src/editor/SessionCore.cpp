@@ -46,6 +46,10 @@ struct BendRangeValues
 constexpr std::array bendRanges{BendRangeValues{2, 0x00, 0x00}, BendRangeValues{3, 0x20, 0x00}, BendRangeValues{4, 0x40, 0x00},
                                 BendRangeValues{7, 0x60, 0x00}, BendRangeValues{12, std::nullopt, 0x01}};
 
+/// Value of 33H and 34H in a Patch that does not have them: neither X-Fade nor T-Voice, and no bend range of 12 semitones
+/// (RQ-PAT-004, FACT-VEC-219, FACT-VEC-246).
+constexpr int missingPatchValue = 0;
+
 /// Item of the key that stands for a whole Tone or Patch (RQ-TON-002, DEC-MID-003).
 constexpr int wholeSound = -1;
 
@@ -53,12 +57,6 @@ constexpr int wholeSound = -1;
 constexpr midi::Key wholeKeyOf(Target target) noexcept
 {
     return {static_cast<int>(target), wholeSound};
-}
-
-/// Tells whether the message of a whole Tone or Patch holds a value: 33H and 34H are not in that of a Patch (RQ-SYX-004).
-bool isInWhole(ParameterId parameter) noexcept
-{
-    return static_cast<std::size_t>(parameter.number) < jx10::soundSize(levelOf(parameter.target));
 }
 
 /// Key of a value in the queue (RQ-MID-006, DEC-MID-003).
@@ -184,22 +182,22 @@ std::vector<SoundChange> SessionCore::chooseBendRange(int semitones)
     return {writeAndQueue(Target::patch, values)};
 }
 
-// RQ-PAT-004, RQ-MID-004, RQ-MID-006, DEC-MID-003: the values that the message does not hold leave after it, even if they
-// waited before
-bool SessionCore::sendPatch()
+// RQ-PAT-004, RQ-MID-004, RQ-MID-006: after a Patch message without 33H and 34H, the JX-10 keeps those of its present Patch
+// (FACT-HWT-134). They are unknown after such a message only, that is one from an old file.
+std::optional<std::vector<SoundChange>> SessionCore::sendPatch()
 {
     const std::lock_guard lock(mutex);
     if (!isOutputOpen || chosenEncoder().wholeUnavailability())
-        return false;
-    queueWhole(Target::patch);
+        return std::nullopt;
+    std::vector<jx10::ParameterChange> missing;
     for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
-        if (!isInWhole(parameter))
-        {
-            queue.removeIf([&](const midi::Key& key) { return key == keyOf(parameter); });
-            if (cellOf(parameter).value)
-                queueChange(parameter);
-        }
-    return true;
+        if (!cellOf(parameter).value)
+            missing.push_back({parameter.number, missingPatchValue});
+    std::vector<SoundChange> changes;
+    if (!missing.empty())
+        changes.push_back(writeAndQueue(Target::patch, missing));
+    queueWhole(Target::patch);
+    return changes;
 }
 
 // RQ-MID-007, RQ-MID-009
@@ -449,7 +447,7 @@ bool SessionCore::isShared(ParameterId parameter, Origin origin) const noexcept
 // RQ-MID-006, DEC-MID-003: tells whether the current value will leave, alone or in a whole sound
 bool SessionCore::isWaiting(ParameterId parameter) const noexcept
 {
-    return queue.contains(keyOf(parameter)) || (isInWhole(parameter) && queue.contains(wholeKeyOf(parameter.target)));
+    return queue.contains(keyOf(parameter)) || queue.contains(wholeKeyOf(parameter.target));
 }
 
 // RQ-MID-004, RQ-MID-006, RQ-MID-009, DEC-MID-003: queues a value, unless it cannot be sent or already waits
@@ -478,22 +476,21 @@ int SessionCore::patchNumber(std::string_view identifier) const
     return parameters.find(identifier)->sysexNumber;
 }
 
-// RQ-TON-002, RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values that it holds
+// RQ-TON-002, RQ-MID-006, DEC-MID-003: a whole sound replaces the waiting values, which it holds
 void SessionCore::queueWhole(Target target)
 {
     const auto whole = wholeKeyOf(target);
-    queue.removeIf([&](const midi::Key& key)
-                   { return key.target == whole.target && key != whole && isInWhole(parameterOf(key)); });
+    queue.removeIf([&](const midi::Key& key) { return key.target == whole.target && key != whole; });
     queue.add(whole);
 }
 
-// RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. The values that it holds are always known:
-// only 33H and 34H can become unknown.
+// RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. They are all known: only those of a Patch
+// can become unknown, never while it waits, and sendPatch() completes them.
 std::vector<midi::Bytes> SessionCore::takeWhole(Target target)
 {
     jx10::Bytes values;
     beingSent.clear();
-    for (ParameterId parameter{target, 0}; isInWhole(parameter); ++parameter.number)
+    for (ParameterId parameter{target, 0}; holds(parameter); ++parameter.number)
     {
         values.push_back(static_cast<std::uint8_t>(*cellOf(parameter).value));
         beingSent.push_back(parameter);

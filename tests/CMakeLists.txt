@@ -14,6 +14,31 @@ target_compile_definitions(superjx_tests_structure PRIVATE
 target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
+add_executable(superjx_tests_design
+    design/Contrast.cpp
+    design/ContrastTests.cpp
+    design/LayoutTests.cpp
+    design/RawValues.cpp
+    design/RawValuesTests.cpp
+    design/TokensTests.cpp)
+target_compile_definitions(superjx_tests_design PRIVATE
+    SUPERJX_DESIGN_DOCUMENT="${PROJECT_SOURCE_DIR}/agnos-process/1.requirements/FTR-DSN-001-design-system.md"
+    SUPERJX_TOKEN_HEADER="${SUPERJX_TOKEN_HEADER}"
+    SUPERJX_PLUGIN_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src/plugin")
+target_link_libraries(superjx_tests_design PRIVATE superjx_design superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_design PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+# The script that makes the token headers, on valid and wrong files (RQ-DSN-004, DEC-DSN-003)
+foreach(case IN ITEMS valid changed-value unknown-reference component-to-global component-to-component
+        semantic-to-semantic raw-value value-beside-reference malformed-colour malformed-number unknown-type
+        malformed-name same-constant duplicate-name duplicate-field duplicate-tier number-out-of-range
+        unknown-tier tier-not-object not-json)
+    add_test(NAME "Token script: ${case} [RQ-DSN-004]"
+        COMMAND "${CMAKE_COMMAND}" "-DSCRIPT=${SUPERJX_TOKEN_SCRIPT}" "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/token-script"
+                -DCASE=${case} -P "${CMAKE_CURRENT_SOURCE_DIR}/design/TokenScriptTest.cmake")
+    set_tests_properties("Token script: ${case} [RQ-DSN-004]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+endforeach()
+
 # Code of juce_core for the tests of the lower layers, compiled without our strict warnings
 add_library(superjx_juce_core STATIC)
 target_link_libraries(superjx_juce_core PRIVATE juce::juce_core superjx_juce_options)
@@ -26,6 +51,7 @@ add_executable(superjx_tests_jx10
     jx10/SysExTests.cpp)
 target_compile_definitions(superjx_tests_jx10 PRIVATE
     SUPERJX_FACT_INDEX="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/_index/facts.jsonl"
+    SUPERJX_HARDWARE_FOLDER="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/hardware"
     SUPERJX_PATCH_FOLDER="${PROJECT_SOURCE_DIR}/agnos-process/0.facts/patches")
 target_link_libraries(superjx_tests_jx10 PRIVATE superjx_jx10 superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_jx10 PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
@@ -47,6 +73,19 @@ add_executable(superjx_tests_editor
     editor/ToneEditingTests.cpp)
 target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+# Steps of the check on a real JX-10, with simulated ports (RQ-MID-012)
+add_executable(superjx_tests_hardware_check
+    editor/SoundMessages.cpp
+    hardware_check/CheckBench.cpp
+    hardware_check/DescribeTests.cpp
+    hardware_check/HardwareCheckTests.cpp
+    hardware_check/JournalTests.cpp
+    hardware_check/StreamTerminalTests.cpp)
+target_include_directories(superjx_tests_hardware_check PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_link_libraries(superjx_tests_hardware_check PRIVATE
+    superjx_hardware_check_steps superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
+catch_discover_tests(superjx_tests_hardware_check PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 if(SUPERJX_BUILD_PLUGIN)
     # Code of juce_audio_devices for the tests of the device adapter, compiled without our strict warnings
@@ -72,4 +111,21 @@ if(SUPERJX_BUILD_PLUGIN)
     target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
     target_link_libraries(superjx_tests_plugin PRIVATE SuperJX superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+    # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
+    add_executable(superjx_tests_ui
+        ui/FontsTests.cpp
+        ui/SegmentDisplayTests.cpp)
+    target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
+    target_compile_definitions(superjx_tests_ui PRIVATE
+        $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
+        SUPERJX_ARIMO_PATH="${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}")
+    target_link_libraries(superjx_tests_ui PRIVATE
+        superjx_design
+        superjx_fontdata
+        superjx_jx10
+        SuperJX
+        superjx_warnings
+        Catch2::Catch2WithMain)
+    catch_discover_tests(superjx_tests_ui PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 endif()

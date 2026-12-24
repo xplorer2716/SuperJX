@@ -443,11 +443,26 @@ SCENARIO("The commands of the Patch are sent and told", "[RQ-PAT-002][RQ-PAT-003
         WHEN("the whole Patch is sent")
         {
             const bool isSent = bench.session->sendPatch();
-            THEN("its three messages leave without another change, and nothing is told")
+            THEN("its message leaves without another change, and nothing is told")
             {
                 CHECK(isSent);
-                CHECK(bench.ports.waitUntilSent(first.identifier, 3, timeLimit));
+                CHECK(bench.ports.waitUntilSent(first.identifier, 1, timeLimit));
                 CHECK(bench.recorder.changes.empty());
+            }
+        }
+        WHEN("the whole Patch is sent after the reception of one with 51 data bytes")
+        {
+            bench.session->chooseInput(first.identifier);
+            REQUIRE(bench.receive(first, documentedPatchApr(5)));
+            bench.session->dispatch();
+            const auto toldBefore = bench.recorder.changes.size();
+            const bool isSent = bench.session->sendPatch();
+            THEN("its message leaves, and the values that were missing are told")
+            {
+                CHECK(isSent);
+                CHECK(bench.ports.waitUntilSent(first.identifier, 1, timeLimit));
+                CHECK(toldBefore == 1);
+                CHECK(bench.recorder.changes.size() == 2);
             }
         }
         WHEN("a key mode, a bend range and a refused one are chosen")

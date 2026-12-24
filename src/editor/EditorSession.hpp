@@ -89,7 +89,7 @@ public:
     /// false, a range other than 2, 3, 4, 7 or 12 semitones.
     [[nodiscard]] bool chooseBendRange(int semitones);
 
-    /// Sends the whole Patch, X-Fade, T-Voice and the bend range of 12 semitones included when they are known. False if the
+    /// Sends the whole Patch. Its unknown values, which an old file does not have, become 0, which is told. False if the
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
 

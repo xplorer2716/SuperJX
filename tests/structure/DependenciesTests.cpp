@@ -6,6 +6,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iterator>
+#include <regex>
 
 using namespace superjx::tests;
 
@@ -18,6 +19,9 @@ std::string projectText(const char* name)
     std::ifstream stream(std::filesystem::path(SUPERJX_ROOT_DIR) / name, std::ios::binary);
     return {std::istreambuf_iterator<char>(stream), {}};
 }
+
+// RQ-BLD-006, DEC-DSN-009: name of the typeface in the build file and in the list.
+constexpr auto typeface = "Arimo";
 
 } // namespace
 
@@ -60,6 +64,45 @@ SCENARIO("Each downloaded dependency is listed with the same version", "[RQ-BLD-
                 REQUIRE(listed.contains(name));
                 CHECK(listed.at(name) == version);
             }
+        }
+    }
+}
+
+SCENARIO("A revision of files kept in the repository is read in the build file", "[RQ-BLD-006]")
+{
+    GIVEN("a CMake text with a revision")
+    {
+        THEN("it is found with its name")
+        {
+            const std::map<std::string, std::string> expected{{"Arimo", "0a1b"}};
+            CHECK(vendoredDependencies("set(SUPERJX_Arimo_REVISION 0a1b)\nset(SUPERJX_Arimo_FOLDER third_party/arimo)\n") == expected);
+        }
+    }
+}
+
+SCENARIO("The typeface is listed with its revision and its licence, whose text is kept", "[RQ-BLD-006][DEC-DSN-009]")
+{
+    GIVEN("the build file, DEPENDENCIES.md and the licence file")
+    {
+        const auto vendored = vendoredDependencies(projectText("CMakeLists.txt"));
+        const auto list = projectText("DEPENDENCIES.md");
+        const auto listed = listedDependencies(list);
+
+        THEN("each is listed with the same revision")
+        {
+            REQUIRE(vendored.contains(typeface));
+            for (const auto& [name, revision] : vendored)
+            {
+                INFO(name);
+                REQUIRE(listed.contains(name));
+                CHECK(listed.at(name) == revision);
+            }
+        }
+        THEN("Arimo is distributed under the SIL Open Font License, whose text is in the repository")
+        {
+            const auto distributed = list.substr(0, list.find("## Used for the tests only"));
+            CHECK(std::regex_search(distributed, std::regex{R"(\|\s*Arimo\s*\|[^|]*\|\s*OFL-1\.1\s*\|)"}));
+            CHECK(projectText("third_party/arimo/OFL.txt").find("SIL OPEN FONT LICENSE Version 1.1") != std::string::npos);
         }
     }
 }

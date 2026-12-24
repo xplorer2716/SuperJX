@@ -73,7 +73,7 @@ tested without a screen, a DAW or a synthesizer. Source: `spec_jx10_editor_vst3.
 - **EARS Type**: Ubiquitous
 - **Statement**: Each dependency distributed with SuperJX SHALL have a licence compatible with AGPL-3.0, declared in the repository.
 - **Metric**: 100 % of the distributed dependencies listed with their version and licence
-- **Measurement Method**: Review of the list against the versions declared in the build. Known on 2026-12-23: JUCE 9.0.7 (AGPL-3.0 or commercial), VST3 SDK 3.8.0 included in JUCE (MIT), Catch2 3.16.1 for the tests only (BSL-1.0), Roboto Condensed (OFL-1.1) and the 16-segment character table (MIT) for the user interface
+- **Measurement Method**: Review of the list against the versions declared in the build. Known on 2026-12-23: JUCE 9.0.7 (AGPL-3.0 or commercial), VST3 SDK 3.8.0 included in JUCE (MIT), Catch2 3.16.1 for the tests only (BSL-1.0), Arimo (OFL-1.1) and the 14-segment character table (MIT) for the user interface
 - **Priority**: Must
 - **Acceptance Criteria**: Given the list of dependencies, When it is compared with the build files, Then each dependency is in it with the same version and a compatible licence.
 - **Dependencies**: RQ-BLD-001

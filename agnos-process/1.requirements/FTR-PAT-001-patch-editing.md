@@ -42,12 +42,13 @@ parameters. Source: `spec_jx10_editor_vst3.md` section 4.2 (P1).
 ### RQ-PAT-004: Sending of a complete Patch
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a whole Patch is sent, SuperJX SHALL send its APR message, then `33H` and `34H` as IPR messages if their values are known.
-- **Rationale**: The APR message stops at `32H` (RQ-SYX-004): without them, X-Fade, T-Voice and the 12-semitone bend range would be lost. To be validated on the hardware.
+- **Statement**: WHEN a whole Patch is sent, SuperJX SHALL send its APR message with 53 data bytes, after it has given `00H` to `33H` and `34H` if they are unknown.
+- **Rationale**: `33H` and `34H` are unknown only after a message of 51 data bytes, as in old files (RQ-SYX-004). Sent without them, such a Patch leaves the X-Fade and the bend range of 12 semitones of the earlier one (FACT-HWT-134). The old file does not say whether its Patch used them: `00H` is the most likely value. 53 data bytes are accepted by the JX-10 (FACT-HWT-134).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a Patch in X-Fade mode, When it is sent, Then the APR message leaves first, then two IPR messages with `33H` = `01H` and `34H`.
-  - Given a Patch received as an APR message only, When it is sent again, Then no IPR message follows, since `33H` and `34H` are unknown.
+  - Given a Patch in X-Fade mode, When it is sent, Then its APR message has 53 data bytes, with `33H` = `01H`, and no IPR message follows.
+  - Given a Patch received with 51 data bytes, When it is sent, Then `33H` and `34H` become `00H`, this change is told, and one message of 53 data bytes leaves; a value set in the meantime is kept.
+  - Given this Patch sent, When the JX-10 gives its own Patch with 53 data bytes, Then its values are taken and nothing is sent back.
 - **Dependencies**: RQ-SYX-004, RQ-PAT-002, RQ-PAT-003
 
 ### RQ-PAT-005: Patch naming

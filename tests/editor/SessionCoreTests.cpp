@@ -582,7 +582,7 @@ SCENARIO("A program change of a Patch leaves the whole sound unconfirmed", "[RQ-
     }
 }
 
-SCENARIO("The Patch values outside the APR message become unknown", "[RQ-MID-007][RQ-SYX-004][DEC-MID-007]")
+SCENARIO("The Patch values that an APR message does not hold become unknown", "[RQ-MID-007][RQ-SYX-004][DEC-MID-007]")
 {
     GIVEN("known values of 33H and 34H, already sent")
     {
@@ -591,9 +591,9 @@ SCENARIO("The Patch values outside the APR message become unknown", "[RQ-MID-007
         bench.userSets(bendRangeExtension, 1);
         REQUIRE(bench.sendAll().size() == 2);
 
-        WHEN("a Patch APR message is received")
+        WHEN("a Patch APR message of 51 data bytes is received")
         {
-            bench.receive(apr(Target::patch, 5));
+            bench.receive(documentedPatchApr(5));
             const auto changes = bench.apply();
             THEN("32H is known, 33H and 34H are not, and they are told and not sent")
             {
@@ -614,10 +614,22 @@ SCENARIO("The Patch values outside the APR message become unknown", "[RQ-MID-007
                 }
             }
         }
-        WHEN("33H still waits when a Patch APR message is received")
+        WHEN("a Patch APR message of 53 data bytes is received")
+        {
+            bench.receive(apr(Target::patch, 5));
+            const auto changes = bench.apply();
+            THEN("33H and 34H have its values, and nothing is sent")
+            {
+                CHECK(changes == std::vector{SoundChange{Target::patch, Origin::synth, numbersUpTo(bendRangeExtension.number)}});
+                CHECK(bench.core.value(keyModeExtension) == 5);
+                CHECK(bench.core.value(bendRangeExtension) == 5);
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("33H still waits when a Patch APR message of 51 data bytes is received")
         {
             bench.userSets(keyModeExtension, 2);
-            bench.receive(apr(Target::patch, 5));
+            bench.receive(documentedPatchApr(5));
             REQUIRE(bench.apply().size() == 1);
             THEN("it stays known, since it is sent afterwards, and 34H becomes unknown")
             {

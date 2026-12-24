@@ -47,6 +47,11 @@ FetchContent_Declare(JUCE
     EXCLUDE_FROM_ALL)
 FetchContent_MakeAvailable(JUCE)
 
+# Files of other projects kept in the repository, unchanged: their revision (RQ-BLD-006, DEC-DSN-009)
+# Arimo and its licence, from the folder ofl/arimo of https://github.com/google/fonts
+set(SUPERJX_Arimo_REVISION 903d46673260c1f4c7f7ef67f5190fb03eab5042)
+set(SUPERJX_Arimo_FOLDER third_party/arimo)
+
 # Same JUCE options wherever its headers are read: no web access, no browser, no audio file codec
 add_library(superjx_juce_options INTERFACE)
 target_compile_definitions(superjx_juce_options INTERFACE
@@ -70,6 +75,7 @@ if(SUPERJX_BUILD_TESTS)
 endif()
 
 # Layers, lowest first (RQ-BLD-004, DEC-BLD-003)
+add_subdirectory(src/design)
 add_subdirectory(src/jx10)
 add_subdirectory(src/midi)
 add_subdirectory(src/editor)
@@ -77,6 +83,7 @@ if(SUPERJX_BUILD_PLUGIN)
     add_subdirectory(src/midi_juce)
     add_subdirectory(src/plugin)
 endif()
+add_subdirectory(tools/hardware_check)
 
 if(SUPERJX_BUILD_TESTS)
     add_subdirectory(tests)

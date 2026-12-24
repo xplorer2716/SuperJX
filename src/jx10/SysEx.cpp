@@ -49,10 +49,10 @@ constexpr int highestChannel = 15;
 constexpr int highestToneNumber = 99; // FACT-VEC-206
 constexpr std::size_t bytesPerChange = 2;
 constexpr std::uint8_t noOperation = 0x00;
-constexpr std::size_t shortProgramSize = 2; // Number, unused byte (FACT-VEC-206)
+constexpr std::size_t shortProgramSize = 2; // Number, unused byte (FACT-VEC-206, FACT-HWT-007)
 constexpr std::size_t longProgramSize = 3;  // Zero, number, unused byte (FACT-MKE-084, FACT-SXJ-001)
 constexpr std::size_t toneSize = 59;        // FACT-VEC-207
-constexpr std::size_t patchSize = 51;       // FACT-VEC-205
+constexpr std::size_t patchSize = 53;       // FACT-HWT-006
 constexpr std::size_t bulkPrefixSize = 2;   // Zero, number (FACT-VEC-297)
 
 /// Highest program number of a level: a Patch number may use the whole byte (RQ-SYX-005).
@@ -69,10 +69,16 @@ std::uint8_t checkedByte(int number, int highest)
     return static_cast<std::uint8_t>(number);
 }
 
+/// Tells whether a whole Tone or Patch can have this number of bytes (RQ-SYX-003, RQ-SYX-004).
+bool isSoundSize(Level level, std::size_t size)
+{
+    return size == soundSize(level) || (level == Level::patch && size == documentedPatchSize);
+}
+
 /// Adds the bytes of a whole sound and the end of the message (RQ-SYX-003, RQ-SYX-004, RQ-SYX-007).
 void addSound(Bytes& bytes, const Bytes& data, Level level)
 {
-    if (data.size() != soundSize(level))
+    if (!isSoundSize(level, data.size()))
         throw std::out_of_range("a whole sound of " + std::to_string(data.size()) + " bytes cannot be sent");
     for (const auto value : data)
         bytes.push_back(checkedByte(value, maxDataValue));
@@ -107,12 +113,12 @@ struct Encoder
         return bytes;
     }
 
-    /// PGR message of 11 bytes (RQ-SYX-005).
+    /// PGR message of 10 bytes (RQ-SYX-005).
     Bytes operator()(const ProgramMessage& message) const
     {
         auto bytes = header(Operation::program, message.address);
         const auto number = checkedByte(message.number, highestProgram(message.address.level));
-        bytes.insert(bytes.end(), {noOperation, number, noOperation, messageEnd});
+        bytes.insert(bytes.end(), {number, noOperation, messageEnd});
         return bytes;
     }
 
@@ -163,7 +169,7 @@ bool hasKnownLength(Operation operation, Level level, std::size_t dataSize)
     switch (operation)
     {
         case Operation::program: return dataSize == shortProgramSize || dataSize == longProgramSize;
-        case Operation::sound: return dataSize == soundSize(level);
+        case Operation::sound: return isSoundSize(level, dataSize);
         case Operation::bulk: return dataSize == bulkPrefixSize + toneSize;
         case Operation::parameter: break;
     }
@@ -207,7 +213,7 @@ std::size_t soundSize(Level level) noexcept
     return level == Level::tone ? toneSize : patchSize;
 }
 
-// RQ-SYX-004, RQ-SYX-007: 33H and 34H are not in the message of a Patch.
+// RQ-SYX-004, RQ-SYX-007: 33H and 34H are not in a Patch message of the documented size.
 std::optional<int> SoundMessage::valueOf(int number) const noexcept
 {
     if (number < 0 || static_cast<std::size_t>(number) >= data.size())

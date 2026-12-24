@@ -6,7 +6,8 @@ the Patch being edited, tested without hardware. It follows PLAN-BLD-001 and has
 for the design system. The points marked "to be validated on the hardware" in the requirements stay open at its end.
 
 Order: `src/midi` (TASK-MID-001 to TASK-MID-003), `src/midi_juce` (TASK-MID-004), then `src/editor` (TASK-MID-005,
-TASK-MID-006, TASK-TON-001, TASK-PAT-001).
+TASK-MID-006, TASK-TON-001, TASK-PAT-001); then TASK-MID-007, asked by the owner before the editor window,
+then TASK-MID-008 to TASK-MID-010, from what it showed.
 
 ## References
 - **Requirements**: RQ-MID-001 to RQ-MID-014, RQ-TON-001 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-005
@@ -163,3 +164,67 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Clean copy of the commit: 108 tests of the `core` preset pass, 0 skipped, one or more for each criterion; `plugin` preset: 122 pass; editor tests in random order: 25 runs, 0 failure. Reviewed by a second agent: no defect in the code; 9 of its 10 faults detected, and the last one (`33H` and `34H` before the APR message) since a test was corrected.
 - **Assumptions**: A name leaves as one IPR message for each character. The sending of a Patch does not confirm it. A whole Patch asked for with NRPN or without an output is refused, not kept for later.
+
+### TASK-MID-007: Write the hardware check program
+- **Tier**: M
+- **Status**: Done
+- **Description**: Console program for the owner's tests on a real JX-10, neither distributed nor part of the plugin, that uses the layers of the editor: it lists the ports, moves the LPF cutoff of Tone A by SysEx then by NRPN, asks the owner what is heard, shows what the JX-10 sends, and writes everything in a report file.
+- **Requirement refs**: RQ-MID-001, RQ-MID-002, RQ-MID-003, RQ-MID-007, RQ-MID-008, RQ-MID-010, RQ-BLD-004
+- **ADR refs**: ADR-MID-001 (DEC-MID-002, DEC-MID-007), ADR-BLD-001 (DEC-BLD-003)
+- **Acceptance Criteria**:
+  - Given simulated ports and scripted answers, When the whole check runs, Then only messages of one parameter change leave: no APR, bulk dump, program change nor name.
+  - Given the SysEx step, When it runs, Then the cutoff of Tone A goes to the announced values by IPR messages on the chosen control channel, sent by the editing session.
+  - Given the answer "no sound change" at the NRPN step, When the check goes on, Then it tries controller 38, then the two other channels with controllers 6 and 38, and stops at the first one that is heard.
+  - Given a message received at any time, When it arrives, Then the report has its time, its bytes and its meaning if it is an IPR or APR message; and the messages received just after a sending are marked as a possible repetition.
+  - Given a port that cannot be opened or that disappears, When it happens, Then the program says so and ends without blocking, with its report written.
+- **Dependencies**: TASK-MID-004, TASK-MID-005
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 204 of 204 tests pass; `core` preset on a clean copy: 162 of 162; 0 skipped; 20 new scenarios, one or more for each criterion. 9 faults put in on purpose, all detected. Code read by a second agent: no defect, no other message than the cutoff changes. The program lists the ports of the computer and stops on `q`. Not tried: a real port, a real console window, macOS.
+- **Assumptions**: No default channel, since no document gives the control channel. Values 0, 127 and 64, for 1.5 s each. "Possible repetition": received at most 500 ms after a sending. A message that has not left after 10 s is a port failure, and any port failure ends the check. Controllers 6 and 38 may move DCO 2 Wave or Env 1 Sustain (FACT-NRS-008, FACT-NRS-038): the program tells the owner to judge the cutoff only.
+
+### TASK-MID-008: Correct the size of whole Patches
+- **Tier**: L
+- **Status**: Done
+- **Description**: The JX-10 sends whole Patches with 53 data bytes, which the codec refused, and program numbers without a zero before them. The codec and the editing session follow what the JX-10 sends, and still accept the sizes of the manuals.
+- **Requirement refs**: RQ-SYX-004, RQ-SYX-005, RQ-PAT-004, RQ-MID-006, RQ-MID-007
+- **ADR refs**: ADR-MID-001 (DEC-MID-003, DEC-MID-007)
+- **Acceptance Criteria**:
+  - Given every SysEx message received in the reports of the hardware check, When it is decoded then encoded, Then the bytes are identical.
+  - Given a Patch of 53 data bytes, When it is received then sent, Then the same single message leaves, with the changes made in between.
+  - Given a Patch of 51 data bytes, When it is sent again, Then its 51 bytes leave, and no value is made up for `33H` and `34H`; and when the JX-10 gives it back with 53, both become known.
+  - Given a Tone or Patch number, When it is sent, Then the message has 10 bytes; and 10 or 11 are accepted.
+- **Dependencies**: TASK-MID-007, TASK-IDX-012
+- **Assignee**: AI
+- **Verification**: The 11 scenarios concerned failed on the earlier code. `plugin` preset: 206 of 206 tests pass; `core` preset on a clean copy: 164 of 164; 0 skipped. The 635 SysEx messages of the reports (575 IPR, 30 PGR, 30 APR) come back identical. Not tried on the JX-10: the sending.
+- **Assumptions**: The two sizes are the only ones accepted for a Patch. That the JX-10 accepts what is sent is not tried yet.
+
+### TASK-MID-009: Add whole Patches to the hardware check
+- **Tier**: M
+- **Status**: Done
+- **Description**: A step of the hardware check program, before the listening, sends a Patch of 53 data bytes, one of 51, then the number of the first Patch, and asks what the display of the JX-10 shows. Each part of the check can be left out.
+- **Requirement refs**: RQ-SYX-004, RQ-SYX-005, RQ-PAT-004, RQ-MID-010
+- **ADR refs**: ADR-MID-001 (DEC-MID-002)
+- **Acceptance Criteria**:
+  - Given a Patch received from the JX-10, When the step runs, Then only three messages leave: this Patch with another name, X-Fade and 12 semitones, in 53 data bytes; the same one without `33H` and `34H`; and its number in 10 bytes.
+  - Given a JX-10 that ignores the Patch of 53 data bytes, When the step goes on, Then the user is asked to set X-Fade and 12 semitones before the second Patch.
+  - Given no input, or no Patch received, When the step runs, Then nothing is sent.
+  - Given the answers of the user, When the check ends, Then the summary gives the name, the key mode and the bender range shown after each Patch.
+- **Dependencies**: TASK-MID-008
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 207 of 207 tests pass; `core` preset on a clean copy: 165 of 165; 0 skipped. One new scenario with four cases, one or more for each criterion except the absence of an input, seen in an earlier scenario. One fault put in on purpose, another Patch replacing the first one, is detected. Not tried yet on the JX-10.
+- **Assumptions**: The display follows a received Patch. A received Patch is only edited, not stored, as an edit of the panel (FACT-VEC-064, FACT-VEC-112): the program advises the PROTECT switch.
+
+### TASK-MID-010: Complete old Patches when sent
+- **Tier**: L
+- **Status**: Done
+- **Description**: A Patch received with 51 data bytes gets `00H` for `33H` and `34H` when it is sent, so that the JX-10 does not keep the X-Fade and the bend range of its earlier Patch. It replaces the sending of 51 data bytes of TASK-MID-008.
+- **Requirement refs**: RQ-PAT-004, RQ-SYX-004, RQ-MID-006, RQ-MID-011
+- **ADR refs**: ADR-MID-001 (DEC-MID-003, DEC-MID-007)
+- **Acceptance Criteria**:
+  - Given a Patch received with 51 data bytes, When it is sent, Then both values become `00H`, the observer is told, and one message of 53 data bytes leaves.
+  - Given one of both values set before, When the Patch is sent, Then this value is kept.
+  - Given a refused sending, When it is asked, Then both values stay unknown.
+- **Dependencies**: TASK-MID-009, TASK-IDX-013
+- **Assignee**: AI
+- **Verification**: `plugin` preset: 207 of 207 tests pass; `core` preset on a clean copy: 165 of 165; 0 skipped; one or more cases for each criterion. The 955 SysEx messages received in the three reports come back identical. The completed Patch itself was not sent to the JX-10, which accepted another one of 53 data bytes.
+- **Assumptions**: `00H` for both values, announced to the owner before the test. Whether the JX-10 takes the rest of a message of 51 data bytes is unknown, and no longer matters.

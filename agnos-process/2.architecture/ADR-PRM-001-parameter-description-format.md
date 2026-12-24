@@ -32,7 +32,7 @@ is loaded from a folder chosen by the host, so a separate file could be missing 
 
 ### DEC-PRM-006: Starting value in each description
 - **Statement**: Each parameter and each name SHALL use an `initial` field, completed by an `undescribed` list for the other bytes, for giving the starting sound (RQ-MID-014).
-- **Rationale**: The sound is data of the ROM family, next to the ranges that it must respect: the reading of the file refuses an initial value outside them. A `.syx` file was rejected: it is not readable, and has no place for `33H` and `34H`.
+- **Rationale**: The sound is data of the ROM family, next to the ranges that it must respect: the reading of the file refuses an initial value outside them. A `.syx` file was rejected: it is not readable.
 
 ## Consequences
 - **Easier**: supporting ROM 4.x; checking the whole table with one test against the facts.

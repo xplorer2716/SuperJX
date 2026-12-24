@@ -17,6 +17,16 @@ std::map<std::string, std::string> downloadedDependencies(const std::string& cma
     return found;
 }
 
+// RQ-BLD-006, DEC-DSN-009
+std::map<std::string, std::string> vendoredDependencies(const std::string& cmake)
+{
+    static const std::regex declaration{R"(set\(SUPERJX_(\w+)_REVISION\s+([0-9a-f]+)\))"};
+    std::map<std::string, std::string> found;
+    for (std::sregex_iterator match{cmake.begin(), cmake.end(), declaration}, end; match != end; ++match)
+        found[(*match)[1]] = (*match)[2];
+    return found;
+}
+
 // RQ-BLD-006: the rows start after the line of dashes that ends the header.
 std::map<std::string, std::string> listedDependencies(const std::string& markdown)
 {

@@ -71,8 +71,11 @@ struct SoundMessage
     bool operator==(const SoundMessage&) const = default;
 };
 
-/// Number of bytes of a whole Tone or Patch in its message.
+/// Number of bytes of a whole Tone or Patch in the message that the JX-10 sends.
 [[nodiscard]] std::size_t soundSize(Level level) noexcept;
+
+/// Number of bytes of a whole Patch that the manuals give, accepted too: 33H and 34H are missing.
+inline constexpr std::size_t documentedPatchSize = 51;
 
 /// Memory that holds a Tone of a bulk dump.
 enum class Memory

@@ -54,7 +54,7 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 - **Rationale**: The audio thread only writes; the sending thread reads the changed entries before each message and applies them with the origin `host`, under the lock of the state (DEC-MID-006). While no output is open there is no sending thread, and the message thread does it. The newest value replaces the previous one, as in RQ-MID-006. JUCE uses the same mechanism in its VST3 wrapper for the opposite direction (`CachedParamValues`). The changes are read in turn, so that none waits for ever (RQ-DAW-015).
 
 ### DEC-DAW-006: JSON state with raw message bytes
-- **Statement**: The plugin SHALL use a JSON text for the saved state, with a format number, the ROM family, the data bytes of both Tones and of the Patch in hexadecimal, `33H` and `34H`, and the MIDI settings (RQ-DAW-006, RQ-DAW-007).
+- **Statement**: The plugin SHALL use a JSON text for the saved state, with a format number, the ROM family, the data bytes of both Tones and of the Patch in hexadecimal, unknown values included as such, and the MIDI settings (RQ-DAW-006, RQ-DAW-007).
 - **Rationale**: The bytes are those of the APR messages, whose conversion is proven on real files (RQ-SYX-010), so nothing can be forgotten. The text stays under 1 KB and readable, and `juce_core` already reads JSON for the descriptions. The whole text is checked before any value changes (RQ-DAW-012).
 
 ### DEC-DAW-007: System MIDI ports in the hosted plugin
@@ -97,7 +97,7 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 - **`AudioProcessorValueTreeState`**: usual in JUCE plugins, rejected in DEC-DAW-003.
 - **Lock-free list of all the changes**: keeps the values that the delay makes useless, and can be full.
 - **Reading of the host parameters by a timer**: runs on the message thread, which hosts block during dialogs and exports.
-- **State as a `.syx` file**: no place for `33H`, `34H`, the ports and a format number.
+- **State as a `.syx` file**: no place for the ports, an unknown value and a format number.
 - **Real-time-only category (`OnlyRT`)**: would slow every export, even when the JX-10 is already recorded.
 
 ## Diagram
@@ -154,7 +154,6 @@ sequenceDiagram
     P->>S: load(sound), origin project
     S->>T: empty the waiting messages, queue the sound
     T->>JX: APR Patch
-    T->>JX: IPR 33H, IPR 34H
     T->>JX: APR Tone A, APR Tone B
 ```
 

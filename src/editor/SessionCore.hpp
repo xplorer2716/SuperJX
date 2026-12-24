@@ -70,9 +70,9 @@ public:
     /// nothing if the JX-10 does not have this range, which is then refused.
     [[nodiscard]] std::vector<SoundChange> chooseBendRange(int semitones);
 
-    /// Queues the whole Patch, then the known values that its message does not hold. False if the transport or the lack of
-    /// an output prevents it.
-    [[nodiscard]] bool sendPatch();
+    /// Queues the whole Patch. Its unknown values, which an old file does not have, become 0: gives what to tell. Nothing at
+    /// all if the transport or the lack of an output prevents it.
+    [[nodiscard]] std::optional<std::vector<SoundChange>> sendPatch();
 
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;

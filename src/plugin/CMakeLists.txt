@@ -17,9 +17,24 @@ juce_add_plugin(SuperJX
     NEEDS_WINDOWS_MIDI_SERVICES FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
-set(SUPERJX_PLUGIN_SOURCES Processor.cpp)
+set(SUPERJX_PLUGIN_SOURCES
+    Processor.cpp
+    ui/CharacterPainter.cpp
+    ui/DisplayLayout.cpp
+    ui/Fonts.cpp
+    ui/SegmentDisplay.cpp
+    ui/SegmentShapes.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")
+
+# The typeface and its licence, placed in the program unchanged (RQ-DSN-009, RQ-BLD-006, DEC-DSN-009)
+juce_add_binary_data(superjx_fontdata
+    HEADER_NAME FontData.h
+    NAMESPACE superjx_fontdata
+    SOURCES
+    "${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}/Arimo[wght].ttf"
+    "${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}/OFL.txt")
+set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
 # The sources of the JUCE modules are compiled in this target: strict warnings go to our files only (DEC-BLD-004)
 get_target_property(SUPERJX_WARNING_OPTIONS superjx_warnings INTERFACE_COMPILE_OPTIONS)
@@ -29,5 +44,9 @@ target_compile_definitions(SuperJX PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
     JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
 target_link_libraries(SuperJX
-    PRIVATE juce::juce_audio_utils superjx_midi_juce
+    PRIVATE
+        juce::juce_audio_utils
+        superjx_design
+        superjx_fontdata
+        superjx_midi_juce
     PUBLIC superjx_juce_options)

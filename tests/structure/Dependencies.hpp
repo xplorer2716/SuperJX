@@ -10,6 +10,9 @@ namespace superjx::tests
 /// Names and tags of the dependencies that a CMake file downloads.
 [[nodiscard]] std::map<std::string, std::string> downloadedDependencies(const std::string& cmake);
 
+/// Names and revisions of the files of other projects that a CMake file declares as kept in the repository.
+[[nodiscard]] std::map<std::string, std::string> vendoredDependencies(const std::string& cmake);
+
 /// Names and versions of the first two columns of the Markdown tables of a dependency list.
 [[nodiscard]] std::map<std::string, std::string> listedDependencies(const std::string& markdown);
 

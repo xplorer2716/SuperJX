@@ -166,7 +166,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user asks for the MIDI settings of the standalone application, SuperJX SHALL open a window that holds the three ports, both channels, the transport, the delay, the option of RQ-STA-012 and the controller table, and apply them only when they are accepted.
-- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). The menu of RQ-GUI-014 has no room for a table of 117 rows; in the standalone application it opens this window. Colours, texts and sizes come from the design system: `surface.elevated`, `text.primary`, `status.failure` and the control states. A table needs a component that the design system does not have yet.
+- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). The menu of RQ-GUI-014 has no room for a table of 117 rows; in the standalone application it opens this window. Colours, texts and sizes come from the design system: `surface.panel`, `text.primary`, `light.failure` and the control states. A table needs a component that the design system does not have yet.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the standalone application, When the settings are opened, Then the ports of the system and the choices in use are shown.
@@ -177,12 +177,12 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-014: Display of the port activity
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a message passes through one of its three ports, the standalone application SHALL light the activity mark of this port, next to its connection state.
-- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. The connection state of RQ-GUI-012 gets a third line, for the controller input. The colour of the mark is a token to be added to the design system.
+- **Statement**: WHEN a message passes through one of its three ports, the standalone application SHALL brighten for a moment the light of this port in the connection state.
+- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. The connection state of RQ-GUI-012 gets a third line, for the controller input: its display holds two lines today, and the variant of three lines, like the brighter light, is to be added to the design system before this requirement is planned.
 - **Priority**: Could
 - **Acceptance Criteria**:
-  - Given three open ports, When a note arrives on the controller input and is sent, Then the marks of the controller input and of the output light, and that of the synthesizer input does not.
-  - Given a controller input that disappears, When the window is read, Then its line holds the port name and "FAILED" with `status.failure`.
+  - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output brighten, and that of the synthesizer input does not.
+  - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
 - **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-DSN-001
 
 ---

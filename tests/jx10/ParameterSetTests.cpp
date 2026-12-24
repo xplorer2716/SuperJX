@@ -110,10 +110,10 @@ SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-
         const auto& tone = set.startingValues(Level::tone);
         const auto& patch = set.startingValues(Level::patch);
 
-        THEN("a Tone has the 59 bytes of its APR message, and a Patch the 51 of its own, then 33H and 34H")
+        THEN("a Tone has the 59 bytes of its APR message, and a Patch the 53 of its own")
         {
             CHECK(tone.size() == 59);
-            CHECK(patch.size() == 51 + 2);
+            CHECK(patch.size() == 53);
         }
         THEN("each parameter shows its text, and those that are not listed are 0, Off, None or centred")
         {
