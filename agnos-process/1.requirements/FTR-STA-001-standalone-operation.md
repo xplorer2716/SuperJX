@@ -52,23 +52,31 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-003: Restoration of the MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings accepted last and open their ports, without sending a message to the synthesizer.
-- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are the three ports, the control channel, the playing channel, the transport, the delay, the choice of RQ-STA-012 and the controller assignments. A port is found by its identifier, then by its name, as in RQ-DAW-007. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
+- **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings chosen last and open their ports, without sending a message to the synthesizer.
+- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments join them when their requirements are implemented. A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given accepted settings, When the application is closed then started, Then the same ports are open, and the channels, the transport, the delay and the assignments are the same.
-  - Given a saved controller input that is missing, When the application starts, Then its name is reported, the two other ports are open and the saved choice is kept.
+  - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same.
+  - Given a choice just made, When the application is stopped by the system, Then the next start restores this choice.
+  - Given a saved identifier that no longer exists and one port with the saved name, When the application starts, Then this port is opened; and with several ports of this name, none is.
+  - Given a saved input that is missing, When the application starts, Then its name is shown as FAILED, the output is open and the saved choice is kept for the next start.
+  - Given a saved port, When "None" is chosen for it and the application is started again, Then no port is open on this side.
   - Given a saved output, When the application starts, Then no message is sent.
-- **Dependencies**: RQ-STA-001, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-DAW-007, RQ-DAW-010
+- **Dependencies**: RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
 
 ### RQ-STA-004: Start without readable settings
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
-- **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, channel 1 for control and for playing, SysEx, a delay of 20 ms and no controller assignment.
-- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005.
+- **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, control channel 1, SysEx and a delay of 20 ms, and report the reason if a settings file exists.
+- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. The initial values of the playing channel, which follows the control channel, and of the controller assignments, none, come with their requirements.
 - **Priority**: Must
-- **Acceptance Criteria**: Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported.
-- **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005
+- **Acceptance Criteria**:
+  - Given no settings file, When the application starts, Then its window opens with these values and without a message.
+  - Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported in English.
+  - Given a settings file with a channel of 17 or an unknown transport, When the application starts, Then it is refused as a whole, as a damaged one.
+  - Given a file written by a later version of its format, When the application starts, Then it is refused and the file is not changed before the next choice of the user.
+  - Given a folder that cannot be written, When a setting is chosen, Then it is applied, and the failure to save it is reported once.
+- **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005, RQ-GUI-015
 
 ### RQ-STA-005: Transmission of played messages
 - **Category**: Functional
@@ -224,6 +232,18 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a computer without any audio device, When the application starts, Then its window opens without a message.
   - Given the application running, When a port is chosen, Then it is opened once only.
 - **Dependencies**: RQ-BLD-002, RQ-STA-001, ADR-STA-001
+
+### RQ-STA-018: Separation from the hosted plugin
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE SuperJX runs in a VST3 host, it SHALL neither read nor write the settings of the standalone application, show its menu bar, open a port that neither the user nor the project has chosen, nor open a window of its own.
+- **Rationale**: Asked by the owner on 2026-12-24: what is made for the application must respect the constraints of a plugin. A host creates plugins to scan them, several at a time in one process, on a computer that may not be that of the project: settings shared between them would open the same port twice, or a port that the project does not name. In a host, these settings belong to the project (RQ-DAW-007), and a modal window can freeze it (DEC-GUI-005).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given settings saved by the application, When a plugin is created, shown and deleted, Then no port is opened and the settings file is neither read nor changed.
+  - Given the VST3 bundle, When its sources are listed, Then neither the application class nor the storage of its settings is among them.
+  - Given two plugins in one process, When the channel of one is changed, Then that of the other does not change.
+- **Dependencies**: RQ-BLD-002, RQ-DAW-007, RQ-DAW-010, RQ-DAW-013, RQ-DAW-016, ADR-STA-001, ADR-DAW-001
 
 ---
 
