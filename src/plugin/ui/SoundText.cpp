@@ -39,6 +39,12 @@ std::string nameOf(const editor::EditorSession& session, const jx10::ParameterSe
     return name;
 }
 
+// RQ-GUI-013, RQ-MID-004
+bool isNameAvailable(const editor::EditorSession& session, const jx10::ParameterSet& descriptions, Target target)
+{
+    return !session.unavailability({target, descriptions.nameField(editor::levelOf(target)).firstSysexNumber}).has_value();
+}
+
 // RQ-GUI-009, RQ-TON-003
 std::string_view labelOf(Target target, bool isLinked)
 {

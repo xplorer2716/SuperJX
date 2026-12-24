@@ -5,7 +5,9 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/PixelImage.hpp"
 
+#include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace superjx::plugin::ui
 {
@@ -84,6 +86,27 @@ juce::String SegmentDisplay::line(int line) const
     return lines[line];
 }
 
+// RQ-GUI-011, RQ-GUI-013, DEC-GUI-006
+void SegmentDisplay::allowEntry(std::size_t greatestLength, std::function<void(const std::string&)> whenEntered)
+{
+    greatestNameLength = greatestLength;
+    onNameEntered = std::move(whenEntered);
+    if (greatestNameLength == 0)
+        giveUpEntry();
+}
+
+// RQ-GUI-011
+void SegmentDisplay::giveUpEntry()
+{
+    endEntry(false);
+}
+
+// RQ-GUI-011
+const std::optional<NameEntry>& SegmentDisplay::entry() const noexcept
+{
+    return nameEntry;
+}
+
 // RQ-DSN-013, DEC-DSN-010: light from the upper left (section 2.4 of FTR-DSN-001).
 void SegmentDisplay::paintSurroundings(juce::Graphics& g) const
 {
@@ -109,6 +132,13 @@ void SegmentDisplay::paint(juce::Graphics& g)
     else
         paintFlatFrame(g);
     paintCharacters(g, scale);
+    if (!nameEntry)
+        return;
+    paintCursor(g, scale);
+    constexpr float middleOfRing = design::strokeFocus / 2;
+    const auto ring = getLocalBounds().toFloat().reduced(middleOfRing); // the ring of the keyboard, on the frame
+    g.setColour(toJuce(design::textPrimary));
+    g.drawRoundedRectangle(ring, design::radiusControl, design::strokeFocus);
 }
 
 // RQ-DSN-014
@@ -123,9 +153,56 @@ void SegmentDisplay::mouseExit(const juce::MouseEvent&)
     setPointerOver(false);
 }
 
-// RQ-DSN-005
+// RQ-GUI-011
+void SegmentDisplay::mouseDoubleClick(const juce::MouseEvent& event)
+{
+    const float firstLineEnd = measures.height() / static_cast<float>(measures.rows);
+    if (event.position.y < firstLineEnd)
+        startEntry();
+}
+
+// RQ-GUI-011, DEC-GUI-006: the keys that type nothing are kept too, so that the host does not act on them during the entry.
+bool SegmentDisplay::keyPressed(const juce::KeyPress& key)
+{
+    if (!nameEntry)
+        return false;
+    const auto code = key.getKeyCode();
+    if (code == juce::KeyPress::returnKey)
+        endEntry(true);
+    else if (code == juce::KeyPress::escapeKey)
+        giveUpEntry();
+    else
+    {
+        if (code == juce::KeyPress::backspaceKey)
+            nameEntry->eraseBefore();
+        else if (code == juce::KeyPress::deleteKey)
+            nameEntry->eraseAfter();
+        else if (code == juce::KeyPress::leftKey)
+            nameEntry->moveLeft();
+        else if (code == juce::KeyPress::rightKey)
+            nameEntry->moveRight();
+        else if (code == juce::KeyPress::homeKey)
+            nameEntry->moveToStart();
+        else if (code == juce::KeyPress::endKey)
+            nameEntry->moveToEnd();
+        else
+            nameEntry->type(static_cast<char32_t>(key.getTextCharacter()));
+        showEntry();
+    }
+    return true;
+}
+
+// RQ-GUI-011
+void SegmentDisplay::focusLost(FocusChangeType)
+{
+    giveUpEntry();
+}
+
+// RQ-DSN-005, RQ-GUI-013
 void SegmentDisplay::enablementChanged()
 {
+    if (!isEnabled())
+        giveUpEntry();
     characters = {};
     repaint();
 }
@@ -206,11 +283,63 @@ void SegmentDisplay::paintCharacters(juce::Graphics& g, float scale)
         const SegmentColours colours{phosphor.withAlpha(design::displayUnlit),
                                      phosphor.withAlpha(isEnabled() ? design::displayGlowLevel : 0),
                                      toJuce(isEnabled() ? design::displayPhosphorCore : design::textDisabled)};
-        characters = painter.paint(lines, measures, grid, colours);
+        characters = painter.paint(shownLines(), measures, grid, colours);
         charactersScale = scale;
     }
     const int margin = CharacterPainter::marginFor(grid.cellWidth);
     drawPixels(g, characters, juce::Point<int>(grid.left - margin, grid.top - margin).toFloat(), scale);
+}
+
+// RQ-GUI-011, RQ-DSN-005: a bar at the bottom of the cell of the next character, on its last one when the name is full.
+void SegmentDisplay::paintCursor(juce::Graphics& g, float scale) const
+{
+    const auto grid = gridAt(measures, scale);
+    const auto column = static_cast<int>(std::min(nameEntry->cursor(), greatestNameLength - 1));
+    const float thickness = design::displaySegmentStroke * static_cast<float>(grid.cellWidth);
+    const juce::Rectangle<int> cell{grid.left + column * grid.cellWidth, grid.top, grid.cellWidth, grid.cellHeight};
+    const auto bar = cell.toFloat().withTop(static_cast<float>(cell.getBottom()) - thickness);
+    g.setColour(toJuce(design::displayPhosphorCore));
+    g.fillRect(bar / scale);
+}
+
+// RQ-GUI-011, DEC-GUI-006
+void SegmentDisplay::startEntry()
+{
+    if (nameEntry || greatestNameLength == 0 || !isEnabled())
+        return;
+    nameEntry.emplace(lines[0].toStdString(), greatestNameLength);
+    setWantsKeyboardFocus(true);
+    grabKeyboardFocus();
+    showEntry();
+}
+
+// RQ-GUI-011: the entry is closed first, since what follows can change the line or move the keyboard.
+void SegmentDisplay::endEntry(bool isAccepted)
+{
+    if (!nameEntry)
+        return;
+    const auto name = std::exchange(nameEntry, std::nullopt)->text();
+    setWantsKeyboardFocus(false);
+    giveAwayKeyboardFocus();
+    showEntry();
+    if (isAccepted && onNameEntered)
+        onNameEntered(name);
+}
+
+// RQ-GUI-011
+void SegmentDisplay::showEntry()
+{
+    characters = {};
+    repaint();
+}
+
+// RQ-GUI-011, DEC-GUI-006: the characters typed keep the place and the segments of the name.
+juce::StringArray SegmentDisplay::shownLines() const
+{
+    auto shown = lines;
+    if (nameEntry)
+        shown.set(0, nameEntry->text());
+    return shown;
 }
 
 // RQ-DSN-014: the main display does not react.

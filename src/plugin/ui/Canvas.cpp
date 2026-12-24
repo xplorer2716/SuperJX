@@ -23,6 +23,7 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     setLookAndFeel(&look.get()); // for the menus, which are its children (DEC-GUI-005)
     display.setTopLeftPosition(static_cast<int>(design::layoutDisplayInset), static_cast<int>(design::layoutDisplayOffset));
     showPatchName();
+    refreshPatchNameEntry();
     addAndMakeVisible(panel);
     addAndMakeVisible(display);
     addAndMakeVisible(connectionPanel);
@@ -54,6 +55,9 @@ void Canvas::connectionChanged()
 {
     connectionPanel.refresh();
     patchArea.refreshAvailability();
+    columnA.refreshAvailability();
+    columnB.refreshAvailability();
+    refreshPatchNameEntry();
 }
 
 // RQ-GUI-012
@@ -63,7 +67,7 @@ ConnectionPanel& Canvas::connection() noexcept
 }
 
 // RQ-GUI-008
-const SegmentDisplay& Canvas::mainDisplay() const noexcept
+SegmentDisplay& Canvas::mainDisplay() noexcept
 {
     return display;
 }
@@ -92,6 +96,17 @@ PatchArea& Canvas::patch() noexcept
 void Canvas::showPatchName()
 {
     display.setLine(nameLine, nameOf(relay.session(), relay.descriptions(), editor::Target::patch));
+}
+
+// RQ-GUI-011, RQ-GUI-013: the display goes on showing the edited values with NRPN, so only the entry is refused; the reason is
+// in the titles of the Patch area.
+void Canvas::refreshPatchNameEntry()
+{
+    const auto& descriptions = relay.descriptions();
+    const bool isAvailable = isNameAvailable(relay.session(), descriptions, editor::Target::patch);
+    display.allowEntry(isAvailable ? static_cast<std::size_t>(descriptions.nameField(jx10::Level::patch).length) : 0,
+                       [this](const std::string& name)
+                       { static_cast<void>(relay.session().setName(editor::Target::patch, name)); });
 }
 
 // RQ-GUI-009: a whole Tone or Patch concerns several controls, and a name none: the line then stays as it is.

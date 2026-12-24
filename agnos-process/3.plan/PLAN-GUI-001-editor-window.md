@@ -140,7 +140,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-008: Enter names on the displays
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Entry of the Patch name and of the Tone names at their place, with a cursor, the Enter key to apply and the Escape key to give up.
 - **Requirement refs**: RQ-GUI-011, RQ-GUI-013, RQ-TON-004, RQ-PAT-005, RQ-DSN-005
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-006), ADR-DSN-001
@@ -151,8 +151,8 @@ This plan implements the tasks in the format specified below.
   - Given NRPN chosen, When a Tone name is double-clicked, Then no entry opens.
 - **Dependencies**: TASK-GUI-007
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 245 of 245 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The four criteria are checked on the displays of A, B and the Patch, by giving them the double click and the keys (`NameEntryTests.cpp`). Image of an entry looked at. Real keyboard focus not tried: tests have no window of the system.
+- **Assumptions**: The cursor is a bar at the bottom of a cell, in `display.phosphorCore`; the ring of the keyboard is on the frame. A name received during an entry is shown when the entry ends. With NRPN, the reason is written on the line of the column for a Tone name, and in the titles of the Patch area only for the Patch name, since the main display still shows the edited values. The plugin now asks the host for the keyboard (`EDITOR_WANTS_KEYBOARD_FOCUS`).
 
 ### TASK-GUI-009: Connect the command strip
 - **Tier**: M

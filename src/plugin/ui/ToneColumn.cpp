@@ -20,6 +20,9 @@ struct Identity
     const char* title;
 };
 
+/// The controls of the Tone stay available: only its name is not (RQ-GUI-013).
+constexpr auto unavailableName = "NAME: ";
+
 constexpr Identity identityA{"A", "UPPER"};
 constexpr Identity identityB{"B", "LOWER"};
 
@@ -49,6 +52,9 @@ ToneColumn::ToneColumn(SessionRelay& sessionRelay, Target tone)
                              static_cast<int>(design::layoutLetterOffset));
     addAndMakeVisible(name);
     showName();
+    name.allowEntry(static_cast<std::size_t>(relay.descriptions().nameField(jx10::Level::tone).length),
+                    [this](const std::string& text) { static_cast<void>(relay.session().setName(shownTone, text)); });
+    refreshAvailability();
 }
 
 // RQ-GUI-001
@@ -64,7 +70,7 @@ const std::vector<std::unique_ptr<ParameterControl>>& ToneColumn::controls() con
 }
 
 // RQ-GUI-008
-const SegmentDisplay& ToneColumn::nameDisplay() const noexcept
+SegmentDisplay& ToneColumn::nameDisplay() noexcept
 {
     return name;
 }
@@ -78,7 +84,14 @@ void ToneColumn::refresh(const editor::SoundChange& change)
     showName();
 }
 
-// RQ-GUI-001, RQ-GUI-002, RQ-DSN-006, RQ-DSN-014: the letter is a mark, so it is flat.
+// RQ-GUI-013, RQ-MID-004
+void ToneColumn::refreshAvailability()
+{
+    name.setEnabled(isNameAvailable(relay.session(), relay.descriptions(), shownTone));
+    repaint();
+}
+
+// RQ-GUI-001, RQ-GUI-002, RQ-GUI-013, RQ-DSN-006, RQ-DSN-014: the letter is a mark, so it is flat.
 void ToneColumn::paint(juce::Graphics& g)
 {
     const auto& identity = identityOf(shownTone);
@@ -96,10 +109,14 @@ void ToneColumn::paint(juce::Graphics& g)
     g.setColour(toJuce(design::textPrimary));
     g.drawText(identity.title, title, juce::Justification::centredLeft, false);
 
-    // The line goes from the title to the name of the Tone
+    // The line goes from the title to the name of the Tone, and holds the reason why this name cannot be changed
     const float lineStart = title.getRight() + design::layoutTitleGap;
     const float lineEnd = static_cast<float>(name.getX()) - design::spaceLoose;
-    g.fillRect(juce::Rectangle<float>{lineStart, plate.getCentreY(), lineEnd - lineStart, design::strokeBorder});
+    const auto line = plate.withLeft(lineStart).withRight(lineEnd);
+    if (name.isEnabled())
+        g.fillRect(line.withSizeKeepingCentre(line.getWidth(), design::strokeBorder));
+    else
+        look->drawSectionTitle(g, juce::String{unavailableName} + unavailableWithNrpn, line, false);
 
     name.paintSurroundings(g);
     sections.paintTitles(g, {});

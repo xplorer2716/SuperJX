@@ -13,7 +13,7 @@ juce_add_plugin(SuperJX
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Instrument External
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     NEEDS_WINDOWS_MIDI_SERVICES FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
@@ -33,6 +33,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/EditorWindow.cpp
     ui/Fonts.cpp
     ui/Light.cpp
+    ui/NameEntry.cpp
     ui/Panel.cpp
     ui/ParameterControl.cpp
     ui/PatchArea.cpp

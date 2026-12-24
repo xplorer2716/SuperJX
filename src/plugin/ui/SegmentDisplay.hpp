@@ -3,8 +3,12 @@
 
 #include "plugin/ui/CharacterPainter.hpp"
 #include "plugin/ui/DisplayLayout.hpp"
+#include "plugin/ui/NameEntry.hpp"
 
 #include <juce_gui_basics/juce_gui_basics.h>
+
+#include <functional>
+#include <optional>
 
 namespace superjx::plugin::ui
 {
@@ -18,9 +22,20 @@ class SegmentDisplay final : public juce::Component
 public:
     explicit SegmentDisplay(DisplayKind kind);
 
-    /// Changes one line, from 0. What goes beyond the last column is not shown.
+    /// Changes one line, from 0. What goes beyond the last column is not shown. The first line of a name being typed changes
+    /// at the end of the entry.
     void setLine(int line, const juce::String& text);
     [[nodiscard]] juce::String line(int line) const;
+
+    /// Lets the user type another name on the first line after a double click on it. The Enter key gives the name to the
+    /// function, without completing it; the Escape key and the loss of the keyboard give it up. A length of 0 allows none.
+    void allowEntry(std::size_t greatestLength, std::function<void(const std::string& name)> whenEntered);
+
+    /// Ends the entry of a name, if there is one, and shows the current name again.
+    void giveUpEntry();
+
+    /// Name being typed, or nothing.
+    [[nodiscard]] const std::optional<NameEntry>& entry() const noexcept;
 
     /// Draws on the parent, around the bounds of this component: shadow of the main display, lit line below a flat one.
     void paintSurroundings(juce::Graphics& g) const;
@@ -28,6 +43,9 @@ public:
     void paint(juce::Graphics& g) override;
     void mouseEnter(const juce::MouseEvent& event) override;
     void mouseExit(const juce::MouseEvent& event) override;
+    void mouseDoubleClick(const juce::MouseEvent& event) override;
+    bool keyPressed(const juce::KeyPress& key) override;
+    void focusLost(FocusChangeType cause) override;
     void enablementChanged() override;
 
 private:
@@ -36,11 +54,20 @@ private:
     void paintFlatFrame(juce::Graphics& g) const;
     void paintStrip(juce::Graphics& g, juce::Rectangle<float> area, float scale);
     void paintCharacters(juce::Graphics& g, float scale);
+    void paintCursor(juce::Graphics& g, float scale) const;
     void setPointerOver(bool isOver);
+    void startEntry();
+    void endEntry(bool isAccepted);
+    void showEntry();
+    [[nodiscard]] juce::StringArray shownLines() const;
 
     const DisplayMeasures measures;
     juce::StringArray lines;
     bool isPointerOver = false;
+
+    std::optional<NameEntry> nameEntry;
+    std::size_t greatestNameLength = 0;
+    std::function<void(const std::string&)> onNameEntered;
 
     CharacterPainter painter;
     juce::Image characters;

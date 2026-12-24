@@ -248,7 +248,7 @@ TASK-GUI-004|75-91|Done|Connect the connection state
 TASK-GUI-005|92-108|In Progress|Connect the Tone columns
 TASK-GUI-006|109-123|Done|Connect the Patch area
 TASK-GUI-007|124-140|In Progress|Fill the fluorescent displays
-TASK-GUI-008|141-156|Not Started|Enter names on the displays
+TASK-GUI-008|141-156|Done|Enter names on the displays
 TASK-GUI-009|157-172|Not Started|Connect the command strip
 TASK-GUI-010|173-186|Not Started|Connect the envelopes
 TASK-GUI-011|187-197|Not Started|Connect the alpha dial

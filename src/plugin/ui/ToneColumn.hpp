@@ -17,10 +17,13 @@ public:
     [[nodiscard]] editor::Target target() const noexcept;
     [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls() const noexcept;
 
-    [[nodiscard]] const SegmentDisplay& nameDisplay() const noexcept;
+    [[nodiscard]] SegmentDisplay& nameDisplay() noexcept;
 
     /// Shows the new values of a change of this Tone.
     void refresh(const editor::SoundChange& change);
+
+    /// Allows the entry of the name only if the chosen transport can send it.
+    void refreshAvailability();
 
     void paint(juce::Graphics& g) override;
 
@@ -29,6 +32,7 @@ private:
 
     SessionRelay& relay;
     const editor::Target shownTone;
+    juce::SharedResourcePointer<ControlLookAndFeel> look;
     juce::SharedResourcePointer<Fonts> fonts;
     ControlSections sections;
     SegmentDisplay name{DisplayKind::toneName};

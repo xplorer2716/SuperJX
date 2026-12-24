@@ -13,6 +13,13 @@ namespace superjx::plugin::ui
 [[nodiscard]] std::string nameOf(const editor::EditorSession& session, const jx10::ParameterSet& descriptions,
                                  editor::Target target);
 
+/// Reason written beside what only SysEx can carry.
+inline constexpr auto unavailableWithNrpn = "NOT AVAILABLE WITH NRPN";
+
+/// Tells whether the chosen transport can send the name of a Tone or of the Patch.
+[[nodiscard]] bool isNameAvailable(const editor::EditorSession& session, const jx10::ParameterSet& descriptions,
+                                   editor::Target target);
+
 /// Short name of what a change concerns: A, B or P, and A+B for a change that the link gives to both Tones.
 [[nodiscard]] std::string_view labelOf(editor::Target target, bool isLinked);
 

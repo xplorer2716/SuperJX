@@ -2,6 +2,7 @@
 #include "plugin/ui/PatchArea.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/SoundText.hpp"
 
 #include <algorithm>
 
@@ -10,8 +11,6 @@ namespace superjx::plugin::ui
 
 namespace
 {
-
-constexpr auto unavailableWithNrpn = "NOT AVAILABLE WITH NRPN";
 
 /// Area of the Patch on the canvas (RQ-GUI-007, section 2.3 of FTR-DSN-001).
 juce::Rectangle<int> patchBounds()

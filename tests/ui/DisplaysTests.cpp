@@ -73,7 +73,7 @@ SCENARIO("The three names are complete and visible together", "[RQ-GUI-008]")
             CHECK_FALSE(canvas.mainDisplay().getBounds().intersects(canvas.connection().getBounds()));
             for (const auto tone : {Target::toneA, Target::toneB})
             {
-                const auto& column = canvas.column(tone);
+                auto& column = canvas.column(tone);
                 CHECK(column.getLocalBounds().contains(column.nameDisplay().getBounds()));
                 for (const auto& control : column.controls())
                     CHECK_FALSE(column.nameDisplay().getBounds().intersects(control->component().getBounds()));

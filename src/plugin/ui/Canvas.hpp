@@ -25,7 +25,7 @@ public:
 
     [[nodiscard]] ConnectionPanel& connection() noexcept;
 
-    [[nodiscard]] const SegmentDisplay& mainDisplay() const noexcept;
+    [[nodiscard]] SegmentDisplay& mainDisplay() noexcept;
 
     /// Controls of a target.
     [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls(editor::Target target) const noexcept;
@@ -36,6 +36,7 @@ public:
 
 private:
     void showPatchName();
+    void refreshPatchNameEntry();
     void showEditedValue(const editor::SoundChange& change);
 
     SessionRelay& relay;

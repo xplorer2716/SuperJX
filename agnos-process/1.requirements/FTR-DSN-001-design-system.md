@@ -632,7 +632,7 @@ A component token refers to the semantic token shown.
 ### Fluorescent display
 | Field | Value |
 |---|---|
-| Anatomy | glass, unlit segments and points, glow, lit segments and points; bevelled frame and strips for the main display only |
+| Anatomy | glass, unlit segments and points, glow, lit segments and points; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
 | States implemented | idle, hover (names and connection state), focused (name entry), disabled |
 | Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.glass` |
 | Variants | main display, raised, of two lines of 32 characters; small flat displays: Tone name of one line of 10 characters, connection state of two lines of 20 |
