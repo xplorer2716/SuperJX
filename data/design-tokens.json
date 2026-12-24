@@ -169,6 +169,7 @@
     "type.caption": {"ref": "size.8"},
     "type.captionMinimum": {"ref": "size.6-5"},
     "type.label": {"ref": "size.10"},
+    "type.menu": {"ref": "size.14"},
     "type.title": {"ref": "size.18"},
     "type.wordmarkSpacing": {"ref": "size.2-4"},
     "type.weightStrong": {"ref": "ratio.weightStrong"},

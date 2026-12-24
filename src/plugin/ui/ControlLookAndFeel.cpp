@@ -314,10 +314,10 @@ juce::Slider::SliderLayout ControlLookAndFeel::getSliderLayout(juce::Slider& sli
     return layout;
 }
 
-// RQ-DSN-009, RQ-GUI-014
+// RQ-DSN-009, RQ-DSN-015, RQ-GUI-014
 juce::Font ControlLookAndFeel::getPopupMenuFont()
 {
-    return fonts->label();
+    return fonts->menu();
 }
 
 // RQ-STA-016, RQ-DSN-005
@@ -334,16 +334,16 @@ int ControlLookAndFeel::getDefaultMenuBarHeight()
     return static_cast<int>(design::sizeTargetMinimum);
 }
 
-// RQ-STA-016, RQ-DSN-009
+// RQ-STA-016, RQ-DSN-009, RQ-DSN-015
 juce::Font ControlLookAndFeel::getMenuBarFont(juce::MenuBarComponent&, int, const juce::String&)
 {
-    return fonts->label();
+    return fonts->menu();
 }
 
 // RQ-STA-016
 int ControlLookAndFeel::getMenuBarItemWidth(juce::MenuBarComponent&, int, const juce::String& itemText)
 {
-    return juce::roundToInt(juce::GlyphArrangement::getStringWidth(fonts->label(), itemText) + 2 * design::spaceDefault);
+    return juce::roundToInt(juce::GlyphArrangement::getStringWidth(fonts->menu(), itemText) + 2 * design::spaceDefault);
 }
 
 // RQ-STA-016, DEC-STA-003
@@ -360,7 +360,7 @@ void ControlLookAndFeel::drawMenuBarItem(juce::Graphics& g, int width, int heigh
     if (isEnabled && (isMouseOverItem || isMenuOpen))
         g.fillAll(toJuce(design::surfaceKeyLight));
     g.setColour(panelText(isEnabled));
-    g.setFont(fonts->label());
+    g.setFont(fonts->menu());
     g.drawText(itemText, juce::Rectangle<int>(width, height), juce::Justification::centred, false);
 }
 

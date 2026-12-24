@@ -215,12 +215,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-013: Enlarge the menu texts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Token `type.menu` and its font, used by the menu bar and by every menu in place of `type.label`.
 - **Requirement refs**: RQ-DSN-015, RQ-STA-016
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-009)
 - **Acceptance Criteria**: those of RQ-DSN-015; and, Given the program at 100 %, When the owner opens its menus, Then they find the texts sharp enough.
 - **Dependencies**: TASK-STA-002
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: 2026-12-24, `plugin` 279/279, `core` 166/166, clean copy 166/166, none skipped. Sizes: `FontsTests.cpp`, `MainMenuTests.cpp`; an entry of 24 shows its text as wide as one of 48, so it is not reduced. An image of the bar and of a menu was read at 100 %: whole and clearer than before. **The look on the screen by the owner is still to be done.**
+- **Assumptions**: The font change applies to all the menus, those of the connection state and of the copy included, since they share one look.

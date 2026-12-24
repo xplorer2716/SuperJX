@@ -251,7 +251,7 @@ TASK-DSN-009|153-168|Done|Adopt the JX-10 appearance
 TASK-DSN-010|169-185|Done|Adopt the JX-10 character cell
 TASK-DSN-011|186-201|Not Started|Apply the retained display look
 TASK-DSN-012|202-215|Not Started|Colour the parameter columns by Tone
-TASK-DSN-013|216-226|Not Started|Enlarge the menu texts
+TASK-DSN-013|216-226|In Progress|Enlarge the menu texts
 @agnos-process/3.plan/PLAN-GUI-001-editor-window.md
 PLAN-GUI-001|1-221||Editor window
 TASK-GUI-001|27-42|Done|Host the editing session

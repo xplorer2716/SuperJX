@@ -60,6 +60,12 @@ juce::Font Fonts::labelStrong() const
     return fontOf(strong, design::typeLabel);
 }
 
+// RQ-DSN-009, RQ-DSN-015
+juce::Font Fonts::menu() const
+{
+    return fontOf(regular, design::typeMenu);
+}
+
 // RQ-DSN-009
 juce::Font Fonts::title() const
 {

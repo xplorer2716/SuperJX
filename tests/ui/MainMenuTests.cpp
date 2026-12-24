@@ -7,11 +7,13 @@
 #include "plugin/ui/Canvas.hpp"
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/ConnectionMenu.hpp"
+#include "plugin/ui/ControlLookAndFeel.hpp"
 #include "plugin/ui/EditorWindow.hpp"
 #include "plugin/ui/MainMenu.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
 #include <chrono>
 #include <memory>
 #include <set>
@@ -136,6 +138,26 @@ using Texts = std::vector<juce::String>;
 Canvas& canvasOf(juce::AudioProcessorEditor& editor)
 {
     return dynamic_cast<EditorWindow&>(editor).content();
+}
+
+/// Width in pixels of the text of a menu entry drawn in an area (RQ-DSN-015).
+int entryTextWidth(ControlLookAndFeel& look, const juce::String& text, juce::Rectangle<int> area)
+{
+    juce::Image image(juce::Image::ARGB, area.getWidth(), area.getHeight(), true);
+    {
+        juce::Graphics g(image);
+        look.drawPopupMenuItem(g, area, false, true, false, false, false, text, {}, nullptr, nullptr);
+    }
+    int first = image.getWidth();
+    int last = -1;
+    for (int y = 0; y < image.getHeight(); ++y)
+        for (int x = 0; x < image.getWidth(); ++x)
+            if (image.getPixelAt(x, y).getAlpha() > 0)
+            {
+                first = std::min(first, x);
+                last = std::max(last, x);
+            }
+    return last - first + 1;
 }
 
 } // namespace
@@ -362,6 +384,38 @@ SCENARIO("The menu bar is drawn with the colours of the design system", "[RQ-STA
                 for (int x = 0; x < image.getWidth(); ++x)
                     colours.insert(image.getPixelAt(x, y).getARGB());
             CHECK(colours.size() > 1);
+        }
+    }
+}
+
+SCENARIO("The texts of the menus have their own size, never reduced", "[RQ-DSN-015][RQ-STA-016]")
+{
+    GIVEN("the look of the window")
+    {
+        const juce::ScopedJuceInitialiser_GUI gui;
+        const juce::SharedResourcePointer<ControlLookAndFeel> look;
+        juce::MenuBarComponent bar;
+        const juce::String longest = "Delay between messages";
+
+        THEN("the bar and the entries use the size of the token")
+        {
+            CHECK(look->getPopupMenuFont().getHeightInPoints() == design::typeMenu);
+            CHECK(look->getMenuBarFont(bar, 0, "MIDI").getHeightInPoints() == design::typeMenu);
+        }
+        THEN("an entry of the lowest height shows its text as large as one that has room to spare")
+        {
+            int width = 0;
+            int height = 0;
+            look->getIdealPopupMenuItemSize(longest, false, 0, width, height);
+            CHECK(height == static_cast<int>(design::sizeTargetMinimum));
+            CHECK(entryTextWidth(*look, longest, {width, height}) > 0);
+            CHECK(entryTextWidth(*look, longest, {width, height}) == entryTextWidth(*look, longest, {2 * width, 2 * height}));
+        }
+        THEN("a title of the bar is narrower than its place")
+        {
+            for (const juce::String title : {"MIDI", "Options"})
+                CHECK(juce::GlyphArrangement::getStringWidth(look->getMenuBarFont(bar, 0, title), title) <
+                      static_cast<float>(look->getMenuBarItemWidth(bar, 0, title)));
         }
     }
 }

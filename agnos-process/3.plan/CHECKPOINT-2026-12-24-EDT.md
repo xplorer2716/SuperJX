@@ -5,8 +5,8 @@ its plan; the decisions of the owner are in the requirements and ADRs.
 
 ## State
 - Branch `feature/EDT`, from `dev`, not pushed.
-- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-STA-002, TASK-STA-003. Last results:
-  `plugin` 278 tests, `core` 166, all passed, none skipped.
+- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-DSN-007, TASK-STA-002, TASK-STA-003. Last results:
+  `plugin` 279 tests, `core` 166, all passed, none skipped.
 - The window is complete: both Tones, Patch, names, commands, envelopes, waves of the LFOs and alpha dial.
 - The standalone program has a menu bar (MIDI, Options), no audio, and keeps its MIDI settings in `SuperJX/settings.json`. The
   plugin has none of this (RQ-STA-018), and saves nothing in the project yet (ADR-DAW-001).
@@ -19,9 +19,7 @@ Three tasks are written and tested, but stay In Progress until the owner has don
 2. **TASK-GUI-007, measure of RQ-GUI-016** (100 ms for 95 % of the changes): with the screen in use, run
    `build/plugin/tools/window_timing/Release/superjx_window_timing.exe` for a minute, without covering its window. On the
    unattended virtual machine it answered that it cannot measure: an empty window was drawn about 4 times per second.
-3. **TASK-DSN-007, comparison with the mockup**: run
-   `build/plugin/tools/component_sheet/Release/superjx_component_sheet.exe <folder>`, then compare `component-sheet-100.png` with
-   `docs/mockup/superjx-window-v2.svg`.
+3. **TASK-DSN-013, menu texts**: enlarged from 10 to 14 since the owner found them blurred at 100 %. Are they sharp enough now?
 
 Questions:
 - The main display does not react to the pointer, although a double click on it starts the entry of the name of the Patch.
@@ -38,7 +36,7 @@ Questions:
 1. What the trial on the JX-10 shows.
 2. The look: TASK-DSN-011 (display) and TASK-DSN-012 (colours of the parameter columns). The grain of the panel is weaker
    than on the mockup.
-3. Approval of ADR-DAW-001 (Proposed), then a prototype in at least two hosts, before the plan for FTR-DAW-001.
+3. ADR-DAW-001, approved by the owner on 2026-12-24: a prototype in at least two hosts, then the plan for FTR-DAW-001.
 
 Of FTR-STA-001, only the menu bar and the saved settings were asked for (PLAN-STA-002). The rest, such as the controller input and
 the assignments, has no plan: the owner does not want it yet.
