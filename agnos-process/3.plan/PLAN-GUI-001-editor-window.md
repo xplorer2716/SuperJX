@@ -172,7 +172,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-010: Connect the envelopes
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Drawing of TASK-DSN-006 placed in the four envelope sections and drawn again at each change of its four values.
 - **Requirement refs**: RQ-GUI-004, RQ-GUI-016
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001
@@ -181,8 +181,8 @@ This plan implements the tasks in the format specified below.
   - Given Tone A copied to Tone B, When the envelopes are compared, Then those of B are those of A.
 - **Dependencies**: TASK-GUI-005, TASK-DSN-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 253 of 253 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. `EnvelopeDisplayTests.cpp` counts the requests for a drawing of the four envelopes: an attack moved or received concerns its own only, another parameter none; after a copy, the values shown by B are those of A. Image compared by eye with the mockup: same places, line and glow.
+- **Assumptions**: An unknown value is drawn at the bottom, as the cap of its slider. The place of an envelope comes from the identifiers of its four parameters, in the layout.
 
 ### TASK-GUI-011: Connect the alpha dial
 - **Tier**: M

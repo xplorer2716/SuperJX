@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 
+#include <algorithm>
 #include <utility>
 
 namespace superjx::plugin::ui
@@ -41,7 +42,7 @@ design::Colour accentOf(Target tone) noexcept
 // RQ-GUI-002, RQ-GUI-007, DEC-GUI-003
 ControlSections::ControlSections(juce::Component& owner, SessionRelay& relay, Target target,
                                  std::vector<SectionPlace> places, juce::Point<int> origin)
-    : shownTarget(target), sections(std::move(places))
+    : session(relay.session()), shownTarget(target), sections(std::move(places))
 {
     for (auto& section : sections)
     {
@@ -55,13 +56,27 @@ ControlSections::ControlSections(juce::Component& owner, SessionRelay& relay, Ta
             component.setTopLeftPosition(component.getPosition() - origin);
             owner.addAndMakeVisible(component);
         }
+        if (section.envelope)
+        {
+            const auto& area = envelopePlaces.emplace_back(*section.envelope).area;
+            auto& envelope = *envelopeDisplays.emplace_back(std::make_unique<EnvelopeDisplay>());
+            envelope.setBounds(juce::Rectangle<int>{area.x, area.y, area.width, area.height} - origin);
+            owner.addAndMakeVisible(envelope);
+        }
     }
+    showEnvelopes();
 }
 
 // RQ-GUI-002, RQ-GUI-007
 const std::vector<std::unique_ptr<ParameterControl>>& ControlSections::controls() const noexcept
 {
     return parameterControls;
+}
+
+// RQ-GUI-004
+const std::vector<std::unique_ptr<EnvelopeDisplay>>& ControlSections::envelopes() const noexcept
+{
+    return envelopeDisplays;
 }
 
 // DEC-GUI-004, RQ-GUI-016: a control whose value did not change is not drawn again.
@@ -72,6 +87,27 @@ void ControlSections::refresh(const editor::SoundChange& change)
     for (const auto& control : parameterControls)
         if (control->isConcernedBy(change.numbers))
             control->refresh();
+    showEnvelopes();
+}
+
+// RQ-GUI-004: an unknown value is at the bottom, as the cap of its slider.
+EnvelopeValues ControlSections::valuesOf(const EnvelopePlace& envelope) const
+{
+    const auto proportion = [this](const jx10::Parameter& parameter)
+    {
+        const int value = session.value({shownTarget, parameter.sysexNumber}).value_or(parameter.minimum);
+        const int height = std::clamp(value, parameter.minimum, parameter.maximum) - parameter.minimum;
+        return static_cast<float>(height) / static_cast<float>(parameter.maximum - parameter.minimum);
+    };
+    return {proportion(*envelope.attack), proportion(*envelope.decay), proportion(*envelope.sustain),
+            proportion(*envelope.release)};
+}
+
+// RQ-GUI-004, RQ-GUI-016: an envelope whose values did not change is not drawn again.
+void ControlSections::showEnvelopes()
+{
+    for (std::size_t index = 0; index < envelopePlaces.size(); ++index)
+        envelopeDisplays[index]->show(valuesOf(envelopePlaces[index]));
 }
 
 // RQ-GUI-013, RQ-MID-004

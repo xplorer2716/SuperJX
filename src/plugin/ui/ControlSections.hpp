@@ -2,6 +2,7 @@
 #pragma once
 
 #include "plugin/SessionRelay.hpp"
+#include "plugin/ui/EnvelopeDisplay.hpp"
 #include "plugin/ui/ParameterControl.hpp"
 
 #include <memory>
@@ -24,6 +25,9 @@ public:
 
     [[nodiscard]] const std::vector<std::unique_ptr<ParameterControl>>& controls() const noexcept;
 
+    /// Drawings of the envelopes, in the order of their sections.
+    [[nodiscard]] const std::vector<std::unique_ptr<EnvelopeDisplay>>& envelopes() const noexcept;
+
     /// Shows the new values of a change, if it is one of this target.
     void refresh(const editor::SoundChange& change);
 
@@ -34,13 +38,18 @@ public:
     void paintTitles(juce::Graphics& g, const juce::String& reason) const;
 
 private:
+    [[nodiscard]] EnvelopeValues valuesOf(const EnvelopePlace& envelope) const;
+    void showEnvelopes();
     [[nodiscard]] juce::String titleWith(const juce::String& reason, const SectionPlace& section) const;
 
+    const editor::EditorSession& session;
     const editor::Target shownTarget;
     juce::SharedResourcePointer<ControlLookAndFeel> look;
     juce::SharedResourcePointer<Fonts> fonts;
     std::vector<SectionPlace> sections;
     std::vector<std::unique_ptr<ParameterControl>> parameterControls;
+    std::vector<EnvelopePlace> envelopePlaces;
+    std::vector<std::unique_ptr<EnvelopeDisplay>> envelopeDisplays;
 };
 
 } // namespace superjx::plugin::ui

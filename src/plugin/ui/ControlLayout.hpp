@@ -3,6 +3,7 @@
 
 #include "jx10/ParameterSet.hpp"
 
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -56,12 +57,23 @@ struct ControlPlace
     std::vector<Area> targets; ///< What the pointer operates: the slider, or each key with its light.
 };
 
+/// Drawing of an envelope above its controls.
+struct EnvelopePlace
+{
+    Area area;
+    const jx10::Parameter* attack = nullptr;
+    const jx10::Parameter* decay = nullptr;
+    const jx10::Parameter* sustain = nullptr;
+    const jx10::Parameter* release = nullptr;
+};
+
 /// One titled group of controls.
 struct SectionPlace
 {
     std::string title;
     Area titleLine; ///< Width of the line; its height is that of the text.
     std::vector<ControlPlace> controls;
+    std::optional<EnvelopePlace> envelope;
 };
 
 /// Number of units between the same control in both Tones.

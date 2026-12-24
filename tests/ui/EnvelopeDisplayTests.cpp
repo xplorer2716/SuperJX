@@ -3,11 +3,13 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/EnvelopeDisplay.hpp"
 #include "plugin/ui/EnvelopeShape.hpp"
+#include "WindowBench.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
+#include <vector>
 
 namespace design = superjx::design;
 using namespace superjx::plugin::ui;
@@ -17,6 +19,21 @@ namespace
 
 constexpr int width = 154; // that of ENV-1 on the mockup
 constexpr EnvelopeValues values{0.3F, 0.5F, 0.6F, 0.4F};
+
+/// Counts how many times a component asks to be drawn (RQ-GUI-016).
+struct DrawingCounter final : juce::CachedComponentImage
+{
+    int requests = 0;
+
+    void paint(juce::Graphics&) override {}
+    bool invalidateAll() override
+    {
+        ++requests;
+        return true;
+    }
+    bool invalidate(const juce::Rectangle<int>&) override { return invalidateAll(); }
+    void releaseResources() override {}
+};
 
 /// Image of an envelope, drawn at 200 % (RQ-GUI-004).
 juce::Image imageOf(const EnvelopeValues& shown)
@@ -117,6 +134,84 @@ SCENARIO("An envelope is a mark", "[RQ-DSN-014]")
         THEN("the pointer goes through it")
         {
             CHECK(parent.getComponentAt(display.getBounds().getCentre()) == &parent);
+        }
+    }
+}
+
+SCENARIO("The envelopes of the window follow the sound", "[RQ-GUI-004][RQ-GUI-016][RQ-TON-002]")
+{
+    using superjx::editor::Target;
+    using superjx::tests::WindowBench;
+    constexpr int movedValue = 100;
+    GIVEN("a window")
+    {
+        WindowBench bench;
+        const auto& ofA = bench.canvas().column(Target::toneA).envelopes();
+        const auto& ofB = bench.canvas().column(Target::toneB).envelopes();
+        THEN("each Tone has two envelopes, above the controls of their sections")
+        {
+            REQUIRE(ofA.size() == 2);
+            REQUIRE(ofB.size() == 2);
+            const auto above = bench.control(Target::toneA, "tone.env1.attack").component().getBounds();
+            CHECK(ofA[0]->getX() == above.getX() + static_cast<int>(design::layoutEnvelopeInset));
+            CHECK(ofA[0]->getBottom() <= above.getY());
+            CHECK(ofA[0]->getBounds() == ofB[0]->getBounds());
+        }
+        AND_GIVEN("counters of their drawings")
+        {
+            std::vector<DrawingCounter*> counters;
+            for (const auto* envelopes : {&ofA, &ofB})
+                for (const auto& envelope : *envelopes)
+                {
+                    counters.push_back(new DrawingCounter);
+                    envelope->setCachedComponentImage(counters.back()); // which owns it
+                    counters.back()->requests = 0;                      // this call asks for a drawing
+                }
+            const auto requests = [&counters]
+            {
+                std::vector<int> found;
+                for (const auto* counter : counters)
+                    found.push_back(counter->requests);
+                return found;
+            };
+            WHEN("the attack of envelope 1 of Tone A is moved")
+            {
+                superjx::tests::moveTo(bench.control(Target::toneA, "tone.env1.attack"), movedValue);
+                THEN("this envelope alone is drawn again")
+                {
+                    CHECK(requests() == std::vector{1, 0, 0, 0});
+                    CHECK(ofA[0]->shown().attack > 0);
+                }
+            }
+            WHEN("the attack of envelope 2 of Tone B is received")
+            {
+                const int number = bench.relay->descriptions().find("tone.env2.attack")->sysexNumber;
+                bench.receive(superjx::jx10::encode(superjx::jx10::ParameterMessage{superjx::editor::addressOf(Target::toneB, 0), {{number, movedValue}}}));
+                THEN("this envelope alone is drawn again")
+                {
+                    CHECK(requests() == std::vector{0, 0, 0, 1});
+                }
+            }
+            WHEN("another parameter is moved")
+            {
+                superjx::tests::moveTo(bench.control(Target::toneA, "tone.vcf.resonance"), movedValue);
+                THEN("no envelope is drawn again")
+                {
+                    CHECK(requests() == std::vector{0, 0, 0, 0});
+                }
+            }
+        }
+        WHEN("the envelopes of Tone A are changed, then copied to Tone B")
+        {
+            superjx::tests::moveTo(bench.control(Target::toneA, "tone.env1.decay"), movedValue);
+            superjx::tests::moveTo(bench.control(Target::toneA, "tone.env2.release"), movedValue);
+            REQUIRE_FALSE(ofA[0]->shown() == ofB[0]->shown());
+            REQUIRE(bench.relay->session().copyTone(Target::toneA));
+            THEN("those of B are those of A")
+            {
+                CHECK(ofA[0]->shown() == ofB[0]->shown());
+                CHECK(ofA[1]->shown() == ofB[1]->shown());
+            }
         }
     }
 }

@@ -69,6 +69,12 @@ const std::vector<std::unique_ptr<ParameterControl>>& ToneColumn::controls() con
     return sections.controls();
 }
 
+// RQ-GUI-004
+const std::vector<std::unique_ptr<EnvelopeDisplay>>& ToneColumn::envelopes() const noexcept
+{
+    return sections.envelopes();
+}
+
 // RQ-GUI-008
 SegmentDisplay& ToneColumn::nameDisplay() noexcept
 {

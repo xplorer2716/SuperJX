@@ -28,6 +28,11 @@ constexpr std::string_view onLabel = "On";
 constexpr char minusSign = '-';
 /// End of the identifier of a parameter that holds the last steps of another one (RQ-GUI-007).
 constexpr std::string_view extensionSuffix = "Extension";
+/// Ends of the identifiers of the values of an envelope (RQ-GUI-004).
+constexpr std::string_view attackSuffix = ".attack";
+constexpr std::string_view decaySuffix = ".decay";
+constexpr std::string_view sustainSuffix = ".sustain";
+constexpr std::string_view releaseSuffix = ".release";
 /// Part of the free width on each side that the line of a title takes: that of the mockup (RQ-GUI-002).
 constexpr float titleOverhang = 0.22F;
 
@@ -164,6 +169,26 @@ void place(std::vector<ControlPlace>& controls, int left, int top)
     }
 }
 
+/// Drawing of the envelope of a section whose controls are placed, or nothing if it has none (RQ-GUI-004).
+std::optional<EnvelopePlace> envelopeOf(const std::vector<ControlPlace>& controls, int rowTop)
+{
+    const auto find = [&controls](std::string_view suffix) -> const Parameter*
+    {
+        const auto found = std::ranges::find_if(controls, [suffix](const auto& control)
+                                                { return control.parameter->id.ends_with(suffix); });
+        return found == controls.end() ? nullptr : found->parameter;
+    };
+    const EnvelopePlace found{{}, find(attackSuffix), find(decaySuffix), find(sustainSuffix), find(releaseSuffix)};
+    if (found.attack == nullptr || found.decay == nullptr || found.sustain == nullptr || found.release == nullptr)
+        return std::nullopt;
+    constexpr int inset = units(design::layoutEnvelopeInset);
+    const int left = controls.front().area.x + inset;
+    auto envelope = found;
+    envelope.area = {left, rowTop + units(design::layoutEnvelopeOffset), controls.back().area.right() - inset - left,
+                     units(design::sizeEnvelopeHeight)};
+    return envelope;
+}
+
 /// Sections of a row, with the free width shared between them (RQ-GUI-002, section 5 of FTR-DSN-001).
 std::vector<SectionPlace> rowOf(const jx10::ParameterSet& descriptions, Level level, const std::vector<SectionRule>& rules,
                                 Area row, int spaceForEnvelopes)
@@ -179,7 +204,7 @@ std::vector<SectionPlace> rowOf(const jx10::ParameterSet& descriptions, Level le
             width += control.area.width;
         widths.push_back(width);
         used += width;
-        sections.push_back({std::string{rule.title}, {}, std::move(controls)});
+        sections.push_back({std::string{rule.title}, {}, std::move(controls), {}});
     }
     const float gap = static_cast<float>(row.width - used) / static_cast<float>(rules.size());
     const int overhang = static_cast<int>(std::lround(gap * titleOverhang));
@@ -190,6 +215,7 @@ std::vector<SectionPlace> rowOf(const jx10::ParameterSet& descriptions, Level le
         // Whole units, so that both columns and the pixels of a window at 100 % agree
         const int start = static_cast<int>(std::lround(left));
         place(sections[index].controls, start, top);
+        sections[index].envelope = envelopeOf(sections[index].controls, row.y);
         constexpr int textHeight = units(design::typeLabel);
         sections[index].titleLine = {start - overhang, row.y + units(design::layoutTitleOffset) - textHeight / 2,
                                      widths[index] + 2 * overhang, textHeight};
