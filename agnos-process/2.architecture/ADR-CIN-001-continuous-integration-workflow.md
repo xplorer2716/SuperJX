@@ -92,7 +92,7 @@ The 12 USD per month of GitHub Free would pay 48 to 80 pushes.
 classDiagram
     class Workflow {
         rights: read the source code
-        group: event and branch
+        group: event, branch and system
     }
     class Job {
         system: one of the images

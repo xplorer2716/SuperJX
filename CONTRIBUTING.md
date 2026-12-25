@@ -47,6 +47,12 @@ Use the `plugin` preset instead of `core` when you change the plugin itself.
 Both commands must pass before you open a pull request. Compiler warnings are errors, and the tests check that no layer
 includes a higher one. No MIDI device is needed.
 
+### Checks on GitHub
+
+Each push builds and tests SuperJX on Windows; the result is shown on the commit and in its pull request. Linux and macOS
+are checked by hand only: open the tab "Actions" of the repository, choose "CI", then "Run workflow", the branch and the
+system. A push that only changes documentation starts nothing.
+
 ### Check with a real JX-10
 
 A console program checks the MIDI exchange with a real JX-10. It is for developers only and is not distributed. It moves the
