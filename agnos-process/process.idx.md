@@ -275,7 +275,7 @@ TASK-CIN-001|21-45|Done|Write the integration workflow
 TASK-CIN-002|46-61|Not Started|Check the workflow on GitHub
 @agnos-process/3.plan/PLAN-DOC-001-project-presentation.md
 PLAN-DOC-001|1-25||Project presentation
-TASK-DOC-001|15-25|Not Started|Write the public README
+TASK-DOC-001|15-25|Done|Write the public README
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-265||Design system tokens with drawn components
 TASK-DSN-001|22-38|Done|Generate the token header

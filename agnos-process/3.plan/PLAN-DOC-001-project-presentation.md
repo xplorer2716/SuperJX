@@ -14,12 +14,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DOC-001: Write the public README
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: New `README.md` with a capture of the program, the command that makes this capture, and the section of `CONTRIBUTING.md` on AGNOS. The README of the Xplorer editor gives ideas of content, not its text.
 - **Requirement refs**: RQ-DOC-001 to RQ-DOC-003
 - **ADR refs**: None
 - **Acceptance Criteria**: those of RQ-DOC-001 to RQ-DOC-003.
 - **Dependencies**: TASK-BLD-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: The commands of the section "Build", run in a new copy on Linux: configured and built in 6 minutes, program and `SuperJX.vst3` in the folder given. Picture made twice by `checks.sh picture`, looked at. Every link of the documents of the root to a file of the project leads to a file; the anchors were read. No code changed, so no test was run again.
+- **Assumptions**: AGNOS is mandatory for every change, with or without an AI assistant. The sound of the picture is an example, not one of a JX-10. The VST3 folders are the usual ones of each system, not tried. A short README was asked by the owner.

@@ -64,8 +64,8 @@ Closes #
 
 - [ ] I have read [CONTRIBUTING.md](https://github.com/xplorer2716/SuperJX/blob/dev/CONTRIBUTING.md).
 - [ ] My branch is up to date with `dev`.
-- [ ] Tests pass locally (`TODO: test command`).
-- [ ] Lint / format checks pass (`TODO: lint command`).
+- [ ] The change follows the AGNOS process, and its commits name their `TASK-` identifier.
+- [ ] The build has no warning and the tests pass locally (`cmake --build --preset core`, `ctest --preset core`).
 - [ ] I added or updated tests covering this change.
 - [ ] I updated the documentation (README, comments, ...) if needed.
 - [ ] I added an entry to `CHANGELOG.md` under `[Unreleased]` if the change is user-visible.
