@@ -1,27 +1,25 @@
-# Checkpoint of 2026-12-24, second session EDT, to go on in the cloud
+# Checkpoint of 2026-12-25, third session EDT
 
-What the next session needs and no other document says. It replaces that of the first session EDT. The state of each task is in
+What the next session needs and no other document says. It replaces that of the second session EDT. The state of each task is in
 its plan; the decisions of the owner are in the requirements and ADRs.
 
 ## State
-- Branch `feature/EDT`, from `dev`, pushed, with the pull request 4 to `dev`, open. The session EDT is closed.
-- Done: TASK-PRC-002, TASK-GUI-006, TASK-GUI-008 to TASK-GUI-013, TASK-DSN-006, TASK-DSN-007, TASK-DSN-013, TASK-STA-002 to
-  TASK-STA-004. Last results: `plugin` 280 tests, `core` 166, all passed, none skipped.
-- The window is complete: both Tones, Patch, names, commands, envelopes, waves of the LFOs and alpha dial.
-- The standalone program has a menu bar (MIDI, Options), no audio, and keeps its MIDI settings and the size of its window in
-  `SuperJX/settings.json`. The plugin has none of this (RQ-STA-018), and saves nothing in the project yet (ADR-DAW-001).
-- Program to look at: `build/plugin/src/plugin/SuperJX_artefacts/Release/Standalone/SuperJX.exe`.
+- The pull request 4 was merged into `dev` on 2026-12-25. The pull request 5, from `feature/EDT` to `dev`, holds what was done
+  since; it was open at the end of the session. The owner does not want it to be watched.
+- Done: TASK-BLD-003 to TASK-BLD-005, TASK-DSN-011, TASK-DSN-012, TASK-DSN-014 to TASK-DSN-016, TASK-GUI-014, TASK-PRC-003,
+  TASK-CIN-001, TASK-DOC-001. Last results: `plugin` 292 tests on Windows and Linux, `core` 174 on Linux, none skipped.
+- The plugin saves nothing in the project yet (ADR-DAW-001).
 
 ## Going on in the cloud
 - The process needs the AGNOS plugin: `agnos@agnos-marketplace`, from `https://github.com/spashx/agnos-marketplace.git`. The
   repository does not declare it: install it first, or `CLAUDE.md` asks to stop.
 - `agnos-process/_sessionstate/session.yaml` is not versioned: start a session, which writes it again.
-- Everything was built and tested on Windows with MSVC only. On Linux, start with the preset `core`: warnings are errors, and no
-  other compiler was tried. The preset `plugin` also needs the system packages that JUCE lists for Linux.
+- Both presets build on Linux. Skills of the project: `linux-checks` (tests, clean copy, captures), `code-analysis` (Cppcheck).
+  They need `xvfb`, ImageMagick, `xdotool`, `cppcheck` and the packages listed in `CONTRIBUTING.md`.
+- MSVC is checked by GitHub at each push that changes more than documents. A new push cancels the check in progress.
 - Not possible there: the trial on the JX-10, the measure of RQ-GUI-016, and any look at the real window on Windows.
-- `rtk`, if it is not installed, is not needed.
-- Way of working asked by the owner: very short messages, in French; the files in English. Agents only for work that is really
-  parallel or for the review of risky code, with a model chosen for each.
+- Way of working asked by the owner: very short messages, in French; the files in English; nothing more elaborate than needed.
+  Agents only for work that is really parallel or for the review of risky code, with a model chosen for each.
 
 ## Waiting for the owner
 Two tasks are written and tested, but stay In Progress until the owner has done their last criterion:
@@ -41,10 +39,18 @@ Questions:
 - Expected values of the tests taken from a requirement or from the mockup, never from a guess: this rule was proposed for
   `project-rules.md` and not chosen in this session.
 
+- Is AGNOS mandatory for every contribution, as `README.md` and `CONTRIBUTING.md` say, or only for those made with an AI
+  assistant, as in the Xplorer editor?
+- When must the point of a cell mark an edited value? The display can light it, but no requirement says when (put off by the owner).
+
+## Before the repository becomes public
+- The owner will reduce `agnos-process/0.facts/` to its key elements. Deleted files stay in the history of Git, which must be
+  rewritten, at least for the photographs marked "WOLF".
+- `SECURITY.md` leads to the private reporting of GitHub: check that it is enabled.
+
 ## Tasks proposed for the next session
 1. What the trial on the JX-10 shows.
-2. The look: TASK-DSN-011 (display) and TASK-DSN-012 (colours of the parameter columns). The grain of the panel is weaker
-   than on the mockup.
+2. TASK-CIN-002: once the workflow is on `dev`, start Linux, then macOS, by hand. macOS was never compiled.
 3. ADR-DAW-001, approved by the owner on 2026-12-24: a prototype, then the plan for FTR-DAW-001. The owner chose its two hosts:
    **FL Studio**, which does not handle SysEx, and **Cubase**, which does (both said by the owner, to be confirmed by the trial).
    Both must behave in the same way, since the plugin opens the MIDI ports itself. Requirements and task are to be written first.
@@ -58,8 +64,8 @@ the assignments, has no plan: the owner does not want it yet.
   value is submitted to the owner.
 - Requirements, decisions and tasks written and committed before any implementation is handed to an agent.
 - What is made for the application must respect the constraints of a plugin when a host runs SuperJX.
-- One commit for each finished and tested task on the session branch, without asking. The push and the pull request of
-  2026-12-24 were asked for: ask again before another push.
+- One commit for each finished and tested task on the session branch, without asking. The push to
+  `feature/EDT` was allowed for this session: ask again before another push or pull request.
 
 ## Checks on the hardware
 The requirements mark theirs "Hardware" or "to be validated on the hardware". In addition:
@@ -78,7 +84,7 @@ The requirements mark theirs "Hardware" or "to be validated on the hardware". In
 - Restoration of real ports at the start, and the message for a settings folder that cannot be written.
 - The size of the window with several screens, or with a screen scale other than 100 %.
 - The program on a computer without any audio device.
-- Any host, macOS, a Debug build, compilers other than MSVC.
+- Any host, macOS, a Debug build of the plugin.
 
 ## Practical notes
 - Downloaded sources to reuse for a clean copy (`project-rules.md`): `<root>/build/sources/juce` and

@@ -57,5 +57,5 @@ This plan implements the tasks in the format specified below.
   - Given a push that only changes `docs/`, When it is received, Then no check runs.
 - **Dependencies**: TASK-CIN-001
 - **Assignee**: AI
-- **Verification**: Push of `82e47dc`: Windows only, MSVC 19.44, no warning, 292 of 292 tests passed, 14 min 12 s (run 51696886543). Still to see: the cancellation, a push of `docs/` only, and Linux and macOS by hand, possible once the workflow is on `dev`.
+- **Verification**: Push of `82e47dc`: Windows only, MSVC 19.44, no warning, 292 of 292 tests passed, 14 min 12 s (run 51696886543); `0250a5d`: the same results in 17 min 38 s (run 51698899020). The pull request 5 shows this result and started no second check. Still to see: the cancellation, a push of documents only, and Linux and macOS by hand, possible once the workflow is on `dev`.
 - **Assumptions**: The corrections of the source code, if any, get their own task when they are larger than Tier S

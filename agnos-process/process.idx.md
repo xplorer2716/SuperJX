@@ -258,7 +258,7 @@ DEC-STA-003|23-26||Menu bar inside the window
 DEC-STA-004|27-30||JSON file for the settings of the application
 DEC-STA-005|31-34||Application code in the standalone target only
 DEC-STA-006|35-38||Canvas width beside the MIDI settings
-@agnos-process/3.plan/CHECKPOINT-2026-12-24-EDT.md
+@agnos-process/3.plan/CHECKPOINT-2026-12-25-EDT.md
 @agnos-process/3.plan/PLAN-BLD-001-project-foundation.md
 PLAN-BLD-001|1-135||Project foundation
 TASK-BLD-001|31-44|Done|Create the project skeleton
