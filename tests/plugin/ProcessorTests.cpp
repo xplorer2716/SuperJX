@@ -42,13 +42,13 @@ SCENARIO("The host sees an instrument with one stereo output", "[RQ-BLD-002][DEC
             CHECK(processor.checkBusesLayoutSupported(two));
         }
 
-        THEN("it has one program without name, that a request leaves as it is")
+        THEN("it has one program with the name of the plugin, that a request leaves as it is")
         {
             processor.setCurrentProgram(1);
             processor.changeProgramName(0, "Other");
             CHECK(processor.getNumPrograms() == 1);
             CHECK(processor.getCurrentProgram() == 0);
-            CHECK(processor.getProgramName(0).isEmpty());
+            CHECK(processor.getProgramName(0) == "SuperJX");
         }
     }
 }

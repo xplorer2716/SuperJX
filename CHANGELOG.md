@@ -30,6 +30,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The standalone program restores its MIDI settings (ports, control channel, transport, delay) and the size of its window at
   its start, and saves them at each choice.
 
+### Fixed
+
+- The single program of the plugin has a name, which the VST3 validator asks for.
+
 <!--
 Sections to use under each version (only those that apply):
 ### Added       for new features.

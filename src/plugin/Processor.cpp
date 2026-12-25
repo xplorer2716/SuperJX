@@ -97,10 +97,10 @@ int Processor::getCurrentProgram()
 // RQ-BLD-002
 void Processor::setCurrentProgram(int) {}
 
-// RQ-BLD-002
+// RQ-DAW-016: the VST3 validator refuses a program without a name.
 const juce::String Processor::getProgramName(int)
 {
-    return {};
+    return getName();
 }
 
 // RQ-BLD-002

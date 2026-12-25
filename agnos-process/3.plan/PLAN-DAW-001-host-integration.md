@@ -20,7 +20,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-001: Run the VST3 validator
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Validator of Steinberg compiled at its fixed tag and run by CTest on the built plugin, in the `plugin` preset only; correction of the program without a name that it finds.
 - **Requirement refs**: RQ-DAW-016, RQ-BLD-001, RQ-BLD-006
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-011), ADR-BLD-001
@@ -31,8 +31,8 @@ This plan implements the tasks in the format specified below.
   - Given the `core` preset, When it is configured, Then the VST3 SDK is not downloaded.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The program is named "SuperJX": the Patches of the JX-10 are not host programs. The test that expects an empty name is changed, since this expectation is what the validator refuses.
+- **Verification**: `ctest`: `plugin` 293 of 293, `core` 174 of 174, clean copy of `core` 174 of 174, none skipped. Without the name of the program, the validator fails with "Program 000: has no name" (46 passed, 1 failed); with it, 47 passed, 0 failed. `DependenciesTests.cpp` failed before the row of `DEPENDENCIES.md`. The clean copy of `core` holds no `vst3validator` folder. Linux only: Windows is checked by the push, macOS by hand.
+- **Assumptions**: The program is named "SuperJX": the Patches of the JX-10 are not host programs. The test that expects an empty name is changed, since this expectation is what the validator refuses. The validator is built in a project of its own, since its build files change global settings.
 
 ### TASK-DAW-002: Expose the host parameters
 - **Tier**: L

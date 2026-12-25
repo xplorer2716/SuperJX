@@ -152,4 +152,24 @@ if(SUPERJX_BUILD_PLUGIN)
         superjx_warnings
         Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_ui PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+    # Program of Steinberg that checks a VST3 plugin, in a build of its own (RQ-DAW-016, DEC-DAW-011)
+    include(ExternalProject)
+    set(SUPERJX_VALIDATOR_FOLDER "${CMAKE_CURRENT_BINARY_DIR}/vst3-validator")
+    ExternalProject_Add(superjx_vst3_validator
+        SOURCE_DIR "${vst3validator_SOURCE_DIR}"
+        BINARY_DIR "${SUPERJX_VALIDATOR_FOLDER}"
+        CMAKE_ARGS
+            -DCMAKE_BUILD_TYPE=Release
+            -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF
+            -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF
+            -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+            -DSMTG_RUN_VST_VALIDATOR=OFF
+        BUILD_COMMAND "${CMAKE_COMMAND}" --build "${SUPERJX_VALIDATOR_FOLDER}" --config Release --target validator
+        INSTALL_COMMAND "")
+
+    add_test(NAME "VST3 validator [RQ-DAW-016]"
+        COMMAND "${SUPERJX_VALIDATOR_FOLDER}/bin/Release/validator${CMAKE_EXECUTABLE_SUFFIX}"
+                "$<TARGET_GENEX_EVAL:SuperJX_VST3,$<TARGET_PROPERTY:SuperJX_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")
+    set_tests_properties("VST3 validator [RQ-DAW-016]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 endif()

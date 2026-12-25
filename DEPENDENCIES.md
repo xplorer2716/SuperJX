@@ -20,6 +20,7 @@ the code that uses them.
 | Name | Version | Licence | Use |
 |---|---|---|---|
 | Catch2 | 3.16.1 | BSL-1.0 | Tests |
+| VST3Validator | 3.8.0_build_66 | MIT | Program `validator` of the VST3 SDK of Steinberg, which checks the plugin; `plugin` preset only |
 
 ## Included in the JUCE modules that SuperJX uses
 
