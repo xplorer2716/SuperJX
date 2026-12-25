@@ -6,6 +6,7 @@ set(SUPERJX_TEST_TIMEOUT 60)
 add_executable(superjx_tests_structure
     structure/Dependencies.cpp
     structure/DependenciesTests.cpp
+    structure/IntegrationWorkflowTests.cpp
     structure/LayerIncludes.cpp
     structure/LayerIncludesTests.cpp)
 target_compile_definitions(superjx_tests_structure PRIVATE
