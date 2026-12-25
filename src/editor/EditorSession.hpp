@@ -106,6 +106,10 @@ public:
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
 
+    /// Sends the whole sound by SysEx, whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
+    /// unknown values become 0, which is told. False without an open output.
+    [[nodiscard]] bool sendSound();
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 

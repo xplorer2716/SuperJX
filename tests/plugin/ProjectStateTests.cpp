@@ -132,27 +132,31 @@ SCENARIO("A project is saved and loaded by a new plugin", "[RQ-DAW-006][RQ-DAW-0
             const auto text = first.relay.projectText();
 
             HostBench second;
+            if (GENERATE(false, true)) // Sending the sound gives a value to what is unknown (RQ-PAT-004)
+                second.ports.removeOutput(hostOutput.identifier);
+            const bool isOutputHere = !second.ports.outputs().empty();
             const bool isLoaded = second.relay.loadProject(text);
-            THEN("the new plugin has the same sound, the unknown value included, and nothing is sent")
+            THEN("the new plugin has the same sound, the unknown value included if it is not sent")
             {
                 REQUIRE(isLoaded);
-                CHECK(second.relay.session().sound() == first.relay.session().sound());
+                CHECK((second.relay.session().sound() == first.relay.session().sound()) == !isOutputHere);
                 CHECK(second.relay.session().value(undescribedA) == 0x55);
                 CHECK(second.relay.session().value(resonanceA) == 64);
-                CHECK_FALSE(second.relay.session().value(keyModeExtension));
+                CHECK(second.relay.session().value(keyModeExtension) == (isOutputHere ? std::optional(0) : std::nullopt));
                 CHECK(second.relay.projectFault().empty());
             }
             THEN("its ports and its channel are chosen again")
             {
                 CHECK(second.relay.settings() == first.relay.settings());
-                CHECK(second.relay.portState(PortDirection::output) == PortState{PortStatus::open, hostOutput});
+                CHECK(second.relay.portState(PortDirection::output)
+                      == PortState{isOutputHere ? PortStatus::open : PortStatus::failed, hostOutput});
                 CHECK(second.relay.session().channel() == 5);
             }
             THEN("its host reads the values of the sound, and the window is told")
             {
                 CHECK(second.hosted("a.tone.vcf.resonance")->getCurrentValueAsText() == "50");
                 CHECK(second.hosted("b.tone.vcf.resonance")->getCurrentValueAsText() == "00");
-                CHECK(second.window.changes.size() == targetCount);
+                CHECK(second.window.changes.size() == targetCount + (isOutputHere ? 1 : 0));
                 CHECK(std::ranges::all_of(second.window.changes,
                                           [](const auto& change) { return change.origin == Origin::project; }));
             }

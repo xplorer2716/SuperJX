@@ -284,7 +284,7 @@ TASK-DAW-003|54-69|Not Started|Try the plugin in real hosts
 TASK-DAW-004|70-87|Done|Send the changes of the host
 TASK-DAW-005|88-105|Done|Report the changes to the host
 TASK-DAW-006|106-123|Done|Save the sound in the project
-TASK-DAW-007|124-139|Not Started|Send the reloaded sound
+TASK-DAW-007|124-139|Done|Send the reloaded sound
 @agnos-process/3.plan/PLAN-DOC-001-project-presentation.md
 PLAN-DOC-001|1-25||Project presentation
 TASK-DOC-001|15-25|Done|Write the public README

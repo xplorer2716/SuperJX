@@ -179,8 +179,8 @@ std::string SessionRelay::projectText()
     return toJson(ProjectState{editingSession.sound(), settings()}, parameters);
 }
 
-// RQ-DAW-006, RQ-DAW-007, RQ-DAW-012, DEC-DAW-006: the sound comes first, so that nothing of the previous one can leave by the
-// output of the project
+// RQ-DAW-006 to RQ-DAW-008, RQ-DAW-010 to RQ-DAW-013, DEC-DAW-006, DEC-DAW-009: the sound comes first, so that nothing of the previous
+// one can leave by the output of the project
 bool SessionRelay::loadProject(std::string_view text)
 {
     const auto read = projectStateFromJson(text, parameters);
@@ -193,7 +193,25 @@ bool SessionRelay::loadProject(std::string_view text)
     const auto& project = std::get<ProjectState>(read);
     editingSession.replaceSound(project.sound);
     applySettings(project.settings);
+    unsent.reset();
+    if (!sendSound() && chosenOutput)
+        unsent = midi::PortFailure{*chosenOutput, outputReason};
     return true;
+}
+
+// RQ-DAW-008, RQ-DAW-011, RQ-DAW-017
+bool SessionRelay::sendSound()
+{
+    if (!editingSession.sendSound())
+        return false;
+    unsent.reset();
+    return true;
+}
+
+// RQ-DAW-011
+const std::optional<midi::PortFailure>& SessionRelay::unsentSound() const noexcept
+{
+    return unsent;
 }
 
 // RQ-DAW-012
@@ -254,6 +272,8 @@ void SessionRelay::restore(PortDirection direction, const std::optional<midi::Po
     {
         close(direction);
         failedPort(direction) = saved;
+        if (direction == PortDirection::output)
+            outputReason = midi::FailureReason::notFound;
         return;
     }
     setChosenPort(direction, *found);
@@ -277,6 +297,8 @@ void SessionRelay::portFailed(PortDirection direction, const midi::PortFailure& 
     if (const auto& chosen = chosenPort(direction); port.name.empty() && chosen && chosen->identifier == port.identifier)
         port.name = chosen->name;
     failedPort(direction) = port;
+    if (direction == PortDirection::output)
+        outputReason = failure.reason;
     tellConnection();
 }
 

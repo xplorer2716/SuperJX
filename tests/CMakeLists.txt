@@ -72,7 +72,8 @@ add_executable(superjx_tests_editor
     editor/PatchEditingTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundMessages.cpp
-    editor/ToneEditingTests.cpp)
+    editor/ToneEditingTests.cpp
+    editor/WholeSoundTests.cpp)
 target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
@@ -114,6 +115,7 @@ if(SUPERJX_BUILD_PLUGIN)
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
         plugin/ProcessorTests.cpp
+        plugin/ProjectSendingTests.cpp
         plugin/ProjectStateTests.cpp
         plugin/SessionRelayTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

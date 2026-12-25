@@ -118,12 +118,12 @@ This plan implements the tasks in the format specified below.
   - Given a loaded state, When the host reads its parameters, Then they have the values of the sound.
 - **Dependencies**: TASK-DAW-005
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 312 of 312 (VST3 validator included), `core` 180 of 180, clean copy of `core` 180 of 180, none skipped. `ProjectStateTests.cpp` checks each criterion, the cut at every place included. The code was written before their first run: five faults put in it afterwards were all found, then removed. The choice of a port by its name is that of `SettingsTests.cpp`.
+- **Verification**: `ctest`: `plugin` 312 of 312 (VST3 validator included), `core` 180 of 180, clean copy of `core` 180 of 180, none skipped. `ProjectStateTests.cpp` checks each criterion, the cut at every place included. The code was written before their first run: five faults put in it afterwards were all found, then removed. The choice of a port by its name is checked by `ProjectSendingTests.cpp` (TASK-DAW-007). Since that task, an unknown value stays unknown only if the sound is not sent.
 - **Assumptions**: The settings are written by `MidiSettings`, as in the standalone program. A host can ask for the state from another thread: the session gives the whole sound under its lock. The state is set on the message thread, as the VST3 interface says. A loaded sound is unconfirmed and forgets the received program numbers. A choice of MIDI settings also marks the project as modified, else the host could close it without saving the port.
 
 ### TASK-DAW-007: Send the reloaded sound
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The whole sound queued in one operation after a state is loaded and its output opened, the reason kept when it cannot be sent, and the command "Send sound" with this reason in the menu of the connection state.
 - **Requirement refs**: RQ-DAW-008, RQ-DAW-009, RQ-DAW-010, RQ-DAW-011, RQ-DAW-013, RQ-DAW-017
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-008, DEC-DAW-009), ADR-MID-001 (DEC-MID-003), ADR-GUI-001, ADR-DSN-001
@@ -135,5 +135,5 @@ This plan implements the tasks in the format specified below.
   - Given a new plugin or the standalone program, When an output is chosen or restored, Then nothing is sent.
 - **Dependencies**: TASK-DAW-006
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: Unknown values of the Patch become 0 when it is sent, as in RQ-PAT-004. The menu uses the existing components and tokens.
+- **Verification**: `ctest`: `plugin` 318 of 318 (VST3 validator included), `core` 181 of 181, clean copy of `core` 181 of 181, none skipped. `WholeSoundTests.cpp`, `ProjectSendingTests.cpp` and `ConnectionPanelTests.cpp` check each criterion with simulated ports, and failed before the code. Not checked on a JX-10 nor in a real host.
+- **Assumptions**: Unknown values of the Patch become 0 when it is sent, as in RQ-PAT-004. The menu uses the existing components and tokens. A project without an output reports nothing. If the output disappears while the three messages leave, the connection state says so, but the menu does not say that the sound is incomplete.

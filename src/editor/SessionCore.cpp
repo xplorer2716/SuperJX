@@ -237,14 +237,22 @@ std::optional<std::vector<SoundChange>> SessionCore::sendPatch()
     const std::lock_guard lock(mutex);
     if (!isOutputOpen || chosenEncoder().wholeUnavailability())
         return std::nullopt;
-    std::vector<jx10::ParameterChange> missing;
-    for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
-        if (!cellOf(parameter).value)
-            missing.push_back({parameter.number, missingPatchValue});
-    std::vector<SoundChange> changes;
-    if (!missing.empty())
-        changes.push_back(writeAndQueue(Target::patch, missing, Origin::user));
+    auto changes = completePatch(Origin::user);
     queueWhole(Target::patch);
+    return changes;
+}
+
+// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-PAT-004, DEC-DAW-009: a whole sound always leaves by SysEx. The Patch is the
+// first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
+std::optional<std::vector<SoundChange>> SessionCore::sendSound()
+{
+    const std::lock_guard lock(mutex);
+    if (!isOutputOpen)
+        return std::nullopt;
+    auto changes = completePatch(Origin::project);
+    queue.removeIf([](const midi::Key&) { return true; });
+    for (const auto target : {Target::patch, Target::toneA, Target::toneB})
+        queueWhole(target);
     return changes;
 }
 
@@ -613,8 +621,20 @@ void SessionCore::queueWhole(Target target)
     queue.add(whole);
 }
 
+// RQ-PAT-004, RQ-DAW-008: gives a value to those that an old file does not have, and what to tell if there are some
+std::vector<SoundChange> SessionCore::completePatch(Origin origin)
+{
+    std::vector<jx10::ParameterChange> missing;
+    for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
+        if (!cellOf(parameter).value)
+            missing.push_back({parameter.number, missingPatchValue});
+    if (missing.empty())
+        return {};
+    return {writeAndQueue(Target::patch, missing, origin)};
+}
+
 // RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. They are all known: only those of a Patch
-// can become unknown, never while it waits, and sendPatch() completes them.
+// can become unknown, never while it waits, and completePatch() comes first.
 std::vector<midi::Bytes> SessionCore::takeWhole(Target target)
 {
     jx10::Bytes values;

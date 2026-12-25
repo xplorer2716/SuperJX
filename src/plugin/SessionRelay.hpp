@@ -91,9 +91,15 @@ public:
     /// Text of the sound and of the settings, for the project of a host. Any thread can ask for it.
     [[nodiscard]] std::string projectText();
 
-    /// Replaces the sound and the settings by those of a project, without telling of a choice. False if the text has a fault:
-    /// nothing changes then.
+    /// Replaces the sound and the settings by those of a project, without telling of a choice, and sends the sound if the output
+    /// of the project is open. False if the text has a fault: nothing changes then.
     bool loadProject(std::string_view text);
+
+    /// Sends the whole sound. False without an open output.
+    bool sendSound();
+
+    /// Output that prevented the sending of the sound of a project, and why, until this sound is sent.
+    [[nodiscard]] const std::optional<midi::PortFailure>& unsentSound() const noexcept;
 
     /// Why the last project was refused; empty if it was not.
     [[nodiscard]] const std::string& projectFault() const noexcept;
@@ -154,6 +160,8 @@ private:
     std::optional<midi::PortInfo> chosenInput;
     std::optional<midi::PortInfo> chosenOutput;
     std::string refusedProject;
+    std::optional<midi::PortFailure> unsent;
+    midi::FailureReason outputReason = midi::FailureReason::notFound; ///< Of the last failure of an output.
     std::function<void()> choiceMade;
     std::function<void(const editor::SoundChange&)> soundHasChanged;
     // The order of the members ends the session, hence its requests, before what receives them

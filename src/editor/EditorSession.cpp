@@ -133,6 +133,17 @@ bool EditorSession::sendPatch()
     return true;
 }
 
+// RQ-DAW-008, RQ-DAW-017: there is something to tell only if unknown values were completed
+bool EditorSession::sendSound()
+{
+    const auto changes = core.sendSound();
+    if (!changes)
+        return false;
+    if (!sendAndTell(*changes))
+        wakeSending();
+    return true;
+}
+
 // RQ-MID-013
 std::optional<int> EditorSession::program(Target target) const
 {

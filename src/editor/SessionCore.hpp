@@ -90,6 +90,10 @@ public:
     /// all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendPatch();
 
+    /// Queues the whole sound, by SysEx whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
+    /// unknown values become 0: gives what to tell. Nothing at all without an open output.
+    [[nodiscard]] std::optional<std::vector<SoundChange>> sendSound();
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 
@@ -201,6 +205,7 @@ private:
     [[nodiscard]] std::vector<jx10::ParameterChange> valuesOf(BendRange range) const;
     [[nodiscard]] int patchNumber(std::string_view identifier) const;
     void queueWhole(Target target);
+    [[nodiscard]] std::vector<SoundChange> completePatch(Origin origin);
     [[nodiscard]] std::vector<midi::Bytes> takeWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeForBothTones(ParameterId parameter);
     [[nodiscard]] std::vector<SoundChange> doubtWholeSound();
