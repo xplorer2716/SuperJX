@@ -258,7 +258,7 @@ TASK-DSN-011|186-201|Done|Apply the retained display look
 TASK-DSN-012|202-215|Done|Colour the parameter columns by Tone
 TASK-DSN-013|216-227|Done|Enlarge the menu texts
 TASK-DSN-014|228-241|Done|Draw the grain of the panel
-TASK-DSN-015|242-252|Not Started|Draw the waves on their keys
+TASK-DSN-015|242-252|Done|Draw the waves on their keys
 @agnos-process/3.plan/PLAN-GUI-001-editor-window.md
 PLAN-GUI-001|1-221||Editor window
 TASK-GUI-001|27-42|Done|Host the editing session

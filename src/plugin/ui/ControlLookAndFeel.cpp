@@ -126,6 +126,25 @@ void drawScale(juce::Graphics& g, Rectangle control, const SliderFigure& figure,
     }
 }
 
+/// Shape of a wave above its name, on a cap and in the current colour (RQ-GUI-020, section 4 of FTR-DSN-001).
+void drawWave(juce::Graphics& g, Rectangle cap, std::span<const PlotPoint> wave, const juce::String& name,
+              const juce::Font& font)
+{
+    const Rectangle box{cap.getCentreX() - design::sizeWaveWidth / 2, cap.getY() + design::sizeWaveTop, design::sizeWaveWidth,
+                        design::sizeWaveHeight};
+    juce::Path path;
+    const auto placeOf = [&box](const PlotPoint& corner) { return box.getRelativePoint(corner.x, 1 - corner.y); };
+    path.startNewSubPath(placeOf(wave.front()));
+    for (const auto& corner : wave.subspan(1))
+        path.lineTo(placeOf(corner));
+    g.strokePath(path, juce::PathStrokeType(design::strokeWave));
+
+    juce::GlyphArrangement text;
+    text.addLineOfText(font, name, cap.getCentreX() - juce::GlyphArrangement::getStringWidth(font, name) / 2,
+                       cap.getY() + design::sizeWaveName);
+    text.draw(g);
+}
+
 /// Circle in the middle of an area (RQ-DSN-013).
 Rectangle circleIn(Rectangle area, float diameter)
 {
@@ -187,7 +206,7 @@ void ControlLookAndFeel::drawSlider(juce::Graphics& g, Rectangle area, const Sli
         drawFocus(g, control.reduced(design::strokeFocus));
 }
 
-// RQ-GUI-003, RQ-GUI-006, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, DEC-DSN-005
+// RQ-GUI-003, RQ-GUI-006, RQ-GUI-020, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, DEC-DSN-005
 void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFigure& figure, ControlState state) const
 {
     const auto frame = frameOf(area, figure.light);
@@ -203,6 +222,11 @@ void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFig
         drawFocus(g, cap);
 
     g.setColour(toJuce(state.isEnabled ? figure.accent : design::textDisabledKey));
+    if (!figure.wave.empty())
+    {
+        drawWave(g, cap, figure.wave, figure.text, fonts->caption(design::typeCaptionMinimum));
+        return;
+    }
     const auto room = cap.reduced(design::strokeBorder, 0);
     if (figure.isCommand)
         g.setFont(fonts->labelStrong());

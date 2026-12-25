@@ -15,6 +15,8 @@ OUT = Path(__file__).with_name("superjx-window-v2.svg")
 # Segments of each character, by D. Madison, MIT licence, with the differences of the JX-10 (DEC-DSN-008)
 SHAPES = (ROOT / "src/plugin/ui/SegmentShapes.cpp").read_text(encoding="utf-8")
 
+WAVE_SOURCE = (ROOT / "src/plugin/ui/WaveShapes.cpp").read_text(encoding="utf-8")
+
 # Values of the design tokens, by name of the semantic tier (RQ-DSN-001, RQ-DSN-002)
 FILE = json.loads((ROOT / "data/design-tokens.json").read_text(encoding="utf-8"))
 TOKENS = {name: FILE["global"][token["ref"]]["value"] for name, token in FILE["semantic"].items()}
@@ -55,14 +57,19 @@ HEX = r"0x([0-9A-Fa-f]{1,4})"
 CHARACTER = r"'(\\['\"\\]|[^'\\])'"
 
 
-def entries(name, pattern):
+def entries(name, pattern, source=SHAPES):
     """Entries of an array of the C++ code, comments left out; refuses an array with anything else (DEC-DSN-008)."""
-    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", SHAPES, flags=re.S)
+    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
     block = re.search(rf"\b{name}\s*\{{(.*?)\}};", code, re.S)
     if not block or not re.fullmatch(rf"\s*{pattern}(?:\s*,\s*{pattern})*\s*,?\s*", block[1]):
-        raise ValueError(f"SegmentShapes.cpp: the array {name} cannot be read")
+        raise ValueError(f"the array {name} of the C++ code cannot be read")
     return re.findall(pattern, block[1])
 
+
+NUMBER = r"([0-9.]+)F"
+WAVES = {name.upper(): [(float(x), float(y)) for x, y in entries(name, rf"PlotPoint\{{{NUMBER}, {NUMBER}\}}", WAVE_SOURCE)]
+         for name in ("noise", "saw", "pulse", "square", "triangle", "random")}  # corners, y going up (RQ-GUI-020)
+WAVE_WIDTH, WAVE_HEIGHT, WAVE_TOP, WAVE_NAME = (TOKENS["size.wave" + n] for n in ("Width", "Height", "Top", "Name"))
 
 MASKS = {chr(32 + i): int(m, 16) for i, m in enumerate(entries("segmentMasks", HEX))}
 if len(MASKS) != 95:
@@ -220,17 +227,28 @@ def frame(x, y, w, h):
         f'<path d="M{x + .5:.1f} {y + h + .6:.1f}H{x + w:.1f}M{x + w + .5:.1f} {y + 1:.1f}V{y + h + .6:.1f}" stroke="$border.control$" stroke-width=".8" opacity="{LIP}"/>')
 
 
-def cap(x, y, w, h, value, colour, size=8):
+def wave(middle, y, value, colour):
+    """Shape of a wave above its name, on a cap whose top is at y (RQ-GUI-020)."""
+    left, bottom = middle - WAVE_WIDTH / 2, y + WAVE_TOP + WAVE_HEIGHT
+    line = "L".join(f"{left + a * WAVE_WIDTH:.2f} {bottom - b * WAVE_HEIGHT:.2f}" for a, b in WAVES[value])
+    add(f'<path d="M{line}" fill="none" stroke="{colour}" stroke-width="{TOKENS["stroke.wave"]}"/>')
+    text(middle, y + WAVE_NAME, value, TOKENS["type.captionMinimum"], colour, spacing=.1)
+
+
+def cap(x, y, w, h, value, colour, size=8, is_wave=False):
     """Key cap with bevelled edges and a printed caption (RQ-DSN-013, FACT-PHO-017)."""
     add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="1" fill="$surface.keyEdge$"/>'
         f'<rect x="{x + 1:.1f}" y="{y + .8:.1f}" width="{w - 2.4:.1f}" height="{h - 3:.1f}" rx=".8" fill="url(#cap)"/>'
         f'<path d="M{x + 1.4:.1f} {y + 1:.1f}H{x + w - 1.8:.1f}" stroke="$border.highlight$" stroke-width=".7" opacity="{HIGHLIGHT}"/>'
         f'<path d="M{x + 1.2:.1f} {y + 1.4:.1f}V{y + h - 2.6:.1f}" stroke="$border.highlight$" stroke-width=".5" opacity=".4"/>')
+    if is_wave:
+        wave(x + w / 2, y, value, colour)
+        return
     size = min(size, (w - 5) / len(value) / .66) if len(value) > 3 else size
     text(x + w / 2 - .2, y + h / 2 + size * .33, value, round(size, 2), colour, spacing=0 if len(value) > 6 else .2)
 
 
-def buttons(x, y, w, labels, chosen, colour, columns=1):
+def buttons(x, y, w, labels, chosen, colour, columns=1, is_waveform=False):
     """Column of keys in one frame, with a light on the left of each (RQ-GUI-003, FACT-PHO-019)."""
     rows = -(-len(labels) // columns)
     width = w / columns
@@ -242,7 +260,8 @@ def buttons(x, y, w, labels, chosen, colour, columns=1):
         for row, label in enumerate(part):
             index = column * rows + row
             led(left - 9.2, y + row * PITCH + PITCH / 2 - 2.6, index == chosen)
-            cap(left + 2, y + row * PITCH + 2, inner - 4, PITCH - 4, label.upper(), colour)
+            cap(left + 2, y + row * PITCH + 2, inner - 4, PITCH - 4, label.upper(), colour,
+                is_wave=is_waveform and label.upper() in WAVES)
 
 
 def scale(x, count, y, centred):
@@ -347,7 +366,7 @@ def draw_controls(x, y, controls, values, colour):
             else:
                 caption_x = x + (width + LED_SPACE - 2) / 2
                 text(caption_x, y - 5, control["caption"], 8, weight=700, spacing=0)
-                buttons(x, y, width, control["steps"], chosen, colour, control["columns"])
+                buttons(x, y, width, control["steps"], chosen, colour, control["columns"], control["id"].endswith(".waveform"))
         x += width
     flush()
 

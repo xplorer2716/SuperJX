@@ -241,12 +241,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-015: Draw the waves on their keys
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The keys of the waveforms of DCO-1, DCO-2 and the LFO show the shape of the wave above its name, in the program and in the mockup, which reads the shapes from the code. Layout chosen by the owner on 2026-12-25 among three, and asked for the LFO too.
 - **Requirement refs**: RQ-GUI-020, RQ-GUI-003, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005), ADR-GUI-001 (DEC-GUI-003)
 - **Acceptance Criteria**: those of RQ-GUI-020; and, Given a key of a wave that is unavailable, When it is drawn, Then its shape and its name are in `text.disabledKey`.
 - **Dependencies**: TASK-DSN-004, TASK-GUI-005
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. Requirement committed first, then one new scenario: 11 checks failed, then `plugin` 287 of 287 and `core` 166 of 166 passed, `core` in a clean copy, 0 skipped. The scenario found an error of the first version, which drew the names without their shapes. A capture of the program and the mockup were compared by eye: same keys. Not built with MSVC.
+- **Assumptions**: A wave is known by the name of its step, for the parameters whose identifier ends with `.waveform`: a step renamed in the data keeps its name and loses its shape, until the table of `WaveShapes.cpp` has it. The mockup still has no display above the LFO.

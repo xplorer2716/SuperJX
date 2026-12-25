@@ -16,6 +16,7 @@
 #include <functional>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace design = superjx::design;
@@ -382,6 +383,129 @@ SCENARIO("Each state of a light has its own colours", "[RQ-DSN-005][RQ-GUI-012]"
             CHECK(count(image(LightState::open), design::lightOpenCore) > 0);
             CHECK(count(image(LightState::failure), design::lightFailure) > 0);
             CHECK(count(image(LightState::off), design::lightOn) == 0);
+        }
+    }
+}
+
+namespace
+{
+
+constexpr auto secondWaveform = "tone.dco2.waveform";
+constexpr auto lfoWaveform = "tone.lfo.waveform";
+constexpr auto range = "tone.dco1.range";
+
+/// Image of the key of a step, by its name, in a selector (RQ-GUI-020).
+juce::Image keyImage(const ControlPlace& place, const std::string& step, bool isEnabled = true)
+{
+    StepSelector selector(place, design::accentToneA);
+    selector.setEnabled(isEnabled);
+    const auto found = std::ranges::find(place.steps, step);
+    REQUIRE(found != place.steps.end());
+    return drawn(*selector.keys()[static_cast<std::size_t>(found - place.steps.begin())]);
+}
+
+/// Part of the image of a key between two distances from the top of its cap (RQ-GUI-020).
+juce::Image bandOf(const juce::Image& key, float top, float bottom)
+{
+    const float capTop = design::sizeKeyMargin;
+    const auto first = juce::roundToInt((capTop + top) * scale);
+    return key.getClippedImage({0, first, key.getWidth(), juce::roundToInt((capTop + bottom) * scale) - first});
+}
+
+/// Where the shape of a wave is, with its line (RQ-GUI-020).
+juce::Image shapeBand(const juce::Image& key)
+{
+    return bandOf(key, design::sizeWaveTop - design::strokeWave, design::sizeWaveTop + design::sizeWaveHeight + design::strokeWave);
+}
+
+/// The highest part of a shape, above every name printed alone in the middle of a key (RQ-GUI-020).
+juce::Image topOfShape(const juce::Image& key)
+{
+    return bandOf(key, design::sizeWaveTop - design::strokeWave, design::sizeWaveTop + design::strokeWave);
+}
+
+/// Where the name of a wave is (RQ-GUI-020).
+juce::Image nameBand(const juce::Image& key)
+{
+    return bandOf(key, design::sizeWaveTop + design::sizeWaveHeight + 2 * design::strokeWave,
+                  design::sizeWaveName + design::strokeWave);
+}
+
+} // namespace
+
+SCENARIO("The keys of the waveforms have the shape of their wave above its name", "[RQ-GUI-020][RQ-DSN-005]")
+{
+    const juce::ScopedJuceInitialiser_GUI gui;
+
+    GIVEN("the seven keys of DCO-1 and of the LFO")
+    {
+        std::vector<std::pair<std::string, juce::Image>> keys;
+        for (const auto* identifier : {waveform, lfoWaveform})
+            for (const auto& step : placeOf(identifier).steps)
+                keys.emplace_back(step, keyImage(placeOf(identifier), step));
+        REQUIRE(keys.size() == 7);
+
+        THEN("each has a shape, and a name below it")
+        {
+            for (const auto& [name, image] : keys)
+            {
+                INFO(name);
+                CHECK(count(topOfShape(image), design::accentToneA) > 0);
+                CHECK(count(nameBand(image), design::accentToneA) > 0);
+            }
+        }
+        THEN("two shapes are the same only under the same name")
+        {
+            for (std::size_t first = 0; first < keys.size(); ++first)
+                for (std::size_t second = first + 1; second < keys.size(); ++second)
+                {
+                    INFO(keys[first].first << " and " << keys[second].first);
+                    const bool isSame = differences(shapeBand(keys[first].second), shapeBand(keys[second].second)) == 0;
+                    CHECK(isSame == (keys[first].first == keys[second].first));
+                }
+        }
+    }
+    GIVEN("the key SQUARE of both DCOs and of the LFO")
+    {
+        THEN("the three drawings are identical")
+        {
+            const auto first = keyImage(placeOf(waveform), "Square");
+            CHECK(differences(first, keyImage(placeOf(secondWaveform), "Square")) == 0);
+            CHECK(differences(first, keyImage(placeOf(lfoWaveform), "Square")) == 0);
+        }
+    }
+    GIVEN("a waveform with a step of an unknown name")
+    {
+        auto place = placeOf(waveform);
+        place.steps.front() = "Sine";
+        auto plain = placeOf(range);
+        plain.steps.front() = "Sine";
+        plain.area = place.area;
+        plain.targets = place.targets;
+        THEN("its key has the name alone, like that of another parameter")
+        {
+            CHECK(differences(keyImage(place, "Sine"), keyImage(plain, "Sine")) == 0);
+        }
+    }
+    GIVEN("a parameter that is not a waveform, with a step named as a wave")
+    {
+        auto place = placeOf(range);
+        place.steps.front() = "Saw";
+        THEN("its key has no shape")
+        {
+            CHECK(count(topOfShape(keyImage(place, "Saw")), design::accentToneA) == 0);
+        }
+    }
+    GIVEN("a waveform that is unavailable")
+    {
+        THEN("its shapes have the colour of an unavailable key, and no accent")
+        {
+            for (const auto& step : placeOf(waveform).steps)
+            {
+                const auto shape = topOfShape(keyImage(placeOf(waveform), step, false));
+                CHECK(count(shape, design::textDisabledKey) > 0);
+                CHECK(count(shape, design::accentToneA) == 0);
+            }
         }
     }
 }
