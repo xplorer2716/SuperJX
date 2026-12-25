@@ -272,7 +272,7 @@ TASK-BLD-005|125-135|Done|Analyse the code with Cppcheck
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-61||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow
-TASK-CIN-002|46-61|Not Started|Check the workflow on GitHub
+TASK-CIN-002|46-61|In Progress|Check the workflow on GitHub
 @agnos-process/3.plan/PLAN-DOC-001-project-presentation.md
 PLAN-DOC-001|1-25||Project presentation
 TASK-DOC-001|15-25|Done|Write the public README

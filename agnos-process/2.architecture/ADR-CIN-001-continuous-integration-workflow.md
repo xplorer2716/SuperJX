@@ -47,7 +47,7 @@ Not kept: its 17 workflows with their generator, version numbers, archives, publ
 
 ### DEC-CIN-007: Time limit of the job
 - **Statement**: The job SHALL use a limit of 40 minutes for bounding the price of a blocked check.
-- **Rationale**: Windows is not measured; 15 to 25 minutes are assumed, from 11 min 37 s here on Linux for both presets with two compilations at a time. To be lowered on the real times (RQ-CIN-006).
+- **Rationale**: The first check on Windows took 14 min 12 s on 2026-12-25; the limit leaves room for a slow machine (RQ-CIN-006).
 
 ### DEC-CIN-008: Absence of cache
 - **Statement**: The workflow SHALL use no cache, for keeping its first version simple.
@@ -68,15 +68,15 @@ Not kept: its 17 workflows with their generator, version numbers, archives, publ
   - `windows-2022` will be withdrawn one day; no date was found.
   - If the repository becomes public, the pull requests of forks will need a requirement, and the standard systems become free.
 
-Estimated prices. The times of Windows and macOS are assumptions, to be replaced by real ones:
+Estimated prices. The time of Windows is that of the first check; those of Linux and macOS are assumptions:
 
 | Event | System | Time | Price |
 |---|---|---|---|
-| Push, with or without a pull request | Windows | 15 to 25 min | 0.15 to 0.25 USD |
+| Push, with or without a pull request | Windows | 14 min 12 s | 0.15 USD |
 | Request by hand | Linux | 13 to 15 min | 0.08 to 0.09 USD |
 | Request by hand | macOS | 10 to 20 min | 0.62 to 1.24 USD |
 
-The 12 USD per month of GitHub Free would pay 48 to 80 pushes.
+The 12 USD per month of GitHub Free would pay 80 pushes.
 
 ## Alternatives Considered
 - **Linux at each push and macOS at each merge**: 0.23 to 0.34 USD per push, 0.85 to 1.58 USD per merge; refused by the owner for now. A later change touches the events only.

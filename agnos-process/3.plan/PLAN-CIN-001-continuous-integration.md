@@ -45,7 +45,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-002: Check the workflow on GitHub
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Follow the first runs, correct what MSVC refuses, and replace the assumed times of ADR-CIN-001 by the real ones. Nothing can be tried on Windows before.
 - **Requirement refs**: RQ-CIN-001 to RQ-CIN-006
 - **ADR refs**: ADR-CIN-001
@@ -57,5 +57,5 @@ This plan implements the tasks in the format specified below.
   - Given a push that only changes `docs/`, When it is received, Then no check runs.
 - **Dependencies**: TASK-CIN-001
 - **Assignee**: AI
-- **Verification**: Not started
+- **Verification**: Push of `82e47dc`: Windows only, MSVC 19.44, no warning, 292 of 292 tests passed, 14 min 12 s (run 51696886543). Still to see: the cancellation, a push of `docs/` only, and Linux and macOS by hand, possible once the workflow is on `dev`.
 - **Assumptions**: The corrections of the source code, if any, get their own task when they are larger than Tier S
