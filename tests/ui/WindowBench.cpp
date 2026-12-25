@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "WindowBench.hpp"
 
+#include "PendingMessages.hpp"
+
 #include <catch2/catch_test_macros.hpp>
 
 #include <stdexcept>
@@ -69,9 +71,7 @@ void WindowBench::receive(const midi::Bytes& message)
 // DEC-MID-006
 void WindowBench::runPending()
 {
-    auto* const manager = juce::MessageManager::getInstance();
-    manager->stopDispatchLoop();
-    manager->runDispatchLoop();
+    runPendingMessages();
 }
 
 // RQ-GUI-016

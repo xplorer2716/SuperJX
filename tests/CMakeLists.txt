@@ -110,6 +110,7 @@ if(SUPERJX_BUILD_PLUGIN)
 
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin
+        PendingMessages.cpp
         editor/SoundMessages.cpp
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
@@ -129,6 +130,7 @@ if(SUPERJX_BUILD_PLUGIN)
 
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
+        PendingMessages.cpp
         ui/AlphaDialTests.cpp
         ui/CommandStripTests.cpp
         ui/ConnectionPanelTests.cpp
@@ -148,6 +150,7 @@ if(SUPERJX_BUILD_PLUGIN)
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
         "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp")
+    target_include_directories(superjx_tests_ui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_ui PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
@@ -160,6 +163,10 @@ if(SUPERJX_BUILD_PLUGIN)
         SuperJX
         superjx_warnings
         Catch2::Catch2WithMain)
+    if(APPLE)
+        target_link_libraries(superjx_tests_plugin PRIVATE "-framework CoreFoundation")
+        target_link_libraries(superjx_tests_ui PRIVATE "-framework CoreFoundation")
+    endif()
     catch_discover_tests(superjx_tests_ui PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
     # Program of Steinberg that checks a VST3 plugin, in a build of its own (RQ-DAW-016, DEC-DAW-011)

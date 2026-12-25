@@ -31,6 +31,13 @@ using namespace std::chrono_literals;
 namespace
 {
 
+/// Tells whether the menus are in the bar of the system, not in the window (RQ-STA-016, DEC-STA-003).
+#if JUCE_MAC
+constexpr bool systemHasMenus = true;
+#else
+constexpr bool systemHasMenus = false;
+#endif
+
 const midi::PortInfo input{"in-1", "JX-10 IN"};
 const midi::PortInfo output{"out-1", "JX-10 OUT"};
 const midi::PortInfo otherOutput{"out-2", "Second"};
@@ -291,16 +298,20 @@ SCENARIO("The window of the application holds the menu bar above the editor", "[
         Processor processor;
         juce::Rectangle<int> screen{0, 0, 4000, 3000};
         ApplicationContent content(processor, [&screen] { return screen; });
-        auto* bar = content.menuBar();
-        REQUIRE(bar != nullptr);
-        const int barHeight = static_cast<int>(design::sizeTargetMinimum);
+        const auto* bar = content.menuBar();
+        REQUIRE((bar == nullptr) == systemHasMenus);
+        const int barHeight = systemHasMenus ? 0 : static_cast<int>(design::sizeTargetMinimum);
         const auto sizeChoices = [&content] { return submenu(content.menu(), optionsIndex, "Window size"); };
 
         THEN("the bar is above the editor at 100 %, outside of the canvas")
         {
             CHECK(content.getWidth() == 1440);
             CHECK(content.getHeight() == 848 + barHeight);
-            CHECK(bar->getBounds() == juce::Rectangle<int>(0, 0, 1440, barHeight));
+            if (bar != nullptr)
+                CHECK(bar->getBounds() == juce::Rectangle<int>(0, 0, 1440, barHeight));
+#if JUCE_MAC
+            CHECK(juce::MenuBarModel::getMacMainMenu() == &content.menu());
+#endif
             CHECK(content.editor().getBounds() == juce::Rectangle<int>(0, barHeight, 1440, 848));
             CHECK(ticked(sizeChoices()) == Texts{"100 %"});
         }
@@ -315,7 +326,8 @@ SCENARIO("The window of the application holds the menu bar above the editor", "[
                       juce::Rectangle<int>(0, barHeight, 2160, 1272));
                 CHECK(content.getWidth() == 2160);
                 CHECK(content.getHeight() == 1272 + barHeight);
-                CHECK(bar->getBounds() == juce::Rectangle<int>(0, 0, 2160, barHeight));
+                if (bar != nullptr)
+                    CHECK(bar->getBounds() == juce::Rectangle<int>(0, 0, 2160, barHeight));
                 CHECK(ticked(sizeChoices()) == Texts{"150 %"});
             }
         }
@@ -339,13 +351,13 @@ SCENARIO("The window of the application holds the menu bar above the editor", "[
                 CHECK(ticked(sizeChoices()) == Texts{"75 %"});
             }
         }
-        WHEN("the screen has no room for the bar below 100 %")
+        WHEN("the screen has the height of the editor at 100 %")
         {
             screen = {0, 0, 1440, 848};
-            THEN("100 % cannot be chosen")
+            THEN("100 % cannot be chosen if the window has a bar")
             {
                 for (const auto& item : itemsOf(sizeChoices()))
-                    CHECK(item.isEnabled == (item.text == "75 %"));
+                    CHECK(item.isEnabled == (item.text == "75 %" || (systemHasMenus && item.text == "100 %")));
             }
         }
     }
@@ -367,6 +379,7 @@ SCENARIO("The plugin in a host has no menu bar", "[RQ-STA-016][DEC-STA-001]")
     }
 }
 
+#if !JUCE_MAC // The bar of the system is not drawn by SuperJX
 SCENARIO("The menu bar is drawn with the colours of the design system", "[RQ-STA-016][RQ-DSN-005][DEC-STA-003]")
 {
     GIVEN("the content of the window")
@@ -387,6 +400,7 @@ SCENARIO("The menu bar is drawn with the colours of the design system", "[RQ-STA
         }
     }
 }
+#endif
 
 SCENARIO("The texts of the menus have their own size, never reduced", "[RQ-DSN-015][RQ-STA-016]")
 {

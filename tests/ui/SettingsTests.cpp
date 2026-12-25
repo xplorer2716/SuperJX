@@ -494,8 +494,12 @@ SCENARIO("The size of the window is kept beside the MIDI settings", "[RQ-STA-019
         run.keeper->chooseWindowWidth(1800);
         WHEN("one second passes, without any other change nor end of the program")
         {
-            juce::Timer::callAfterDelay(1000, [] { juce::MessageManager::getInstance()->stopDispatchLoop(); });
-            juce::MessageManager::getInstance()->runDispatchLoop();
+            // Without the loop of JUCE, which returned at once on macOS
+            for (const auto end = std::chrono::steady_clock::now() + 1s; std::chrono::steady_clock::now() < end;)
+            {
+                std::this_thread::sleep_for(10ms);
+                juce::Timer::callPendingTimersSynchronously();
+            }
             THEN("it is in the file, and a MIDI choice keeps it")
             {
                 CHECK(SettingsFile(folder.file).load().windowWidth == 1800);

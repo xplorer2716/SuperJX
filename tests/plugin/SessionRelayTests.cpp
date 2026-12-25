@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include "PendingMessages.hpp"
 #include "editor/SoundMessages.hpp"
 #include "midi/SimulatedPorts.hpp"
 #include "plugin/SessionRelay.hpp"
@@ -53,15 +54,6 @@ struct Bench
         ports.addOutput(output);
         relay = std::make_unique<SessionRelay>(jx10::ParameterSet::vecoven3(), ports);
     }
-
-    /// Lets the message thread do all that was asked before; once for each bench, since JUCE cannot start its loop again
-    /// (DEC-MID-006).
-    static void runPending()
-    {
-        auto* const manager = juce::MessageManager::getInstance();
-        manager->stopDispatchLoop();
-        manager->runDispatchLoop();
-    }
 };
 
 } // namespace
@@ -79,7 +71,7 @@ SCENARIO("A received change reaches the window on the message thread", "[RQ-MID-
             REQUIRE(bench.ports.receive(input.identifier, ipr(resonanceB, 1)));
             REQUIRE(bench.ports.receive(input.identifier, ipr(resonanceB, newValue)));
             const bool wasToldAtOnce = !bench.recorder.changes.empty();
-            Bench::runPending();
+            runPendingMessages();
 
             THEN("the listener is told once for each, later, and the session holds the last value")
             {
@@ -94,7 +86,7 @@ SCENARIO("A received change reaches the window on the message thread", "[RQ-MID-
         {
             bench.relay->setListener(nullptr);
             REQUIRE(bench.ports.receive(input.identifier, ipr(resonanceB, newValue)));
-            Bench::runPending();
+            runPendingMessages();
 
             THEN("the session holds the value, and the earlier listener is not told")
             {
@@ -107,7 +99,7 @@ SCENARIO("A received change reaches the window on the message thread", "[RQ-MID-
         {
             REQUIRE(bench.ports.receive(input.identifier, ipr(resonanceB, newValue)));
             bench.relay.reset();
-            Bench::runPending();
+            runPendingMessages();
 
             THEN("nothing is told, and the port is closed")
             {
