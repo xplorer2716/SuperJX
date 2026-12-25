@@ -77,3 +77,17 @@ tested without a screen, a DAW or a synthesizer. Source: `spec_jx10_editor_vst3.
 - **Priority**: Must
 - **Acceptance Criteria**: Given the list of dependencies, When it is compared with the build files, Then each dependency is in it with the same version and a compatible licence.
 - **Dependencies**: RQ-BLD-001
+
+### RQ-BLD-007: Static analysis finding count
+- **Category**: Non-Functional
+- **NFR Type**: Maintainability
+- **EARS Type**: Ubiquitous
+- **Statement**: The source code of SuperJX SHALL have no critical nor major finding of static analysis without a written justification.
+- **Metric**: 0 finding of severity `error` (critical) or `warning` (major) of Cppcheck, dependencies excluded, at its deepest level
+- **Measurement Method**: Analysis of `src`, `tools` and `tests` with Cppcheck, asked by the owner on 2026-12-25. Its other severities (style, performance, portability, information) are shown on request and block nothing.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the source code, When it is analysed, Then every file is analysed and there is no critical nor major finding.
+  - Given a function that reads a variable without a value, When it is analysed, Then the analysis fails and gives the file, the line and the reason.
+  - Given a finding that is wrong, When it is silenced, Then this is done at its line, for this finding only, with the reason.
+- **Dependencies**: RQ-BLD-005
