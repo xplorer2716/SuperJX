@@ -3,6 +3,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <chrono>
 #include <cstddef>
 #include <cstdlib>
 #include <new>
@@ -118,7 +119,9 @@ SCENARIO("The audio callback neither waits nor allocates", "[RQ-DAW-014][DEC-DAW
                 CHECK(allocations == 0);
                 CHECK(sentBefore.empty());
                 // The message that was blocked, then one for each value: 115 parameters, two for the key mode and for 2 semitones
-                CHECK(bench.ports.waitUntilSent(hostOutput.identifier, 1 + 115 + 2 + 2, timeLimit));
+                // They last 2.8 s at least, and longer on a system that wakes its threads late: their speed is not checked here
+                constexpr std::chrono::seconds wholeSoundLimit{30};
+                CHECK(bench.ports.waitUntilSent(hostOutput.identifier, 1 + 115 + 2 + 2, wholeSoundLimit));
                 CHECK(bench.relay.session().value(resonanceB) == 0);
             }
         }
