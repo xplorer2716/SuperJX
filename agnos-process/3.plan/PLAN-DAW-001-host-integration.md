@@ -135,5 +135,5 @@ This plan implements the tasks in the format specified below.
   - Given a new plugin or the standalone program, When an output is chosen or restored, Then nothing is sent.
 - **Dependencies**: TASK-DAW-006
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 318 of 318 (VST3 validator included), `core` 181 of 181, clean copy of `core` 181 of 181, none skipped. `WholeSoundTests.cpp`, `ProjectSendingTests.cpp` and `ConnectionPanelTests.cpp` check each criterion with simulated ports, and failed before the code. Not checked on a JX-10 nor in a real host.
+- **Verification**: `ctest`: `plugin` 318 of 318 (VST3 validator included), `core` 181 of 181, clean copy of `core` 181 of 181, none skipped. `WholeSoundTests.cpp`, `ProjectSendingTests.cpp` and `ConnectionPanelTests.cpp` check each criterion with simulated ports, and failed before the code. Windows: 318 of 318 for `f105fdd`, VST3 validator included (run 51818915686), after two corrections of what MSVC refuses. Not checked on a JX-10 nor in a real host.
 - **Assumptions**: Unknown values of the Patch become 0 when it is sent, as in RQ-PAT-004. The menu uses the existing components and tokens. A project without an output reports nothing. If the output disappears while the three messages leave, the connection state says so, but the menu does not say that the sound is incomplete.
