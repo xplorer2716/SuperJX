@@ -34,11 +34,12 @@ std::vector<juce::RangedAudioParameter*> parametersOf(const Processor& processor
 /// Parameter with this identifier (RQ-DAW-003).
 juce::RangedAudioParameter* parameterNamed(const Processor& processor, const juce::String& identifier)
 {
-    for (auto* parameter : parametersOf(processor))
-        if (parameter->getParameterID() == identifier)
-            return parameter;
-    FAIL("no parameter " << identifier);
-    return nullptr;
+    const auto all = parametersOf(processor);
+    const auto found = std::ranges::find_if(all, [&identifier](const juce::RangedAudioParameter* parameter)
+                                            { return parameter->getParameterID() == identifier; });
+    INFO("parameter " << identifier);
+    REQUIRE(found != all.end());
+    return *found;
 }
 
 /// Text of a value from its first one, which is 0 (RQ-DAW-001).

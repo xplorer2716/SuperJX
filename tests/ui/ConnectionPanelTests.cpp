@@ -287,11 +287,10 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
     };
     const auto isSendingEnabled = [](SessionRelay& relay)
     {
-        for (const auto& item : itemsOf(connectionMenu(relay)))
-            if (item.text == "Send sound")
-                return item.isEnabled;
-        FAIL("no command");
-        return false;
+        const auto items = itemsOf(connectionMenu(relay));
+        const auto found = std::ranges::find_if(items, [](const juce::PopupMenu::Item& item) { return item.text == "Send sound"; });
+        REQUIRE(found != items.end());
+        return found->isEnabled;
     };
     GIVEN("a window without an open output")
     {

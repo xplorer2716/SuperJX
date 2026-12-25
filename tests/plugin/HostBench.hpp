@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <juce_audio_processors/juce_audio_processors.h>
 
+#include <algorithm>
 #include <chrono>
 #include <string>
 #include <thread>
@@ -108,11 +109,12 @@ struct HostBench
     /// Parameter of the host with this identifier (RQ-DAW-003).
     [[nodiscard]] juce::RangedAudioParameter* hosted(const juce::String& identifier) const
     {
-        for (const auto& each : parameters.all())
-            if (each.hosted->getParameterID() == identifier)
-                return each.hosted;
-        FAIL("no parameter " << identifier);
-        return nullptr;
+        const auto& all = parameters.all();
+        const auto found = std::ranges::find_if(all, [&identifier](const plugin::HostParameter& each)
+                                                { return each.hosted->getParameterID() == identifier; });
+        INFO("parameter " << identifier);
+        REQUIRE(found != all.end());
+        return found->hosted;
     }
 
     /// Sets a parameter as the audio callback of the host does, by its position from 0 (RQ-DAW-004).
