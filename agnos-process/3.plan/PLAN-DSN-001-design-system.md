@@ -253,7 +253,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-016: Align the mockup with the window
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The mockup takes from the window the line below the wordmark, the copy key of B, the arrows of the copy keys and the size of the names of the keys.
 - **Requirement refs**: RQ-GUI-006, RQ-DSN-009, RQ-DSN-013
 - **ADR refs**: ADR-DSN-001
@@ -261,5 +261,5 @@ This plan implements the tasks in the format specified below.
   - Given the mockup and a capture of the window at 100 %, When they are laid one above the other, Then they differ only by what section 7.4 of FTR-DSN-001 lists.
 - **Dependencies**: TASK-GUI-014
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `checks.sh align` on a capture of TASK-GUI-014: 249 edges of keys and slots, 0 missing in the mockup; the same command on the mockup of the commit before fails. Line below the wordmark, copy keys, titles, UNISON and light of LINK compared by eye. The glow of the second line of the state display, cut before, is whole.
+- **Assumptions**: The widths of the characters of Arimo are written in the script, since it uses the standard library of Python only. The colours of the materials were not measured.

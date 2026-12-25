@@ -12,6 +12,7 @@ usage: checks.sh tests                      build both presets, then run all the
        checks.sh clean <folder>             build and test `core` from the staged files; the folder is new or made by this command
        checks.sh window <image.png>         capture the window of the standalone program at 100 %
        checks.sh mockup <image.png>         build the mockup again and draw it at 200 %
+       checks.sh align <window.png>         build the mockup again and compare the places of its controls with a capture
        checks.sh beside <out> <image>...    put images one below the other
 TEXT
     exit 2
@@ -60,14 +61,23 @@ capture_window() {
 # RQ-DSN-001: the mockup reads the tokens, so it follows them.
 draw_mockup() {
     python3 "$root/docs/mockup/build_window_mockup.py"
-    MOCKUP="$root/docs/mockup/superjx-window-v2.svg" IMAGE="$1" node -e '
+    MOCKUP="$root/docs/mockup/superjx-window-v2.svg" IMAGE="$1" SCALE="${2:-2}" node -e '
         (async () => {
             const browser = await require("playwright").chromium.launch();
-            const page = await browser.newPage({viewport: {width: 1440, height: 848}, deviceScaleFactor: 2});
+            const page = await browser.newPage({viewport: {width: 1440, height: 848}, deviceScaleFactor: Number(process.env.SCALE)});
             await page.goto("file://" + process.env.MOCKUP);
             await page.screenshot({path: process.env.IMAGE});
             await browser.close();
         })();'
+}
+
+# RQ-DSN-009: the mockup follows the window (section 7.4 of FTR-DSN-001).
+compare_places() {
+    local folder
+    folder="$(mktemp -d)"
+    trap "rm -rf '$folder'" EXIT
+    draw_mockup "$folder/mockup.png" 1
+    python3 "$(dirname "${BASH_SOURCE[0]}")/compare_edges.py" "$folder/mockup.png" "$1"
 }
 
 command="${1:-}"
@@ -77,6 +87,7 @@ case "$command:$#" in
     clean:1) test_clean_copy "$1" ;;
     window:1) capture_window "$1" ;;
     mockup:1) draw_mockup "$1" ;;
+    align:1) compare_places "$1" ;;
     beside:[2-9]) convert "${@:2}" -background black -append "$1" ;;
     *) usage ;;
 esac
