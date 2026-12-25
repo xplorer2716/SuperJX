@@ -4,6 +4,7 @@
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/Glass.hpp"
+#include "plugin/ui/Grain.hpp"
 #include "plugin/ui/PixelImage.hpp"
 
 #include <algorithm>
@@ -31,25 +32,6 @@ void fillCorners(juce::Graphics& g, design::Colour colour, juce::Point<float> fi
     path.addQuadrilateral(first.x, first.y, second.x, second.y, third.x, third.y, fourth.x, fourth.y);
     g.setColour(toJuce(colour));
     g.fillPath(path);
-}
-
-/// Image of light and dark specks, one for each pixel, always the same for a size (RQ-DSN-013, FACT-PHO-013).
-juce::Image grainImage(int width, int height, float strength)
-{
-    constexpr int seed = 1;
-    juce::Random random(seed);
-    juce::Image image(juce::Image::ARGB, width, height, true, juce::SoftwareImageType());
-    juce::Image::BitmapData pixels(image, juce::Image::BitmapData::writeOnly);
-    const auto light = toJuce(design::textPrimary);
-    const auto dark = toJuce(design::surfaceGroove);
-    for (int y = 0; y < height; ++y)
-        for (int x = 0; x < width; ++x)
-        {
-            // A product of two draws makes strong specks rare
-            const float level = random.nextFloat() * random.nextFloat();
-            pixels.setPixelColour(x, y, (random.nextBool() ? light : dark).withAlpha(level * strength));
-        }
-    return image;
 }
 
 } // namespace

@@ -582,7 +582,7 @@ Deviations from the JX-10, all intended:
 
 | Semantic token | Value | Role |
 |---|---|---|
-| `material.grain` | 0.20 | Strength of the fine grain of the panel |
+| `material.grain` | 0.10 | Strength of the fine grain of the panel; chosen by the owner on captures of the program |
 | `material.stripGrain` | 0.16 | Strength on the strips of the main display |
 | `material.sheen` | 0.09 | Light on the top of the panel |
 | `material.edgeLight` | 0.13 | Light on the rounded edge above a groove; value of the mockup |
@@ -596,8 +596,8 @@ Deviations from the JX-10, all intended:
 | `material.smear` | 0.13 | Greatest strength of a smear on this glass |
 | `material.reflection` | 0.028 | Strength of the reflection on the glass of the main display; value of the mockup |
 
-The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23); grain and gradients keep their
-strength.
+The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23), and so is the
+grain of the panel (2026-12-25); the gradients keep their strength.
 
 - **Panel**: diagonal gradient of the three `surface.panel` tokens, grain, light on the top (FACT-PHO-014).
 - **Grooves**: dark line, lit edge below, rounded edge above; they separate the header, the columns and the Patch area.

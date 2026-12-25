@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/Grain.hpp"
 #include "plugin/ui/PixelImage.hpp"
 
 #include <utility>
@@ -91,6 +92,7 @@ juce::Image Panel::imageAt(float scale)
         g.addTransform(juce::AffineTransform::scale(scale));
         // A little larger than the canvas: the last row of pixels is then whole when the size was rounded
         paintMetal(g, getLocalBounds().toFloat().expanded(design::strokeBorder));
+        drawPixels(g, grainImage(drawing.getWidth(), drawing.getHeight(), design::materialGrain), {}, scale);
         paintGroove(g, design::layoutHeaderHeight);
         paintGroove(g, patchTop);
         const float leftSeam = design::spaceLoose + design::layoutColumnWidth + design::spaceTight;

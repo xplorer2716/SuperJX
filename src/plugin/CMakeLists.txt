@@ -44,6 +44,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/PlotDisplay.cpp
     ui/Fonts.cpp
     ui/Glass.cpp
+    ui/Grain.cpp
     ui/Light.cpp
     ui/NameEntry.cpp
     ui/Panel.cpp

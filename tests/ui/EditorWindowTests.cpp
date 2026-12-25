@@ -9,6 +9,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <cmath>
 #include <memory>
 
 namespace design = superjx::design;
@@ -150,6 +151,14 @@ SCENARIO("The panel has the gradient and the grooves of the JX-10", "[RQ-DSN-013
         const auto image = panel.imageAt(scale);
         const float middleX = design::canvasWidth / 4;
         const float middleY = design::canvasHeight / 2;
+        // Mean of a column of pixels, since the metal has a grain
+        const auto columnBrightness = [&](float x, float top) {
+            constexpr int count = 40;
+            float sum = 0;
+            for (int index = 0; index < count; ++index)
+                sum += pixel(image, x, top + static_cast<float>(index), scale).getPerceivedBrightness();
+            return sum / count;
+        };
         const float patchTop = design::canvasHeight - design::layoutPatchHeight;
 
         THEN("it is lighter on the upper left than on the lower right")
@@ -170,11 +179,59 @@ SCENARIO("The panel has the gradient and the grooves of the JX-10", "[RQ-DSN-013
             {
                 CHECK(pixel(image, x, middleY, scale).getPerceivedBrightness() <
                       pixel(image, x - design::spaceDefault, middleY, scale).getPerceivedBrightness() / 2);
-                CHECK(pixel(image, x, patchTop + design::spaceLoose, scale).getPerceivedBrightness() ==
-                      Approx(pixel(image, x - design::spaceDefault, patchTop + design::spaceLoose, scale)
-                                 .getPerceivedBrightness())
-                          .margin(0.02));
+                CHECK(columnBrightness(x, patchTop + design::spaceLoose) ==
+                      Approx(columnBrightness(x - design::spaceDefault, patchTop + design::spaceLoose)).margin(0.02));
             }
+        }
+    }
+}
+
+SCENARIO("The metal of the panel has the grain of the mockup", "[RQ-DSN-013][RQ-DSN-008]")
+{
+    GIVEN("a plain part of the panel, at a scale")
+    {
+        const juce::ScopedJuceInitialiser_GUI gui;
+        const float scale = GENERATE(design::canvasScaleMinimum, 1.0F, design::canvasScaleMaximum);
+        Panel panel;
+        const auto image = panel.imageAt(scale);
+        const auto part = (juce::Rectangle<float>{300, 20, 60, 40} * scale).toNearestInt();
+        const auto lightAt = [&](int x, int y) { return static_cast<double>(image.getPixelAt(x, y).getGreen()); };
+        const double count = part.getWidth() * part.getHeight();
+        double mean = 0;
+        for (int y = part.getY(); y < part.getBottom(); ++y)
+            for (int x = part.getX(); x < part.getRight(); ++x)
+                mean += lightAt(x, y) / count;
+        double variance = 0;
+        double neighbours = 0;
+        for (int y = part.getY(); y < part.getBottom(); ++y)
+            for (int x = part.getX(); x < part.getRight(); ++x)
+            {
+                variance += (lightAt(x, y) - mean) * (lightAt(x, y) - mean) / count;
+                neighbours += (lightAt(x, y) - mean) * (lightAt(x + 1, y) - mean) / count;
+            }
+
+        THEN("its mean and its spread are those of the same part of the mockup")
+        {
+            // Measured on docs/mockup/superjx-window-v2.svg at 100 and 200 %, from 0 to 255
+            constexpr double mockupMean = 110.7;
+            constexpr double mockupSpread = 4.1;
+            CHECK(mean == Approx(mockupMean).margin(1.5));
+            CHECK(std::sqrt(variance) == Approx(mockupSpread).epsilon(0.15));
+        }
+        THEN("a pixel does not depend on the one beside it")
+        {
+            REQUIRE(variance > 1);
+            CHECK(std::abs(neighbours / variance) < 0.15);
+        }
+        THEN("another panel has the same grain")
+        {
+            Panel other;
+            const auto same = other.imageAt(scale);
+            bool isSame = true;
+            for (int y = part.getY(); y < part.getBottom(); ++y)
+                for (int x = part.getX(); x < part.getRight(); ++x)
+                    isSame = isSame && same.getPixelAt(x, y) == image.getPixelAt(x, y);
+            CHECK(isSame);
         }
     }
 }

@@ -224,3 +224,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 2026-12-24, `plugin` 279/279, `core` 166/166, clean copy 166/166, none skipped. Sizes: `FontsTests.cpp`, `MainMenuTests.cpp`; an entry of 24 shows its text as wide as one of 48, so it is not reduced. An image of the bar and of a menu was read at 100 %: whole and clearer than before. The owner looked at them on the screen and accepted them on 2026-12-24.
 - **Assumptions**: The font change applies to all the menus, those of the connection state and of the copy included, since they share one look.
+
+### TASK-DSN-014: Draw the grain of the panel
+- **Tier**: M
+- **Status**: Done
+- **Description**: The metal of the panel gets a grain of strength `material.grain`, which no code used. The strength goes from 0.20 to 0.10, in the mockup too: the owner found the first one too busy. It shares the generator of the strips of the main display. Chosen by the owner on 2026-12-24.
+- **Requirement refs**: RQ-DSN-013, RQ-DSN-008, RQ-GUI-016
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-010)
+- **Acceptance Criteria**:
+  - Given the panel at 75, 100 and 200 %, When its metal is measured, Then the spread of its light is that of the mockup, and the grain is as fine as a pixel.
+  - Given two panels at the same scale, When both are drawn, Then their images are identical.
+- **Dependencies**: TASK-GUI-002, TASK-DSN-011
+- **Assignee**: AI
+- **Verification**: GCC on Linux. New scenario: failed on a panel without grain, then `plugin` 286 of 286 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. Spread of the light 4.1 on the mockup, less than 15 % away in the program at the three scales. Capture of the program identical to the pixel to the one that the owner chose. Panel drawn in about 190 ms at 200 %, 35 ms at 100 % (56 and 16 without grain), once for each size. Not built with MSVC.
+- **Assumptions**: The groove test compares means of 40 pixels in place of single ones, since the metal is no longer smooth. The strips of the main display keep their own strength, 0.16.
