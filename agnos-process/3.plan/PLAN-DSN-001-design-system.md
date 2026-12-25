@@ -250,3 +250,16 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: GCC on Linux. Requirement committed first, then one new scenario: 11 checks failed, then `plugin` 287 of 287 and `core` 166 of 166 passed, `core` in a clean copy, 0 skipped. The scenario found an error of the first version, which drew the names without their shapes. A capture of the program and the mockup were compared by eye: same keys. Not built with MSVC.
 - **Assumptions**: A wave is known by the name of its step, for the parameters whose identifier ends with `.waveform`: a step renamed in the data keeps its name and loses its shape, until the table of `WaveShapes.cpp` has it. The mockup still has no display above the LFO.
+
+### TASK-DSN-016: Align the mockup with the window
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: The mockup takes from the window the line below the wordmark, the copy key of B, the arrows of the copy keys and the size of the names of the keys.
+- **Requirement refs**: RQ-GUI-006, RQ-DSN-009, RQ-DSN-013
+- **ADR refs**: ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given the mockup and a capture of the window at 100 %, When they are laid one above the other, Then they differ only by what section 7.4 of FTR-DSN-001 lists.
+- **Dependencies**: TASK-GUI-014
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:

@@ -514,8 +514,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 ### 2.5 Iconography and Imagery
 
 - **Style, format**: vector shapes drawn by code, no raster image, so that every scale stays sharp.
-- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes, the waves of the LFOs and
-  those of the keys of the waveforms, above their names (RQ-GUI-020).
+- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes and
+  the waves of the keys of the waveforms, above their names (RQ-GUI-020).
 - **Sourcing policy**: drawn for SuperJX; nothing comes from an existing editor.
 
 ### 2.6 Motion and Timing
@@ -665,8 +665,8 @@ A component token refers to the semantic token shown.
 | Anatomy | small flat display, faint grid, line with its glow |
 | States implemented | idle, disabled |
 | Tokens used | `envelope.fill` = `display.glass`; `envelope.line` = `display.phosphorCore`; `envelope.glow` = `display.phosphor` |
-| Variants | envelope, or LFO: the same glass, grid, line and glow, with the wave of the LFO after its delay; the same in both Tones |
-| Behaviour owner | RQ-GUI-004, RQ-GUI-019 |
+| Variants | none: the same in both Tones |
+| Behaviour owner | RQ-GUI-004 |
 
 ### Command key
 | Field | Value |
@@ -785,13 +785,11 @@ Selected: value of the parameter. Error: state of the port.
 `docs/mockup/build_window_mockup.py` writes the reference mockup. It reads its colours, and the sizes and strengths it shares with
 the window, from `data/design-tokens.json`. Any other mockup is not kept in the repository.
 
-Intended deviations from the mockup, which stays as it is (owner, 2026-12-24):
+The mockup follows the window (owner, 2026-12-25): a change of the look of one is made in the other by the same task. Its sound,
+its names and its ports are examples. Only these differences stay:
 
-- the line below the wordmark reads ROLAND SUPER JX-10 EDITOR (owner, 2026-12-24);
-- the copy key of B reads A, arrow to the left, B, instead of B, arrow, A (owner, 2026-12-24);
-- no reason is written below the unavailable copy keys (owner, 2026-12-24);
-- each LFO section has a drawing of its wave at the height of the envelopes (owner, 2026-12-24);
-- lower case letters are drawn as capitals (owner, 2026-12-24).
+- the menu bar is not drawn: it belongs to the standalone program;
+- the displays of the window have whole pixels (RQ-DSN-008), so that their text is a little narrower at some sizes.
 
 ## 8. Testability
 

@@ -219,3 +219,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `ctest`: `plugin` 263 of 263 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. `LfoDisplayTests.cpp` covers the criteria; images read at 100 %.
 - **Assumptions**: The width of a period follows the rate alone, so a long delay leaves less than one period at the lowest rate. Random has two steps for each period. The tokens of the envelopes are used as they are.
+
+### TASK-GUI-014: Remove the LFO drawings
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: The drawing above each LFO section goes, with its code, its tests and its place in the component sheet, since the keys show the waves (owner, 2026-12-25). It undoes TASK-GUI-013.
+- **Requirement refs**: RQ-GUI-004, RQ-GUI-019, RQ-GUI-020
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-004)
+- **Acceptance Criteria**: the last one of RQ-GUI-004.
+- **Dependencies**: TASK-GUI-013, TASK-DSN-015
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
