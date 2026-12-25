@@ -159,6 +159,18 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
   - Given the first plugin removed, When the user chooses the output again in the second, Then it is opened.
 - **Dependencies**: RQ-MID-005, RQ-MID-010, RQ-DAW-011
 
+### RQ-DAW-017: Sound sending on request
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user chooses "Send sound" in the menu of the connection state, SuperJX SHALL send the whole sound as on the reload of a project (RQ-DAW-008).
+- **Rationale**: RQ-DAW-011 lets the user ask for the sending, and no command did it. The menu of RQ-GUI-014 is where the user goes when the port has failed: the reason why the sound of the project was not sent is written there too, the display having no room for it.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open output, When "Send sound" is chosen, Then the messages of RQ-DAW-008 leave in the same order.
+  - Given no open output, When the menu opens, Then "Send sound" is unavailable.
+  - Given a project whose sound was not sent, When the menu opens, Then a line gives the name of the port and the reason, until the sound is sent.
+- **Dependencies**: RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
+
 ---
 
 ## Non-Functional Requirements
@@ -178,11 +190,12 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 - **Category**: Non-Functional
 - **NFR Type**: Performance
 - **EARS Type**: State-driven
-- **Statement**: WHILE the host changes N parameters continuously, SuperJX SHALL send a new value of each of them at least once every N + 2 delays.
-- **Metric**: With a delay of 20 ms: at most 60 ms for 1 parameter, 240 ms for 10
+- **Statement**: WHILE the host changes N parameters continuously, SuperJX SHALL send a new value of each of them at least once every N + 2 sending periods, a period being the delay plus the duration of one message on the cable.
+- **Rationale**: The delay starts at the end of the previous message (RQ-MID-005): counted in delays alone, the limit could not be met beyond 12 parameters. The key mode and the bend range count twice, since they use two messages each (RQ-DAW-002).
+- **Metric**: With a delay of 20 ms and messages of 10 bytes, hence a period of 23.2 ms: at most 70 ms for 1 parameter, 280 ms for 10
 - **Measurement Method**: Automated test with a simulated clock. The delay felt with a real host and the JX-10 is measured by ear or by recording
 - **Priority**: Should
-- **Acceptance Criteria**: Given 10 parameters changed at each callback during 10 s, When the sent messages are read, Then no parameter waits more than 240 ms and the last value of each one is sent.
+- **Acceptance Criteria**: Given 10 parameters changed at each callback during 10 s, When the sent messages are read, Then no parameter waits more than 280 ms and the last value of each one is sent.
 - **Dependencies**: RQ-DAW-004, RQ-MID-005, RQ-MID-006
 
 ### RQ-DAW-016: Acceptance by VST3 hosts
