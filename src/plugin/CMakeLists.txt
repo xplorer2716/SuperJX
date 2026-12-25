@@ -13,17 +13,49 @@ juce_add_plugin(SuperJX
     NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Instrument External
-    EDITOR_WANTS_KEYBOARD_FOCUS FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     NEEDS_WINDOWS_MIDI_SERVICES FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 set(SUPERJX_PLUGIN_SOURCES
+    MidiSettings.cpp
     Processor.cpp
+    SessionRelay.cpp
+    ui/AlphaDial.cpp
+    ui/Blur.cpp
+    ui/Canvas.cpp
     ui/CharacterPainter.cpp
+    ui/CommandStrip.cpp
+    ui/ConnectionMenu.cpp
+    ui/ConnectionPanel.cpp
+    ui/ConnectionText.cpp
+    ui/ControlLayout.cpp
+    ui/ControlLookAndFeel.cpp
+    ui/ControlSections.cpp
+    ui/Controls.cpp
+    ui/CopyMenu.cpp
     ui/DisplayLayout.cpp
+    ui/EditorWindow.cpp
+    ui/EnvelopeDisplay.cpp
+    ui/EnvelopeShape.cpp
+    ui/LfoDisplay.cpp
+    ui/LfoShape.cpp
+    ui/MainMenu.cpp
+    ui/PlotDisplay.cpp
     ui/Fonts.cpp
+    ui/Glass.cpp
+    ui/Grain.cpp
+    ui/Light.cpp
+    ui/NameEntry.cpp
+    ui/Panel.cpp
+    ui/ParameterControl.cpp
+    ui/PatchArea.cpp
+    ui/PixelImage.cpp
     ui/SegmentDisplay.cpp
-    ui/SegmentShapes.cpp)
+    ui/SegmentShapes.cpp
+    ui/SoundText.cpp
+    ui/ToneColumn.cpp
+    ui/Wordmark.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")
 
@@ -36,9 +68,20 @@ juce_add_binary_data(superjx_fontdata
     "${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}/OFL.txt")
 set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
+# Application and window of the standalone program, which replace those of JUCE and their audio device (RQ-STA-016,
+# RQ-STA-017, RQ-STA-018, DEC-STA-001, DEC-STA-005): compiled in this format only, so the VST3 plugin has none of this code
+set(SUPERJX_STANDALONE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/SettingsFile.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/StandaloneApp.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ui/ApplicationContent.cpp")
+target_sources(SuperJX_Standalone PRIVATE ${SUPERJX_STANDALONE_SOURCES})
+target_compile_definitions(SuperJX_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
+
 # The sources of the JUCE modules are compiled in this target: strict warnings go to our files only (DEC-BLD-004)
 get_target_property(SUPERJX_WARNING_OPTIONS superjx_warnings INTERFACE_COMPILE_OPTIONS)
-set_source_files_properties(${SUPERJX_PLUGIN_SOURCES} PROPERTIES COMPILE_OPTIONS "${SUPERJX_WARNING_OPTIONS}")
+set_source_files_properties(${SUPERJX_PLUGIN_SOURCES} ${SUPERJX_STANDALONE_SOURCES}
+    TARGET_DIRECTORY SuperJX SuperJX_Standalone
+    PROPERTIES COMPILE_OPTIONS "${SUPERJX_WARNING_OPTIONS}")
 
 target_compile_definitions(SuperJX PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
@@ -47,6 +90,7 @@ target_link_libraries(SuperJX
     PRIVATE
         juce::juce_audio_utils
         superjx_design
+        superjx_editor
         superjx_fontdata
         superjx_midi_juce
     PUBLIC superjx_juce_options)

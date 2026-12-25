@@ -50,7 +50,7 @@ constexpr auto patchLevel = "patch";
 constexpr auto rangeKind = "range";
 constexpr auto stepsKind = "steps";
 constexpr auto noteScale = "note";
-constexpr auto wholeFile = "file";
+const std::string wholeFile = "file"; // Not a literal: GCC warns of a dangling reference when list() is given a temporary
 
 constexpr int notesPerOctave = 12;
 constexpr int octaveOfNoteZero = -1; // The middle C, note 60, is C4 (FACT-VEC-067)

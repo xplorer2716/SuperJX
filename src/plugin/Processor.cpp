@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/Processor.hpp"
 
+#include "plugin/ui/EditorWindow.hpp"
+
 #include <limits>
 
 namespace superjx::plugin
@@ -12,10 +14,17 @@ constexpr int onlyProgram = 0;
 constexpr int programCount = 1;
 } // namespace
 
-// RQ-BLD-002, DEC-DAW-001, DEC-MID-002: no port is opened here, since hosts create plugins only to list them.
+// RQ-BLD-002, DEC-DAW-001, DEC-MID-002, DEC-GUI-001: no port is opened here, since hosts create plugins only to list them.
 Processor::Processor()
-    : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true))
+    : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
+      relay(jx10::ParameterSet::vecoven3(), ports)
 {
+}
+
+// RQ-STA-016, DEC-STA-002
+SessionRelay& Processor::sessionRelay() noexcept
+{
+    return relay;
 }
 
 // RQ-BLD-002
@@ -67,10 +76,10 @@ bool Processor::hasEditor() const
     return true;
 }
 
-// RQ-BLD-002: plain JUCE window, until the design system is in place (ADR-DSN-001).
+// RQ-BLD-002, DEC-DSN-007
 juce::AudioProcessorEditor* Processor::createEditor()
 {
-    return new juce::GenericAudioProcessorEditor(*this);
+    return new ui::EditorWindow(*this, relay);
 }
 
 // RQ-BLD-002: VST3 needs at least one program; the Patches of the JX-10 are not host programs.

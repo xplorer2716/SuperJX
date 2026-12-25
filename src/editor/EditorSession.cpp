@@ -140,16 +140,34 @@ void EditorSession::setDelay(midi::Duration delay)
     wakeSending();
 }
 
-// RQ-MID-002
-void EditorSession::chooseTransport(Transport transport)
+// RQ-STA-016, DEC-STA-002
+midi::Duration EditorSession::delay() const
 {
-    core.chooseTransport(transport);
+    return core.currentDelay();
+}
+
+// RQ-MID-002
+void EditorSession::chooseTransport(Transport newTransport)
+{
+    core.chooseTransport(newTransport);
+}
+
+// RQ-MID-002, RQ-GUI-012
+Transport EditorSession::transport() const
+{
+    return core.currentTransport();
 }
 
 // RQ-MID-001
-bool EditorSession::chooseChannel(int channel)
+bool EditorSession::chooseChannel(int number)
 {
-    return core.chooseChannel(channel);
+    return core.chooseChannel(number);
+}
+
+// RQ-MID-001, RQ-GUI-012
+int EditorSession::channel() const
+{
+    return core.currentChannel();
 }
 
 // RQ-MID-001, RQ-MID-010: each opening has its own number, so that a message of an earlier one is recognised

@@ -31,6 +31,9 @@ public:
     /// Caption of a command key and line below the wordmark.
     [[nodiscard]] juce::Font labelStrong() const;
 
+    /// Menu bar and menus.
+    [[nodiscard]] juce::Font menu() const;
+
     /// Letter and title of a column.
     [[nodiscard]] juce::Font title() const;
 

@@ -111,12 +111,15 @@ public:
 
     /// Sets the pause after each message.
     void setDelay(midi::Duration delay);
+    [[nodiscard]] midi::Duration delay() const;
 
     /// Applies to the changes that wait too, except those that only SysEx can carry.
-    void chooseTransport(Transport transport);
+    void chooseTransport(Transport newTransport);
+    [[nodiscard]] Transport transport() const;
 
     /// Channel from 1 to 16; another one is refused, with false. Applies to the changes that wait too.
-    [[nodiscard]] bool chooseChannel(int channel);
+    [[nodiscard]] bool chooseChannel(int number);
+    [[nodiscard]] int channel() const;
 
     /// Closes the current port, even if it is the same one, then opens this one; a failure is told to the observer. For an
     /// output, what waits is dropped, and the message being sent is waited for.

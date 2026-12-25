@@ -32,6 +32,7 @@ class SendQueue
 public:
     /// Applies to the message already sent too.
     void setDelay(Duration delay) noexcept;
+    [[nodiscard]] Duration delay() const noexcept;
 
     /// Adds a key at the end; a key that already waits keeps its place.
     void add(Key key);

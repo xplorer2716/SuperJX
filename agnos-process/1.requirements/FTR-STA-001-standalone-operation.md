@@ -52,23 +52,31 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-003: Restoration of the MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings accepted last and open their ports, without sending a message to the synthesizer.
-- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are the three ports, the control channel, the playing channel, the transport, the delay, the choice of RQ-STA-012 and the controller assignments. A port is found by its identifier, then by its name, as in RQ-DAW-007. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
+- **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings chosen last and open their ports, without sending a message to the synthesizer.
+- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments join them when their requirements are implemented. A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given accepted settings, When the application is closed then started, Then the same ports are open, and the channels, the transport, the delay and the assignments are the same.
-  - Given a saved controller input that is missing, When the application starts, Then its name is reported, the two other ports are open and the saved choice is kept.
+  - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same.
+  - Given a choice just made, When the application is stopped by the system, Then the next start restores this choice.
+  - Given a saved identifier that no longer exists and one port with the saved name, When the application starts, Then this port is opened; and with several ports of this name, none is.
+  - Given a saved input that is missing, When the application starts, Then its name is shown as FAILED, the output is open and the saved choice is kept for the next start.
+  - Given a saved port, When "None" is chosen for it and the application is started again, Then no port is open on this side.
   - Given a saved output, When the application starts, Then no message is sent.
-- **Dependencies**: RQ-STA-001, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-DAW-007, RQ-DAW-010
+- **Dependencies**: RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
 
 ### RQ-STA-004: Start without readable settings
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
-- **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, channel 1 for control and for playing, SysEx, a delay of 20 ms and no controller assignment.
-- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005.
+- **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, control channel 1, SysEx and a delay of 20 ms, and report the reason if a settings file exists.
+- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. The initial values of the playing channel, which follows the control channel, and of the controller assignments, none, come with their requirements.
 - **Priority**: Must
-- **Acceptance Criteria**: Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported.
-- **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005
+- **Acceptance Criteria**:
+  - Given no settings file, When the application starts, Then its window opens with these values and without a message.
+  - Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported in English.
+  - Given a settings file with a channel of 17 or an unknown transport, When the application starts, Then it is refused as a whole, as a damaged one.
+  - Given a file written by a later version of its format, When the application starts, Then it is refused and the file is not changed before the next choice of the user.
+  - Given a folder that cannot be written, When a setting is chosen, Then it is applied, and the failure to save it is reported once.
+- **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005, RQ-GUI-015
 
 ### RQ-STA-005: Transmission of played messages
 - **Category**: Functional
@@ -184,6 +192,73 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output brighten, and that of the synthesizer input does not.
   - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
 - **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-DSN-001
+
+### RQ-STA-016: Menu bar of the application
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE its window is open, the standalone application SHALL show a menu bar with the menus of the table below, tick the choice in use of each entry, and apply a new choice at once.
+
+| Menu | Entry | Choices |
+|---|---|---|
+| MIDI | Input | None, or one of the inputs of the system |
+| MIDI | Output | None, or one of the outputs of the system |
+| MIDI | Control channel | 1 to 16 |
+| MIDI | Transport | SysEx, NRPN |
+| MIDI | Delay between messages | 20, 30, 50 or 100 ms |
+| Options | Window size | 75, 100, 125, 150, 175 or 200 % |
+
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.
+  - Given the menu MIDI, When another output, channel or transport is chosen, Then the session uses it, and the connection state of the window shows it.
+  - Given a port connected after the start, When MIDI > Input is opened, Then this port is listed.
+  - Given a delay of 50 ms chosen, When two messages are requested at the same time, Then the second one starts at least 50 ms after the end of the first one.
+  - Given a size of 150 % chosen, When the window is measured, Then its canvas is 2160 x 1272, whole and in its proportions, and the menu bar hides no part of it.
+  - Given a window resized by its corner to a size that is not in the list, When Options > Window size is opened, Then no size is ticked.
+  - Given a screen too small for a size, When this size is listed, Then it cannot be chosen.
+  - Given the VST3 plugin in a host, When its window is shown, Then it has no menu bar.
+- **Dependencies**: RQ-BLD-002, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-GUI-012, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, RQ-DSN-005, RQ-DSN-008, ADR-STA-001, ADR-DSN-001
+
+### RQ-STA-017: Absence of audio
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The standalone application SHALL open no audio device, and offer no audio setting: no device, sample rate, buffer size, test sound nor mute.
+- **Rationale**: Asked by the owner on 2026-12-24: SuperJX is a MIDI application, and makes no sound. The window supplied by JUCE for this format opens an audio device at its start and offers these settings, with MIDI inputs that would be opened a second time (RQ-STA-001).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the application running, When its menus and its window are read, Then none of these settings exists, and the window has no other button "Options".
+  - Given the application running, When its code is examined, Then no `AudioDeviceManager` is created.
+  - Given a computer without any audio device, When the application starts, Then its window opens without a message.
+  - Given the application running, When a port is chosen, Then it is opened once only.
+- **Dependencies**: RQ-BLD-002, RQ-STA-001, ADR-STA-001
+
+### RQ-STA-018: Separation from the hosted plugin
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE SuperJX runs in a VST3 host, it SHALL neither read nor write the settings of the standalone application, show its menu bar, open a port that neither the user nor the project has chosen, nor open a window of its own.
+- **Rationale**: Asked by the owner on 2026-12-24: what is made for the application must respect the constraints of a plugin. A host creates plugins to scan them, several at a time in one process, on a computer that may not be that of the project: settings shared between them would open the same port twice, or a port that the project does not name. In a host, these settings belong to the project (RQ-DAW-007), and a modal window can freeze it (DEC-GUI-005).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given settings saved by the application, When a plugin is created, shown and deleted, Then no port is opened and the settings file is neither read nor changed.
+  - Given the VST3 bundle, When its sources are listed, Then neither the application class nor the storage of its settings is among them.
+  - Given two plugins in one process, When the channel of one is changed, Then that of the other does not change.
+- **Dependencies**: RQ-BLD-002, RQ-DAW-007, RQ-DAW-010, RQ-DAW-013, RQ-DAW-016, ADR-STA-001, ADR-DAW-001
+
+### RQ-STA-019: Restoration of the window size
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the standalone application starts, SuperJX SHALL give its window the size that the user chose last, reduced to what the screen holds, and 100 % if none was chosen.
+- **Rationale**: Asked by the owner on 2026-12-24. The size is that of RQ-DSN-008, chosen in the menu Options (RQ-STA-016) or by the corner of the window. A reduction made for a smaller screen is not a choice: the size comes back with the larger screen. The place of the window is not kept, since the screen it was on can be gone: the window is centred. In a host, the size belongs to the host and to the project (RQ-STA-018).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given a size of 125 % chosen in the menu, When the application is closed then started, Then its canvas is 1800 x 1060.
+  - Given a window dragged by its corner to a canvas 1600 wide, When the application is closed then started, Then its canvas is 1600 wide, in its proportions.
+  - Given a size chosen and no other change for one second, When the application is stopped by the system, Then the next start restores this size.
+  - Given a saved size that the screen cannot hold, When the application starts, Then the whole window is on the screen, never below `canvas.scaleMinimum`, and the saved size is kept.
+  - Given a settings file without a size, When the application starts, Then the MIDI settings are restored and the window opens at 100 %.
+  - Given a settings file with a size outside of `canvas.scaleMinimum` to `canvas.scaleMaximum`, When the application starts, Then the file is refused as a whole, as in RQ-STA-004.
+- **Dependencies**: RQ-STA-003, RQ-STA-004, RQ-STA-016, RQ-STA-018, RQ-DSN-008, ADR-STA-001
 
 ---
 

@@ -64,23 +64,26 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 ### RQ-DSN-006: Visual identity of each Tone
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL print the key captions of Tone A in `accent.toneA`, those of Tone B in `accent.toneB`, and show the letter A or B on a flat plate at the head of each column.
+- **Statement**: SuperJX SHALL print the key captions of Tone A and of PART A in `accent.toneA`, those of Tone B and of PART B in `accent.toneB`, and show the letter A or B on a flat plate at the head of each column and in the title of each part.
 - **Rationale**: With the same sections on both sides, editing the wrong Tone is the main risk of the window. Both colours are those of key captions of the JX-10 (FACT-PHO-018). Amber and blue stay distinct for the most common colour vision deficiencies, and the letter does not depend on colour.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given both columns, When they are drawn, Then the key captions of the left one use `accent.toneA`, those of the right one `accent.toneB`, and the plates at their heads show A and B.
+  - Given the Patch area, When it is drawn, Then the letter, the line of the title and the key captions of PART A use `accent.toneA`, those of PART B `accent.toneB`, and no other section of the area uses one of them.
   - Given the window shown in shades of grey, When a user looks at a column, Then its letter and its title tell which Tone it holds.
 - **Dependencies**: RQ-DSN-003
 
 ### RQ-DSN-007: Appearance of the fluorescent display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphor` on `display.glass`, with the unlit segments visible at `display.unlit`, and with lengths expressed as fractions of the character cell.
-- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009, FACT-PHO-057). Its unlit segments can be seen while it is lit (FACT-PHO-058). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777).
+- **Statement**: SuperJX SHALL draw the fluorescent display as slanted segments in `display.phosphorCore` on `display.glass`, with a narrow glow and a wide haze in `display.phosphor`, with the unlit segments visible at `display.unlit` and `display.unlitVeil`, with a fixed texture of dust and smears on the glass of the main display, and with lengths expressed as fractions of the character cell.
+- **Rationale**: The JX-10 has a fluorescent display of 32 characters on one line (FACT-VEC-308), with slanted segments (drawings of FACT-VEC-027 and FACT-VEC-107, checked on pages 10 and 27; photographs, FACT-PHO-009, FACT-PHO-057). Its unlit segments can be seen while it is lit (FACT-PHO-058). Fractions keep the proportions at every scale, the glow included (FACT-XPR-108, FACT-XPR-777). Glow, haze, colours and texture are those that the owner retained beside the photographs of their JX-10 (2026-12-23; FACT-PHO-066, FACT-PHO-067). The point marks an edited cell, as on the JX-10 (FACT-PHO-059, FACT-PHO-064).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an empty display, When it is drawn, Then the unlit segments of all its cells are visible.
   - Given the scale doubled, When the display is drawn, Then the segment thickness and the glow radius in pixels are doubled, to within one pixel.
+  - Given two texts with a character in common at the same place, When both are drawn, Then the texture of the glass is the same.
+  - Given a cell marked as edited, When it is drawn, Then its point is lit, whatever its character; no character lights it.
 - **Dependencies**: RQ-DSN-003, RQ-DSN-008
 
 ### RQ-DSN-008: Uniform scaling of the window
@@ -91,7 +94,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the window at 100 %, When its width is doubled, Then its height, texts and strokes are doubled and no control moves relative to the others.
-  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings, without the glow of their neighbours, are identical to the pixel.
+  - Given a scale of 137 %, When a character appears twice on a display line, Then both drawings, without the glow of their neighbours nor the texture of the glass, are identical to the pixel.
 - **Dependencies**: RQ-DSN-003
 
 ### RQ-DSN-009: Typeface independent of the system
@@ -164,6 +167,21 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Priority**: Must
 - **Acceptance Criteria**: Given the window at 100 %, When the bounds of all the controls are read, Then none is narrower or lower than 24.
 - **Dependencies**: RQ-DSN-003
+
+### RQ-DSN-015: Menu text size
+- **Category**: Non-Functional
+- **NFR Type**: Usability
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL draw the texts of its menu bar and of its menus at the size `type.menu`.
+- **Rationale**: The owner found these texts blurred at 100 % on 2026-12-24, and asked for a larger font. At `type.label`, a stroke of a small letter is thinner than a pixel and spreads over two. The other texts of the window are in capitals, which stay legible at this size. Compared from 10 to 14 on a screen at 96 dpi: 14 is the clearest, and an entry of `size.targetMinimum` holds it without any reduction.
+- **Metric**: `type.menu`, 14 units, at a window size of 100 %
+- **Measurement Method**: Automated test on the fonts that the menus use and on the height of their entries; look on the screen by the owner
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a menu open at 100 %, When its fonts are read, Then those of the bar and of the entries have the size `type.menu`.
+  - Given an entry of the lowest height, When its text is drawn, Then its font is not reduced.
+  - Given the longest title of the bar, When the bar is drawn, Then the title is whole.
+- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-016
 
 ---
 
@@ -252,7 +270,8 @@ later, because it looks intentional.
   red lights, sliders with a red dot, titles in the middle of a thin line, blue-green display. The mockup
   `docs/mockup/superjx-window-v2.svg` is the reference. It replaces the first choice of a flat graphite style.
 - **Lights and positions give the values.** A red light shows the chosen step, the cap of a slider its value. A colour of
-  caption tells what a key belongs to, never a value: amber for Tone A, blue for Tone B and for functions, red for copies.
+  caption tells what a key belongs to, never a value: amber for Tone A, blue for Tone B, white
+  for what concerns both, red for copies.
 - **One raised display.** The main display has the bevelled frame of the JX-10. The small ones are flat glasses, so that the
   window is not overloaded (owner, 2026-12-23).
 - **What looks like a key is a key.** Relief means that an element can be operated; a mark is flat (RQ-DSN-014).
@@ -305,8 +324,9 @@ fractions of section 2.7.
 | `colour.red.200` | `#FFC2BD` |
 | `colour.green.500` | `#4FE07B` |
 | `colour.green.200` | `#D6FFE0` |
-| `colour.phosphor.400` | `#3DF0C4` |
-| `colour.phosphor.200` | `#A9F7E8` |
+| `colour.phosphor.400` | `#25C9CD` |
+| `colour.phosphor.300` | `#7FB4B4` |
+| `colour.phosphor.200` | `#BDF8F8` |
 
 `metal` holds the warm greys of the panel, `black` the neutral ones of the keys. The hues come from the photographs
 (FACT-PHO-011, FACT-PHO-018, FACT-PHO-019); the lightnesses are chosen by eye, since the photographs do not give them.
@@ -340,10 +360,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `text.primary` | `metal.100` | Titles, captions, scales |
 | `text.disabled` | `metal.150` | Captions of an unavailable control on the panel |
 | `text.disabledKey` | `metal.200` | Captions of an unavailable key |
-| `accent.toneA` | `amber.400` | Keys of Tone A (Upper) |
-| `accent.toneB` | `sky.400` | Keys of Tone B (Lower) |
+| `accent.toneA` | `amber.400` | Keys of Tone A (Upper) and of PART A |
+| `accent.toneB` | `sky.400` | Keys of Tone B (Lower) and of PART B |
 | `accent.patch` | `metal.100` | Keys of the Patch |
-| `accent.function` | `sky.400` | Keys of KEY MODE, CHASE PLAY, link and transport |
+| `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY, link and transport |
 | `accent.transfer` | `coral.400` | Keys that copy a Tone |
 | `light.off` | `metal.700` | Light off |
 | `light.on` | `red.500` | Light of a chosen step |
@@ -352,8 +372,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `light.openCore` | `green.200` | Its bright centre |
 | `light.failure` | `red.500` | Port that failed |
 | `slider.dot` | `vermilion.500` | Dot on the cap of a slider |
-| `display.phosphor` | `phosphor.400` | Glow, unlit segments |
+| `display.phosphor` | `phosphor.400` | Glow, haze, unlit segments |
 | `display.phosphorCore` | `phosphor.200` | Lit segments, envelope line |
+| `display.unlitSegment` | `phosphor.300` | Veil over the unlit segments |
 | `display.glassTop` | `glass.950` | Glass, top |
 | `display.glass` | `glass.900` | Glass, bottom |
 
@@ -370,7 +391,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.caption` | `size.8` | 8, `type.weightStrong` | Caption of a control or of a key |
 | `type.captionMinimum` | `size.6-5` | 6.5 | Smallest caption, for a long step name such as TRIANGLE |
 | `type.label` | `size.10` | 10 | Section title and name of the dial; in the strong weight, caption of a command key and line below the wordmark |
+| `type.menu` | `size.14` | 14 | Menu bar of the application and all the menus (RQ-DSN-015); asked for by the owner, not on the mockup |
 | `type.title` | `size.18` | 18, `type.weightStrong` | Letter and title of a column |
+| `type.wordmarkSpacing` | `size.2-4` | 2.4 | Added between two letters of the line below the wordmark; value of the mockup |
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |
 
 - **Dynamic-fit bounds**: a key caption shrinks from `type.caption` to `type.captionMinimum` to fit its cap; no other text does.
@@ -397,6 +420,31 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.rowHeight` | 146 | Row of sections |
 | `layout.envelopeRowHeight` | 208 | Row with the envelopes |
 | `layout.patchHeight` | 178 | Patch area |
+| `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
+| `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
+| `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
+| `layout.stateOffset` | 38 | From the top of the window to the display of the connection state; value of the mockup |
+| `layout.wordmarkInset` | 34 | From the left of the window to the wordmark; value of the mockup |
+| `layout.wordmarkOffset` | 32 | From the top of the window to the wordmark; value of the mockup |
+| `layout.wordmarkLineOffset` | 76 | From the top of the window to the base of the line below the wordmark; value of the mockup |
+| `layout.displayInset` | 372 | From the left of the window to the main display; value of the mockup |
+| `layout.displayOffset` | 17 | From the top of the window to the main display; value of the mockup |
+| `layout.dialInset` | 970 | From the left of the window to the alpha dial; value of the mockup |
+| `layout.dialOffset` | 14 | From the top of the window to the alpha dial; value of the mockup |
+| `layout.dialNameInset` | 1056 | From the left of the window to the name of the dial; value of the mockup |
+| `layout.dialNameOffset` | 21 | From the top of the window to the base of this name; value of the mockup |
+| `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
+| `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
+| `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
+| `layout.letterInset` | 9 | From the left of a column to the plate of its letter; value of the mockup |
+| `layout.letterOffset` | 13 | From the top of a column to the plate of its letter; value of the mockup |
+| `layout.titleGap` | 15 | Between the plate, the title of a column and the start of its line; value of the mockup |
+| `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
+| `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
+| `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
+| `layout.linkOffset` | 291 | From the top of the strip of commands to the line of the title LINK; value of the mockup |
+| `layout.envelopeOffset` | 22 | From the top of a row to its envelopes; value of the mockup |
+| `layout.envelopeInset` | 2 | From each end of the controls of a section to its envelope; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
 | `size.controlHeight` | 104 | Slider, or four keys |
 | `size.keyPitch` | 26 | Height of one key with its frame |
@@ -406,8 +454,31 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.stepWidth` | 58 | Column of keys |
 | `size.stepWideWidth` | 78 | Column of keys with long labels (key mode) |
 | `size.toggleWidth` | 36 | On/off key |
+| `size.transportWidth` | 66 | Key of the transport, with its light; value of the mockup |
+| `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
+| `size.keyMargin` | 2 | Frame around the cap of a key, and free space on the right of a column of keys; value of the mockup |
+| `size.lightWidth` | 8 | Light; value of the mockup |
+| `size.lightHeight` | 5 | Light; value of the mockup |
+| `size.sliderCap` | 17 | Side of the cap of a slider; value of the mockup |
+| `size.sliderDot` | 3.5 | Diameter of its dot; value of the mockup |
+| `size.sliderEnd` | 11 | From each end of a slider to the middle of its cap at its limit; value of the mockup |
+| `size.slotWidth` | 14 | Slot of a slider; value of the mockup |
+| `size.railWidth` | 5.6 | Metal bottom of a slot; value of the mockup |
+| `size.scaleInset` | 2.5 | What a short line of a scale lacks at its end; value of the mockup |
+| `size.dialGroove` | 75 | Diameter of the groove around the disc of the dial; value of the mockup |
+| `size.dialDisc` | 71 | Diameter of its disc; value of the mockup |
+| `size.dialDimple` | 19 | Diameter of its hollow; value of the mockup |
+| `size.dialDimpleAcross` | 14 | From the middle of the dial to its hollow, across; value of the mockup |
+| `size.dialDimpleDown` | 17 | The same, down; value of the mockup |
 | `size.envelopeHeight` | 42 | Envelope display |
+| `size.envelopeMargin` | 7 | Glass above and below the line of an envelope; value of the mockup |
+| `size.wordmarkHeight` | 22.8 | Letters of the wordmark; value of the mockup |
+| `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
+| `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
+| `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
+| `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
+| `size.partPlate` | 14 | Side of the plate of the letter in the title of PART A or PART B; chosen in TASK-DSN-012, approved by the owner |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
   118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
@@ -424,6 +495,11 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `stroke.scaleCentre` | 2 | Middle line of a scale with a sign |
 | `stroke.focus` | 2 | Focus ring |
 | `stroke.envelope` | 1.5 | Envelope line |
+| `stroke.envelopeGlow` | 3 | Line that gives its glow, once blurred like that of a character; value of the mockup |
+| `stroke.envelopeGrid` | 0.7 | Grid of an envelope; value of the mockup |
+| `stroke.envelopeDash` | 1.5 | Dash of this grid; value of the mockup |
+| `stroke.envelopeDashGap` | 2.5 | Space between two dashes; value of the mockup |
+| `stroke.groove` | 1.8 | Dark line of a groove; value of the mockup |
 | `stroke.grooveEdge` | 6 | Rounded edge above a groove |
 
 - **Elevation model**: light from the upper left. Keys, caps, dial and main display are raised and cast a short shadow to the
@@ -432,7 +508,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 ### 2.5 Iconography and Imagery
 
 - **Style, format**: vector shapes drawn by code, no raster image, so that every scale stays sharp.
-- **Shapes**: the wordmark and the arrow of the copy keys. Waveforms are written, not drawn.
+- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes and the waves of the LFOs. The keys of the waveforms are written, not drawn.
 - **Sourcing policy**: drawn for SuperJX; nothing comes from an existing editor.
 
 ### 2.6 Motion and Timing
@@ -448,7 +524,7 @@ piece, the middle bar in two halves, four side verticals, two central ones and f
 
 Lengths are fractions of the width of the cell; the vertical axis goes from 0 to 4/3. The proportions agree with two
 photographs of the JX-10 display (FACT-PHO-010, FACT-PHO-059): 0.64 between the left and right segments for 0.58 to 0.63
-measured, 1.02 between the top and bottom ones for about 1.0, a thickness of 0.09 for about 0.11, enlarged by the
+measured, 1.02 between the top and bottom ones for about 1.0, a thickness of 0.105 for about 0.11, enlarged by the
 overexposure. The slant is the measured one, 0.10 in the middle of the display. A character is about 45 pixels wide on the
 larger photograph, so a second decimal is partly a choice.
 
@@ -474,40 +550,54 @@ place and this size are close to those measured on the larger photograph (FACT-P
 | `display.segmentRight` | 0.82 | Right segments |
 | `display.segmentTop` | 0.14 | Top segments |
 | `display.segmentBottom` | 1.16 | Bottom segments |
-| `display.segmentStroke` | 0.09 | Thickness |
-| `display.segmentGap` | 0.03 | Shortening at each end |
+| `display.segmentStroke` | 0.105 | Thickness |
+| `display.segmentGap` | 0.03 | Shortening at each end, diagonals excepted |
+| `display.diagonalSide` | 0.055 | From the axis of the outer vertical to the outer end of a diagonal |
+| `display.diagonalBar` | 0.02 | From the axis of the top or bottom bar to this end |
+| `display.diagonalCentre` | 0.115 | From the centre of the cell to the inner end of a diagonal |
 | `display.slant` | 0.10 | Horizontal shift per unit of height |
-| `display.unlit` | 0.06 | Light of an unlit segment, relative to a lit one |
-| `display.glowRadius` | 0.12 | Radius of the glow |
-| `display.glowLevel` | 0.60 | Strength of the glow |
+| `display.unlit` | 0.06 | Light of the phosphor in an unlit segment |
+| `display.unlitVeil` | 0.11 | Strength of `display.unlitSegment` over it |
+| `display.glowWidth` | 0.20 | Thickness of the segments that give the glow |
+| `display.glowRadius` | 0.113 | Blur of the glow |
+| `display.glowLevel` | 0.80 | Strength of the glow |
+| `display.hazeWidth` | 0.55 | Thickness of the segments that give the haze |
+| `display.hazeRadius` | 0.28 | Blur of the haze |
+| `display.hazeLevel` | 0.42 | Strength of the haze |
 
 Lines are centred in the height of their glass. Widths follow: main display 2 x (7 + 16 + 13) + 32 x 15 = 552, Tone name
 2 x 13 + 10 x 15 = 176, connection state 2 x 10 + 20 x 9.8 = 216.
 
 Deviations from the JX-10, all intended:
 - **Unlit segments**: on a lit JX-10 display they reflect the light of the room, grey or reddish (FACT-PHO-012,
-  FACT-PHO-058). SuperJX draws them in the colour of the phosphor, very dark, always visible (RQ-DSN-007).
+  FACT-PHO-058). SuperJX draws them in a dark blue-grey, always visible (RQ-DSN-007).
 - **Digit 0**: it has no slash on the JX-10 (FACT-PHO-009). SuperJX gives it one, to draw it differently from the letter O
   (RQ-GUI-010).
 - **Mark below each cell**: its use is not known (FACT-PHO-058). SuperJX does not draw it.
 - **Two lines**: the JX-10 has one (RQ-GUI-008).
-- **Glow**: chosen by eye, since the photographs do not allow it to be measured.
+- **Glow and haze**: chosen by eye by the owner, since the photographs do not allow them to be measured.
+- **Diagonals**: the four are the same, while those of the JX-10 differ (FACT-PHO-066).
 
 ### 2.8 Materials
 
 | Semantic token | Value | Role |
 |---|---|---|
-| `material.grain` | 0.20 | Strength of the fine grain of the panel |
+| `material.grain` | 0.10 | Strength of the fine grain of the panel; chosen by the owner on captures of the program |
 | `material.stripGrain` | 0.16 | Strength on the strips of the main display |
 | `material.sheen` | 0.09 | Light on the top of the panel |
+| `material.edgeLight` | 0.13 | Light on the rounded edge above a groove; value of the mockup |
+| `material.envelopeGrid` | 0.13 | Strength of the grid of an envelope; value of the mockup |
+| `material.edgeShadow` | 0.50 | Shadow of this edge, against the groove; value of the mockup |
 | `material.shadow` | 0.32 | Strength of the cast shadows of keys, caps, dial and main display |
 | `material.highlight` | 0.50 | Strength of the lit upper edges of the caps |
 | `material.lip` | 0.55 | Strength of the lit edge below and on the right of a frame |
 | `material.lightGlow` | 0.38 | Strength of the halo of a light |
+| `material.dust` | 0.10 | Greatest strength of a speck of dust on the glass of the main display |
+| `material.smear` | 0.13 | Greatest strength of a smear on this glass |
 | `material.reflection` | 0.028 | Strength of the reflection on the glass of the main display; value of the mockup |
 
-The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23); grain and gradients keep their
-strength.
+The shadows and edges are lighter than on the photographs, as the owner asked (2026-12-23), and so is the
+grain of the panel (2026-12-25); the gradients keep their strength.
 
 - **Panel**: diagonal gradient of the three `surface.panel` tokens, grain, light on the top (FACT-PHO-014).
 - **Grooves**: dark line, lit edge below, rounded edge above; they separate the header, the columns and the Patch area.
@@ -515,6 +605,8 @@ strength.
 - **Main display**: four bevels in different blacks, two strips in the grey of the panel, a recessed glass with a faint
   reflection (FACT-PHO-013).
 - **Reflection of the main glass**: slanted band from 0.60 to 0.86 of the width of the glass at its top, 0.48 to 0.74 at its bottom.
+- **Texture of the main glass**: specks of dust and a few smears, always the same ones at every scale, below the characters and
+  the reflection. The small displays have none.
 - **Small displays**: flat glass with a thin dark edge and a thin lit line below. No bevel, no shadow around, no reflection.
 
 ## 3. Component Interaction States
@@ -525,7 +617,7 @@ strength.
 | Hover | pointer over | Upper edge of the cap in `text.primary`; for a display that can be clicked, its whole edge | Marks and envelopes do not react |
 | Pressed | button down or dragging | Cap darker (`surface.keyDark`), without its shadow | The display shows the value |
 | Focused | keyboard focus | Ring of `stroke.focus` in `text.primary`, outside the control | Visible without a pointer |
-| Disabled | function unavailable | Captions in `text.disabled` or `text.disabledKey`, lights off, dot of the slider in `light.off` | The reason is written in the title of the section |
+| Disabled | function unavailable | Captions in `text.disabled` or `text.disabledKey`, lights off, dot of the slider in `light.off` | The reason is written in the title of the section; the copy keys have none (RQ-GUI-013) |
 | Selected | chosen step, link on | Light in `light.on` beside or above the key | Differs by its lightness, not only by its hue |
 | Error | failed port | Light in `light.failure`, and the word FAILED | |
 
@@ -556,8 +648,8 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | title in the middle of a thin line, as the groups of keys of the JX-10 (FACT-PHO-016); no frame |
 | States implemented | idle, disabled |
-| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary` |
-| Variants | with or without an envelope |
+| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary`; for a part of the Patch, `surface.plate`, `size.partPlate`, `accent.toneA`, `accent.toneB` |
+| Variants | with or without an envelope; PART A and PART B: the letter on a small flat plate, the letter and the line in the accent of the Tone |
 | Behaviour owner | RQ-GUI-002, RQ-GUI-007, RQ-GUI-013 |
 
 ### Envelope display
@@ -566,13 +658,13 @@ A component token refers to the semantic token shown.
 | Anatomy | small flat display, faint grid, line with its glow |
 | States implemented | idle, disabled |
 | Tokens used | `envelope.fill` = `display.glass`; `envelope.line` = `display.phosphorCore`; `envelope.glow` = `display.phosphor` |
-| Variants | none; the same in both Tones |
-| Behaviour owner | RQ-GUI-004 |
+| Variants | envelope, or LFO: the same glass, grid, line and glow, with the wave of the LFO after its delay; the same in both Tones |
+| Behaviour owner | RQ-GUI-004, RQ-GUI-019 |
 
 ### Command key
 | Field | Value |
 |---|---|
-| Anatomy | key alone in its frame; light above for the link |
+| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B |
 | States implemented | idle, hover, pressed, focused, selected (link only), disabled |
 | Tokens used | those of the step selector; caption = `accent.transfer` for a copy, `accent.function` for the link |
 | Variants | none |
@@ -592,16 +684,16 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | flat square plate with the letter A or B; no edge, gradient, shadow nor light |
 | States implemented | idle |
-| Tokens used | `surface.plate`, `type.title`, `accent.toneA`, `accent.toneB` |
+| Tokens used | `surface.plate`, `radius.control`, `size.letterPlate`, `layout.letterInset`, `layout.letterOffset`, `type.title`, `accent.toneA`, `accent.toneB` |
 | Variants | none |
 | Behaviour owner | none: it is a mark (RQ-DSN-006, RQ-DSN-014) |
 
 ### Fluorescent display
 | Field | Value |
 |---|---|
-| Anatomy | glass, unlit segments and points, glow, lit segments and points; bevelled frame and strips for the main display only |
+| Anatomy | glass, its texture (main display), unlit segments and points, haze, glow, lit segments, lit point of an edited cell; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
 | States implemented | idle, hover (names and connection state), focused (name entry), disabled |
-| Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.glass` |
+| Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.unlitSegment`, `display.glass`, `material.dust`, `material.smear` |
 | Variants | main display, raised, of two lines of 32 characters; small flat displays: Tone name of one line of 10 characters, connection state of two lines of 20 |
 | Behaviour owner | RQ-GUI-008 to RQ-GUI-012 |
 
@@ -617,9 +709,9 @@ A component token refers to the semantic token shown.
 ### Wordmark
 | Field | Value |
 |---|---|
-| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, EDITOR FOR THE JX-10 SYNTHESIZER |
+| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, ROLAND SUPER JX-10 EDITOR |
 | States implemented | idle |
-| Tokens used | `text.primary`, `type.label`, `type.weightStrong` |
+| Tokens used | `text.primary`, `type.label`, `type.weightStrong`, `type.wordmarkSpacing`, `size.wordmarkHeight` |
 | Variants | none |
 | Behaviour owner | none: RQ-DSN-013 |
 
@@ -648,7 +740,7 @@ A component token refers to the semantic token shown.
 | `text.primary` | `surface.panelLight` / `surface.panel` / `surface.panelDark` | 4.5 | 4.6 / 5.5 / 7.0 |
 | `accent.toneA` / `accent.toneB` / `accent.patch` / `accent.transfer` | `surface.key` | 4.5 | 6.7 / 6.8 / 10.4 / 5.4 |
 | `accent.toneA` / `accent.toneB` | `surface.plate` | 4.5 | 9.0 / 9.1 |
-| `display.phosphorCore` | `display.glass` | 4.5 | 14.7 |
+| `display.phosphorCore` | `display.glass` | 4.5 | 15.4 |
 | `border.control` | `surface.panelLight` / `surface.panel` / `surface.groove` | 3 | 3.1 / 3.7 / 10.9 |
 | `text.disabled` | `surface.panelLight` / `surface.panel` | 3 | 3.1 / 3.7 |
 | `text.disabledKey` | `surface.key` | 3 | 4.7 |
@@ -656,7 +748,7 @@ A component token refers to the semantic token shown.
 
   Captions of keys are measured on the middle of the gradient, where they are printed. Accents that share a value with
   another one are not repeated.
-  An unlit segment has 1.1:1 on the glass and 13:1 with a lit one: just visible, and never read as a character.
+  An unlit segment has 1.3:1 on the glass and 11:1 with a lit one: just visible, and never read as a character.
 - **Minimum hit target size**: `size.targetMinimum` (RQ-DSN-012).
 - **Resizability**: RQ-DSN-008.
 - **Never colour alone**: a Tone has its letter; a chosen step has its light, much lighter than the others; an unavailable
@@ -685,6 +777,14 @@ Selected: value of the parameter. Error: state of the port.
 
 `docs/mockup/build_window_mockup.py` writes the reference mockup. It reads its colours, and the sizes and strengths it shares with
 the window, from `data/design-tokens.json`. Any other mockup is not kept in the repository.
+
+Intended deviations from the mockup, which stays as it is (owner, 2026-12-24):
+
+- the line below the wordmark reads ROLAND SUPER JX-10 EDITOR (owner, 2026-12-24);
+- the copy key of B reads A, arrow to the left, B, instead of B, arrow, A (owner, 2026-12-24);
+- no reason is written below the unavailable copy keys (owner, 2026-12-24);
+- each LFO section has a drawing of its wave at the height of the envelopes (owner, 2026-12-24);
+- lower case letters are drawn as capitals (owner, 2026-12-24).
 
 ## 8. Testability
 

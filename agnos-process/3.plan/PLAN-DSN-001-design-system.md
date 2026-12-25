@@ -11,7 +11,7 @@ the look only: they come after the functional work (owner, 2026-12-23). The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
-- **Requirements**: RQ-DSN-001 to RQ-DSN-014, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
+- **Requirements**: RQ-DSN-001 to RQ-DSN-015, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
 - **ADRs**: ADR-DSN-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.
@@ -68,7 +68,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-004: Draw the standard controls
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Single `LookAndFeel` for the slider, the step selector with its variants, the command key and the alpha dial, in all the states of section 3, with the materials of section 2.8 and the accent colour of their area.
 - **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-010, RQ-DSN-012, RQ-DSN-013, RQ-GUI-017
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005)
@@ -79,8 +79,8 @@ This plan implements the tasks in the format specified below.
   - Given the same control in Tones A and B, When both are drawn, Then the images differ only by `accent.toneA` and `accent.toneB`.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 224 of 224 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. States, colours, number of keys and columns, targets, and difference between both Tones checked on images drawn at 400 % (`ControlsTests.cpp`). Appearance not yet compared with the mockup by the owner.
+- **Assumptions**: New `size.*` tokens with the values of the mockup, listed in section 2.3 of FTR-DSN-001. Shadows and halos are drawn without blur. The dial and the command key are drawn here; their behaviour comes with TASK-GUI-011 and TASK-GUI-009. The ring shows for the Tab key only, not after a click. A press on the cap of a slider does not move it, a press elsewhere brings it there.
 
 ### TASK-DSN-005: Draw the fluorescent display
 - **Tier**: M
@@ -102,7 +102,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-006: Draw the section components
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Section title on its line, envelope drawing from four values, connection state with its lights and texts, letter of a Tone, wordmark, and the image of the panel.
 - **Requirement refs**: RQ-DSN-003, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013, RQ-DSN-014, RQ-GUI-004
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-005, DEC-DSN-010)
@@ -116,12 +116,12 @@ This plan implements the tasks in the format specified below.
   - Given a value that changes, When the window is drawn again, Then the image of the panel is not computed again.
 - **Dependencies**: TASK-DSN-001, TASK-DSN-002, TASK-DSN-003
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 252 of 252 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Shape and same images: `EnvelopeDisplayTests.cpp`; unavailable title: `PatchAreaTests.cpp`; states of a port and names of 40 characters: `ConnectionPanelTests.cpp`; letter: `ToneColumnTests.cpp`; panel image drawn once: `EditorWindowTests.cpp`. Image of the wordmark compared by eye with the mockup: same place, shape and colour. The envelopes are not in the window yet: TASK-GUI-010 compares them.
+- **Assumptions**: New tokens with the values of the mockup, for the envelope and the wordmark (FTR-DSN-001). The outlines of the letters stay in `Wordmark.cpp`, as a drawing, not as tokens. Glass and blur are shared by both displays.
 
 ### TASK-DSN-007: Render the component sheet
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Logical canvas with a single transform, and a development program, not distributed, that places every component in every state on it and writes images at 75 %, 100 % and 200 % for the review by the owner.
 - **Requirement refs**: RQ-DSN-005, RQ-DSN-006, RQ-DSN-007, RQ-DSN-008, RQ-DSN-013
 - **ADR refs**: ADR-DSN-001 (DEC-DSN-007, DEC-DSN-010)
@@ -133,8 +133,8 @@ This plan implements the tasks in the format specified below.
   - Given the files included in the plugin, When they are listed, Then none is a photograph.
 - **Dependencies**: TASK-DSN-004, TASK-DSN-005, TASK-DSN-006
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: `ctest`: `plugin` 258 of 258 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. Proportions and limits of the scale: `EditorWindowTests.cpp`. `superjx_component_sheet` writes the three images (1080 x 636, 1440 x 848, 2880 x 1696) and prints the time of the panel: 12 ms at 75 %, 21 ms at 100 %, 82 ms at 200 %; `ctest` runs it each time. Each component of section 4 was looked for by eye in the image at 100 %, in each state listed. The only files included in the plugin are the font and its licence, and no picture is versioned in `src` or `data`. The owner compared the image with the mockup and accepted it on 2026-12-24.
+- **Assumptions**: Hover, press and focus are given to the drawing functions, or told to the components, since the program has no pointer. The main display does not react to the pointer (section 4 lists the hover for the names and the connection state), although a double click on it starts the entry of the name of the Patch: to be confirmed by the owner.
 
 ### TASK-DSN-008: Adjust the display values
 - **Tier**: M
@@ -185,10 +185,10 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-011: Apply the retained display look
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Look of the display closer to the photographs of the owner's JX-10, retained by the owner on 2026-12-23 after comparison at 100 %, to be refined later. Values of the trial, as fractions of the cell: `display.phosphor` `#25C9CD`, `display.phosphorCore` `#BDF8F8`; thickness 0.105; narrow glow of width 0.20, blur 0.113 and level 0.80; wide haze of width 0.55, blur 0.28 and level 0.42; unlit segments `#7FB4B4` at 0.11 over the phosphor at 0.06; dust on the glass at 0.10 and smears at 0.13, as a fixed texture; diagonals whose ends are at 0.055 from the vertical and 0.02 from the bar on one side, at 0.115 from the centre on the other. The point is kept for the edit mark: `.` becomes the lower left diagonal, as `,`, and `!` and `?` no longer light it.
 - **Requirement refs**: RQ-DSN-007, RQ-DSN-008, RQ-DSN-013, RQ-GUI-010
-- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, to be amended)
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-008, amended)
 - **Acceptance Criteria**:
   - Given the token file, When the display is drawn, Then its colours, glow, haze, unlit segments and texture come from tokens with the values above.
   - Given two texts with a character in common at the same place, When both are drawn, Then the texture of the glass is the same, and RQ-DSN-008 still holds.
@@ -196,19 +196,45 @@ This plan implements the tasks in the format specified below.
   - Given a cell marked as edited, When it is drawn, Then its point is lit, whatever its character.
 - **Dependencies**: TASK-DSN-010, TASK-IDX-011
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. `plugin` 285 of 285 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. (1) token tables compared with the file, glow, haze and unlit colour measured on the images; (2) common part of two texts identical at 75, 100 and 200 %; (3) and (4) point looked at for the 95 characters, marked and not. The code was written before these tests, against the test-first rule: they were then run on a version with the haze, the marks, the diagonals and the clipping removed, and 6 scenarios failed. Mockup built again; the look was compared by eye with the photographs. Not built with MSVC.
+- **Assumptions**: The distances of the diagonals are measured from the axes of the strokes, before the slant; the one from the centre is along the diagonal: confirmed by the owner afterwards. Dust and smears are on the main display alone; their number, sizes and places, chosen by eye, are constants of `Glass.cpp` and not tokens: approved by the owner afterwards. The mockup has other places for them. The glow of the envelopes and of the LFO waves follows the narrow glow, without haze. The haze stops at the edge of the glass. No requirement says yet when a cell is edited: the window marks none, and the owner will decide later.
 
 ### TASK-DSN-012: Colour the parameter columns by Tone
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: PART A and PART B of the lower area take the colours of Tones A and B, as accepted by the owner on 2026-12-23: letter on a black plate, line of the title and keys in `accent.toneA` or `accent.toneB`. The keys of KEY MODE, CHASE PLAY, the A+B link and SYSEX/NRPN become white, like `accent.patch`; COPY stays coral. Mockup, token file and tables follow.
-- **Requirement refs**: RQ-DSN-006, RQ-DSN-011
+- **Requirement refs**: RQ-DSN-006, RQ-DSN-011, RQ-GUI-007
 - **ADR refs**: ADR-DSN-001
 - **Acceptance Criteria**:
   - Given the mockup, When it is built, Then PART A and PART B differ only by the colours of their Tone, and no key common to both Tones uses one of them.
   - Given the token tables of FTR-DSN-001, When the tests run, Then they equal the token file and each documented pair keeps its contrast.
 - **Dependencies**: TASK-DSN-010
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. Layout test changed first, for the new accents, and one new scenario: both failed, then `plugin` 281 of 281 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. The token tables and contrasts are checked by these tests. Mockup built again and compared by eye with a capture of the standalone program: same colours, plates and lines. Not built with MSVC.
+- **Assumptions**: The window follows the mockup in the same task, since it exists now. New token `size.partPlate` = 14, not taken from an earlier mockup: approved by the owner afterwards. The coloured line of a title is a decoration, so it has no row in the contrast table.
+
+### TASK-DSN-013: Enlarge the menu texts
+- **Tier**: M
+- **Status**: Done
+- **Description**: Token `type.menu` and its font, used by the menu bar and by every menu in place of `type.label`.
+- **Requirement refs**: RQ-DSN-015, RQ-STA-016
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-009)
+- **Acceptance Criteria**: those of RQ-DSN-015; and, Given the program at 100 %, When the owner opens its menus, Then they find the texts sharp enough.
+- **Dependencies**: TASK-STA-002
+- **Assignee**: AI
+- **Verification**: 2026-12-24, `plugin` 279/279, `core` 166/166, clean copy 166/166, none skipped. Sizes: `FontsTests.cpp`, `MainMenuTests.cpp`; an entry of 24 shows its text as wide as one of 48, so it is not reduced. An image of the bar and of a menu was read at 100 %: whole and clearer than before. The owner looked at them on the screen and accepted them on 2026-12-24.
+- **Assumptions**: The font change applies to all the menus, those of the connection state and of the copy included, since they share one look.
+
+### TASK-DSN-014: Draw the grain of the panel
+- **Tier**: M
+- **Status**: Done
+- **Description**: The metal of the panel gets a grain of strength `material.grain`, which no code used. The strength goes from 0.20 to 0.10, in the mockup too: the owner found the first one too busy. It shares the generator of the strips of the main display. Chosen by the owner on 2026-12-24.
+- **Requirement refs**: RQ-DSN-013, RQ-DSN-008, RQ-GUI-016
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-010)
+- **Acceptance Criteria**:
+  - Given the panel at 75, 100 and 200 %, When its metal is measured, Then the spread of its light is that of the mockup, and the grain is as fine as a pixel.
+  - Given two panels at the same scale, When both are drawn, Then their images are identical.
+- **Dependencies**: TASK-GUI-002, TASK-DSN-011
+- **Assignee**: AI
+- **Verification**: GCC on Linux. New scenario: failed on a panel without grain, then `plugin` 286 of 286 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. Spread of the light 4.1 on the mockup, less than 15 % away in the program at the three scales. Capture of the program identical to the pixel to the one that the owner chose. Panel drawn in about 190 ms at 200 %, 35 ms at 100 % (56 and 16 without grain), once for each size. Not built with MSVC.
+- **Assumptions**: The groove test compares means of 40 pixels in place of single ones, since the metal is no longer smooth. The strips of the main display keep their own strength, 0.16.

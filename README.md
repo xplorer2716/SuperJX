@@ -25,7 +25,8 @@ SuperJX has no release yet: build it from the source code, as described below.
 
 ### Usage
 
-The plugin and the standalone program open, but do not edit the JX-10 yet: the project holds its foundations only.
+The window edits both Tones and the Patch of a JX-10 through the MIDI ports chosen in it. This was tested with simulated
+ports only. There is no librarian yet, and the plugin does not save its state in a project nor offer any automation.
 
 ## Development
 

@@ -3,8 +3,13 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/Glass.hpp"
+#include "plugin/ui/Grain.hpp"
+#include "plugin/ui/PixelImage.hpp"
 
+#include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace superjx::plugin::ui
 {
@@ -19,14 +24,6 @@ constexpr float reflectionTopEnd = 0.86F;
 constexpr float reflectionBottomStart = 0.48F;
 constexpr float reflectionBottomEnd = 0.74F;
 
-/// Fills an area with a gradient from top to bottom, that of the glass (RQ-DSN-007).
-void fillGlass(juce::Graphics& g, juce::Rectangle<float> area, float radius)
-{
-    g.setGradientFill(juce::ColourGradient::vertical(toJuce(design::displayGlassTop), area.getY(),
-                                                     toJuce(design::displayGlass), area.getBottom()));
-    g.fillRoundedRectangle(area, radius);
-}
-
 /// Fills a shape with four corners (RQ-DSN-013).
 void fillCorners(juce::Graphics& g, design::Colour colour, juce::Point<float> first, juce::Point<float> second,
                  juce::Point<float> third, juce::Point<float> fourth)
@@ -35,35 +32,6 @@ void fillCorners(juce::Graphics& g, design::Colour colour, juce::Point<float> fi
     path.addQuadrilateral(first.x, first.y, second.x, second.y, third.x, third.y, fourth.x, fourth.y);
     g.setColour(toJuce(colour));
     g.fillPath(path);
-}
-
-/// Copies an image made of physical pixels, one for one: the nearest pixels are taken, never a mean (RQ-DSN-008,
-/// FACT-XPR-824).
-void drawPixels(juce::Graphics& g, const juce::Image& image, juce::Point<float> corner, float scale)
-{
-    const juce::Graphics::ScopedSaveState state(g);
-    g.setImageResamplingQuality(juce::Graphics::lowResamplingQuality);
-    g.setOpacity(1); // otherwise JUCE gives the image the transparency of the last colour
-    g.drawImageTransformed(image, juce::AffineTransform::translation(corner).scaled(1 / scale));
-}
-
-/// Image of light and dark specks, one for each pixel, always the same for a size (RQ-DSN-013, FACT-PHO-013).
-juce::Image grainImage(int width, int height, float strength)
-{
-    constexpr int seed = 1;
-    juce::Random random(seed);
-    juce::Image image(juce::Image::ARGB, width, height, true, juce::SoftwareImageType());
-    juce::Image::BitmapData pixels(image, juce::Image::BitmapData::writeOnly);
-    const auto light = toJuce(design::textPrimary);
-    const auto dark = toJuce(design::surfaceGroove);
-    for (int y = 0; y < height; ++y)
-        for (int x = 0; x < width; ++x)
-        {
-            // A product of two draws makes strong specks rare
-            const float level = random.nextFloat() * random.nextFloat();
-            pixels.setPixelColour(x, y, (random.nextBool() ? light : dark).withAlpha(level * strength));
-        }
-    return image;
 }
 
 } // namespace
@@ -87,6 +55,49 @@ void SegmentDisplay::setLine(int line, const juce::String& text)
     repaint();
 }
 
+// RQ-GUI-008, RQ-GUI-012
+juce::String SegmentDisplay::line(int line) const
+{
+    return lines[line];
+}
+
+// RQ-DSN-007, RQ-GUI-016, FACT-PHO-064
+void SegmentDisplay::setEditMark(int line, int column, bool isMarked)
+{
+    jassert(line >= 0 && line < measures.rows && column >= 0 && column < measures.columns);
+    const juce::Point<int> cell{column, line};
+    const auto found = std::ranges::find(editMarks, cell);
+    if ((found != editMarks.end()) == isMarked)
+        return;
+    if (isMarked)
+        editMarks.push_back(cell);
+    else
+        editMarks.erase(found);
+    characters = {};
+    repaint();
+}
+
+// RQ-GUI-011, RQ-GUI-013, DEC-GUI-006
+void SegmentDisplay::allowEntry(std::size_t greatestLength, std::function<void(const std::string&)> whenEntered)
+{
+    greatestNameLength = greatestLength;
+    onNameEntered = std::move(whenEntered);
+    if (greatestNameLength == 0)
+        giveUpEntry();
+}
+
+// RQ-GUI-011
+void SegmentDisplay::giveUpEntry()
+{
+    endEntry(false);
+}
+
+// RQ-GUI-011
+const std::optional<NameEntry>& SegmentDisplay::entry() const noexcept
+{
+    return nameEntry;
+}
+
 // RQ-DSN-013, DEC-DSN-010: light from the upper left (section 2.4 of FTR-DSN-001).
 void SegmentDisplay::paintSurroundings(juce::Graphics& g) const
 {
@@ -98,9 +109,7 @@ void SegmentDisplay::paintSurroundings(juce::Graphics& g) const
             .drawForRectangle(g, getBounds());
         return;
     }
-    const auto bounds = getBounds().toFloat();
-    g.setColour(toJuce(design::borderControl).withAlpha(design::materialLip));
-    g.fillRect(bounds.withY(bounds.getBottom()).withHeight(design::strokeBorder));
+    drawLineBelow(g, getBounds().toFloat());
 }
 
 // RQ-DSN-007, RQ-DSN-013
@@ -112,6 +121,13 @@ void SegmentDisplay::paint(juce::Graphics& g)
     else
         paintFlatFrame(g);
     paintCharacters(g, scale);
+    if (!nameEntry)
+        return;
+    paintCursor(g, scale);
+    constexpr float middleOfRing = design::strokeFocus / 2;
+    const auto ring = getLocalBounds().toFloat().reduced(middleOfRing); // the ring of the keyboard, on the frame
+    g.setColour(toJuce(design::textPrimary));
+    g.drawRoundedRectangle(ring, design::radiusControl, design::strokeFocus);
 }
 
 // RQ-DSN-014
@@ -126,9 +142,56 @@ void SegmentDisplay::mouseExit(const juce::MouseEvent&)
     setPointerOver(false);
 }
 
-// RQ-DSN-005
+// RQ-GUI-011
+void SegmentDisplay::mouseDoubleClick(const juce::MouseEvent& event)
+{
+    const float firstLineEnd = measures.height() / static_cast<float>(measures.rows);
+    if (event.position.y < firstLineEnd)
+        startEntry();
+}
+
+// RQ-GUI-011, DEC-GUI-006: the keys that type nothing are kept too, so that the host does not act on them during the entry.
+bool SegmentDisplay::keyPressed(const juce::KeyPress& key)
+{
+    if (!nameEntry)
+        return false;
+    const auto code = key.getKeyCode();
+    if (code == juce::KeyPress::returnKey)
+        endEntry(true);
+    else if (code == juce::KeyPress::escapeKey)
+        giveUpEntry();
+    else
+    {
+        if (code == juce::KeyPress::backspaceKey)
+            nameEntry->eraseBefore();
+        else if (code == juce::KeyPress::deleteKey)
+            nameEntry->eraseAfter();
+        else if (code == juce::KeyPress::leftKey)
+            nameEntry->moveLeft();
+        else if (code == juce::KeyPress::rightKey)
+            nameEntry->moveRight();
+        else if (code == juce::KeyPress::homeKey)
+            nameEntry->moveToStart();
+        else if (code == juce::KeyPress::endKey)
+            nameEntry->moveToEnd();
+        else
+            nameEntry->type(static_cast<char32_t>(key.getTextCharacter()));
+        showEntry();
+    }
+    return true;
+}
+
+// RQ-GUI-011
+void SegmentDisplay::focusLost(FocusChangeType)
+{
+    giveUpEntry();
+}
+
+// RQ-DSN-005, RQ-GUI-013
 void SegmentDisplay::enablementChanged()
 {
+    if (!isEnabled())
+        giveUpEntry();
     characters = {};
     repaint();
 }
@@ -137,6 +200,13 @@ void SegmentDisplay::enablementChanged()
 bool SegmentDisplay::isRaised() const
 {
     return measures.bevel > 0;
+}
+
+// RQ-DSN-007, RQ-DSN-013: what the characters light, without the frame.
+juce::Rectangle<float> SegmentDisplay::glassArea() const
+{
+    const auto bounds = getLocalBounds().toFloat();
+    return isRaised() ? bounds.reduced(measures.bevel + measures.strip, measures.bevel) : bounds.reduced(design::strokeBorder);
 }
 
 // RQ-DSN-013, FACT-PHO-013: four bevels, two strips, and a glass with a faint reflection.
@@ -153,10 +223,18 @@ void SegmentDisplay::paintRaisedFrame(juce::Graphics& g, float scale)
     g.setColour(toJuce(design::borderHighlight).withAlpha(design::materialHighlight));
     g.fillRect(frame.withHeight(design::strokeBorder));
 
-    auto glass = inside;
-    paintStrip(g, glass.removeFromLeft(measures.strip), scale);
-    paintStrip(g, glass.removeFromRight(measures.strip), scale);
+    paintStrip(g, inside.withWidth(measures.strip), scale);
+    paintStrip(g, inside.withLeft(inside.getRight() - measures.strip), scale);
+    const auto glass = glassArea();
     fillGlass(g, glass, 0);
+    const auto pixels = (glass * scale).getSmallestIntegerContainer();
+    if (texture.getWidth() != pixels.getWidth() || texture.getHeight() != pixels.getHeight())
+        texture = glassTexture(pixels.getWidth(), pixels.getHeight(), scale);
+    {
+        const juce::Graphics::ScopedSaveState state(g);
+        g.reduceClipRegion(glass.toNearestInt());
+        drawPixels(g, texture, glass.getPosition() * scale, scale);
+    }
 
     const auto across = [&glass](float share) { return glass.getX() + share * glass.getWidth(); };
     juce::Path band;
@@ -165,17 +243,13 @@ void SegmentDisplay::paintRaisedFrame(juce::Graphics& g, float scale)
     g.setColour(toJuce(design::textPrimary).withAlpha(design::materialReflection));
     g.fillPath(band);
 
-    g.setColour(toJuce(design::borderControl).withAlpha(design::materialLip));
-    g.fillRect(inside.withY(inside.getBottom()).withHeight(design::strokeBorder));
+    drawLineBelow(g, inside);
 }
 
 // RQ-DSN-013, RQ-DSN-014: an edge without relief, that answers to the pointer.
 void SegmentDisplay::paintFlatFrame(juce::Graphics& g) const
 {
-    const auto bounds = getLocalBounds().toFloat();
-    g.setColour(toJuce(isPointerOver && isEnabled() ? design::textPrimary : design::surfaceGroove));
-    g.fillRoundedRectangle(bounds, design::radiusControl);
-    fillGlass(g, bounds.reduced(design::strokeBorder), design::radiusControl);
+    drawFlatGlass(g, getLocalBounds().toFloat(), isPointerOver && isEnabled());
 }
 
 // RQ-DSN-013, FACT-PHO-013: the gradient goes from one corner to the other, whatever the proportions of the strip.
@@ -206,14 +280,70 @@ void SegmentDisplay::paintCharacters(juce::Graphics& g, float scale)
     if (characters.isNull() || !juce::approximatelyEqual(charactersScale, scale))
     {
         const auto phosphor = toJuce(design::displayPhosphor);
-        const SegmentColours colours{phosphor.withAlpha(design::displayUnlit),
-                                     phosphor.withAlpha(isEnabled() ? design::displayGlowLevel : 0),
+        const auto light = [&](float level) { return phosphor.withAlpha(isEnabled() ? level : 0); };
+        const SegmentColours colours{phosphor.withAlpha(design::displayUnlit)
+                                         .overlaidWith(toJuce(design::displayUnlitSegment).withAlpha(design::displayUnlitVeil)),
+                                     light(design::displayHazeLevel), light(design::displayGlowLevel),
                                      toJuce(isEnabled() ? design::displayPhosphorCore : design::textDisabled)};
-        characters = painter.paint(lines, measures, grid, colours);
+        characters = painter.paint(shownLines(), editMarks, measures, grid, colours);
         charactersScale = scale;
     }
     const int margin = CharacterPainter::marginFor(grid.cellWidth);
+    const juce::Graphics::ScopedSaveState state(g);
+    g.reduceClipRegion(glassArea().toNearestInt()); // the haze lights neither the frame nor the edge
     drawPixels(g, characters, juce::Point<int>(grid.left - margin, grid.top - margin).toFloat(), scale);
+}
+
+// RQ-GUI-011, RQ-DSN-005: a bar at the bottom of the cell of the next character, on its last one when the name is full.
+void SegmentDisplay::paintCursor(juce::Graphics& g, float scale) const
+{
+    const auto grid = gridAt(measures, scale);
+    const auto column = static_cast<int>(std::min(nameEntry->cursor(), greatestNameLength - 1));
+    const float thickness = design::displaySegmentStroke * static_cast<float>(grid.cellWidth);
+    const juce::Rectangle<int> cell{grid.left + column * grid.cellWidth, grid.top, grid.cellWidth, grid.cellHeight};
+    const auto bar = cell.toFloat().withTop(static_cast<float>(cell.getBottom()) - thickness);
+    g.setColour(toJuce(design::displayPhosphorCore));
+    g.fillRect(bar / scale);
+}
+
+// RQ-GUI-011, DEC-GUI-006
+void SegmentDisplay::startEntry()
+{
+    if (nameEntry || greatestNameLength == 0 || !isEnabled())
+        return;
+    nameEntry.emplace(lines[0].toStdString(), greatestNameLength);
+    setWantsKeyboardFocus(true);
+    grabKeyboardFocus();
+    showEntry();
+}
+
+// RQ-GUI-011: the entry is closed first, since what follows can change the line or move the keyboard.
+void SegmentDisplay::endEntry(bool isAccepted)
+{
+    if (!nameEntry)
+        return;
+    const auto name = std::exchange(nameEntry, std::nullopt)->text();
+    setWantsKeyboardFocus(false);
+    giveAwayKeyboardFocus();
+    showEntry();
+    if (isAccepted && onNameEntered)
+        onNameEntered(name);
+}
+
+// RQ-GUI-011
+void SegmentDisplay::showEntry()
+{
+    characters = {};
+    repaint();
+}
+
+// RQ-GUI-011, DEC-GUI-006: the characters typed keep the place and the segments of the name.
+juce::StringArray SegmentDisplay::shownLines() const
+{
+    auto shown = lines;
+    if (nameEntry)
+        shown.set(0, nameEntry->text());
+    return shown;
 }
 
 // RQ-DSN-014: the main display does not react.

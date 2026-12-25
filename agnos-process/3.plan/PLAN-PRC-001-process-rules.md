@@ -5,7 +5,7 @@ Rules added to `agnos-process/project-rules.md` after the session of 2026-12-23,
 counters (`METRICS_LOG.md`: 4 recoveries, 7 discrepancies found by verification).
 
 ## References
-- **Requirements**: RQ-BLD-001, RQ-SYX-010
+- **Requirements**: RQ-BLD-001, RQ-BLD-005, RQ-SYX-010, RQ-DSN-010
 - **ADRs**: None
 
 This plan implements the tasks in the format specified below.
@@ -26,3 +26,16 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Staged files exported with git checkout-index to an empty folder: core preset built, 21 tests of 21 passed, 0 skipped, in 73 s. Budget: target=agnos-process/project-rules.md ceiling=100 lines=41 left=59. Read again against the other rules: no contradiction; the Git Bash rule applies only when that shell is used.
 - **Assumptions**: The three themes were approved together, so they form a single iteration. No automated test: only documents change
+
+### TASK-PRC-002: Add compilation trap rules
+- **Tier**: S
+- **Status**: Done
+- **Description**: Traps of C++ and JUCE met in session EDT, moved from its checkpoint to the project rules; chosen by the owner on 2026-12-24 (4 of the 6 error recoveries of that session).
+- **Requirement refs**: RQ-BLD-005, RQ-DSN-010
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+- **Dependencies**: TASK-PRC-001
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**: None

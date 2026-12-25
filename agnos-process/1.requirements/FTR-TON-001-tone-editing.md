@@ -48,7 +48,7 @@ the synthesizer (E6) waits for a hardware test.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user names a Tone, SuperJX SHALL accept up to 10 characters from `20H` to `7EH`, complete the name with spaces and send it.
-- **Rationale**: Specification E5; FACT-VEC-116, FACT-VEC-249, FACT-GBC-056. Firmware 3.0 corrects names with non-ASCII characters (FACT-VEC-298).
+- **Rationale**: Specification E5; FACT-VEC-116, FACT-VEC-249, FACT-GBC-056. Firmware 3.0 corrects names with non-ASCII characters (FACT-VEC-298). A lower case letter typed in the window is entered as its capital (RQ-GUI-011, FACT-VEC-119; owner, 2026-12-24).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the name "PAD", When it is set, Then the 10 name bytes are "PAD" and seven spaces.

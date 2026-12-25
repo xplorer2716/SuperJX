@@ -24,6 +24,17 @@ if(MSVC)
     add_compile_options(/MP)
 endif()
 
+# On Linux, a VST3 plugin is a shared library: all its code must be position-independent
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+# The linker of GNU reads each archive once, in order, while the code of JUCE is linked once, before the layers that need it
+# (DEC-BLD-003): as a group, the archives are read until nothing is missing. The other linkers do it by themselves.
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    foreach(rule IN ITEMS CMAKE_CXX_LINK_EXECUTABLE CMAKE_CXX_CREATE_SHARED_MODULE)
+        string(REPLACE "<LINK_LIBRARIES>" "-Wl,--start-group <LINK_LIBRARIES> -Wl,--end-group" ${rule} "${${rule}}")
+    endforeach()
+endif()
+
 # Strict warnings, for the code of SuperJX only (RQ-BLD-005, DEC-BLD-004)
 add_library(superjx_warnings INTERFACE)
 if(MSVC)
@@ -84,6 +95,10 @@ if(SUPERJX_BUILD_PLUGIN)
     add_subdirectory(src/plugin)
 endif()
 add_subdirectory(tools/hardware_check)
+if(SUPERJX_BUILD_PLUGIN)
+    add_subdirectory(tools/component_sheet)
+    add_subdirectory(tools/window_timing)
+endif()
 
 if(SUPERJX_BUILD_TESTS)
     add_subdirectory(tests)

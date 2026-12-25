@@ -2,6 +2,7 @@
 #pragma once
 
 #include "midi_juce/JucePorts.hpp"
+#include "plugin/SessionRelay.hpp"
 
 #include <juce_audio_processors/juce_audio_processors.h>
 
@@ -13,6 +14,9 @@ class Processor final : public juce::AudioProcessor
 {
 public:
     Processor();
+
+    /// Session and ports of this plugin, for the menus of the standalone program.
+    [[nodiscard]] SessionRelay& sessionRelay() noexcept;
 
     const juce::String getName() const override;
     void prepareToPlay(double sampleRate, int maximumBlockSize) override;
@@ -38,7 +42,9 @@ protected:
     bool isBusesLayoutSupported(const BusesLayout& layout) const override;
 
 private:
+    // The relay closes the ports that it opened before their list goes
     midi_juce::JucePorts ports;
+    SessionRelay relay;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Processor)
 };

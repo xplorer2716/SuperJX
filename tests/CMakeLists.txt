@@ -106,22 +106,46 @@ if(SUPERJX_BUILD_PLUGIN)
     catch_discover_tests(superjx_tests_midi_juce PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
     # The plugin is tested through the library that its formats share
-    add_executable(superjx_tests_plugin plugin/ProcessorTests.cpp)
+    add_executable(superjx_tests_plugin
+        editor/SoundMessages.cpp
+        plugin/ProcessorTests.cpp
+        plugin/SessionRelayTests.cpp)
+    target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
-    target_link_libraries(superjx_tests_plugin PRIVATE SuperJX superjx_warnings Catch2::Catch2WithMain)
+    target_link_libraries(superjx_tests_plugin PRIVATE
+        SuperJX superjx_editor superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
+        ui/AlphaDialTests.cpp
+        ui/CommandStripTests.cpp
+        ui/ConnectionPanelTests.cpp
+        ui/ControlLayoutTests.cpp
+        ui/ControlsTests.cpp
+        ui/EditorWindowTests.cpp
+        ui/EnvelopeDisplayTests.cpp
+        ui/LfoDisplayTests.cpp
+        ui/MainMenuTests.cpp
         ui/FontsTests.cpp
-        ui/SegmentDisplayTests.cpp)
+        ui/NameEntryTests.cpp
+        ui/DisplaysTests.cpp
+        ui/PatchAreaTests.cpp
+        ui/SegmentDisplayTests.cpp
+        ui/SettingsTests.cpp
+        ui/ToneColumnTests.cpp
+        ui/WindowBench.cpp
+        # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
+        "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
+        "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp")
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_ui PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
         SUPERJX_ARIMO_PATH="${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}")
     target_link_libraries(superjx_tests_ui PRIVATE
         superjx_design
+        superjx_editor
         superjx_fontdata
         superjx_jx10
         SuperJX

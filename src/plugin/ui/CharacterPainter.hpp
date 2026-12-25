@@ -2,19 +2,22 @@
 #pragma once
 
 #include "plugin/ui/DisplayLayout.hpp"
+#include "plugin/ui/SegmentShapes.hpp"
 
 #include <juce_graphics/juce_graphics.h>
 
 #include <map>
+#include <vector>
 
 namespace superjx::plugin::ui
 {
 
-/// Lights of a fluorescent display; a transparent glow draws none.
+/// Lights of a fluorescent display; a transparent glow or haze draws none.
 struct SegmentColours
 {
     juce::Colour unlit;
-    juce::Colour glow;
+    juce::Colour haze; ///< wide and weak, below the glow
+    juce::Colour glow; ///< narrow, beside the segments
     juce::Colour lit;
 
     bool operator==(const SegmentColours&) const = default;
@@ -29,22 +32,26 @@ public:
     [[nodiscard]] static int marginFor(int cellWidth);
 
     /// Transparent image of the cells of the grid, with the margin on each side. A character that a display cannot draw, or
-    /// that is missing at the end of a line, leaves its cell unlit.
-    [[nodiscard]] juce::Image paint(const juce::StringArray& lines, const DisplayMeasures& measures, const CellGrid& grid,
-                                    const SegmentColours& colours);
+    /// that is missing at the end of a line, leaves its cell unlit. Each mark lights the point of a cell: x is its column, y its
+    /// line.
+    [[nodiscard]] juce::Image paint(const juce::StringArray& lines, const std::vector<juce::Point<int>>& marks,
+                                    const DisplayMeasures& measures, const CellGrid& grid, const SegmentColours& colours);
 
 private:
     struct Glyph
     {
+        juce::Image haze;
         juce::Image glow;
         juce::Image lit;
     };
 
+    [[nodiscard]] Glyph glyphFrom(const Shape& shape) const;
     const Glyph& glyphOf(char character);
 
     int cellWidth = 0;
     SegmentColours colours;
     juce::Image unlitCell;
+    Glyph mark;
     std::map<char, Glyph> glyphs;
 };
 

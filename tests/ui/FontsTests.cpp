@@ -193,6 +193,7 @@ SCENARIO("Each text style has the included typeface with the size and weight of 
             {"reduced caption", fonts.caption(design::typeCaptionMinimum), design::typeCaptionMinimum, design::typeWeightStrong},
             {"label", fonts.label(), design::typeLabel, regularWeight},
             {"strong label", fonts.labelStrong(), design::typeLabel, design::typeWeightStrong},
+            {"menu", fonts.menu(), design::typeMenu, regularWeight},
             {"title", fonts.title(), design::typeTitle, design::typeWeightStrong}};
 
         THEN("each has it, at its em size, without system fallback")

@@ -2,6 +2,7 @@
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/DisplayLayout.hpp"
+#include "plugin/ui/Glass.hpp"
 #include "plugin/ui/SegmentDisplay.hpp"
 #include "plugin/ui/SegmentShapes.hpp"
 
@@ -57,6 +58,36 @@ juce::Image cellOf(const juce::Image& image, const CellGrid& grid, int row, int 
                                   grid.cellHeight});
 }
 
+/// Image of a Tone name that shows nothing but the point of its first cell (RQ-DSN-007).
+juce::Image drawnMark(float scale, bool isEnabled = true)
+{
+    SegmentDisplay display(DisplayKind::toneName);
+    display.setEditMark(0, 0, true);
+    display.setEnabled(isEnabled);
+    return drawn(display, scale);
+}
+
+/// Colour of an unlit segment on the glass (RQ-DSN-007).
+juce::Colour unlitColour()
+{
+    return toJuce(design::displayGlass)
+        .overlaidWith(toJuce(design::displayPhosphor).withAlpha(design::displayUnlit))
+        .overlaidWith(toJuce(design::displayUnlitSegment).withAlpha(design::displayUnlitVeil));
+}
+
+/// Dust and smears of the main display at full or double scale, at the place that they have in its image (RQ-DSN-013).
+juce::Image textureOf(float scale)
+{
+    constexpr float left = design::displayBevel + design::displayStrip;
+    const auto measures = measuresOf(DisplayKind::main);
+    const auto pixels = [scale](float length) { return juce::roundToInt(length * scale); };
+    juce::Image image(juce::Image::ARGB, pixels(measures.width()), pixels(measures.height()), true, juce::SoftwareImageType());
+    juce::Graphics g(image);
+    g.drawImageAt(glassTexture(pixels(measures.width() - 2 * left), pixels(measures.glassHeight), scale), pixels(left),
+                  pixels(design::displayBevel));
+    return image;
+}
+
 /// Largest difference between the channels of two colours (RQ-DSN-007).
 int distance(juce::Colour first, juce::Colour second)
 {
@@ -98,8 +129,7 @@ float barThickness(float scale)
     float sum = 0;
     for (const float level : lightBelowDash(scale, false))
         sum += level;
-    const auto unlit = toJuce(design::displayGlass).overlaidWith(toJuce(design::displayPhosphor).withAlpha(design::displayUnlit));
-    return sum / static_cast<float>(toJuce(design::textDisabled).getGreen() - unlit.getGreen());
+    return sum / static_cast<float>(toJuce(design::textDisabled).getGreen() - unlitColour().getGreen());
 }
 
 /// Distance in pixels from the axis of the middle bar to the place where its glow has a tenth of its strength
@@ -120,28 +150,40 @@ float glowReach(float scale)
     return 0;
 }
 
-/// Light of the glow of the middle bar at a distance below its axis, from 0 to 1 and in fractions of the cell: a bar as
-/// thick as a segment and the glow radius together, blurred by a Gaussian curve of this radius (RQ-DSN-007).
-float expectedGlow(float distance, float x)
+/// Light of two layers, one over the other (RQ-DSN-007).
+float together(float first, float second)
 {
-    const auto covered = [](float from, float to) {
-        const auto below = [](float place) { return std::erf(place / design::displayGlowRadius / std::sqrt(2.0F)) / 2; };
+    return 1 - (1 - first) * (1 - second);
+}
+
+/// Light of the middle bar at a distance below its axis, from 0 to 1 and in fractions of the cell: a bar of a width, blurred
+/// by a Gaussian curve (RQ-DSN-007).
+float blurredBar(float distance, float x, float width, float radius)
+{
+    const auto covered = [radius](float from, float to) {
+        const auto below = [radius](float place) { return std::erf(place / radius / std::sqrt(2.0F)) / 2; };
         return below(to) - below(from);
     };
-    constexpr float half = (design::displaySegmentStroke + design::displayGlowRadius) / 2;
-    return design::displayGlowLevel * covered(distance - half, distance + half)
+    return covered(distance - width / 2, distance + width / 2)
            * covered(design::displaySegmentLeft + design::displaySegmentGap - x,
                      design::displaySegmentRight - design::displaySegmentGap - x);
 }
 
-/// Light of the glow of a point at a distance from its centre, from 0 to 1 and in fractions of the cell: a disc wider than
-/// the lit one by the glow radius, blurred by a Gaussian curve of this radius (RQ-DSN-007).
-float expectedPointGlow(float distance)
+/// Haze and glow of the middle bar (RQ-DSN-007).
+float expectedGlow(float distance, float x)
+{
+    return together(design::displayHazeLevel * blurredBar(distance, x, design::displayHazeWidth, design::displayHazeRadius),
+                    design::displayGlowLevel * blurredBar(distance, x, design::displayGlowWidth, design::displayGlowRadius));
+}
+
+/// Light of a disc at a distance from its centre, from 0 to 1 and in fractions of the cell, blurred by a Gaussian curve
+/// (RQ-DSN-007).
+float blurredDisc(float distance, float diameter, float deviation)
 {
     constexpr int steps = 100;
-    constexpr float radius = (design::displaySegmentStroke + design::displaySegmentGap + design::displayGlowRadius) / 2;
-    constexpr float step = 2 * radius / steps;
-    constexpr float variance = design::displayGlowRadius * design::displayGlowRadius;
+    const float radius = diameter / 2;
+    const float step = diameter / steps;
+    const float variance = deviation * deviation;
     float sum = 0;
     for (int row = 0; row < steps; ++row)
         for (int column = 0; column < steps; ++column)
@@ -151,7 +193,16 @@ float expectedPointGlow(float distance)
             if (std::hypot(x, y) <= radius)
                 sum += std::exp(-((x - distance) * (x - distance) + y * y) / (2 * variance));
         }
-    return design::displayGlowLevel * sum * step * step / (juce::MathConstants<float>::twoPi * variance);
+    return sum * step * step / (juce::MathConstants<float>::twoPi * variance);
+}
+
+/// Haze and glow of a point, whose disc is wider than a segment by the gap (RQ-DSN-007).
+float expectedPointGlow(float distance)
+{
+    const auto disc = [distance](float width, float radius)
+    { return blurredDisc(distance, width + design::displaySegmentGap, radius); };
+    return together(design::displayHazeLevel * disc(design::displayHazeWidth, design::displayHazeRadius),
+                    design::displayGlowLevel * disc(design::displayGlowWidth, design::displayGlowRadius));
 }
 
 /// Row of the middle bar of the first character of a line, drawn alone (RQ-DSN-007).
@@ -179,7 +230,7 @@ int rowOfDash(DisplayKind kind, int line, float scale)
 
 /// Shapes drawn by hand, independently of the table of masks (RQ-GUI-010, FACT-PHO-009, FACT-PHO-057). A character takes
 /// five columns, then one for its point; its rows are the top bar, the upper half, the middle bar, the lower half and the
-/// bottom bar. The colon and the small x, which are not made of the segments, have their own scenarios.
+/// bottom bar. The colon, which is not made of the segments, has its own scenarios.
 struct Drawing
 {
     std::string_view characters;
@@ -215,37 +266,19 @@ constexpr Drawing drawings[]{
       "    |   | |   | | | |   |\\|/   \\|     |      /   \\     \\|/  ",
       "             - -   - -   - -   -                       - -  ",
       "    |         | |   | |  /|\\| |  \\           \\   /     /|\\  ",
-      "     .        -     -           -                           "}},
+      "              -     -           -                           "}},
     {"+,-./;<=>?",
      {"                                                        -   ",
       "  |                        /    |      /         \\        | ",
       " - -         - -                     -     - -     -     -  ",
-      "  |    /                 /     /       \\         /      |   ",
-      "                       .                    -              ."}},
+      "  |    /           /     /     /       \\         /      |   ",
+      "                                            -               "}},
     {"@[\\]^_`{|}~",
      {"  -     -           -                       -           -         ",
       "| | | | |    \\        |              \\     \\      |      /     /  ",
       "   -                                       -             -   - -  ",
       "|     | |      \\      |  / \\               /      |      \\   /    ",
       "  -     -           -           -           -           -         "}},
-    {"abcdefghi",
-     {"                                                      ",
-      "      |               |          /     /| |           ",
-      " -     -     - -     -   -     - -     -   -          ",
-      "| |   |  \\  |      /  | |/      |       | | |     |   ",
-      "  -     -     -     -     -           -               "}},
-    {"jklmnopqr",
-     {"                                                      ",
-      "  |     |/  |                       |\\       /|       ",
-      "                   - -   -     - -   -       -   -    ",
-      "|/      |\\  |     | | | | |   |   | |         | |     ",
-      "                                -                     "}},
-    {"stuvwyz",
-     {"                                          ",
-      "      |                         | |       ",
-      "   -   -                         -   -    ",
-      "   \\  |     |   | |/    |/ \\|     |  /    ",
-      "  -     -     -                 -     -   "}},
 };
 
 /// Centre of an element of a cell, in the rows and the columns of a drawing (RQ-DSN-007).
@@ -346,14 +379,21 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
         THEN("the fourteen segments and the point of each cell are a little lighter than the glass beside them")
         {
             // Difference of an unlit segment with the glass; less when a thin segment lies across several pixels
-            const int step = juce::roundToInt(design::displayUnlit
-                                              * static_cast<float>(toJuce(design::displayPhosphor).getGreen()
-                                                                   - toJuce(design::displayGlass).getGreen()));
+            const int step = unlitColour().getGreen() - toJuce(design::displayGlass).getGreen();
             const bool isThin = scale < doubleScale;
             const int smallestStep = isThin ? step / 4 : step / 2;
             const auto greenAt = [&image](int x, int y) { return static_cast<int>(image.getPixelAt(x, y).getGreen()); };
             // Glass on the same row, outside the characters and the reflection
             const int free = juce::roundToInt((measures.bevel + measures.strip + measures.padding / 4) * scale);
+            const auto texture = kind == DisplayKind::main ? textureOf(scale) : juce::Image{};
+            const auto isClean = [&texture](int x, int y) {
+                for (int nearX = x - 2; nearX <= x + 2; ++nearX)
+                    for (int nearY = y - 2; nearY <= y + 2; ++nearY)
+                        if (texture.isValid() && !texture.getPixelAt(nearX, nearY).isTransparent())
+                            return false;
+                return true;
+            };
+            int cleanPlaces = 0;
             const int reflection = kind == DisplayKind::main ? step / 2 : 0;
             int cells = 0;
             for (int row = 0; row < measures.rows; ++row)
@@ -369,12 +409,16 @@ SCENARIO("The unlit segments of an empty display are visible", "[RQ-DSN-007][RQ-
                         if (isThin)
                             for (const int next : {-1, 1})
                                 light = std::max({light, greenAt(x + next, y), greenAt(x, y + next)});
+                        if (!isClean(x, y) || !isClean(free, y))
+                            continue; // dust or a smear there
+                        ++cleanPlaces;
                         light -= greenAt(free, y);
                         CHECK(light >= smallestStep);
                         CHECK(light <= step + reflection + 2);
                     }
                 }
             CHECK(cells == measures.rows * measures.columns);
+            CHECK(cleanPlaces > cells * static_cast<int>(std::size(places)) / 2);
         }
     }
 }
@@ -516,43 +560,20 @@ SCENARIO("The dots of a colon are in the middle of each half of the cell", "[RQ-
     }
 }
 
-SCENARIO("A small x is a cross in the lower half of the cell", "[RQ-GUI-010][DEC-DSN-008]")
+SCENARIO("A lower case letter is shown as its capital", "[RQ-GUI-010][DEC-DSN-008]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
-    GIVEN("a small x on the Tone name")
+    GIVEN("the Tone name")
     {
-        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
-        const auto width = static_cast<float>(grid.cellWidth);
-        const auto cell = cellOf(drawnText(DisplayKind::toneName, "x", doubleScale), grid, 0, 0);
-        constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
-        // Place in the lower half, from 0 to 1 from the left and from the top of this half
-        const auto isLitAt = [&](float across, float down) {
-            const float height = middle + down * (design::displaySegmentBottom - middle);
-            const float x = design::displaySegmentLeft + across * (design::displaySegmentRight - design::displaySegmentLeft)
-                            + design::displaySlant * (middle - height);
-            return isLit(cell.getPixelAt(static_cast<int>(x * width), static_cast<int>(height * width)));
-        };
-        THEN("its centre and its four arms are lit, and nothing between them")
+        WHEN("it is given lower case letters")
         {
-            constexpr float near = 0.25F;
-            constexpr float far = 0.75F;
-            CHECK(isLitAt(0.5F, 0.5F));
-            for (const float across : {near, far})
-                for (const float down : {near, far})
-                    CHECK(isLitAt(across, down));
-            CHECK_FALSE(isLitAt(0.5F, 0));
-            CHECK_FALSE(isLitAt(0.5F, 1));
-            CHECK_FALSE(isLitAt(0, 0.5F));
-            CHECK_FALSE(isLitAt(1, 0.5F));
-        }
-        THEN("the upper half and the point are unlit")
-        {
-            for (const auto& place : places)
-                if (place.row < 2 || place.column == drawingWidth - 1)
-                {
-                    INFO("row " << place.row << ", column " << place.column);
-                    CHECK_FALSE(isLit(cell.getPixelAt(pixelOf(place, grid).x, pixelOf(place, grid).y)));
-                }
+            SegmentDisplay display(DisplayKind::toneName);
+            display.setLine(0, "brassxyz");
+            THEN("it shows the capitals, and keeps the text that it was given")
+            {
+                CHECK(distance(drawn(display, fullScale), drawnText(DisplayKind::toneName, "BRASSXYZ", fullScale)) == 0);
+                CHECK(display.line(0) == "brassxyz");
+            }
         }
     }
 }
@@ -564,7 +585,7 @@ SCENARIO("The glow of the point goes beyond its lit dot", "[RQ-DSN-007][DEC-DSN-
     {
         const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
         const auto width = static_cast<float>(grid.cellWidth);
-        const auto lit = drawnText(DisplayKind::toneName, ".", doubleScale);
+        const auto lit = drawnMark(doubleScale);
         const auto empty = drawnText(DisplayKind::toneName, "", doubleScale);
         THEN("around the dot, it has the strength and the width of the tokens")
         {
@@ -601,7 +622,7 @@ SCENARIO("The point is round and larger than a segment is thick", "[RQ-DSN-007][
     {
         const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
         const auto width = static_cast<float>(grid.cellWidth);
-        const auto cell = cellOf(drawnText(DisplayKind::toneName, ".", doubleScale, false), grid, 0, 0);
+        const auto cell = cellOf(drawnMark(doubleScale, false), grid, 0, 0);
         const auto unlit = cellOf(drawnText(DisplayKind::toneName, "", doubleScale, false), grid, 0, 0);
 
         THEN("its light has the area of a disc as wide as a segment and a gap")
@@ -678,38 +699,157 @@ SCENARIO("The segments lean to the right", "[RQ-DSN-007]")
     }
 }
 
-SCENARIO("The characters from 20H to 7EH all have their own shape", "[RQ-GUI-010][DEC-DSN-008]")
+SCENARIO("The point is the mark of an edited cell", "[RQ-DSN-007][RQ-GUI-010][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    GIVEN("the characters from 20H to 7EH")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::toneName), doubleScale);
+        const auto point = pixelOf({4, 5}, grid);
+        SegmentDisplay display(DisplayKind::toneName);
+        const auto isPointLit = [&](int column)
+        { return isLit(cellOf(drawn(display, doubleScale), grid, 0, column).getPixelAt(point.x, point.y)); };
+        THEN("the point is lit in a marked cell, whatever its character, and in no other")
+        {
+            for (char character = firstCharacter; character <= lastCharacter; ++character)
+            {
+                INFO("character " << character);
+                display.setLine(0, juce::String::repeatedString(juce::String::charToString(character), 2));
+                CHECK_FALSE(isPointLit(1));
+                display.setEditMark(0, 1, true);
+                CHECK(isPointLit(1));
+                CHECK_FALSE(isPointLit(0));
+                display.setEditMark(0, 1, false);
+            }
+        }
+        THEN("the full stop and the comma have the same shape")
+        {
+            CHECK(distance(drawnText(DisplayKind::toneName, ".", doubleScale),
+                           drawnText(DisplayKind::toneName, ",", doubleScale)) == 0);
+        }
+    }
+}
+
+SCENARIO("The diagonals leave the corners and the centre of the cell", "[RQ-DSN-007][DEC-DSN-008]")
+{
+    GIVEN("the four diagonals of an X, without their slant")
+    {
+        auto shape = shapeOf('X');
+        REQUIRE(shape.strokes.size() == 4);
+        constexpr float centre = (design::displaySegmentLeft + design::displaySegmentRight) / 2;
+        constexpr float middle = (design::displaySegmentTop + design::displaySegmentBottom) / 2;
+        THEN("each starts at the distances of the tokens, and points to the centre")
+        {
+            for (const auto& stroke : shape.strokes)
+            {
+                const auto upright = [](float x, float y) { return x - design::displaySlant * (middle - y); };
+                const float startX = std::abs(upright(stroke.startX, stroke.startY) - centre);
+                const float startY = std::abs(stroke.startY - middle);
+                const float endX = std::abs(upright(stroke.endX, stroke.endY) - centre);
+                const float endY = std::abs(stroke.endY - middle);
+                constexpr float error = 0.0001F;
+                CHECK(startX == Catch::Approx(centre - design::displaySegmentLeft - design::displayDiagonalSide).margin(error));
+                CHECK(startY == Catch::Approx(middle - design::displaySegmentTop - design::displayDiagonalBar).margin(error));
+                CHECK(std::hypot(endX, endY) == Catch::Approx(design::displayDiagonalCentre).margin(error));
+                CHECK(endX * startY == Catch::Approx(endY * startX).margin(error));
+            }
+        }
+    }
+}
+
+SCENARIO("The glass of the main display has a fixed texture", "[RQ-DSN-007][RQ-DSN-013][DEC-DSN-008]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    const float scale = GENERATE(design::canvasScaleMinimum, fullScale, doubleScale);
+    GIVEN("two texts with the same first character")
+    {
+        const auto grid = gridAt(measuresOf(DisplayKind::main), scale);
+        const auto first = drawnText(DisplayKind::main, "8     SOFT BRASS", scale);
+        const auto second = drawnText(DisplayKind::main, "8     WARM PAD", scale);
+        THEN("their common part, texture included, is the same to the pixel")
+        {
+            const juce::Rectangle<int> common{0, 0, grid.left + 3 * grid.cellWidth, first.getHeight()};
+            CHECK(distance(first.getClippedImage(common), second.getClippedImage(common)) == 0);
+        }
+        THEN("the dust and the smears are there, never stronger than their tokens")
+        {
+            const auto texture = textureOf(scale);
+            float strongest = 0;
+            int marked = 0;
+            for (int y = 0; y < texture.getHeight(); ++y)
+                for (int x = 0; x < texture.getWidth(); ++x)
+                {
+                    const float alpha = texture.getPixelAt(x, y).getFloatAlpha();
+                    strongest = std::max(strongest, alpha);
+                    marked += alpha > 0 ? 1 : 0;
+                }
+            CHECK(marked > 100);
+            CHECK(strongest > design::materialDust / 2);
+            CHECK(strongest <= together(together(design::materialDust, design::materialDust), design::materialSmear));
+        }
+    }
+}
+
+SCENARIO("The haze stays on the glass", "[RQ-DSN-007][RQ-DSN-013]")
+{
+    const juce::ScopedJuceInitialiser_GUI juceLibrary;
+    const auto kind = GENERATE(from_range(everyKind));
+    GIVEN("a display full of light")
+    {
+        const auto measures = measuresOf(kind);
+        const auto full = drawnText(kind, juce::String::repeatedString("8", measures.columns), fullScale);
+        const auto empty = drawnText(kind, "", fullScale);
+        THEN("its frame is that of an empty display")
+        {
+            const auto bounds = juce::Rectangle<int>{juce::roundToInt(measures.width()), juce::roundToInt(measures.height())};
+            const auto glass = measures.bevel > 0 ? bounds.reduced(juce::roundToInt(measures.bevel + measures.strip),
+                                                                   juce::roundToInt(measures.bevel))
+                                                  : bounds.reduced(1);
+            for (int y = 0; y < bounds.getHeight(); ++y)
+                for (int x = 0; x < bounds.getWidth(); ++x)
+                    if (!glass.contains(x, y) && full.getPixelAt(x, y) != empty.getPixelAt(x, y))
+                        FAIL_CHECK("light on the frame at " << x << ", " << y);
+        }
+    }
+}
+
+SCENARIO("The characters from 20H to 7EH, lower case apart, have their own shape", "[RQ-GUI-010][DEC-DSN-008]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
     // A difference that an eye can see, on a display whose lit segments are above 240
     constexpr int visible = 64;
     const auto kind = GENERATE(from_range(smallKinds));
     const float scale = GENERATE(design::canvasScaleMinimum, fullScale, doubleScale);
-    GIVEN("the image of each of the 95 characters")
+    GIVEN("the image of each of the 69 characters")
     {
         const auto grid = gridAt(measuresOf(kind), scale);
         const auto unlit = cellOf(drawnText(kind, "", scale), grid, 0, 0);
         std::vector<juce::Image> shapes;
+        std::string characters;
         for (char character = firstCharacter; character <= lastCharacter; ++character)
-            shapes.push_back(cellOf(drawnText(kind, juce::String::charToString(character), scale), grid, 0, 0));
-        REQUIRE(shapes.size() == 95);
+            if (capitalOf(character) == character)
+            {
+                characters += character;
+                shapes.push_back(cellOf(drawnText(kind, juce::String::charToString(character), scale), grid, 0, 0));
+            }
+        REQUIRE(shapes.size() == 69);
 
         THEN("the space alone is empty")
         {
             for (std::size_t index = 0; index < shapes.size(); ++index)
             {
-                INFO("character " << static_cast<char>(firstCharacter + static_cast<char>(index)));
+                INFO("character " << characters[index]);
                 const int difference = distance(shapes[index], unlit);
                 CHECK((index == 0 ? difference == 0 : difference >= visible));
             }
         }
-        THEN("no two are the same")
+        THEN("no two are the same, except the full stop and the comma")
         {
             for (std::size_t first = 0; first < shapes.size(); ++first)
                 for (std::size_t second = first + 1; second < shapes.size(); ++second)
-                    if (distance(shapes[first], shapes[second]) < visible)
-                        FAIL_CHECK("same shape: " << static_cast<char>(firstCharacter + static_cast<char>(first)) << " and "
-                                                  << static_cast<char>(firstCharacter + static_cast<char>(second)));
+                    if ((characters[first] != ',' || characters[second] != '.')
+                        && distance(shapes[first], shapes[second]) < visible)
+                        FAIL_CHECK("same shape: " << characters[first] << " and " << characters[second]);
         }
     }
 }
@@ -803,19 +943,25 @@ SCENARIO("The same character has the same pixels along a line", "[RQ-DSN-008][DE
             CHECK(distance(cellOf(drawn(display, unevenScale), grid, 0, 0),
                            cellOf(drawn(display, unevenScale, place), grid, 0, 0)) <= gradientStep);
         }
-        THEN("a character is identical on both lines of the main display, from the left to the right of the reflection")
+        THEN("a character is identical on both lines of the main display, apart from its glass")
         {
-            const auto grid = gridAt(measuresOf(DisplayKind::main), unevenScale);
-            SegmentDisplay display(DisplayKind::main);
+            const auto measures = measuresOf(DisplayKind::main);
+            const auto grid = gridAt(measures, unevenScale);
             const auto line = "8" + juce::String::repeatedString(" ", 6) + "8" + juce::String::repeatedString(" ", 23) + "8";
-            display.setLine(0, line);
-            display.setLine(1, line);
-            const auto image = drawn(display, unevenScale, place);
+            const auto phosphor = toJuce(design::displayPhosphor);
+            CharacterPainter painter;
+            const auto image = painter.paint({line, line}, {}, measures, grid,
+                                             {phosphor.withAlpha(design::displayUnlit), phosphor.withAlpha(design::displayHazeLevel),
+                                              phosphor.withAlpha(design::displayGlowLevel), toJuce(design::displayPhosphorCore)});
+            const int margin = CharacterPainter::marginFor(grid.cellWidth);
+            const auto cellAt = [&](int row, int column) {
+                return image.getClippedImage({margin + column * grid.cellWidth, margin + row * grid.linePitch, grid.cellWidth,
+                                              grid.cellHeight});
+            };
             for (int row = 0; row < 2; ++row)
             {
-                const auto first = cellOf(image, grid, row, 0);
-                CHECK(distance(first, cellOf(image, grid, row, 7)) == 0);
-                CHECK(distance(first, cellOf(image, grid, row, 31)) == 0);
+                CHECK(distance(cellAt(row, 0), cellAt(row, 7)) == 0);
+                CHECK(distance(cellAt(row, 0), cellAt(row, 31)) == 0);
             }
         }
     }
@@ -946,17 +1092,21 @@ SCENARIO("The main display alone is raised", "[RQ-DSN-013]")
         {
             // Units of docs/mockup/superjx-window-v2.svg: glass at 395, 24; corners at 698.6, 830.16, 769.44 and 637.88
             constexpr float glassLeft = 395;
+            const auto texture = textureOf(fullScale); // its dust and smears are not the reflection
             const auto glassX = frame + static_cast<int>(design::displayStrip);
             const auto height = static_cast<int>(design::displayGlassHeight);
             for (const int row : {2, height - 3}) // above and below the characters
             {
                 INFO("row " << row);
                 const int y = frame + row;
-                const int plain = image.getPixelAt(glassX + 2, y).getGreen();
+                int free = glassX + 2;
+                while (!texture.getPixelAt(free, y).isTransparent())
+                    ++free;
+                const int plain = image.getPixelAt(free, y).getGreen();
                 int first = 0;
                 int last = 0;
                 for (int x = glassX; x < glassX + static_cast<int>(552 - 2 * 23); ++x)
-                    if (image.getPixelAt(x, y).getGreen() >= plain + 4)
+                    if (texture.getPixelAt(x, y).isTransparent() && image.getPixelAt(x, y).getGreen() >= plain + 4)
                     {
                         first = first == 0 ? x : first;
                         last = x;
@@ -1205,6 +1355,7 @@ SCENARIO("A text is shown from the first cell of its line", "[RQ-GUI-008][RQ-GUI
     GIVEN("the main display with a text on its second line")
     {
         SegmentDisplay display(DisplayKind::main);
+        display.setEnabled(false); // no haze, which goes from a line to the other
         const auto empty = drawn(display, fullScale);
         display.setLine(1, "8");
         const auto image = drawn(display, fullScale);
