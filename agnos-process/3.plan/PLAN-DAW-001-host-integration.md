@@ -53,7 +53,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-003: Try the plugin in real hosts
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Short procedure for FL Studio and Cubase on Windows, without a JX-10: a virtual MIDI port and a MIDI monitor take its place. Done by the owner after TASK-DAW-002, then again after TASK-DAW-007.
 - **Requirement refs**: RQ-DAW-001, RQ-DAW-004 to RQ-DAW-007, RQ-DAW-013, RQ-DAW-016
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-001, DEC-DAW-002, DEC-DAW-007), ADR-MID-001 (DEC-MID-002)
@@ -64,8 +64,8 @@ This plan implements the tasks in the format specified below.
   - Given the second trial, When automation is played after one minute of silence, then the project is saved, closed and opened again, Then the monitor shows the automated values, then the three messages of the sound.
 - **Dependencies**: TASK-DAW-002; TASK-DAW-007 for the last criterion
 - **Assignee**: Human (procedure written by the AI)
-- **Verification**: To be filled at closure
-- **Assumptions**: The owner has both hosts on Windows. A virtual port is shared by several programs, which a real one may not be: the port taken by the host is not covered.
+- **Verification**: Procedure written: `docs/host-trial.md`. The trial itself waits for the owner.
+- **Assumptions**: The tasks of the code being done, one trial replaces both. The owner has both hosts on Windows. A virtual port is shared by several programs, which a real one may not be: the port taken by the host is not covered.
 
 ### TASK-DAW-004: Send the changes of the host
 - **Tier**: L

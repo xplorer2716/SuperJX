@@ -280,7 +280,7 @@ TASK-CIN-002|46-61|In Progress|Check the workflow on GitHub
 PLAN-DAW-001|1-139||Host integration
 TASK-DAW-001|21-36|Done|Run the VST3 validator
 TASK-DAW-002|37-53|Done|Expose the host parameters
-TASK-DAW-003|54-69|Not Started|Try the plugin in real hosts
+TASK-DAW-003|54-69|In Progress|Try the plugin in real hosts
 TASK-DAW-004|70-87|Done|Send the changes of the host
 TASK-DAW-005|88-105|Done|Report the changes to the host
 TASK-DAW-006|106-123|Done|Save the sound in the project
