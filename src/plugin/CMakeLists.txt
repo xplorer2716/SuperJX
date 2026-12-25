@@ -38,8 +38,6 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/EditorWindow.cpp
     ui/EnvelopeDisplay.cpp
     ui/EnvelopeShape.cpp
-    ui/LfoDisplay.cpp
-    ui/LfoShape.cpp
     ui/MainMenu.cpp
     ui/PlotDisplay.cpp
     ui/Fonts.cpp

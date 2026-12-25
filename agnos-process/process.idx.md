@@ -299,7 +299,7 @@ TASK-GUI-010|173-186|Done|Connect the envelopes
 TASK-GUI-011|187-198|Done|Connect the alpha dial
 TASK-GUI-012|199-210|Done|Apply the owner's window corrections
 TASK-GUI-013|211-222|Done|Draw the LFO waves
-TASK-GUI-014|223-233|Not Started|Remove the LFO drawings
+TASK-GUI-014|223-233|Done|Remove the LFO drawings
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core

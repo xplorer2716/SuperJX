@@ -2,11 +2,13 @@
 #include "design/Tokens.hpp"
 #include "WindowBench.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/PlotDisplay.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
 #include <tuple>
+#include <vector>
 
 namespace design = superjx::design;
 using namespace superjx;
@@ -180,6 +182,33 @@ SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
                 for (int x = 0; x < idle.getWidth(); ++x)
                     differences += idle.getPixelAt(x, y) != pressed.getPixelAt(x, y) ? 1 : 0;
             CHECK(differences == 0);
+        }
+    }
+}
+
+SCENARIO("The envelopes are the only drawings of a column", "[RQ-GUI-004][RQ-GUI-019]")
+{
+    const juce::ScopedJuceInitialiser_GUI gui;
+
+    GIVEN("the column of each Tone")
+    {
+        const WindowBench bench;
+        const auto tone = GENERATE(Target::toneA, Target::toneB);
+        const auto& column = bench.canvas().column(tone);
+        THEN("it has the drawings of its two envelopes and no other")
+        {
+            std::vector<const juce::Component*> drawings;
+            for (const auto* child : column.getChildren())
+                if (dynamic_cast<const PlotDisplay*>(child) != nullptr)
+                    drawings.push_back(child);
+            REQUIRE(drawings.size() == 2);
+            CHECK(drawings.front() == column.envelopes().front().get());
+            CHECK(drawings.back() == column.envelopes().back().get());
+        }
+        THEN("the sliders of the LFO are at the height of those of the envelopes")
+        {
+            CHECK(bench.control(tone, "tone.lfo.rate").component().getY() ==
+                  bench.control(tone, "tone.env1.attack").component().getY());
         }
     }
 }

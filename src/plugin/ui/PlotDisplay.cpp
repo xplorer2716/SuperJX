@@ -15,7 +15,7 @@ namespace superjx::plugin::ui
 namespace
 {
 
-/// Stroke of the line, with round ends and corners (RQ-GUI-004, RQ-GUI-019).
+/// Stroke of the line, with round ends and corners (RQ-GUI-004).
 juce::PathStrokeType strokeOf(float thickness)
 {
     return {thickness, juce::PathStrokeType::curved, juce::PathStrokeType::rounded};
@@ -23,13 +23,13 @@ juce::PathStrokeType strokeOf(float thickness)
 
 } // namespace
 
-// RQ-GUI-004, RQ-GUI-019, RQ-DSN-014
+// RQ-GUI-004, RQ-DSN-014
 PlotDisplay::PlotDisplay()
 {
     setInterceptsMouseClicks(false, false);
 }
 
-// RQ-GUI-004, RQ-GUI-019, RQ-DSN-007
+// RQ-GUI-004, RQ-DSN-007
 void PlotDisplay::paint(juce::Graphics& g)
 {
     drawFlatGlass(g, getLocalBounds().toFloat(), false);
@@ -44,13 +44,13 @@ void PlotDisplay::enablementChanged()
     repaint();
 }
 
-// RQ-GUI-004, RQ-GUI-019
+// RQ-GUI-004
 juce::Rectangle<float> PlotDisplay::plot() const
 {
     return getLocalBounds().toFloat().reduced(design::spaceDefault, design::sizeEnvelopeMargin);
 }
 
-// RQ-GUI-004, RQ-GUI-019: one vertical line at each end of the parts of the drawing, and one below.
+// RQ-GUI-004: one vertical line at each end of the parts of the drawing, and one below.
 void PlotDisplay::paintGrid(juce::Graphics& g) const
 {
     constexpr std::array dashes{design::strokeEnvelopeDash, design::strokeEnvelopeDashGap};
@@ -66,7 +66,7 @@ void PlotDisplay::paintGrid(juce::Graphics& g) const
     draw({area.getBottomLeft(), area.getBottomRight()});
 }
 
-// RQ-GUI-004, RQ-GUI-019, RQ-DSN-005, RQ-DSN-007: a line and its glow, with the strength and the blur of those of the
+// RQ-GUI-004, RQ-DSN-005, RQ-DSN-007: a line and its glow, with the strength and the blur of those of the
 // characters. As them, an unavailable one has no light.
 juce::Image PlotDisplay::lineImage(float scale) const
 {

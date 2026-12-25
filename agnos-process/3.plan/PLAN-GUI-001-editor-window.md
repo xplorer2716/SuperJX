@@ -222,12 +222,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-014: Remove the LFO drawings
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The drawing above each LFO section goes, with its code, its tests and its place in the component sheet, since the keys show the waves (owner, 2026-12-25). It undoes TASK-GUI-013.
 - **Requirement refs**: RQ-GUI-004, RQ-GUI-019, RQ-GUI-020
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004)
 - **Acceptance Criteria**: the last one of RQ-GUI-004.
 - **Dependencies**: TASK-GUI-013, TASK-DSN-015
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: GCC on Linux. New scenario seen failing (3 drawings for 2 in each column), then `plugin` 284 of 284 and `core` 166 of 166 passed, `core` in a clean copy, 0 skipped; 287 tests before, less the four of the LFO drawing. Capture read at 100 %: no display above the LFO. Not built with MSVC.
+- **Assumptions**: The controls of the LFO keep their place, so that the third row stays aligned. `PlotDisplay` stays apart from `EnvelopeDisplay`, its only use now.

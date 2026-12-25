@@ -19,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - PART A and PART B of the Patch in the colours of their Tone; the keys that concern both Tones are white.
 - Shape of each wave above its name, on the keys of the waveforms of the DCOs and of the LFO.
 - Fine grain on the metal of the panel.
-- Drawing of the envelopes and of the LFO waves of both Tones.
+- Drawing of the envelopes of both Tones.
 - Alpha dial, which changes the last parameter moved in the window, step by step.
 - Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value, in the look of a lit
   JX-10: blue-green light with a wide haze, visible unlit segments, dust on the glass.

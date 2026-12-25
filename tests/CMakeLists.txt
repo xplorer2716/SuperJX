@@ -126,7 +126,6 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/ControlsTests.cpp
         ui/EditorWindowTests.cpp
         ui/EnvelopeDisplayTests.cpp
-        ui/LfoDisplayTests.cpp
         ui/MainMenuTests.cpp
         ui/FontsTests.cpp
         ui/NameEntryTests.cpp

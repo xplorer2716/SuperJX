@@ -3,7 +3,6 @@
 
 #include "plugin/SessionRelay.hpp"
 #include "plugin/ui/EnvelopeDisplay.hpp"
-#include "plugin/ui/LfoDisplay.hpp"
 #include "plugin/ui/ParameterControl.hpp"
 
 #include <memory>
@@ -29,25 +28,21 @@ public:
     /// Drawings of the envelopes, in the order of their sections.
     [[nodiscard]] const std::vector<std::unique_ptr<EnvelopeDisplay>>& envelopes() const noexcept;
 
-    /// Drawings of the LFOs, in the order of their sections.
-    [[nodiscard]] const std::vector<std::unique_ptr<LfoDisplay>>& lfos() const noexcept;
-
     /// Shows the new values of a change, if it is one of this target.
     void refresh(const editor::SoundChange& change);
 
     /// Greys the controls that the chosen transport cannot send.
     void refreshAvailability();
 
-    /// What the sections add to the panel: titles on their lines, and the lit line below each drawing. A reason, if there is
+    /// What the sections add to the panel: titles on their lines, and the lit line below each envelope. A reason, if there is
     /// one, is written in each title, which is then greyed.
     void paintSurroundings(juce::Graphics& g, const juce::String& reason) const;
 
 private:
     [[nodiscard]] EnvelopeValues valuesOf(const EnvelopePlace& envelope) const;
-    [[nodiscard]] LfoValues valuesOf(const LfoPlace& lfo) const;
     [[nodiscard]] float proportionOf(const jx10::Parameter& parameter) const;
     [[nodiscard]] int rawValueOf(const jx10::Parameter& parameter) const;
-    void showDrawings();
+    void showEnvelopes();
     [[nodiscard]] juce::String titleWith(const juce::String& reason, const SectionPlace& section) const;
 
     const editor::EditorSession& session;
@@ -58,8 +53,6 @@ private:
     std::vector<std::unique_ptr<ParameterControl>> parameterControls;
     std::vector<EnvelopePlace> envelopePlaces;
     std::vector<std::unique_ptr<EnvelopeDisplay>> envelopeDisplays;
-    std::vector<LfoPlace> lfoPlaces;
-    std::vector<std::unique_ptr<LfoDisplay>> lfoDisplays;
 };
 
 } // namespace superjx::plugin::ui
