@@ -18,8 +18,12 @@ std::vector<std::string> workflowLines()
     std::vector<std::string> lines;
     const std::regex comment{R"((^|\s)#.*$)"};
     const std::regex trailingSpace{R"(\s+$)"};
+    // The end of line of Windows first, which `.` does not match
     for (std::string line; std::getline(stream, line);)
+    {
+        line = std::regex_replace(line, trailingSpace, "");
         lines.push_back(std::regex_replace(std::regex_replace(line, comment, ""), trailingSpace, ""));
+    }
     return lines;
 }
 
