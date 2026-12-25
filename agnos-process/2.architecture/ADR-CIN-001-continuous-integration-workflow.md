@@ -5,7 +5,7 @@ Accepted
 
 ## Context
 A change must be checked on Windows at each push (RQ-CIN-001), without outdated checks (RQ-CIN-003), with all its tests (RQ-CIN-004) and readable failures (RQ-CIN-005), at a limited price
-(RQ-CIN-006) and without rights (RQ-CIN-007). Linux and macOS are deferred by the owner (RQ-CIN-002). The repository is private and belongs to a personal account.
+(RQ-CIN-006) and without rights (RQ-CIN-007). Linux and macOS are checked by hand only (RQ-CIN-002). The repository is private and belongs to a personal account.
 
 The Xplorer editor (same owner, AGPL-3.0) has a continuous integration with the same tools. Its CI files are not in the
 copy of `0.facts/`, so they have no `FACT` identifier: they are cited by path, in `xplorereditor` at commit 3345327.
@@ -13,31 +13,33 @@ copy of `0.facts/`, so they have no `FACT` identifier: they are cited by path, i
 | Taken from Xplorer | Where |
 |---|---|
 | Bounded number of parallel compilations: without a bound, a compiler was stopped there for lack of memory | `.github/actions/build-app/action.yml` |
+| List of the Linux packages, without curl nor WebKit | same file |
+| Lower layers built without any graphic package | `.github/workflows/linux-headless-release.yml` |
 | `permissions: contents: read` | `.github/workflows/windows-x64-release-canary.yml` |
 
 Not kept: its 17 workflows with their generator, version numbers, archives, publication and debug builds.
 
 ## Decision
 
-### DEC-CIN-001: Single GitHub Actions workflow with one job
-- **Statement**: The continuous integration SHALL use one GitHub Actions workflow with one Windows job, for checking a commit with the commands of the project.
-- **Rationale**: Choice of the owner for GitHub Actions, then for Windows alone. The commands are those of `CONTRIBUTING.md`, so a failure can be reproduced by hand. The test presets already print the output of the failed tests, so the log needs nothing more. No list of systems before a second one is needed (RQ-CIN-001, RQ-CIN-005).
+### DEC-CIN-001: Single GitHub Actions job for the three systems
+- **Statement**: The continuous integration SHALL use one GitHub Actions workflow with one job, whose system is Windows for a push and the one chosen in a list for a request by hand, for checking the three systems with the same steps.
+- **Rationale**: Choice of the owner for GitHub Actions, then for Windows as the only automatic one. A check has one system, so no matrix is needed. The commands are those of `CONTRIBUTING.md`, so a failure can be reproduced by hand. The test presets already print the output of the failed tests, so the log needs nothing more (RQ-CIN-001, RQ-CIN-002, RQ-CIN-005).
 
 ### DEC-CIN-002: Push event with one group per branch
-- **Statement**: The workflow SHALL use the pushes to all the branches, without the event `pull_request`, in one concurrency group per event and branch, for checking a commit once.
-- **Rationale**: GitHub shows the results of a commit in its pull request. With both events, each push to an open pull request would be paid twice. The group cancels the previous check (RQ-CIN-001, RQ-CIN-003).
+- **Statement**: The workflow SHALL use the pushes to all the branches and the request by hand, without the event `pull_request`, in one concurrency group per event, branch and system, for checking a commit once.
+- **Rationale**: GitHub shows the results of a commit in its pull request. With both events, each push to an open pull request would be paid twice. The group cancels the previous check; the system is part of it so that a request for macOS does not cancel one for Linux (RQ-CIN-001, RQ-CIN-002, RQ-CIN-003).
 
 ### DEC-CIN-003: Exclusion list of files without effect
 - **Statement**: The workflow SHALL use a list of ignored paths for not running on documentation, decisions, plans and skills.
 - **Rationale**: Many commits of the project change these files only. A list of exclusions: a new kind of file starts a check. The tests read `agnos-process/0.facts/`, `agnos-process/1.requirements/`, `DEPENDENCIES.md` and `third_party/`, which therefore are not ignored (RQ-CIN-001, RQ-CIN-006).
 
-### DEC-CIN-004: Named system image
-- **Statement**: The job SHALL use the image `windows-2022`, for changing compiler only by a commit.
-- **Rationale**: The label `windows-latest` changes when GitHub decides, and a new warning would break the build (RQ-BLD-005). `windows-2022` has Visual Studio 2022, the oldest one that `CONTRIBUTING.md` accepts. Read on 2026-12-25 in <https://github.com/actions/runner-images>.
+### DEC-CIN-004: Named system images
+- **Statement**: The job SHALL use the images `windows-2022`, `ubuntu-24.04` and `macos-26`, for changing compiler only by a commit.
+- **Rationale**: The labels `-latest` change when GitHub decides, and a new warning would break the build (RQ-BLD-005). `windows-2022` has Visual Studio 2022, the oldest one that `CONTRIBUTING.md` accepts; Ubuntu 24.04 is the system of TASK-BLD-003; `macos-26` is the current `macos-latest`. Read on 2026-12-25 in <https://github.com/actions/runner-images>.
 
-### DEC-CIN-005: Plugin preset alone
-- **Statement**: The job SHALL use the `plugin` preset alone, for checking all the code with one build.
-- **Rationale**: `plugin` includes the tests of `core`. The independence of the lower layers (RQ-BLD-003) is checked by the clean copy of `core`, before each commit of a task.
+### DEC-CIN-005: Plugin preset on every system
+- **Statement**: The job SHALL use the `plugin` preset on each system, preceded on Linux only by the `core` preset before any package is installed, for checking all the code and the independence of the lower layers.
+- **Rationale**: `plugin` includes the tests of `core`. `core` alone shows that the lower layers need neither a graphic package nor a screen (RQ-BLD-003), which the cheapest system is enough to show; the clean copy of `core` checks it before each commit of a task too.
 
 ### DEC-CIN-006: Counts of the CTest report
 - **Statement**: The test steps SHALL use the counts `skipped` and `disabled` of the JUnit report of CTest, searched by one command, for refusing a check whose tests did not all run.
@@ -59,17 +61,26 @@ Not kept: its 17 workflows with their generator, version numbers, archives, publ
 - **Easier**: seeing a break of MSVC from any computer.
 - **Harder**: the action and the image are updated by hand.
 - **Constrained**:
-  - A break of macOS is not seen, and one of Linux is seen by the cloud sessions only.
+  - A break of macOS is not seen until someone asks for its check; one of Linux is seen by the cloud sessions too.
+  - The button of the request (`Run workflow`) appears once the workflow is on the default branch, `dev`.
   - A branch is checked as pushed, not merged with `dev`: a conflict of meaning is seen on `dev`, after the merge.
   - After a push of ignored files only, the last commit has no result; the previous one holds it.
   - `windows-2022` will be withdrawn one day; no date was found.
   - If the repository becomes public, the pull requests of forks will need a requirement, and the standard systems become free.
 
-Estimated price of a push, with or without a pull request: 15 to 25 minutes of Windows, 0.15 to 0.25 USD. The time is an
-assumption, to be replaced by a real one. The 12 USD per month of GitHub Free would pay 48 to 80 pushes.
+Estimated prices. The times of Windows and macOS are assumptions, to be replaced by real ones:
+
+| Event | System | Time | Price |
+|---|---|---|---|
+| Push, with or without a pull request | Windows | 15 to 25 min | 0.15 to 0.25 USD |
+| Request by hand | Linux | 13 to 15 min | 0.08 to 0.09 USD |
+| Request by hand | macOS | 10 to 20 min | 0.62 to 1.24 USD |
+
+The 12 USD per month of GitHub Free would pay 48 to 80 pushes.
 
 ## Alternatives Considered
-- **Linux and macOS too**: 0.23 to 0.34 USD per push with Linux, 0.85 to 1.58 USD per merge with macOS; deferred by the owner.
+- **Linux at each push and macOS at each merge**: 0.23 to 0.34 USD per push, 0.85 to 1.58 USD per merge; refused by the owner for now. A later change touches the events only.
+- **Linux and macOS in separate workflows, disabled on GitHub**: the state would be in the settings, not in the repository.
 - **Pull requests, with pushes to `dev` and `main` only**: checks the merge, but a session branch without pull request would have no check.
 - **`windows-2025`**: newer compiler, but Visual Studio 2022 would no longer be checked.
 - **Test logs kept as files**: the log of the check already has the output of the failed tests.
@@ -84,10 +95,16 @@ classDiagram
         group: event and branch
     }
     class Job {
-        image: windows-2022
+        system: one of the images
         limit: 40 minutes
     }
+    class Image {
+        windows-2022
+        ubuntu-24.04
+        macos-26
+    }
     class Preset {
+        core
         plugin
     }
     class Report["Report of CTest"] {
@@ -95,7 +112,8 @@ classDiagram
         disabled
     }
     Workflow --> "1" Job : starts
-    Job --> "1" Preset : builds and tests
+    Job --> "1" Image : runs on
+    Job --> "1..2" Preset : builds and tests
     Preset --> "1" Report : CTest writes
 ```
 
@@ -104,6 +122,7 @@ sequenceDiagram
     participant Dev as Developer
     participant GH as GitHub
     participant W as Windows
+    participant O as Linux or macOS
     Dev->>GH: push to a branch
     alt only ignored files
         GH-->>Dev: no check
@@ -113,4 +132,7 @@ sequenceDiagram
         W-->>GH: result and log
         GH-->>Dev: result on the commit and in its pull request
     end
+    Dev->>GH: request by hand for one system
+    GH->>O: plugin, after core on Linux
+    O-->>GH: result and log
 ```
