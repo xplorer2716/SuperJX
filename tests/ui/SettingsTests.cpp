@@ -35,11 +35,12 @@ const midi::PortInfo output{"out-1", "Entr\xC3\xA9"
 /// Settings that differ from the initial ones in every value (RQ-STA-003).
 const MidiSettings chosen{input, output, 12, Transport::nrpn, 50ms};
 
-/// Folder of one test, deleted with it: the file of the user is never used (RQ-STA-003).
+/// Folder of one test, deleted with it: the file of the user is never used (RQ-STA-003). Its name is its own, since tests run
+/// side by side.
 struct Folder
 {
     const juce::File folder = juce::File::getSpecialLocation(juce::File::tempDirectory)
-                                  .getNonexistentChildFile("superjx-settings-test", {}, false);
+                                  .getChildFile("superjx-settings-test-" + juce::Uuid().toString());
     const juce::File file = folder.getChildFile("SuperJX").getChildFile("settings.json");
 
     Folder() { REQUIRE(folder.createDirectory().wasOk()); }
