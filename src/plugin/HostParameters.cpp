@@ -2,6 +2,7 @@
 #include "plugin/HostParameters.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <memory>
 #include <string>
 #include <string_view>
@@ -23,6 +24,11 @@ constexpr int firstVersion = 1;
 constexpr std::string_view toneNumberSuffix = "toneNumber";
 /// Choice whose steps are the key modes, in their order (RQ-DAW-002).
 constexpr std::string_view keyModeId = "patch.common.keyMode";
+/// Time during which the host can give back a value that it was given (RQ-DAW-005, DEC-DAW-010).
+constexpr std::chrono::seconds echoTime{1};
+
+/// Tells whether the present thread is giving a value to the host, which is then not a change made by the host (RQ-DAW-005).
+thread_local bool isGiving = false;
 /// Characters of a whole number (RQ-DAW-001).
 constexpr auto numberCharacters = "+-0123456789";
 
@@ -109,6 +115,13 @@ juce::StringArray stepNames(const Parameter& parameter, const Parameter* extensi
     return names;
 }
 
+/// Position of the step that a raw value belongs to (RQ-DAW-005, RQ-PRM-004).
+int stepPosition(const Parameter& parameter, int raw)
+{
+    const auto values = parameter.stepValuesInOrder();
+    return static_cast<int>(std::ranges::find(values, parameter.steps[parameter.stepAt(raw)].value) - values.begin());
+}
+
 /// Parameter of the host for one of a target (RQ-DAW-001, RQ-DAW-002, DEC-DAW-003, DEC-DAW-004).
 std::unique_ptr<juce::RangedAudioParameter> hostedParameter(Target target, const Parameter& parameter, const Parameter* extension,
                                                             Moved moved)
@@ -124,11 +137,8 @@ std::unique_ptr<juce::RangedAudioParameter> hostedParameter(Target target, const
     const auto name = nameStart + toJuce(parameter.name);
     if (parameter.steps.empty())
         return std::make_unique<ContinuousParameter>(identifier, name, parameter, std::move(moved));
-    const auto values = parameter.stepValuesInOrder();
-    const int initial = parameter.steps[parameter.stepAt(parameter.initial)].value;
     return std::make_unique<SteppedParameter>(identifier, name, stepNames(parameter, extension),
-                                              static_cast<int>(std::ranges::find(values, initial) - values.begin()),
-                                              std::move(moved));
+                                              stepPosition(parameter, parameter.initial), std::move(moved));
 }
 
 /// Parameters of the descriptions that the host gets, in their order (RQ-DAW-001, RQ-DAW-002).
@@ -160,18 +170,46 @@ editor::HostChange changeOf(const HostParameter& parameter, int position)
     return editor::HostValue{identifier, described.stepValuesInOrder()[static_cast<std::size_t>(position)]};
 }
 
+/// Position of the present value of the sound (RQ-DAW-005, RQ-DAW-002). An extension that is unknown decides nothing.
+int positionOf(const HostParameter& parameter, const editor::EditorSession& session)
+{
+    const auto valueOf = [&](const Parameter& described)
+    { return session.value({parameter.target, described.sysexNumber}).value_or(described.initial); };
+    const auto& described = *parameter.described;
+    if (parameter.extension != nullptr)
+        if (const int step = stepPosition(*parameter.extension, valueOf(*parameter.extension)); step > 0)
+            return static_cast<int>(described.steps.size()) - 1 + step;
+    const int raw = valueOf(described);
+    if (described.steps.empty())
+        return std::clamp(raw, described.minimum, described.maximum) - described.minimum;
+    return stepPosition(described, raw);
+}
+
+/// Tells whether a parameter holds this number of its target (RQ-DAW-005, RQ-DAW-002).
+bool holds(const HostParameter& parameter, int number)
+{
+    return parameter.described->sysexNumber == number
+           || (parameter.extension != nullptr && parameter.extension->sysexNumber == number);
+}
+
 } // namespace
 
-// RQ-DAW-001, RQ-DAW-002, RQ-DAW-004, DEC-DAW-003, DEC-DAW-005
-HostParameters::HostParameters(const jx10::ParameterSet& descriptions, juce::AudioProcessor& processor)
-    : parameters(describedParameters(descriptions)), mailbox(parameters.size())
+// RQ-DAW-001, RQ-DAW-002, RQ-DAW-004, RQ-DAW-005, DEC-DAW-003, DEC-DAW-005
+HostParameters::HostParameters(const jx10::ParameterSet& descriptions, juce::AudioProcessor& processor,
+                               std::function<midi::TimePoint()> clock)
+    : parameters(describedParameters(descriptions)), mailbox(parameters.size()), now(std::move(clock)), exchanges(parameters.size())
 {
     for (std::size_t index = 0; index < parameters.size(); ++index)
     {
         auto& parameter = parameters[index];
         auto hosted = hostedParameter(parameter.target, *parameter.described, parameter.extension,
-                                      [this, index](int position) { mailbox.put(index, position); });
+                                      [this, index](int position)
+                                      {
+                                          if (!isGiving)
+                                              mailbox.put(index, position);
+                                      });
         parameter.hosted = hosted.get();
+        exchanges[index].position = juce::roundToInt(hosted->getValue() * static_cast<float>(hosted->getNumSteps() - 1));
         processor.addParameter(hosted.release());
     }
 }
@@ -182,14 +220,70 @@ const std::vector<HostParameter>& HostParameters::all() const noexcept
     return parameters;
 }
 
-// RQ-DAW-004, DEC-DAW-005
+// RQ-DAW-004, RQ-DAW-005, DEC-DAW-005, DEC-DAW-010: what is too old is dropped after the reading only, since an echo that waited
+// for this reading may have come long before
 std::vector<editor::HostChange> HostParameters::take()
 {
     std::vector<editor::HostChange> changes;
+    const auto oldest = now() - echoTime;
+    const std::lock_guard lock(mutex);
     for (std::size_t index = 0; index < parameters.size(); ++index)
-        if (const auto position = mailbox.take(index))
+    {
+        auto& exchange = exchanges[index];
+        if (const auto position = mailbox.take(index); position && !takeEcho(exchange, *position))
+        {
+            exchange.position = *position;
             changes.push_back(changeOf(parameters[index], *position));
+        }
+        std::erase_if(exchange.given, [oldest](const Given& given) { return given.at < oldest; });
+    }
     return changes;
+}
+
+// RQ-DAW-005, RQ-MID-008, DEC-DAW-010
+bool HostParameters::report(const editor::SoundChange& change, const editor::EditorSession& session)
+{
+    if (change.origin == editor::Origin::host)
+        return true;
+    std::vector<int> untold = change.numbers;
+    for (std::size_t index = 0; index < parameters.size(); ++index)
+    {
+        const auto& parameter = parameters[index];
+        const auto isHeld = [&parameter](int number) { return holds(parameter, number); };
+        if (parameter.target == change.target && std::ranges::any_of(change.numbers, isHeld)
+            && give(index, positionOf(parameter, session)))
+            std::erase_if(untold, isHeld);
+    }
+    return untold.empty();
+}
+
+// RQ-DAW-005, DEC-DAW-010: the values given before the one that comes back will not come any more
+bool HostParameters::takeEcho(Exchange& exchange, int position)
+{
+    const auto found = std::ranges::find(exchange.given, position, &Given::position);
+    if (found == exchange.given.end())
+        return false;
+    exchange.given.erase(exchange.given.begin(), found + 1);
+    return true;
+}
+
+// RQ-DAW-005, DEC-DAW-010: false if the host already has this position. The host is called without the lock.
+bool HostParameters::give(std::size_t index, int position)
+{
+    {
+        const std::lock_guard lock(mutex);
+        auto& exchange = exchanges[index];
+        if (exchange.position == position)
+            return false;
+        exchange.position = position;
+        exchange.given.push_back({position, now()});
+    }
+    auto& hosted = *parameters[index].hosted;
+    const juce::ScopedValueSetter<bool> giving{isGiving, true};
+    hosted.beginChangeGesture();
+    hosted.setValueNotifyingHost(static_cast<float>(position) / static_cast<float>(hosted.getNumSteps() - 1));
+    hosted.endChangeGesture();
+    return true;
 }
 
 } // namespace superjx::plugin

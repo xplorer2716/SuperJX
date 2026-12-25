@@ -87,7 +87,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-005: Report the changes to the host
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Values changed by the user or by the synthesizer given to the host from the message thread, with their gestures, and their echo ignored for one second; the project marked as modified for what has no parameter.
 - **Requirement refs**: RQ-DAW-005, RQ-MID-008
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-010), ADR-MID-001 (DEC-MID-004)
@@ -100,8 +100,8 @@ This plan implements the tasks in the format specified below.
   - Given a Tone renamed or a Tone number changed, When it is told, Then the host is told that the project is modified.
 - **Dependencies**: TASK-DAW-004
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: With the link on, both Tones are reported.
+- **Verification**: `ctest`: `plugin` 307 of 307, `core` 180 of 180, clean copy of `core` 180 of 180, none skipped. `HostReportTests.cpp` checks each criterion with a simulated host and clock; 13 of its checks failed before the code. Not seen in a real host (TASK-DAW-003).
+- **Assumptions**: With the link on, both Tones are reported. An echo that is read late, after a blocked sending, is still ignored. Another raw value of the same step is told as a modified project. Each change has its own gesture, a drag of the mouse included.
 
 ### TASK-DAW-006: Save the sound in the project
 - **Tier**: L

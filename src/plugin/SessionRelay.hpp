@@ -89,6 +89,10 @@ public:
     /// Replaces the function called after each choice of a setting; an empty one stops the calls.
     void onChoice(std::function<void()> function);
 
+    /// Replaces the function called after each change of the sound, whether there is a window or not; an empty one stops the
+    /// calls.
+    void onSoundChange(std::function<void(const editor::SoundChange&)> function);
+
 private:
     /// Joins the requests of the other threads into one call on the message thread; cancels it at its destruction.
     class Dispatcher final : private juce::AsyncUpdater
@@ -135,6 +139,7 @@ private:
     std::optional<midi::PortInfo> chosenInput;
     std::optional<midi::PortInfo> chosenOutput;
     std::function<void()> choiceMade;
+    std::function<void(const editor::SoundChange&)> soundHasChanged;
     // The order of the members ends the session, hence its requests, before what receives them
     Dispatcher dispatcher;
     editor::EditorSession editingSession;

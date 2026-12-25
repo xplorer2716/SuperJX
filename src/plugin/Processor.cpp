@@ -14,11 +14,18 @@ constexpr int onlyProgram = 0;
 constexpr int programCount = 1;
 } // namespace
 
-// RQ-BLD-002, RQ-DAW-001, DEC-DAW-001, DEC-MID-002, DEC-GUI-001: no port is opened here, since hosts create plugins only to list them.
+// RQ-BLD-002, RQ-DAW-001, RQ-DAW-005, DEC-DAW-001, DEC-DAW-010, DEC-MID-002, DEC-GUI-001: no port is opened here, since hosts
+// create plugins only to list them.
 Processor::Processor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
       hostParameters(jx10::ParameterSet::vecoven3(), *this), relay(jx10::ParameterSet::vecoven3(), ports, &hostParameters)
 {
+    relay.onSoundChange(
+        [this](const editor::SoundChange& change)
+        {
+            if (!hostParameters.report(change, relay.session()))
+                updateHostDisplay(ChangeDetails{}.withNonParameterStateChanged(true));
+        });
 }
 
 // RQ-STA-016, DEC-STA-002

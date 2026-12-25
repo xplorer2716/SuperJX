@@ -112,6 +112,7 @@ if(SUPERJX_BUILD_PLUGIN)
         editor/SoundMessages.cpp
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
+        plugin/HostReportTests.cpp
         plugin/ProcessorTests.cpp
         plugin/SessionRelayTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")

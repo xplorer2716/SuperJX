@@ -175,6 +175,12 @@ void SessionRelay::onChoice(std::function<void()> function)
     choiceMade = std::move(function);
 }
 
+// RQ-DAW-005
+void SessionRelay::onSoundChange(std::function<void(const editor::SoundChange&)> function)
+{
+    soundHasChanged = std::move(function);
+}
+
 // RQ-MID-001: a failure is told by portFailed()
 void SessionRelay::open(PortDirection direction, const std::string& identifier)
 {
@@ -221,9 +227,11 @@ void SessionRelay::restore(PortDirection direction, const std::optional<midi::Po
     open(direction, found->identifier);
 }
 
-// RQ-MID-007, DEC-GUI-002
+// RQ-MID-007, RQ-DAW-005, DEC-GUI-002
 void SessionRelay::soundChanged(const editor::SoundChange& change)
 {
+    if (soundHasChanged)
+        soundHasChanged(change);
     if (listener != nullptr)
         listener->soundChanged(change);
 }

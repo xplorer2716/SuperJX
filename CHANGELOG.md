@@ -29,7 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   delay between messages and size of the window.
 - The standalone program restores its MIDI settings (ports, control channel, transport, delay) and the size of its window at
   its start, and saves them at each choice.
-- Parameters of both Tones and of the Patch listed by the host of the plugin, which can automate them: each change is sent to the JX-10.
+- Parameters of both Tones and of the Patch listed by the host of the plugin, which can automate them: each change is sent to the JX-10,
+  and the changes of the window and of the JX-10 are given to the host.
 
 ### Fixed
 
