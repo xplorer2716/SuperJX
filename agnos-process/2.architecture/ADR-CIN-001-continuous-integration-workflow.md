@@ -68,13 +68,13 @@ Not kept: its 17 workflows with their generator, version numbers, archives, publ
   - `windows-2022` will be withdrawn one day; no date was found.
   - If the repository becomes public, the pull requests of forks will need a requirement, and the standard systems become free.
 
-Estimated prices. The times of Windows are those of the first two checks; those of Linux and macOS are assumptions:
+Estimated prices. The times are those of the checks of 2026-12-25:
 
 | Event | System | Time | Price |
 |---|---|---|---|
-| Push, with or without a pull request | Windows | 14 to 18 min | 0.15 to 0.18 USD |
-| Request by hand | Linux | 13 to 15 min | 0.08 to 0.09 USD |
-| Request by hand | macOS | 10 to 20 min | 0.62 to 1.24 USD |
+| Push, with or without a pull request | Windows | 14 to 20 min | 0.15 to 0.20 USD |
+| Request by hand | Linux | 12 min | 0.07 USD |
+| Request by hand | macOS | 4 to 5 min | 0.25 to 0.31 USD |
 
 The 12 USD per month of GitHub Free would pay 66 to 80 pushes.
 

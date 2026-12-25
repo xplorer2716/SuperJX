@@ -275,8 +275,8 @@ TASK-BLD-005|125-135|Done|Analyse the code with Cppcheck
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-77||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow
-TASK-CIN-002|46-62|In Progress|Check the workflow on GitHub
-TASK-CIN-003|63-77|Not Started|Correct the tests refused by macOS
+TASK-CIN-002|46-62|Done|Check the workflow on GitHub
+TASK-CIN-003|63-77|Done|Correct the tests refused by macOS
 @agnos-process/3.plan/PLAN-DAW-001-host-integration.md
 PLAN-DAW-001|1-139||Host integration
 TASK-DAW-001|21-36|Done|Run the VST3 validator
