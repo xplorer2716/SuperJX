@@ -57,5 +57,21 @@ This plan implements the tasks in the format specified below.
   - Given a push that only changes `docs/`, When it is received, Then no check runs.
 - **Dependencies**: TASK-CIN-001
 - **Assignee**: AI
-- **Verification**: Push of `82e47dc`: Windows only, MSVC 19.44, no warning, 292 of 292 tests passed, 14 min 12 s (run 51696886543); `0250a5d`: the same results in 17 min 38 s (run 51698899020). The pull request 5 shows this result and started no second check. On 2026-12-25: `a499c69` was cancelled by `fd42de1`; the push of `07dc384`, a plan only, started nothing. `f105fdd` succeeds on Windows in 15 min 58 s (run 51818915686). By hand on `dev` (`401d8c7`): Linux succeeds in 11 min 55 s (run 51810580551). **macOS fails** (run 51812103833, 4 min): it compiles without a warning, but 11 of 292 tests fail. Read in the code, not tried: 9 use the message loop of JUCE, which on macOS returns at once if it was asked to stop before; 2 look for the menu bar of the window, which macOS replaces by its own. Their correction needs a task of its own.
+- **Verification**: Push of `82e47dc`: Windows only, MSVC 19.44, no warning, 292 of 292 tests passed, 14 min 12 s (run 51696886543); `0250a5d`: the same results in 17 min 38 s (run 51698899020). The pull request 5 shows this result and started no second check. On 2026-12-25: `a499c69` was cancelled by `fd42de1`; the push of `07dc384`, a plan only, started nothing. `f105fdd` succeeds on Windows in 15 min 58 s (run 51818915686). By hand on `dev` (`401d8c7`): Linux succeeds in 11 min 55 s (run 51810580551). **macOS fails** (run 51812103833, 4 min): it compiles without a warning, but 11 of 292 tests fail. Read in the code, not tried: 9 use the message loop of JUCE, which on macOS returns at once if it was asked to stop before; 2 look for the menu bar of the window, which macOS replaces by its own. Their correction is TASK-CIN-003.
 - **Assumptions**: The corrections of the source code, if any, get their own task when they are larger than Tier S
+
+### TASK-CIN-003: Correct the tests refused by macOS
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: The 11 tests that fail on macOS run there as on the other systems, without a change of the application. The 8 that let the messages pass ask for the end of the loop by a message that comes after the others, instead of before the loop starts; the one of the saved size waits longer than the delay that it checks; the 2 of the menu bar expect the one of the system on macOS.
+- **Requirement refs**: RQ-CIN-002, RQ-MID-012, RQ-STA-016, RQ-STA-019
+- **ADR refs**: ADR-CIN-001, ADR-STA-001 (DEC-STA-003, DEC-STA-006)
+- **Acceptance Criteria**:
+  - Given messages that wait, When a test lets them pass, Then each one is applied before the loop ends, on the three systems.
+  - Given the window of the application on macOS, When it is built, Then it holds no menu bar, the system has the menus, and the editor fills the window.
+  - Given Windows and Linux, When the tests run, Then the bar is checked in the window as before, and no test is removed there.
+  - Given the last code of the branch, When macOS is asked by hand, Then all its tests pass, the VST3 validator and the tests of FTR-DAW-001 included.
+- **Dependencies**: TASK-CIN-001
+- **Assignee**: AI
+- **Verification**: To be filled at closure
+- **Assumptions**: The causes are read in the code of JUCE and in the log of the run 51812103833, not tried: there is no Mac here, only the check of GitHub. A fault of the application or of a DAW test found there gets its own task if it is larger than Tier S.
