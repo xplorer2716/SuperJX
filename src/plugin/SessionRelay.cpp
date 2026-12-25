@@ -2,12 +2,22 @@
 #include "plugin/SessionRelay.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <utility>
 
 namespace superjx::plugin
 {
 
 using editor::PortDirection;
+
+namespace
+{
+
+/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the shortest pause between two
+/// messages, as when an output is open.
+constexpr auto hostReadingPeriod = std::chrono::duration_cast<std::chrono::milliseconds>(midi::defaultDelay);
+
+} // namespace
 
 // DEC-GUI-002, DEC-MID-006
 SessionRelay::Dispatcher::Dispatcher(std::function<void()> action) : dispatch(std::move(action)) {}
@@ -30,11 +40,25 @@ void SessionRelay::Dispatcher::handleAsyncUpdate()
     dispatch();
 }
 
-// DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
-SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts)
-    : parameters(parameterSet), ports(systemPorts), dispatcher([this] { editingSession.dispatch(); }),
-      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); })
+// RQ-DAW-004, DEC-DAW-005
+SessionRelay::HostReader::HostReader(std::function<void()> action) : read(std::move(action))
 {
+    startTimer(static_cast<int>(hostReadingPeriod.count()));
+}
+
+// RQ-DAW-004, DEC-DAW-005
+void SessionRelay::HostReader::timerCallback()
+{
+    read();
+}
+
+// RQ-DAW-004, DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
+SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host)
+    : parameters(parameterSet), ports(systemPorts), dispatcher([this] { editingSession.dispatch(); }),
+      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host)
+{
+    if (host != nullptr)
+        hostReader.emplace([this] { editingSession.readHostChanges(); });
 }
 
 // DEC-GUI-002

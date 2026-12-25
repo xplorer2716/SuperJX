@@ -45,8 +45,8 @@ protected:
 private:
     // The relay closes the ports that it opened before their list goes
     midi_juce::JucePorts ports;
-    SessionRelay relay;
     HostParameters hostParameters;
+    SessionRelay relay;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Processor)
 };

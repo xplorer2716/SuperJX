@@ -52,8 +52,9 @@ public:
 class SessionRelay final : private editor::SessionObserver
 {
 public:
-    /// The descriptions and the ports must live longer. No port is used before the first choice of one of them.
-    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts);
+    /// The descriptions, the ports and the host, if there is one, must live longer. No port is used before the first choice of
+    /// one of them.
+    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr);
 
     /// Replaces the listener; null for none.
     void setListener(RelayListener* newListener);
@@ -103,6 +104,18 @@ private:
         const std::function<void()> dispatch;
     };
 
+    /// Calls an action regularly on the message thread, until its destruction.
+    class HostReader final : private juce::Timer
+    {
+    public:
+        explicit HostReader(std::function<void()> action);
+
+    private:
+        void timerCallback() override;
+
+        const std::function<void()> read;
+    };
+
     void soundChanged(const editor::SoundChange& change) override;
     void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
 
@@ -125,6 +138,7 @@ private:
     // The order of the members ends the session, hence its requests, before what receives them
     Dispatcher dispatcher;
     editor::EditorSession editingSession;
+    std::optional<HostReader> hostReader; // Only with a host
 };
 
 } // namespace superjx::plugin

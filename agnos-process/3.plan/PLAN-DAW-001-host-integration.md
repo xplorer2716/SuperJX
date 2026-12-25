@@ -69,7 +69,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-004: Send the changes of the host
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Mailbox without lock written by the audio thread, read by the sending thread while an output is open and by a timer of the message thread otherwise; the window shows the new values.
 - **Requirement refs**: RQ-DAW-004, RQ-DAW-014, RQ-DAW-015, RQ-DAW-002
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-005, DEC-DAW-012), ADR-MID-001 (DEC-MID-003, DEC-MID-004, DEC-MID-006)
@@ -82,8 +82,8 @@ This plan implements the tasks in the format specified below.
   - Given 10 parameters changed at each callback during 10 s of a simulated clock, When the messages are read, Then none waits more than 280 ms and the last value of each is sent.
 - **Dependencies**: TASK-DAW-002
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The `editor` layer gets the changes through an interface of its own, without JUCE. The locks that JUCE itself takes around its parameters are outside RQ-DAW-014.
+- **Verification**: `ctest`: `plugin` 304 of 304, `core` 180 of 180, clean copy of `core` 180 of 180, none skipped. The tests did not compile before the code (no interface for the host). `HostChangesTests.cpp`: one message with the link on, `18H`=`00H` and `33H`=`02H`, limits of 70 and 280 ms kept during 10 s of a simulated clock. `HostAutomationTests.cpp`: 10 000 callbacks of 117 changes end while the output is still blocked, with 0 allocation. The window is told by the same path as for a value of the synthesizer, whose display `ToneColumnTests.cpp` checks; not seen in a real host.
+- **Assumptions**: The `editor` layer gets the changes through an interface of its own, without JUCE. The locks that JUCE itself takes around its parameters are outside RQ-DAW-014. The blocked output is released by the test after the callbacks, not after 5 s: they would not end otherwise.
 
 ### TASK-DAW-005: Report the changes to the host
 - **Tier**: L

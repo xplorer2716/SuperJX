@@ -3,6 +3,7 @@
 
 #include "editor/Change.hpp"
 #include "editor/Encoder.hpp"
+#include "editor/HostChanges.hpp"
 #include "jx10/ParameterSet.hpp"
 #include "midi/Ports.hpp"
 #include "midi/SendQueue.hpp"
@@ -40,8 +41,8 @@ class SessionCore final : public midi::MessageSource
 public:
     /// Holds the starting sound at first, which is unconfirmed and never sent by itself. The descriptions must live longer than this object. The function given asks for a
     /// dispatch on the message thread: any thread can call it, without a lock; it must neither wait for the message thread
-    /// nor throw. It is not called again before the dispatch has started.
-    SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest);
+    /// nor throw. It is not called again before the dispatch has started. The host, if there is one, must live longer too.
+    SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr);
 
     // Called by the message thread
 
@@ -69,6 +70,13 @@ public:
     /// Sets the parameters that hold the bend range of the Patch, and queues them as change() does. Gives what to tell:
     /// nothing if the JX-10 does not have this range, which is then refused.
     [[nodiscard]] std::vector<SoundChange> chooseBendRange(int semitones);
+
+    /// Applies what the host has changed, each change alone, and queues it as change() does. The sending thread does the same
+    /// before each message; takeHostChanges() gives what to tell.
+    void readHost();
+
+    /// Takes what to tell of the changes of the host applied until now: at most one change for each target.
+    [[nodiscard]] std::vector<SoundChange> takeHostChanges();
 
     /// Queues the whole Patch. Its unknown values, which an old file does not have, become 0: gives what to tell. Nothing at
     /// all if the transport or the lack of an output prevents it.
@@ -169,6 +177,8 @@ private:
     void askDispatch(std::unique_lock<std::mutex> lock);
 
     // Called with the lock held
+    void applyHost();
+    [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
     [[nodiscard]] const Sound& soundOf(Target target) const noexcept;
     [[nodiscard]] bool holds(ParameterId parameter) const noexcept;
@@ -178,7 +188,9 @@ private:
     [[nodiscard]] bool isShared(ParameterId parameter, Origin origin) const noexcept;
     [[nodiscard]] bool isWaiting(ParameterId parameter) const noexcept;
     void queueChange(ParameterId parameter);
-    [[nodiscard]] SoundChange writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values);
+    [[nodiscard]] SoundChange writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values, Origin origin);
+    [[nodiscard]] std::vector<jx10::ParameterChange> valuesOf(KeyMode mode) const;
+    [[nodiscard]] std::vector<jx10::ParameterChange> valuesOf(BendRange range) const;
     [[nodiscard]] int patchNumber(std::string_view identifier) const;
     void queueWhole(Target target);
     [[nodiscard]] std::vector<midi::Bytes> takeWhole(Target target);
@@ -192,6 +204,7 @@ private:
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
+    HostChanges* const host;
     const SysExEncoder sysExEncoder;
     const NrpnEncoder nrpnEncoder;
 
@@ -210,6 +223,7 @@ private:
     bool isMessageLost = false;
     std::optional<OutputFailure> outputFailure;
     bool isDispatchRequested = false;
+    std::vector<SoundChange> untoldHostChanges; // One for each target at most
 };
 
 } // namespace superjx::editor

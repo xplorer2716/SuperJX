@@ -281,7 +281,7 @@ PLAN-DAW-001|1-139||Host integration
 TASK-DAW-001|21-36|Done|Run the VST3 validator
 TASK-DAW-002|37-53|Done|Expose the host parameters
 TASK-DAW-003|54-69|Not Started|Try the plugin in real hosts
-TASK-DAW-004|70-87|Not Started|Send the changes of the host
+TASK-DAW-004|70-87|Done|Send the changes of the host
 TASK-DAW-005|88-105|Not Started|Report the changes to the host
 TASK-DAW-006|106-123|Not Started|Save the sound in the project
 TASK-DAW-007|124-139|Not Started|Send the reloaded sound

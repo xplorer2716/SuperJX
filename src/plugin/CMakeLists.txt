@@ -18,6 +18,7 @@ juce_add_plugin(SuperJX
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 set(SUPERJX_PLUGIN_SOURCES
+    HostMailbox.cpp
     HostParameters.cpp
     MidiSettings.cpp
     Processor.cpp

@@ -68,6 +68,7 @@ add_executable(superjx_tests_editor
     editor/ChangeTests.cpp
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
+    editor/HostChangesTests.cpp
     editor/PatchEditingTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundMessages.cpp
@@ -109,6 +110,7 @@ if(SUPERJX_BUILD_PLUGIN)
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin
         editor/SoundMessages.cpp
+        plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
         plugin/ProcessorTests.cpp
         plugin/SessionRelayTests.cpp)
