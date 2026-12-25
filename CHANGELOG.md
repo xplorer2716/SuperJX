@@ -31,6 +31,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its start, and saves them at each choice.
 - Parameters of both Tones and of the Patch listed by the host of the plugin, which can automate them: each change is sent to the JX-10,
   and the changes of the window and of the JX-10 are given to the host.
+- The project of the host holds the whole sound and the MIDI settings, and gives them back; the sound is not sent to the
+  JX-10 yet.
 
 ### Fixed
 

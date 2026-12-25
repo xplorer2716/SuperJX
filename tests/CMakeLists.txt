@@ -114,6 +114,7 @@ if(SUPERJX_BUILD_PLUGIN)
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
         plugin/ProcessorTests.cpp
+        plugin/ProjectStateTests.cpp
         plugin/SessionRelayTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)

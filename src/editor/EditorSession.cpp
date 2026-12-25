@@ -110,6 +110,18 @@ bool EditorSession::chooseBendRange(int semitones)
     return sendAndTell(core.chooseBendRange(semitones));
 }
 
+// RQ-DAW-006, DEC-DAW-009
+void EditorSession::replaceSound(const SoundValues& values)
+{
+    sendAndTell(core.replaceSound(values));
+}
+
+// RQ-DAW-006
+SoundValues EditorSession::sound()
+{
+    return core.sound();
+}
+
 // RQ-PAT-004: there is something to tell only if unknown values were completed
 bool EditorSession::sendPatch()
 {

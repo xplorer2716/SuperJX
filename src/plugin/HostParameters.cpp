@@ -185,6 +185,12 @@ int positionOf(const HostParameter& parameter, const editor::EditorSession& sess
     return stepPosition(described, raw);
 }
 
+/// Position that the host reads, which can be an echo (RQ-DAW-005).
+int shownPosition(const juce::RangedAudioParameter& hosted)
+{
+    return juce::roundToInt(hosted.getValue() * static_cast<float>(hosted.getNumSteps() - 1));
+}
+
 /// Tells whether a parameter holds this number of its target (RQ-DAW-005, RQ-DAW-002).
 bool holds(const HostParameter& parameter, int number)
 {
@@ -209,7 +215,7 @@ HostParameters::HostParameters(const jx10::ParameterSet& descriptions, juce::Aud
                                               mailbox.put(index, position);
                                       });
         parameter.hosted = hosted.get();
-        exchanges[index].position = juce::roundToInt(hosted->getValue() * static_cast<float>(hosted->getNumSteps() - 1));
+        exchanges[index].position = shownPosition(*hosted);
         processor.addParameter(hosted.release());
     }
 }
@@ -251,7 +257,7 @@ bool HostParameters::report(const editor::SoundChange& change, const editor::Edi
         const auto& parameter = parameters[index];
         const auto isHeld = [&parameter](int number) { return holds(parameter, number); };
         if (parameter.target == change.target && std::ranges::any_of(change.numbers, isHeld)
-            && give(index, positionOf(parameter, session)))
+            && give(index, positionOf(parameter, session), change.origin))
             std::erase_if(untold, isHeld);
     }
     return untold.empty();
@@ -267,18 +273,20 @@ bool HostParameters::takeEcho(Exchange& exchange, int position)
     return true;
 }
 
-// RQ-DAW-005, DEC-DAW-010: false if the host already has this position. The host is called without the lock.
-bool HostParameters::give(std::size_t index, int position)
+// RQ-DAW-005, RQ-DAW-006, DEC-DAW-010: false if the host already has this position. After a project, an echo must not stay, since
+// the host reads all the values. The host is called without the lock.
+bool HostParameters::give(std::size_t index, int position, editor::Origin origin)
 {
+    auto& hosted = *parameters[index].hosted;
+    const bool isEchoShown = origin == editor::Origin::project && shownPosition(hosted) != position;
     {
         const std::lock_guard lock(mutex);
         auto& exchange = exchanges[index];
-        if (exchange.position == position)
+        if (exchange.position == position && !isEchoShown)
             return false;
         exchange.position = position;
         exchange.given.push_back({position, now()});
     }
-    auto& hosted = *parameters[index].hosted;
     const juce::ScopedValueSetter<bool> giving{isGiving, true};
     hosted.beginChangeGesture();
     hosted.setValueNotifyingHost(static_cast<float>(position) / static_cast<float>(hosted.getNumSteps() - 1));

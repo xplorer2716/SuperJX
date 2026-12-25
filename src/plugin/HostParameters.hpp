@@ -67,7 +67,7 @@ private:
     };
 
     [[nodiscard]] static bool takeEcho(Exchange& exchange, int position);
-    [[nodiscard]] bool give(std::size_t index, int position);
+    [[nodiscard]] bool give(std::size_t index, int position, editor::Origin origin);
 
     std::vector<HostParameter> parameters;
     HostMailbox mailbox;

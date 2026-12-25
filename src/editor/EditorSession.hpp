@@ -95,6 +95,13 @@ public:
     /// false, a range other than 2, 3, 4, 7 or 12 semitones.
     [[nodiscard]] bool chooseBendRange(int semitones);
 
+    /// Replaces the whole sound by that of a project, forgets what waits to be sent, and tells it. It sends nothing. The sizes
+    /// must be those of the sound, and only a value that a whole Patch can lack can be unknown.
+    void replaceSound(const SoundValues& values);
+
+    /// Whole sound, with what the host has changed until now. Any thread can ask for it.
+    [[nodiscard]] SoundValues sound();
+
     /// Sends the whole Patch. Its unknown values, which an old file does not have, become 0, which is told. False if the
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();

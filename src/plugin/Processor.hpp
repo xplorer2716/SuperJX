@@ -43,6 +43,9 @@ protected:
     bool isBusesLayoutSupported(const BusesLayout& layout) const override;
 
 private:
+    /// Tells the host that the project holds something new that is not a parameter.
+    void tellModified();
+
     // The relay closes the ports that it opened before their list goes
     midi_juce::JucePorts ports;
     HostParameters hostParameters;

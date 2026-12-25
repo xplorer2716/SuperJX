@@ -78,6 +78,14 @@ public:
     /// Takes what to tell of the changes of the host applied until now: at most one change for each target.
     [[nodiscard]] std::vector<SoundChange> takeHostChanges();
 
+    /// Replaces the whole sound by that of a project, forgets what waits to be sent and what the host has changed until now,
+    /// and gives what to tell. The sizes must be those of the sound, and only a value that a whole Patch can lack can be
+    /// unknown. It sends nothing.
+    [[nodiscard]] std::vector<SoundChange> replaceSound(const SoundValues& values);
+
+    /// Whole sound, with what the host has changed until now. Any thread can ask for it.
+    [[nodiscard]] SoundValues sound();
+
     /// Queues the whole Patch. Its unknown values, which an old file does not have, become 0: gives what to tell. Nothing at
     /// all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendPatch();

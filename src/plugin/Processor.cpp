@@ -23,9 +23,10 @@ Processor::Processor()
     relay.onSoundChange(
         [this](const editor::SoundChange& change)
         {
-            if (!hostParameters.report(change, relay.session()))
-                updateHostDisplay(ChangeDetails{}.withNonParameterStateChanged(true));
+            if (!hostParameters.report(change, relay.session()) && change.origin != editor::Origin::project)
+                tellModified();
         });
+    relay.onChoice([this] { tellModified(); });
 }
 
 // RQ-STA-016, DEC-STA-002
@@ -113,11 +114,24 @@ const juce::String Processor::getProgramName(int)
 // RQ-BLD-002
 void Processor::changeProgramName(int, const juce::String&) {}
 
-// RQ-BLD-002: nothing to save before the parameters exist (RQ-DAW-006).
-void Processor::getStateInformation(juce::MemoryBlock&) {}
+// RQ-DAW-006, RQ-DAW-007: any thread can ask for it.
+void Processor::getStateInformation(juce::MemoryBlock& state)
+{
+    const auto text = relay.projectText();
+    state.replaceAll(text.data(), text.size());
+}
 
-// RQ-BLD-002
-void Processor::setStateInformation(const void*, int) {}
+// RQ-DAW-006, RQ-DAW-007, RQ-DAW-012: VST3 calls it on the message thread. The relay keeps the reason of a refusal.
+void Processor::setStateInformation(const void* data, int size)
+{
+    relay.loadProject({static_cast<const char*>(data), static_cast<std::size_t>(size)});
+}
+
+// RQ-DAW-005, RQ-DAW-007, DEC-DAW-010
+void Processor::tellModified()
+{
+    updateHostDisplay(ChangeDetails{}.withNonParameterStateChanged(true));
+}
 
 } // namespace superjx::plugin
 

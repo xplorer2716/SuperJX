@@ -190,6 +190,46 @@ std::vector<SoundChange> SessionCore::takeHostChanges()
     return std::exchange(untoldHostChanges, {});
 }
 
+// RQ-DAW-006, DEC-DAW-009: the synthesizer has another sound, whose program number is not that of the project
+std::vector<SoundChange> SessionCore::replaceSound(const SoundValues& values)
+{
+    const std::lock_guard lock(mutex);
+    if (host != nullptr)
+        (void)host->take();
+    untoldHostChanges.clear();
+    queue.removeIf([](const midi::Key&) { return true; });
+    std::vector<SoundChange> changes;
+    for (const auto target : {Target::toneA, Target::toneB, Target::patch})
+    {
+        auto& sound = soundOf(target);
+        sound.isUnconfirmed = true;
+        sound.program.reset();
+        SoundChange change{target, Origin::project, {}};
+        for (ParameterId parameter{target, 0}; holds(parameter); ++parameter.number)
+        {
+            cellOf(parameter) = {values[static_cast<std::size_t>(target)][static_cast<std::size_t>(parameter.number)],
+                                 ++lastMoment};
+            change.numbers.push_back(parameter.number);
+        }
+        changes.push_back(std::move(change));
+    }
+    return changes;
+}
+
+// RQ-DAW-006
+SoundValues SessionCore::sound()
+{
+    std::unique_lock lock(mutex);
+    applyHost();
+    SoundValues values;
+    for (const auto target : {Target::toneA, Target::toneB, Target::patch})
+        for (const auto& cell : soundOf(target).cells)
+            values[static_cast<std::size_t>(target)].push_back(cell.value);
+    if (!untoldHostChanges.empty())
+        askDispatch(std::move(lock));
+    return values;
+}
+
 // RQ-PAT-004, RQ-MID-004, RQ-MID-006: after a Patch message without 33H and 34H, the JX-10 keeps those of its present Patch
 // (FACT-HWT-134). They are unknown after such a message only, that is one from an old file.
 std::optional<std::vector<SoundChange>> SessionCore::sendPatch()

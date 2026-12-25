@@ -20,8 +20,10 @@ juce_add_plugin(SuperJX
 set(SUPERJX_PLUGIN_SOURCES
     HostMailbox.cpp
     HostParameters.cpp
+    JsonText.cpp
     MidiSettings.cpp
     Processor.cpp
+    ProjectState.cpp
     SessionRelay.cpp
     ui/AlphaDial.cpp
     ui/Blur.cpp

@@ -102,21 +102,24 @@ SCENARIO("The plugin gives a window", "[RQ-BLD-002]")
     }
 }
 
-SCENARIO("A state without content is accepted", "[RQ-BLD-002]")
+SCENARIO("A state without content is refused without harm", "[RQ-BLD-002][RQ-DAW-012]")
 {
     GIVEN("a plugin")
     {
         const std::unique_ptr<juce::AudioProcessor> processor{createPluginFilter()};
+        juce::MemoryBlock before;
+        processor->getStateInformation(before);
 
-        WHEN("its state is saved then given back")
+        WHEN("an empty state is given back")
         {
-            juce::MemoryBlock state;
-            processor->getStateInformation(state);
-            processor->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
+            processor->setStateInformation(nullptr, 0);
 
-            THEN("nothing is held yet")
+            THEN("its state is the same as before")
             {
-                CHECK(state.isEmpty());
+                juce::MemoryBlock after;
+                processor->getStateInformation(after);
+                CHECK_FALSE(before.isEmpty());
+                CHECK(after == before);
             }
         }
     }

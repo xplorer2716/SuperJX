@@ -105,7 +105,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-006: Save the sound in the project
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: JSON text with the format number, the ROM family, the bytes of both Tones and of the Patch, and the MIDI settings; the whole text is checked before any value changes. Reading restores the sound and sends nothing yet.
 - **Requirement refs**: RQ-DAW-006, RQ-DAW-007, RQ-DAW-012, RQ-SYX-007
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-006, DEC-DAW-009), ADR-STA-001 (DEC-STA-005)
@@ -118,8 +118,8 @@ This plan implements the tasks in the format specified below.
   - Given a loaded state, When the host reads its parameters, Then they have the values of the sound.
 - **Dependencies**: TASK-DAW-005
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The settings are written by `MidiSettings`, as in the standalone program. A host can ask for the state from another thread: the session gives the whole sound under its lock.
+- **Verification**: `ctest`: `plugin` 312 of 312 (VST3 validator included), `core` 180 of 180, clean copy of `core` 180 of 180, none skipped. `ProjectStateTests.cpp` checks each criterion, the cut at every place included. The code was written before their first run: five faults put in it afterwards were all found, then removed. The choice of a port by its name is that of `SettingsTests.cpp`.
+- **Assumptions**: The settings are written by `MidiSettings`, as in the standalone program. A host can ask for the state from another thread: the session gives the whole sound under its lock. The state is set on the message thread, as the VST3 interface says. A loaded sound is unconfirmed and forgets the received program numbers. A choice of MIDI settings also marks the project as modified, else the host could close it without saving the port.
 
 ### TASK-DAW-007: Send the reloaded sound
 - **Tier**: L
