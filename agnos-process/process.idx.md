@@ -263,7 +263,7 @@ TASK-SYX-001|75-86|Done|Convert parameter and program messages
 TASK-SYX-002|87-98|Done|Convert whole Tones and Patches
 TASK-BLD-003|99-110|Done|Compile with GCC on Linux
 TASK-BLD-004|111-124|Done|Gather the Linux checks
-TASK-BLD-005|125-135|Not Started|Analyse the code with Cppcheck
+TASK-BLD-005|125-135|Done|Analyse the code with Cppcheck
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-61||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow

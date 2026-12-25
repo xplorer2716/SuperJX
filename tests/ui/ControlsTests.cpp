@@ -235,6 +235,7 @@ SCENARIO("A selector has the keys that its steps ask for", "[RQ-GUI-003][RQ-DSN-
             CHECK(selector.keys().size() == static_cast<std::size_t>(keys));
             std::ranges::sort(lefts);
             const auto repeated = std::ranges::unique(lefts);
+            // cppcheck-suppress mismatchingContainerExpression ; wrong: the repeated part is in the same list (RQ-BLD-007)
             CHECK(std::distance(lefts.begin(), repeated.begin()) == columns);
         }
     }

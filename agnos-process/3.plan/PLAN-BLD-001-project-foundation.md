@@ -124,12 +124,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-005: Analyse the code with Cppcheck
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Project skill `code-analysis`, which runs Cppcheck on the code of the project, and correction of its critical and major findings. Asked by the owner on 2026-12-25.
 - **Requirement refs**: RQ-BLD-007
 - **ADR refs**: ADR-BLD-001
 - **Acceptance Criteria**: those of RQ-BLD-007; and, Given a computer without Cppcheck, When the skill runs, Then it says how to install it and fails.
 - **Dependencies**: TASK-BLD-004
 - **Assignee**: AI
-- **Verification**:
-- **Assumptions**:
+- **Verification**: Cppcheck 2.13, 115 files of 115: 1 critical and 2 major findings, then 0 and 0. The three were wrong: read in the code, and `core` 174 of 174 passed with the address and undefined behaviour detectors of GCC. A copy with an unset variable and a null pointer: refused, exit code 1. Cppcheck hidden: message, exit code 2. Then `plugin` 292 of 292, `core` 174 of 174 in a clean copy, 0 skipped.
+- **Assumptions**: Critical is the severity `error` of Cppcheck, major is `warning`. The 75 minor findings are left as they are. The headers of JUCE and Catch2 are not read, so a fault that depends on them is not seen. Not part of the continuous integration, since nobody asked for it.
