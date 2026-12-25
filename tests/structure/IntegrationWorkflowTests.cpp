@@ -228,7 +228,8 @@ SCENARIO("Only files without effect start no check", "[RQ-CIN-001][DEC-CIN-003]"
         }
         THEN("documentation, decisions and plans are ignored")
         {
-            for (const auto* path : {"README.md", "docs/mockup/index.html",
+            for (const auto* path : {"README.md", "CODE_OF_CONDUCT.md", "SECURITY.md", "SUPPORT.md", "docs/mockup/index.html",
+                                     "agnos-process/AGNOS-GETTING-STARTED.md",
                                      "agnos-process/2.architecture/ADR-CIN-001-continuous-integration-workflow.md",
                                      "agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md"})
             {
