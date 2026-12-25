@@ -58,22 +58,26 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given a sustain at its maximum, When the envelope is drawn, Then the line does not go down between the attack and the release.
   - Given two envelopes with the same four values in Tones A and B, When they are drawn, Then both drawings are identical, in `envelope.line`.
   - Given an attack that increases, When the envelope is redrawn, Then its highest point moves to the right.
+  - Given the column of a Tone, When it is drawn, Then its two envelopes are its only drawings, and the controls of the LFO stay at the height of those of the envelopes.
 - **Dependencies**: RQ-PRM-002, RQ-DSN-003, RQ-DSN-007, ADR-DSN-001
 
 ### RQ-GUI-019: Drawing of the LFOs
 - **Category**: Functional
-- **EARS Type**: Event-driven
-- **Statement**: WHEN the waveform, the delay or the rate of the LFO of a Tone changes, SuperJX SHALL redraw its shape above the controls of the LFO section of this Tone, with the appearance and the height of the envelopes of the same row.
-- **Rationale**: Asked by the owner on 2026-12-24. The waveforms are Random (`00H`), Square (`20H`) and Triangle (`40H`) (FACT-VEC-282); the delay is a pause before the modulation starts and the rate is its frequency (FACT-VEC-105), both from 0 to 127 (FACT-VEC-283, FACT-VEC-284). No document gives a duration nor a frequency: as for RQ-GUI-004, the drawing shows proportions and no time unit.
+- **Statement**: Withdrawn by the owner on 2026-12-25, one day after asking for it: the keys now show the waves (RQ-GUI-020). Its number is not used again.
+- **Dependencies**: RQ-GUI-020
+
+### RQ-GUI-020: Drawing of the waves on their keys
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL draw, on each key of the waveform of DCO-1, of DCO-2 and of the LFO, the shape of its wave above its name.
+- **Rationale**: Asked by the owner on 2026-12-25, who chose this layout on mockups: a shape is found faster than a word, and the name stays for PULSE and SQUARE, which look alike. The keys of the LFO are drawn too, so that SQUARE has the same look everywhere; they replace the display of the LFO (RQ-GUI-019). The waves of the DCOs are Noise, Saw, Pulse and Square (FACT-VEC-251, FACT-VEC-256), those of the LFO Random, Square and Triangle (FACT-VEC-282). The shapes are the usual ones of these waves, drawn for SuperJX: no document gives their exact form.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given any values, When the LFO is drawn, Then a flat part at the middle level comes first, longer for a longer delay and at most one third of the width, then the wave up to the right end.
-  - Given a delay of 0, When the rate goes from 0 to 127, Then the periods in the width go from one to eight.
-  - Given the square wave, When it is drawn, Then its changes of level are vertical.
-  - Given the random wave with the same three values in both Tones, When both are drawn, Then both drawings are identical.
-  - Given a waveform value between two steps, When it is received, Then the wave of the step below is drawn.
-  - Given a parameter other than these three, When it changes, Then no LFO is redrawn.
-- **Dependencies**: RQ-GUI-004, RQ-PRM-004, RQ-DSN-003, RQ-DSN-005, RQ-DSN-014, ADR-DSN-001
+  - Given the seven keys of the DCO-1 and of the LFO, When they are drawn, Then each has a shape above its name, and two keys have the same shape only when they have the same name.
+  - Given the key SQUARE of DCO-1, of DCO-2 and of the LFO of the same Tone, in the same state, When they are drawn, Then the three drawings are identical.
+  - Given a step whose name is not one of these six waves, When its key is drawn, Then it has its name alone, as the other keys.
+  - Given a key of a parameter that is not a waveform, When it is drawn, Then it has no shape.
+- **Dependencies**: RQ-GUI-003, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009, ADR-DSN-001
 
 ### RQ-GUI-005: Link command
 - **Category**: Functional

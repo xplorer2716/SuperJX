@@ -38,8 +38,6 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/EditorWindow.cpp
     ui/EnvelopeDisplay.cpp
     ui/EnvelopeShape.cpp
-    ui/LfoDisplay.cpp
-    ui/LfoShape.cpp
     ui/MainMenu.cpp
     ui/PlotDisplay.cpp
     ui/Fonts.cpp
@@ -55,6 +53,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/SegmentShapes.cpp
     ui/SoundText.cpp
     ui/ToneColumn.cpp
+    ui/WaveShapes.cpp
     ui/Wordmark.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")

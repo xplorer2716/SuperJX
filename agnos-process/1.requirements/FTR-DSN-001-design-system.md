@@ -397,6 +397,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |
 
 - **Dynamic-fit bounds**: a key caption shrinks from `type.caption` to `type.captionMinimum` to fit its cap; no other text does.
+  The name of a wave always has the smallest size, since its shape is above it (RQ-GUI-020).
 - **Legibility**: 8 units are small, as on the JX-10, and make 6 pixels at 75 %. To be judged on the first real window; the
   full name of the parameter is on the main display (RQ-GUI-009).
 
@@ -458,6 +459,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
 | `size.keyMargin` | 2 | Frame around the cap of a key, and free space on the right of a column of keys; value of the mockup |
+| `size.waveWidth` | 24 | Shape of a wave on its key, two periods; this row and the next three were chosen by the owner on mockups |
+| `size.waveHeight` | 6 | Height of this shape |
+| `size.waveTop` | 3.6 | From the top of the cap to this shape |
+| `size.waveName` | 17.4 | From the top of the cap to the baseline of the name, in `type.captionMinimum` |
 | `size.lightWidth` | 8 | Light; value of the mockup |
 | `size.lightHeight` | 5 | Light; value of the mockup |
 | `size.sliderCap` | 17 | Side of the cap of a slider; value of the mockup |
@@ -495,6 +500,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `stroke.scaleCentre` | 2 | Middle line of a scale with a sign |
 | `stroke.focus` | 2 | Focus ring |
 | `stroke.envelope` | 1.5 | Envelope line |
+| `stroke.wave` | 1.1 | Shape of a wave on its key, in the colour of the name |
 | `stroke.envelopeGlow` | 3 | Line that gives its glow, once blurred like that of a character; value of the mockup |
 | `stroke.envelopeGrid` | 0.7 | Grid of an envelope; value of the mockup |
 | `stroke.envelopeDash` | 1.5 | Dash of this grid; value of the mockup |
@@ -508,7 +514,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 ### 2.5 Iconography and Imagery
 
 - **Style, format**: vector shapes drawn by code, no raster image, so that every scale stays sharp.
-- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes and the waves of the LFOs. The keys of the waveforms are written, not drawn.
+- **Shapes**: the wordmark, the arrow of the copy keys, the envelopes and
+  the waves of the keys of the waveforms, above their names (RQ-GUI-020).
 - **Sourcing policy**: drawn for SuperJX; nothing comes from an existing editor.
 
 ### 2.6 Motion and Timing
@@ -639,9 +646,9 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | caption above, one key per step, one above the other in a common frame, a light on the left of each |
 | States implemented | idle, hover, pressed, focused, selected, disabled |
-| Tokens used | `step.cap` = `surface.key`; `step.frame` = `surface.groove`; `step.edge` = `border.control`; `step.light` = `light.on`; caption of a key = accent of its area |
-| Variants | one column up to four steps; two columns for five or six; one key with its light above for two steps named Off and On; slider for more than six |
-| Behaviour owner | RQ-GUI-003 |
+| Tokens used | `step.cap` = `surface.key`; `step.frame` = `surface.groove`; `step.edge` = `border.control`; `step.light` = `light.on`; caption of a key = accent of its area; for a wave, `size.waveWidth`, `size.waveHeight`, `size.waveTop`, `size.waveName`, `stroke.wave` |
+| Variants | one column up to four steps; two columns for five or six; one key with its light above for two steps named Off and On; slider for more than six; keys of a waveform: shape above the name |
+| Behaviour owner | RQ-GUI-003, RQ-GUI-020 |
 
 ### Section
 | Field | Value |
@@ -658,8 +665,8 @@ A component token refers to the semantic token shown.
 | Anatomy | small flat display, faint grid, line with its glow |
 | States implemented | idle, disabled |
 | Tokens used | `envelope.fill` = `display.glass`; `envelope.line` = `display.phosphorCore`; `envelope.glow` = `display.phosphor` |
-| Variants | envelope, or LFO: the same glass, grid, line and glow, with the wave of the LFO after its delay; the same in both Tones |
-| Behaviour owner | RQ-GUI-004, RQ-GUI-019 |
+| Variants | none: the same in both Tones |
+| Behaviour owner | RQ-GUI-004 |
 
 ### Command key
 | Field | Value |
@@ -778,13 +785,11 @@ Selected: value of the parameter. Error: state of the port.
 `docs/mockup/build_window_mockup.py` writes the reference mockup. It reads its colours, and the sizes and strengths it shares with
 the window, from `data/design-tokens.json`. Any other mockup is not kept in the repository.
 
-Intended deviations from the mockup, which stays as it is (owner, 2026-12-24):
+The mockup follows the window (owner, 2026-12-25): a change of the look of one is made in the other by the same task. Its sound,
+its names and its ports are examples. Only these differences stay:
 
-- the line below the wordmark reads ROLAND SUPER JX-10 EDITOR (owner, 2026-12-24);
-- the copy key of B reads A, arrow to the left, B, instead of B, arrow, A (owner, 2026-12-24);
-- no reason is written below the unavailable copy keys (owner, 2026-12-24);
-- each LFO section has a drawing of its wave at the height of the envelopes (owner, 2026-12-24);
-- lower case letters are drawn as capitals (owner, 2026-12-24).
+- the menu bar is not drawn: it belongs to the standalone program;
+- the displays of the window have whole pixels (RQ-DSN-008), so that their text is a little narrower at some sizes.
 
 ## 8. Testability
 

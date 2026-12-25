@@ -68,15 +68,8 @@ ControlSections::ControlSections(juce::Component& owner, SessionRelay& relay, Ta
             envelope.setBounds(juce::Rectangle<int>{area.x, area.y, area.width, area.height} - origin);
             owner.addAndMakeVisible(envelope);
         }
-        if (section.lfo)
-        {
-            const auto& area = lfoPlaces.emplace_back(*section.lfo).area;
-            auto& lfo = *lfoDisplays.emplace_back(std::make_unique<LfoDisplay>());
-            lfo.setBounds(juce::Rectangle<int>{area.x, area.y, area.width, area.height} - origin);
-            owner.addAndMakeVisible(lfo);
-        }
     }
-    showDrawings();
+    showEnvelopes();
 }
 
 // RQ-GUI-002, RQ-GUI-007
@@ -91,12 +84,6 @@ const std::vector<std::unique_ptr<EnvelopeDisplay>>& ControlSections::envelopes(
     return envelopeDisplays;
 }
 
-// RQ-GUI-019
-const std::vector<std::unique_ptr<LfoDisplay>>& ControlSections::lfos() const noexcept
-{
-    return lfoDisplays;
-}
-
 // DEC-GUI-004, RQ-GUI-016: a control whose value did not change is not drawn again.
 void ControlSections::refresh(const editor::SoundChange& change)
 {
@@ -105,16 +92,16 @@ void ControlSections::refresh(const editor::SoundChange& change)
     for (const auto& control : parameterControls)
         if (control->isConcernedBy(change.numbers))
             control->refresh();
-    showDrawings();
+    showEnvelopes();
 }
 
-// RQ-GUI-004, RQ-GUI-019: an unknown value is at the bottom, as the cap of its slider.
+// RQ-GUI-004: an unknown value is at the bottom, as the cap of its slider.
 int ControlSections::rawValueOf(const jx10::Parameter& parameter) const
 {
     return session.value({shownTarget, parameter.sysexNumber}).value_or(parameter.minimum);
 }
 
-// RQ-GUI-004, RQ-GUI-019
+// RQ-GUI-004
 float ControlSections::proportionOf(const jx10::Parameter& parameter) const
 {
     const int height = std::clamp(rawValueOf(parameter), parameter.minimum, parameter.maximum) - parameter.minimum;
@@ -128,20 +115,11 @@ EnvelopeValues ControlSections::valuesOf(const EnvelopePlace& envelope) const
             proportionOf(*envelope.release)};
 }
 
-// RQ-GUI-019, FACT-VEC-282: any value between two waveforms is one of them.
-LfoValues ControlSections::valuesOf(const LfoPlace& lfo) const
-{
-    return {static_cast<LfoWave>(lfo.waveform->stepAt(rawValueOf(*lfo.waveform))), proportionOf(*lfo.delay),
-            proportionOf(*lfo.rate)};
-}
-
-// RQ-GUI-004, RQ-GUI-019, RQ-GUI-016: a drawing whose values did not change is not drawn again.
-void ControlSections::showDrawings()
+// RQ-GUI-004, RQ-GUI-016: a drawing whose values did not change is not drawn again.
+void ControlSections::showEnvelopes()
 {
     for (std::size_t index = 0; index < envelopePlaces.size(); ++index)
         envelopeDisplays[index]->show(valuesOf(envelopePlaces[index]));
-    for (std::size_t index = 0; index < lfoPlaces.size(); ++index)
-        lfoDisplays[index]->show(valuesOf(lfoPlaces[index]));
 }
 
 // RQ-GUI-013, RQ-MID-004
@@ -151,13 +129,11 @@ void ControlSections::refreshAvailability()
         control->refreshAvailability();
 }
 
-// RQ-GUI-002, RQ-GUI-004, RQ-GUI-007, RQ-GUI-013, RQ-GUI-019, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013
+// RQ-GUI-002, RQ-GUI-004, RQ-GUI-007, RQ-GUI-013, RQ-DSN-005, RQ-DSN-006, RQ-DSN-013
 void ControlSections::paintSurroundings(juce::Graphics& g, const juce::String& reason) const
 {
     for (const auto& envelope : envelopeDisplays)
         drawLineBelow(g, envelope->getBounds().toFloat());
-    for (const auto& lfo : lfoDisplays)
-        drawLineBelow(g, lfo->getBounds().toFloat());
     for (const auto& section : sections)
     {
         const auto& line = section.titleLine;

@@ -2,6 +2,7 @@
 #include "plugin/ui/Controls.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/WaveShapes.hpp"
 
 #include <utility>
 
@@ -109,7 +110,7 @@ void KeyButton::paintButton(juce::Graphics& g, bool isOver, bool isDown)
     look->drawKey(g, getLocalBounds().toFloat(), figure, {isEnabled(), isOver, isDown, hasKeyboardFocus(true)});
 }
 
-// RQ-GUI-003, RQ-DSN-006, DEC-GUI-003
+// RQ-GUI-003, RQ-GUI-020, RQ-DSN-006, DEC-GUI-003
 StepSelector::StepSelector(const ControlPlace& place, design::Colour accent)
     : caption(toText(place.parameter->caption)), isSingleKey(place.kind == ControlKind::key)
 {
@@ -120,8 +121,10 @@ StepSelector::StepSelector(const ControlPlace& place, design::Colour accent)
     {
         auto target = toRectangle(place.targets[index]) - whole.getPosition();
         const auto text = isSingleKey ? caption : toText(place.steps[index]).toUpperCase();
-        auto& key = *buttons.emplace_back(std::make_unique<KeyButton>(
-            KeyFigure{text, {}, accent, isSingleKey ? LightPlace::above : LightPlace::left}));
+        KeyFigure figure{text, {}, accent, isSingleKey ? LightPlace::above : LightPlace::left};
+        if (!isSingleKey)
+            figure.wave = waveShapeOf(*place.parameter, place.steps[index]);
+        auto& key = *buttons.emplace_back(std::make_unique<KeyButton>(std::move(figure)));
         if (isSingleKey)
             target.setTop(0); // room for its light
         else if (columns.empty() || columns.back().getX() != target.getX())

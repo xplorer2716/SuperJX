@@ -6,7 +6,7 @@ the JX-10 (FACT-PHO-009 to FACT-PHO-024); no image is copied. Run from the root:
 import json
 import re
 from html import escape
-from math import copysign, hypot
+from math import copysign, floor, hypot
 from pathlib import Path
 from random import Random
 
@@ -15,6 +15,8 @@ OUT = Path(__file__).with_name("superjx-window-v2.svg")
 # Segments of each character, by D. Madison, MIT licence, with the differences of the JX-10 (DEC-DSN-008)
 SHAPES = (ROOT / "src/plugin/ui/SegmentShapes.cpp").read_text(encoding="utf-8")
 
+WAVE_SOURCE = (ROOT / "src/plugin/ui/WaveShapes.cpp").read_text(encoding="utf-8")
+
 # Values of the design tokens, by name of the semantic tier (RQ-DSN-001, RQ-DSN-002)
 FILE = json.loads((ROOT / "data/design-tokens.json").read_text(encoding="utf-8"))
 TOKENS = {name: FILE["global"][token["ref"]]["value"] for name, token in FILE["semantic"].items()}
@@ -22,6 +24,7 @@ SHADOW, HIGHLIGHT, LIP, HALO, GRAIN, STRIP_GRAIN, SHEEN = (
     TOKENS["material." + n] for n in ("shadow", "highlight", "lip", "lightGlow", "grain", "stripGrain", "sheen"))
 W, H = TOKENS["canvas.width"], TOKENS["canvas.height"]
 INK, ORANGE, BLUE, RED = "$text.primary$", "$accent.toneA$", "$accent.toneB$", "$accent.transfer$"
+TITLE = TOKENS["type.label"]
 PATCH_INK, FUNCTION = "$accent.patch$", "$accent.function$"
 PARTS = {"PART A": ORANGE, "PART B": BLUE}  # Parts of the Patch, in the colour of their Tone (RQ-DSN-006)
 PART_PLATE = TOKENS["size.partPlate"]
@@ -44,6 +47,20 @@ def add(text):
     out.append(text)
 
 
+# Advances of these characters in the typeface of the window, Arimo, by weight, in thousandths of the size (RQ-DSN-009)
+CHARACTERS = " +-0123456789:'ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+ADVANCES = {weight: dict(zip(CHARACTERS, map(int, line.split()), strict=True)) for weight, line in {400: """
+    278 584 332 556 556 556 556 556 556 556 556 556 556 277 191 667 667 723 722 667 611 778 722 277
+    500 667 556 833 722 778 667 778 723 667 610 721 667 944 667 667 611""", 700: """
+    278 584 333 556 556 556 556 556 556 556 556 556 556 333 238 722 722 722 722 667 611 778 722 277
+    556 722 611 833 722 778 667 778 723 667 611 722 667 944 667 667 611"""}.items()}
+
+
+def width_of(value, size, weight=700):
+    """Width of a text without added spacing, as the window measures it (RQ-DSN-009)."""
+    return sum(ADVANCES[weight][c] for c in value) * size / 1000
+
+
 def text(x, y, value, size=8.5, fill=INK, anchor="middle", weight=700, spacing=.2, extra=""):
     """One text, in off-white capitals unless told otherwise (RQ-DSN-009)."""
     add(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}" '
@@ -55,14 +72,19 @@ HEX = r"0x([0-9A-Fa-f]{1,4})"
 CHARACTER = r"'(\\['\"\\]|[^'\\])'"
 
 
-def entries(name, pattern):
+def entries(name, pattern, source=SHAPES):
     """Entries of an array of the C++ code, comments left out; refuses an array with anything else (DEC-DSN-008)."""
-    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", SHAPES, flags=re.S)
+    code = re.sub(r"//[^\n]*|/\*.*?\*/", "", source, flags=re.S)
     block = re.search(rf"\b{name}\s*\{{(.*?)\}};", code, re.S)
     if not block or not re.fullmatch(rf"\s*{pattern}(?:\s*,\s*{pattern})*\s*,?\s*", block[1]):
-        raise ValueError(f"SegmentShapes.cpp: the array {name} cannot be read")
+        raise ValueError(f"the array {name} of the C++ code cannot be read")
     return re.findall(pattern, block[1])
 
+
+NUMBER = r"([0-9.]+)F"
+WAVES = {name.upper(): [(float(x), float(y)) for x, y in entries(name, rf"PlotPoint\{{{NUMBER}, {NUMBER}\}}", WAVE_SOURCE)]
+         for name in ("noise", "saw", "pulse", "square", "triangle", "random")}  # corners, y going up (RQ-GUI-020)
+WAVE_WIDTH, WAVE_HEIGHT, WAVE_TOP, WAVE_NAME = (TOKENS["size.wave" + n] for n in ("Width", "Height", "Top", "Name"))
 
 MASKS = {chr(32 + i): int(m, 16) for i, m in enumerate(entries("segmentMasks", HEX))}
 if len(MASKS) != 95:
@@ -112,7 +134,7 @@ def vfd(x, y, value, count, cell):
         f'<path d="{unlit}" stroke="$display.phosphor$" stroke-opacity="{UNLIT}" {width}/>'
         f'<path d="{unlit}" stroke="$display.unlitSegment$" stroke-opacity="{VEIL}" {width}/>')
     for index, (thickness, radius, level) in enumerate(LIGHTS):
-        name = f"light-{index}-{cell}".replace(".", "-")
+        name = f"light-{index}-{x}-{y}".replace(".", "-")  # one for each line: its zone is that of the line
         add(f'<filter id="{name}" filterUnits="userSpaceOnUse" x="{x - cell}" y="{y - cell}" width="{(count + 2) * cell}" height="{4 * cell}">'
             f'<feGaussianBlur stdDeviation="{radius * cell:.3f}"/></filter>'
             f'<path d="{lit}" stroke="$display.phosphor$" opacity="{level}" stroke-width="{thickness * cell:.2f}" filter="url(#{name})"/>')
@@ -189,20 +211,20 @@ def seam(x, y0, y1):
 
 def title(x, w, y, value):
     """Name in the middle of a thin line (RQ-GUI-002, FACT-PHO-016)."""
-    half = len(value) * 3.65 + 5
+    half = width_of(value, TITLE, 400) / 2 + TOKENS["space.default"] / 2
     middle = x + w / 2
     if w / 2 > half + 3:
         add(f'<path d="M{x:.1f} {y}H{middle - half:.1f}M{middle + half:.1f} {y}H{x + w:.1f}" stroke="{INK}" stroke-width="1"/>')
-    text(middle, y + 3.6, value, 10, spacing=.5, weight=400)
+    text(middle, y + 3.6, value, TITLE, spacing=0, weight=400)
 
 
 def part_title(x, w, y, word, letter, colour):
     """Title of a part of the Patch: line and letter in the colour of its Tone, the letter on a flat plate (RQ-DSN-006, RQ-DSN-014)."""
-    width = len(word) * 7.3
+    width = width_of(word, TITLE, 400) + 1
     left = x + (w - width - 4 - PART_PLATE) / 2
     right = left + width + 4 + PART_PLATE
     add(f'<path d="M{x:.1f} {y}H{left - 4:.1f}M{right + 4:.1f} {y}H{x + w:.1f}" stroke="{colour}" stroke-width="1"/>')
-    text(left, y + 3.6, word, 10, anchor="start", spacing=.5, weight=400)
+    text(left, y + 3.6, word, TITLE, anchor="start", spacing=0, weight=400)
     add(f'<rect x="{right - PART_PLATE:.1f}" y="{y - PART_PLATE / 2}" width="{PART_PLATE}" height="{PART_PLATE}" rx="1" fill="$surface.plate$"/>')
     text(right - PART_PLATE / 2, y + 3.6, letter, 10, colour, spacing=0, weight=400)
 
@@ -220,17 +242,28 @@ def frame(x, y, w, h):
         f'<path d="M{x + .5:.1f} {y + h + .6:.1f}H{x + w:.1f}M{x + w + .5:.1f} {y + 1:.1f}V{y + h + .6:.1f}" stroke="$border.control$" stroke-width=".8" opacity="{LIP}"/>')
 
 
-def cap(x, y, w, h, value, colour, size=8):
+def wave(middle, y, value, colour):
+    """Shape of a wave above its name, on a cap whose top is at y (RQ-GUI-020)."""
+    left, bottom = middle - WAVE_WIDTH / 2, y + WAVE_TOP + WAVE_HEIGHT
+    line = "L".join(f"{left + a * WAVE_WIDTH:.2f} {bottom - b * WAVE_HEIGHT:.2f}" for a, b in WAVES[value])
+    add(f'<path d="M{line}" fill="none" stroke="{colour}" stroke-width="{TOKENS["stroke.wave"]}"/>')
+    text(middle, y + WAVE_NAME, value, TOKENS["type.captionMinimum"], colour, spacing=0)
+
+
+def cap(x, y, w, h, value, colour, size=8, is_wave=False):
     """Key cap with bevelled edges and a printed caption (RQ-DSN-013, FACT-PHO-017)."""
     add(f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="1" fill="$surface.keyEdge$"/>'
         f'<rect x="{x + 1:.1f}" y="{y + .8:.1f}" width="{w - 2.4:.1f}" height="{h - 3:.1f}" rx=".8" fill="url(#cap)"/>'
         f'<path d="M{x + 1.4:.1f} {y + 1:.1f}H{x + w - 1.8:.1f}" stroke="$border.highlight$" stroke-width=".7" opacity="{HIGHLIGHT}"/>'
         f'<path d="M{x + 1.2:.1f} {y + 1.4:.1f}V{y + h - 2.6:.1f}" stroke="$border.highlight$" stroke-width=".5" opacity=".4"/>')
-    size = min(size, (w - 5) / len(value) / .66) if len(value) > 3 else size
-    text(x + w / 2 - .2, y + h / 2 + size * .33, value, round(size, 2), colour, spacing=0 if len(value) > 6 else .2)
+    if is_wave:
+        wave(x + w / 2, y, value, colour)
+        return
+    size = min(size, size * (w - 2) / width_of(value, size))
+    text(x + w / 2, y + h / 2 + size * .33, value, round(size, 2), colour, spacing=0)
 
 
-def buttons(x, y, w, labels, chosen, colour, columns=1):
+def buttons(x, y, w, labels, chosen, colour, columns=1, is_waveform=False):
     """Column of keys in one frame, with a light on the left of each (RQ-GUI-003, FACT-PHO-019)."""
     rows = -(-len(labels) // columns)
     width = w / columns
@@ -241,8 +274,9 @@ def buttons(x, y, w, labels, chosen, colour, columns=1):
         frame(left, y, inner, len(part) * PITCH)
         for row, label in enumerate(part):
             index = column * rows + row
-            led(left - 9.2, y + row * PITCH + PITCH / 2 - 2.6, index == chosen)
-            cap(left + 2, y + row * PITCH + 2, inner - 4, PITCH - 4, label.upper(), colour)
+            led(left - 9, y + row * PITCH + PITCH / 2 - 2.6, index == chosen)
+            cap(left + 2, y + row * PITCH + 2, inner - 4, PITCH - 4, label.upper(), colour,
+                is_wave=is_waveform and label.upper() in WAVES)
 
 
 def scale(x, count, y, centred):
@@ -347,7 +381,7 @@ def draw_controls(x, y, controls, values, colour):
             else:
                 caption_x = x + (width + LED_SPACE - 2) / 2
                 text(caption_x, y - 5, control["caption"], 8, weight=700, spacing=0)
-                buttons(x, y, width, control["steps"], chosen, colour, control["columns"])
+                buttons(x, y, width, control["steps"], chosen, colour, control["columns"], control["id"].endswith(".waveform"))
         x += width
     flush()
 
@@ -357,16 +391,18 @@ def row(x, w, y, sections, level, values, colours, taller=0, envelopes=None):
     content = [(name, order(name, controls_of(name, level))) for name in sections]
     widths = [sum(c["width"] for c in controls) for _, controls in content]
     gap = (w - sum(widths)) / len(widths)
-    left = x + gap / 2
+    free = x + gap / 2
+    over = floor(gap * .22 + .5)
     for (name, controls), width in zip(content, widths):
+        left = floor(free + .5)  # whole units, a half one going up, as in the window (RQ-DSN-008)
         if name in PARTS:
-            part_title(left - gap * .22, width + gap * .44, y + 9, *name.split(), PARTS[name])
+            part_title(left - over, width + 2 * over, y + 9, *name.split(), PARTS[name])
         else:
-            title(left - gap * .22, width + gap * .44, y + 9, name)
+            title(left - over, width + 2 * over, y + 9, name)
         if envelopes and name in envelopes:
-            envelope(round(left, 1), y + 20, width, 46, envelopes[name])
+            envelope(left, y + 20, width, 46, envelopes[name])
         draw_controls(left, y + 33 + taller, controls, values, colours.get(name, colours[""]))
-        left += width + gap
+        free += width + gap
 
 
 def t(**kw):
@@ -429,7 +465,7 @@ def header():
         add(f'<g transform="translate({i * 30.5 + (4.5 if i > 4 else 0)} 0)"><path d="{stroke.get(letter, "")}" fill="none" stroke="{INK}" stroke-width="4.6"/>'
             f'<path d="{solid.get(letter, "")}" fill="{INK}"/></g>')
     add("</g>")
-    text(33, 76, "EDITOR FOR THE JX-10 SYNTHESIZER", 10, INK, "start", 700, 2.4)
+    text(33, 76, "ROLAND SUPER JX-10 EDITOR", 10, INK, "start", 700, 2.4)
     side, width = BEVEL + STRIP + PADDING, 2 * (BEVEL + STRIP + PADDING) + 32 * CELL
     x, y = 648 - width // 2, 24 - BEVEL
     bezel(x, y, width, GLASS_HEIGHT + 2 * BEVEL, BEVEL, STRIP)
@@ -446,8 +482,8 @@ def header():
     window(1132, 38, round(2 * STATE_PADDING + 20 * STATE_CELL), STATE_HEIGHT)
     vfd(1132 + STATE_PADDING, 47, "IN  JX-10 IN    CH 1", 20, STATE_CELL)
     vfd(1132 + STATE_PADDING, 47 + STATE_PITCH, "OUT JX-10 OUT", 20, STATE_CELL)
-    led(1115, 51, True, "green")
-    led(1115, 74, True, "green")
+    led(1116, 51, True, "green")
+    led(1116, 74, True, "green")
     text(1396.5, 36, "TRANSPORT", 8, weight=700, spacing=0)
     buttons(1358, 42, 66, ["SysEx", "NRPN"], 0, FUNCTION)
     add("</g>")
@@ -457,14 +493,15 @@ def commands():
     """Copy and link, red as the memory transfers of the JX-10 (FACT-PHO-018, RQ-GUI-005, RQ-GUI-006)."""
     add('<g id="commands">')
     title(688, 64, 259, "COPY")
-    for y, first, second in ((274, "A", "B"), (328, "B", "A")):
+    half, gap = TOKENS["space.default"] / 2, TOKENS["space.tight"]
+    for y, way in ((274, 1), (328, -1)):  # from A to B, then from B to A
         frame(693, y, 54, 46)
-        cap(695, y + 2, 50, 42, "", RED)
-        text(709, y + 26.5, first, 10, RED)
-        text(730, y + 26.5, second, 10, RED)
-        add(f'<path d="M716.4 {y + 19}l6.4 3.7l-6.4 3.7z" fill="{RED}"/>')
+        cap(695, y + 2, 50, 42, " ", RED)
+        text(720 - half - gap, y + 26.5, "A", 10, RED, "end", spacing=0)
+        text(720 + half + gap, y + 26.5, "B", 10, RED, "start", spacing=0)
+        add(f'<path d="M{720 - way * half} {y + 23 - half}L{720 + way * half} {y + 23}L{720 - way * half} {y + 23 + half}z" fill="{RED}"/>')
     title(688, 64, 409, "LINK")
-    led(716, 422, False)
+    led(716, 424, False)
     frame(693, 433, 54, 40)
     cap(695, 435, 50, 36, "A + B", FUNCTION, 10)
     add("</g>")

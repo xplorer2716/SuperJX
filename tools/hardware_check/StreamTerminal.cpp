@@ -22,6 +22,7 @@ StreamTerminal::StreamTerminal(std::istream& input, std::ostream& output) : scre
 {
     std::thread([&input, shared = lines]
                 {
+                    // cppcheck-suppress accessMoved ; wrong: getline empties the line before it writes (RQ-BLD-007)
                     for (std::string line; std::getline(input, line);)
                     {
                         if (line.ends_with('\r'))

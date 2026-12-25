@@ -39,3 +39,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
+
+### TASK-PRC-003: Add rules for delegated work
+- **Tier**: M
+- **Status**: Done
+- **Description**: The owner asked on 2026-12-25 that agents follow the process: the one of the continuous integration, given the specification and the implementation in one request, wrote the workflow first, then the requirements and the decision, without any plan.
+- **Requirement refs**: RQ-BLD-003
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+  - Given a request to an agent, When it is compared with the rules, Then it holds one stage only, and an implementation names the commit of its specification.
+- **Dependencies**: TASK-PRC-002
+- **Assignee**: AI
+- **Verification**: 60 lines of 100. The agent of the continuous integration was stopped before any commit and brought back to the specification alone. Not seen yet: an implementation request under these rules.
+- **Assumptions**: The commits of an agent separate specification, tests and code, since the dates of files do not survive a merge.

@@ -69,15 +69,6 @@ struct EnvelopePlace
     const jx10::Parameter* release = nullptr;
 };
 
-/// Drawing of an LFO above its controls.
-struct LfoPlace
-{
-    Area area;
-    const jx10::Parameter* waveform = nullptr;
-    const jx10::Parameter* delay = nullptr;
-    const jx10::Parameter* rate = nullptr;
-};
-
 /// One titled group of controls.
 struct SectionPlace
 {
@@ -86,7 +77,6 @@ struct SectionPlace
     Area titleLine; ///< Width of the line; its height is that of the text.
     std::vector<ControlPlace> controls;
     std::optional<EnvelopePlace> envelope;
-    std::optional<LfoPlace> lfo;
 };
 
 /// Number of units between the same control in both Tones.

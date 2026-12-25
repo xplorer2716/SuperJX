@@ -3,8 +3,11 @@
 
 #include "design/Colour.hpp"
 #include "plugin/ui/Fonts.hpp"
+#include "plugin/ui/PlotPoint.hpp"
 
 #include <juce_gui_basics/juce_gui_basics.h>
+
+#include <span>
 
 namespace superjx::plugin::ui
 {
@@ -48,6 +51,7 @@ struct KeyFigure
     bool isLit = false;
     bool isCommand = false;   ///< Larger caption.
     bool isArrowLeft = false; ///< The arrow points to the text before it.
+    std::span<const PlotPoint> wave{}; ///< Corners of the wave above the text; empty for a key without wave.
 };
 
 /// Draws every control in every state, from the design tokens. Areas are in units of the logical canvas.

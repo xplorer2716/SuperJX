@@ -20,7 +20,7 @@ FTR-MID-001, FTR-TON-001 and FTR-PAT-001.
 | L1 to L5, N1 | Not written | Needs a complete bulk dump of a JX-10, for the 48-byte Patch format |
 
 ## References
-- **Requirements**: RQ-BLD-001 to RQ-BLD-006, RQ-PRM-001 to RQ-PRM-006, RQ-SYX-001 to RQ-SYX-010
+- **Requirements**: RQ-BLD-001 to RQ-BLD-007, RQ-PRM-001 to RQ-PRM-006, RQ-SYX-001 to RQ-SYX-010
 - **ADRs**: ADR-BLD-001, ADR-PRM-001
 
 This plan implements the tasks in the format specified below.
@@ -121,3 +121,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Each command run once: `tests` 166 of 166 and 285 of 285, 0 skipped; `clean` 166 of 166, twice in the same folder; `window` identical to the pixel to the earlier capture; `mockup` and `beside` images written; folder `docs` refused, without change in Git. No automatic test: the script only calls the existing checks.
 - **Assumptions**: A project skill rather than `tools/`, which holds compiled programs. The packages of JUCE stay to be installed by hand.
+
+### TASK-BLD-005: Analyse the code with Cppcheck
+- **Tier**: M
+- **Status**: Done
+- **Description**: Project skill `code-analysis`, which runs Cppcheck on the code of the project, and correction of its critical and major findings. Asked by the owner on 2026-12-25.
+- **Requirement refs**: RQ-BLD-007
+- **ADR refs**: ADR-BLD-001
+- **Acceptance Criteria**: those of RQ-BLD-007; and, Given a computer without Cppcheck, When the skill runs, Then it says how to install it and fails.
+- **Dependencies**: TASK-BLD-004
+- **Assignee**: AI
+- **Verification**: Cppcheck 2.13, 115 files of 115: 1 critical and 2 major findings, then 0 and 0. The three were wrong: read in the code, and `core` 174 of 174 passed with the address and undefined behaviour detectors of GCC. A copy with an unset variable and a null pointer: refused, exit code 1. Cppcheck hidden: message, exit code 2. Then `plugin` 292 of 292, `core` 174 of 174 in a clean copy, 0 skipped.
+- **Assumptions**: Critical is the severity `error` of Cppcheck, major is `warning`. The 75 minor findings are left as they are. The headers of JUCE and Catch2 are not read, so a fault that depends on them is not seen. Not part of the continuous integration, since nobody asked for it.

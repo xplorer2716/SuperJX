@@ -34,6 +34,16 @@ Rules of this project, added to the AGNOS process.
   `0.facts/` that hold it, all of them, before it is presented. A gap between a manual and the files is written in the
   `Rationale`. Without a real file, the requirement says that it is to be validated on the hardware.
 
+## Work given to an agent (TASK-PRC-003)
+
+- **One stage for each request.** An agent gets the specification (FTR, RQ, ADR, plan with its tasks) or the implementation,
+  never both. It stops at the end of its stage.
+- **No implementation without a specification** committed and accepted by the owner. Its commit hash is in the request.
+- **Tests first** in the implementation: the agent reports the failures seen before the code was written.
+- **The order is checked, not believed.** Before a merge, the history of the agent's branch shows the specification, then the
+  tests, then the code. If not, the work is not merged and the owner is told.
+- The model of the agent is chosen for its stage, and told to the owner at the start.
+
 ## Windows environment (RQ-BLD-001, TASK-PRC-001)
 
 - **Slash options in Git Bash**: an argument or variable that starts with `/` becomes a path. Write `-MP4`, not `/MP4`.

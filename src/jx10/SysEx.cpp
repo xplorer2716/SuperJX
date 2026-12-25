@@ -267,6 +267,7 @@ std::vector<Bytes> splitMessages(std::span<const std::uint8_t> stream)
         if (byte == messageEnd && !current.empty())
             messages.push_back(std::exchange(current, {}));
     }
+    // cppcheck-suppress returnDanglingLifetime ; wrong: each message is a copy that owns its bytes (RQ-BLD-007)
     return messages;
 }
 
