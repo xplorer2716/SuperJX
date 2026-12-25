@@ -75,6 +75,19 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given a parameter other than these three, When it changes, Then no LFO is redrawn.
 - **Dependencies**: RQ-GUI-004, RQ-PRM-004, RQ-DSN-003, RQ-DSN-005, RQ-DSN-014, ADR-DSN-001
 
+### RQ-GUI-020: Drawing of the waves on their keys
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: SuperJX SHALL draw, on each key of the waveform of DCO-1, of DCO-2 and of the LFO, the shape of its wave above its name.
+- **Rationale**: Asked by the owner on 2026-12-25, who chose this layout on mockups: a shape is found faster than a word, and the name stays for PULSE and SQUARE, which look alike. The keys of the LFO are drawn too, although its display shows the wave in use (RQ-GUI-019), so that SQUARE has the same look everywhere. The waves of the DCOs are Noise, Saw, Pulse and Square (FACT-VEC-251, FACT-VEC-256), those of the LFO Random, Square and Triangle (FACT-VEC-282). The shapes are the usual ones of these waves, drawn for SuperJX: no document gives their exact form.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the seven keys of the DCO-1 and of the LFO, When they are drawn, Then each has a shape above its name, and two keys have the same shape only when they have the same name.
+  - Given the key SQUARE of DCO-1, of DCO-2 and of the LFO of the same Tone, in the same state, When they are drawn, Then the three drawings are identical.
+  - Given a step whose name is not one of these six waves, When its key is drawn, Then it has its name alone, as the other keys.
+  - Given a key of a parameter that is not a waveform, When it is drawn, Then it has no shape.
+- **Dependencies**: RQ-GUI-003, RQ-GUI-019, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009, ADR-DSN-001
+
 ### RQ-GUI-005: Link command
 - **Category**: Functional
 - **EARS Type**: Event-driven

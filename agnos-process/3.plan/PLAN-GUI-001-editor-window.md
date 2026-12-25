@@ -16,7 +16,7 @@ Not covered: saving of the MIDI settings (RQ-STA-003, RQ-DAW-007), so that the p
 parameters (FTR-DAW-001); library.
 
 ## References
-- **Requirements**: RQ-GUI-001 to RQ-GUI-019, RQ-DSN-005, RQ-DSN-006, RQ-DSN-008, RQ-DSN-012, RQ-DSN-014, RQ-MID-001, RQ-MID-002, RQ-MID-004, RQ-MID-010, RQ-TON-002 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-003, RQ-PAT-005
+- **Requirements**: RQ-GUI-001 to RQ-GUI-020, RQ-DSN-005, RQ-DSN-006, RQ-DSN-008, RQ-DSN-012, RQ-DSN-014, RQ-MID-001, RQ-MID-002, RQ-MID-004, RQ-MID-010, RQ-TON-002 to RQ-TON-004, RQ-PAT-001 to RQ-PAT-003, RQ-PAT-005
 - **ADRs**: ADR-GUI-001, ADR-DSN-001, ADR-MID-001, ADR-PRM-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.

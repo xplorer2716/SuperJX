@@ -11,7 +11,7 @@ the look only: they come after the functional work (owner, 2026-12-23). The user
 interface code goes into `src/plugin/ui`, the only layer that may use the JUCE user interface modules (RQ-BLD-004).
 
 ## References
-- **Requirements**: RQ-DSN-001 to RQ-DSN-015, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
+- **Requirements**: RQ-DSN-001 to RQ-DSN-015, RQ-GUI-004, RQ-GUI-010, RQ-GUI-017, RQ-GUI-020, RQ-BLD-003, RQ-BLD-004, RQ-BLD-006
 - **ADRs**: ADR-DSN-001, ADR-BLD-001
 
 This plan implements the tasks in the format specified below.
@@ -238,3 +238,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: GCC on Linux. New scenario: failed on a panel without grain, then `plugin` 286 of 286 and `core` 166 of 166 passed, `core` also in a clean copy, 0 skipped. Spread of the light 4.1 on the mockup, less than 15 % away in the program at the three scales. Capture of the program identical to the pixel to the one that the owner chose. Panel drawn in about 190 ms at 200 %, 35 ms at 100 % (56 and 16 without grain), once for each size. Not built with MSVC.
 - **Assumptions**: The groove test compares means of 40 pixels in place of single ones, since the metal is no longer smooth. The strips of the main display keep their own strength, 0.16.
+
+### TASK-DSN-015: Draw the waves on their keys
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: The keys of the waveforms of DCO-1, DCO-2 and the LFO show the shape of the wave above its name, in the program and in the mockup, which reads the shapes from the code. Layout chosen by the owner on 2026-12-25 among three, and asked for the LFO too.
+- **Requirement refs**: RQ-GUI-020, RQ-GUI-003, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009
+- **ADR refs**: ADR-DSN-001 (DEC-DSN-005), ADR-GUI-001 (DEC-GUI-003)
+- **Acceptance Criteria**: those of RQ-GUI-020; and, Given a key of a wave that is unavailable, When it is drawn, Then its shape and its name are in `text.disabledKey`.
+- **Dependencies**: TASK-DSN-004, TASK-GUI-005
+- **Assignee**: AI
+- **Verification**:
+- **Assumptions**:
