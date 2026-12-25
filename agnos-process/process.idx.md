@@ -277,14 +277,14 @@ PLAN-CIN-001|1-61||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow
 TASK-CIN-002|46-61|In Progress|Check the workflow on GitHub
 @agnos-process/3.plan/PLAN-DAW-001-host-integration.md
-PLAN-DAW-001|1-138||Host integration
-TASK-DAW-001|20-35|Not Started|Run the VST3 validator
-TASK-DAW-002|36-52|Not Started|Expose the host parameters
-TASK-DAW-003|53-68|Not Started|Try the plugin in real hosts
-TASK-DAW-004|69-86|Not Started|Send the changes of the host
-TASK-DAW-005|87-104|Not Started|Report the changes to the host
-TASK-DAW-006|105-122|Not Started|Save the sound in the project
-TASK-DAW-007|123-138|Not Started|Send the reloaded sound
+PLAN-DAW-001|1-139||Host integration
+TASK-DAW-001|21-36|Not Started|Run the VST3 validator
+TASK-DAW-002|37-53|Not Started|Expose the host parameters
+TASK-DAW-003|54-69|Not Started|Try the plugin in real hosts
+TASK-DAW-004|70-87|Not Started|Send the changes of the host
+TASK-DAW-005|88-105|Not Started|Report the changes to the host
+TASK-DAW-006|106-123|Not Started|Save the sound in the project
+TASK-DAW-007|124-139|Not Started|Send the reloaded sound
 @agnos-process/3.plan/PLAN-DOC-001-project-presentation.md
 PLAN-DOC-001|1-25||Project presentation
 TASK-DOC-001|15-25|Done|Write the public README

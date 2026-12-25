@@ -4,9 +4,10 @@
 SuperJX in a VST3 host: automation, sound saved in the project and sent again to the JX-10. Everything is tested with
 simulated ports and a simulated host, without a JX-10. The points marked **Hardware** in FTR-DAW-001 stay open at its end.
 
-Order: TASK-DAW-001 and TASK-DAW-002 give the prototype that ADR-DAW-001 and DEC-MID-002 ask for; the owner tries it in both
-hosts (TASK-DAW-003) when they can. The next tasks do not wait for this trial: what it can question (category, tail, access to
-the ports) is limited to `Processor.cpp`, the CMake file and the `midi_juce` layer.
+The prototype that came before this plan is the standalone program (owner, 2026-12-25). It shows the access to the ports and the
+messages, not what depends on a host: category (DEC-DAW-001), infinite tail (DEC-DAW-002) and ports opened inside a host
+(DEC-DAW-007, DEC-MID-002). The owner checks these three in TASK-DAW-003, which the other tasks do not wait for. If one fails, the
+category is a small change, the tail touches TASK-DAW-004, and the ports are the largest one, limited by DEC-MID-001.
 
 ## References
 - **Requirements**: RQ-DAW-001 to RQ-DAW-017
