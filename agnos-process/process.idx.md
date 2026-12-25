@@ -10,14 +10,14 @@ RQ-BLD-004|48-58||Dependency direction between layers
 RQ-BLD-005|59-69||Compiler warning count
 RQ-BLD-006|70-79||Licence compatibility of dependencies
 @agnos-process/1.requirements/FTR-CIN-001-continuous-integration.md
-FTR-CIN-001|1-95||Continuous integration
+FTR-CIN-001|1-92||Continuous integration
 RQ-CIN-001|19-31||Build check at each push
-RQ-CIN-002|32-43||Build check on macOS
-RQ-CIN-003|44-52||Cancellation of outdated checks
-RQ-CIN-004|53-61||Refusal of skipped tests
-RQ-CIN-005|62-72||Failure details in the check log
-RQ-CIN-006|75-85||Highest price of a check
-RQ-CIN-007|86-95||Rights of the checks
+RQ-CIN-002|32-40||Build check on Linux and macOS
+RQ-CIN-003|41-49||Cancellation of outdated checks
+RQ-CIN-004|50-58||Refusal of skipped tests
+RQ-CIN-005|59-69||Failure details in the check log
+RQ-CIN-006|72-82||Highest price of a check
+RQ-CIN-007|83-92||Rights of the checks
 @agnos-process/1.requirements/FTR-DAW-001-host-integration.md
 FTR-DAW-001|1-199||Host integration
 RQ-DAW-001|18-28||Automation of Tone parameters
@@ -172,16 +172,16 @@ DEC-BLD-004|27-30||C++20 with warnings as errors
 DEC-BLD-005|31-34||Namespace superjx for all the code
 DEC-BLD-006|35-38||Catch2 with CTest for tests
 @agnos-process/2.architecture/ADR-CIN-001-continuous-integration-workflow.md
-ADR-CIN-001|1-147|Proposed|Continuous integration workflow
-DEC-CIN-001|25-28||Single GitHub Actions workflow with a matrix
-DEC-CIN-002|29-32||Push event with one group per branch
-DEC-CIN-003|33-36||Exclusion list of files without effect
-DEC-CIN-004|37-40||Named system images
-DEC-CIN-005|41-44||Plugin preset on every system
-DEC-CIN-006|45-48||Counts of the CTest report
-DEC-CIN-007|49-52||Time limit of each job
-DEC-CIN-008|53-56||Absence of cache
-DEC-CIN-009|57-60||Checkout action fixed by commit
+ADR-CIN-001|1-116|Accepted|Continuous integration workflow
+DEC-CIN-001|22-25||Single GitHub Actions workflow with one job
+DEC-CIN-002|26-29||Push event with one group per branch
+DEC-CIN-003|30-33||Exclusion list of files without effect
+DEC-CIN-004|34-37||Named system image
+DEC-CIN-005|38-41||Plugin preset alone
+DEC-CIN-006|42-45||Counts of the CTest report
+DEC-CIN-007|46-49||Time limit of the job
+DEC-CIN-008|50-53||Absence of cache
+DEC-CIN-009|54-57||Checkout action fixed by commit
 @agnos-process/2.architecture/ADR-DAW-001-host-integration.md
 ADR-DAW-001|1-174|Accepted|Host integration
 DEC-DAW-001|36-39||External instrument with silent output
@@ -264,8 +264,8 @@ TASK-BLD-003|99-110|Done|Compile with GCC on Linux
 TASK-BLD-004|111-123|Done|Gather the Linux checks
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-50||Continuous integration
-TASK-CIN-001|20-34|Not Started|Write the integration workflow
-TASK-CIN-002|35-50|Not Started|Check the workflow on GitHub
+TASK-CIN-001|20-35|Not Started|Write the integration workflow
+TASK-CIN-002|36-50|Not Started|Check the workflow on GitHub
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-252||Design system tokens with drawn components
 TASK-DSN-001|22-38|Done|Generate the token header

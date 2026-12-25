@@ -2,8 +2,8 @@
 
 ## Overview
 Configuration, build and tests of SuperJX on computers of GitHub at each change, asked by the owner on 2026-12-25. It fills
-two gaps: the code written in cloud sessions is built with GCC on Linux only (TASK-BLD-003), and no computer of the
-project can build for macOS (ADR-BLD-001).
+a gap: the code written in cloud sessions is built with GCC on Linux only (TASK-BLD-003), never with MSVC. The owner chose on
+2026-12-25 to check Windows only for now; Linux and macOS are deferred (RQ-CIN-002).
 
 Out of scope: packaging, signature, publication, version numbers; checks of pull requests from forks, since the repository
 is private.
@@ -19,26 +19,23 @@ is private.
 ### RQ-CIN-001: Build check at each push
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN commits that change a file read by the build or by the tests are pushed to a branch, the continuous integration SHALL configure, build and test SuperJX once on Linux and once on Windows with MSVC.
-- **Rationale**: Windows is a target (RQ-BLD-002) that cloud sessions cannot build; Linux is where they work. `CONTRIBUTING.md` asks for a successful check before a merge.
+- **Statement**: WHEN commits that change a file read by the build or by the tests are pushed to a branch, the continuous integration SHALL configure, build and test SuperJX once on Windows with MSVC.
+- **Rationale**: Windows is a target (RQ-BLD-002) that cloud sessions cannot build; they check Linux themselves (skill `linux-checks`). `CONTRIBUTING.md` asks for a successful check before a merge.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a session branch, When a commit that changes a source file is pushed, Then the commit has one result for Linux and one for Windows.
+  - Given a session branch, When a commit that changes a source file is pushed, Then the commit has one result, for Windows.
   - Given a branch with an open pull request, When a commit is pushed to it, Then the checks run once and the pull request shows their results.
-  - Given source code with a compiler warning on one system, When it is pushed, Then the result of this system is a failure.
+  - Given source code with a warning of MSVC, When it is pushed, Then the result is a failure.
   - Given a push that only changes documentation that no test reads, When it is received, Then no check runs.
 - **Dependencies**: RQ-BLD-001, RQ-BLD-002, RQ-BLD-003, RQ-BLD-005
 
-### RQ-CIN-002: Build check on macOS
+### RQ-CIN-002: Build check on Linux and macOS
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN `dev` or `main` receives commits, or WHEN a developer asks for it on a branch, the continuous integration SHALL configure, build and test SuperJX on macOS.
-- **Rationale**: macOS is a target (RQ-BLD-002) that was never built. Not at each push: its minutes cost about ten times those of Linux (RQ-CIN-006).
-- **Priority**: Should
-- **Acceptance Criteria**:
-  - Given a pull request merged into `dev`, When the merge is received, Then its commit has a result for macOS.
-  - Given a session branch, When a commit is pushed to it, Then nothing runs on macOS.
-  - Given a session branch, When a developer asks for the check, Then macOS alone is checked.
+- **Statement**: WHEN `dev` or `main` receives commits, the continuous integration SHALL configure, build and test SuperJX on Linux and on macOS.
+- **Rationale**: Both are targets (RQ-BLD-002), and macOS was never built. Deferred by the owner on 2026-12-25: no task implements it, and its events are to be chosen again then. A minute costs 0.006 USD on Linux and 0.062 USD on macOS.
+- **Priority**: Could
+- **Acceptance Criteria**: Given a pull request merged into `dev`, When the merge is received, Then its commit has a result for Linux and one for macOS.
 - **Dependencies**: RQ-CIN-001
 
 ### RQ-CIN-003: Cancellation of outdated checks
@@ -56,7 +53,7 @@ is private.
 - **Statement**: IF a test is failed, skipped, disabled or not run, THEN the continuous integration SHALL report a failure.
 - **Rationale**: Rule of the process: a skipped test is not a passed test. CTest 3.28 was seen to succeed with one skipped and one disabled test. No test is skipped today.
 - **Priority**: Should
-- **Acceptance Criteria**: Given a test that is skipped on one system, When the tests run, Then the result of this system is a failure.
+- **Acceptance Criteria**: Given a test that is skipped, When the tests run, Then the result is a failure.
 - **Dependencies**: RQ-BLD-003
 
 ### RQ-CIN-005: Failure details in the check log
@@ -76,12 +73,12 @@ is private.
 - **Category**: Non-Functional
 - **NFR Type**: Scalability
 - **EARS Type**: Ubiquitous
-- **Statement**: The check of a commit SHALL cost at most 0.64 USD on Linux and Windows together, and at most 2.48 USD more on macOS, whatever happens in it.
-- **Metric**: Longest permitted time of each system multiplied by its price per minute: 40 x (0.006 + 0.010) = 0.64; 40 x 0.062 = 2.48
+- **Statement**: The check of a commit SHALL cost at most 0.40 USD, whatever happens in it.
+- **Metric**: Longest permitted time multiplied by the price per minute of Windows: 40 x 0.010 = 0.40
 - **Measurement Method**: Time limits of the workflow and prices of GitHub. On 2026-12-25, a private repository draws on a monthly amount of money, 12 USD with GitHub Free or 18 USD with GitHub Pro; the minutes with multipliers no longer exist. Prices per minute: Linux 0.006, Windows 0.010, macOS 0.062 USD, each job rounded up to the minute. Sources: <https://docs.github.com/en/billing/concepts/product-billing/github-actions>, <https://docs.github.com/en/billing/reference/actions-runner-pricing>
 - **Priority**: Must
 - **Acceptance Criteria**: Given a blocked build, When 40 minutes have passed, Then it is stopped and its result is a failure.
-- **Dependencies**: RQ-CIN-002, RQ-CIN-003
+- **Dependencies**: RQ-CIN-001, RQ-CIN-003
 
 ### RQ-CIN-007: Rights of the checks
 - **Category**: Non-Functional
