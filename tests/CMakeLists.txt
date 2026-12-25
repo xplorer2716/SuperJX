@@ -109,11 +109,14 @@ if(SUPERJX_BUILD_PLUGIN)
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin
         editor/SoundMessages.cpp
+        plugin/HostParametersTests.cpp
         plugin/ProcessorTests.cpp
         plugin/SessionRelayTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
-    target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
+    target_compile_definitions(superjx_tests_plugin PRIVATE
+        $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
+        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt")
     target_link_libraries(superjx_tests_plugin PRIVATE
         SuperJX superjx_editor superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})

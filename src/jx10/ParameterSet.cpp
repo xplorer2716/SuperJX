@@ -52,6 +52,9 @@ constexpr auto stepsKind = "steps";
 constexpr auto noteScale = "note";
 const std::string wholeFile = "file"; // Not a literal: GCC warns of a dangling reference when list() is given a temporary
 
+/// End of the identifier of a parameter that holds the last steps of another one (RQ-PAT-002, RQ-PAT-003).
+constexpr std::string_view extensionSuffix = "Extension";
+
 constexpr int notesPerOctave = 12;
 constexpr int octaveOfNoteZero = -1; // The middle C, note 60, is C4 (FACT-VEC-067)
 constexpr int highestTwoDigits = 99;
@@ -302,6 +305,24 @@ std::optional<std::string> NameField::completed(std::string_view text) const
     return whole;
 }
 
+// RQ-GUI-003, RQ-DAW-001, FACT-VEC-227: the raw values of the negative steps come after the others.
+std::vector<int> Parameter::stepValuesInOrder() const
+{
+    constexpr char minusSign = '-';
+    std::vector<int> values;
+    for (const bool isNegative : {true, false})
+        for (const auto& step : steps)
+            if (step.label.starts_with(minusSign) == isNegative)
+                values.push_back(step.value);
+    return values;
+}
+
+// RQ-GUI-007, RQ-DAW-002
+bool Parameter::isExtension() const noexcept
+{
+    return id.ends_with(extensionSuffix);
+}
+
 // RQ-PRM-006, DEC-PRM-005: each displayed value takes an equal share of the raw values.
 std::string Parameter::displayText(int rawValue) const
 {
@@ -402,6 +423,16 @@ const std::vector<int>& ParameterSet::startingValues(Level level) const noexcept
 const Parameter* ParameterSet::find(std::string_view id) const noexcept
 {
     const auto found = std::ranges::find(all, id, &Parameter::id);
+    return found == all.end() ? nullptr : &*found;
+}
+
+// RQ-GUI-007, RQ-DAW-002
+const Parameter* ParameterSet::extensionOf(const Parameter& parameter) const noexcept
+{
+    const auto found = std::ranges::find_if(all, [&parameter](const Parameter& other)
+                                            { return other.isExtension() && other.level == parameter.level
+                                                     && other.id.size() == parameter.id.size() + extensionSuffix.size()
+                                                     && other.id.starts_with(parameter.id); });
     return found == all.end() ? nullptr : &*found;
 }
 

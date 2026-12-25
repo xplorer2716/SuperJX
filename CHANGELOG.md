@@ -29,6 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   delay between messages and size of the window.
 - The standalone program restores its MIDI settings (ports, control channel, transport, delay) and the size of its window at
   its start, and saves them at each choice.
+- Parameters of both Tones and of the Patch listed by the host of the plugin; they do not act on the sound yet.
 
 ### Fixed
 

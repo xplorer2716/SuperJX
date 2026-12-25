@@ -279,7 +279,7 @@ TASK-CIN-002|46-61|In Progress|Check the workflow on GitHub
 @agnos-process/3.plan/PLAN-DAW-001-host-integration.md
 PLAN-DAW-001|1-139||Host integration
 TASK-DAW-001|21-36|Done|Run the VST3 validator
-TASK-DAW-002|37-53|Not Started|Expose the host parameters
+TASK-DAW-002|37-53|Done|Expose the host parameters
 TASK-DAW-003|54-69|Not Started|Try the plugin in real hosts
 TASK-DAW-004|70-87|Not Started|Send the changes of the host
 TASK-DAW-005|88-105|Not Started|Report the changes to the host

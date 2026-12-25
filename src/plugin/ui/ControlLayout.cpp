@@ -26,8 +26,6 @@ constexpr std::size_t longestPlainLabel = 9;
 constexpr std::string_view offLabel = "Off";
 constexpr std::string_view onLabel = "On";
 constexpr char minusSign = '-';
-/// End of the identifier of a parameter that holds the last steps of another one (RQ-GUI-007).
-constexpr std::string_view extensionSuffix = "Extension";
 /// Ends of the identifiers of the values of an envelope (RQ-GUI-004).
 constexpr std::string_view attackSuffix = ".attack";
 constexpr std::string_view decaySuffix = ".decay";
@@ -64,17 +62,6 @@ bool hasSign(const Parameter& parameter)
     return std::ranges::any_of(parameter.steps, [](const auto& step) { return step.label.starts_with(minusSign); });
 }
 
-/// Raw values of the steps of a slider in the order of what they show, the negative ones first (RQ-GUI-003, FACT-VEC-227).
-std::vector<int> valuesInOrder(const std::vector<jx10::Step>& steps)
-{
-    std::vector<int> values;
-    for (const bool isNegative : {true, false})
-        for (const auto& step : steps)
-            if (step.label.starts_with(minusSign) == isNegative)
-                values.push_back(step.value);
-    return values;
-}
-
 /// Width of one column of keys, from its longest name (RQ-GUI-003, section 2.3 of FTR-DSN-001).
 int keyColumnWidth(const std::vector<std::string>& steps)
 {
@@ -96,7 +83,7 @@ ControlPlace controlOf(const Parameter& parameter, const Parameter* extension, A
     if (isSlider(parameter))
     {
         control.isSigned = hasSign(parameter);
-        control.values = valuesInOrder(parameter.steps);
+        control.values = parameter.stepValuesInOrder();
         sized(units(design::sizeSliderWidth));
         control.targets = {{0, above, control.area.width, units(design::sizeControlHeight)}};
         return control;
@@ -139,9 +126,9 @@ std::vector<ControlPlace> controlsOf(const jx10::ParameterSet& descriptions, Lev
     std::vector<ControlPlace> controls;
     for (const auto& parameter : descriptions.parameters())
     {
-        if (parameter.level != level || parameter.section != rule.title || parameter.id.ends_with(extensionSuffix))
+        if (parameter.level != level || parameter.section != rule.title || parameter.isExtension())
             continue;
-        const auto* extension = descriptions.find(parameter.id + std::string{extensionSuffix});
+        const auto* extension = descriptions.extensionOf(parameter);
         controls.push_back(controlOf(parameter, extension, rule.accent));
     }
     std::ranges::stable_sort(controls, {}, [&rule](const auto& control) { return rankOf(control, rule.isKeysFirst); });

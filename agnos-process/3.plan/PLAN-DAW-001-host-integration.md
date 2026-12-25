@@ -36,7 +36,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-002: Expose the host parameters
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The 117 host parameters, made from the descriptions, with their names, texts, starting values and permanent identifiers, listed in a file of the repository. They do not act on the sound yet.
 - **Requirement refs**: RQ-DAW-001, RQ-DAW-002, RQ-DAW-003, RQ-DAW-010
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-003, DEC-DAW-004), ADR-PRM-001 (DEC-PRM-003)
@@ -48,8 +48,8 @@ This plan implements the tasks in the format specified below.
   - Given a new plugin, When its parameters are listed and it is deleted, Then no port is opened.
 - **Dependencies**: TASK-DAW-001
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: The parameters of a Patch have no prefix in their name. A stepped parameter is a list of its steps; a raw value between two steps is that of the step that the JX-10 uses (RQ-PRM-004).
+- **Verification**: `ctest`: `plugin` 298 of 298 (VST3 validator included, 0 failed), `core` 176 of 176, clean copy of `core` 176 of 176, none skipped. `HostParametersTests.cpp` failed before the code (117 identifiers missing). The recorded list was made from the data file by a script apart from the plugin, and agrees with it. No port opened: `ProcessorTests.cpp`.
+- **Assumptions**: The parameters of a Patch have no prefix in their name. A stepped parameter is a list of its steps; a raw value between two steps is that of the step that the JX-10 uses (RQ-PRM-004). The recorded list (`tests/plugin/host_parameters.txt`) also holds the values, whose order is a part of the meaning: a shift goes from -24 to +24. A typed text that no value has changes nothing.
 
 ### TASK-DAW-003: Try the plugin in real hosts
 - **Tier**: M
