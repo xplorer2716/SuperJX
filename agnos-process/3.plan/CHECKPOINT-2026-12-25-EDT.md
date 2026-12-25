@@ -6,7 +6,7 @@ its plan; the decisions of the owner are in the requirements and ADRs.
 ## State
 - The pull request 4 was merged into `dev` on 2026-12-25. The pull request 5, from `feature/EDT` to `dev`, holds what was done
   since; it was open at the end of the session. The owner does not want it to be watched.
-- Done: TASK-BLD-003 to TASK-BLD-005, TASK-DSN-011, TASK-DSN-012, TASK-DSN-014 to TASK-DSN-016, TASK-GUI-014, TASK-PRC-003,
+- Done: TASK-BLD-003 to TASK-BLD-005, TASK-DSN-011, TASK-DSN-012, TASK-DSN-014 to TASK-DSN-016, TASK-GUI-014, TASK-PRC-003, TASK-PRC-004,
   TASK-CIN-001, TASK-DOC-001. Last results: `plugin` 292 tests on Windows and Linux, `core` 174 on Linux, none skipped.
 - The plugin saves nothing in the project yet (ADR-DAW-001).
 

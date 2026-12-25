@@ -53,3 +53,16 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 60 lines of 100. The agent of the continuous integration was stopped before any commit and brought back to the specification alone. Not seen yet: an implementation request under these rules.
 - **Assumptions**: The commits of an agent separate specification, tests and code, since the dates of files do not survive a merge.
+
+### TASK-PRC-004: Add GCC compilation trap rules
+- **Tier**: S
+- **Status**: Done
+- **Description**: Traps of GCC met in the third session EDT, on Linux; chosen by the owner on 2026-12-25 among two themes (counter: 9 error recoveries, about 5 of them from the build with GCC).
+- **Requirement refs**: RQ-BLD-005
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+- **Dependencies**: TASK-PRC-002
+- **Assignee**: AI
+- **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=64 left=36`
+- **Assumptions**: The two errors of the linker are not listed: `CMakeLists.txt` already prevents them.
