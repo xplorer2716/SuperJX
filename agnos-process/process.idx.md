@@ -401,4 +401,4 @@ TASK-STA-009|32-43|Done|Apply the SysEx and NRPN of the controller
 TASK-STA-010|44-55|Done|Assign controllers to parameters
 TASK-STA-011|56-67|Done|Keep the controller settings
 TASK-STA-012|68-79|Done|Build the MIDI settings window
-TASK-STA-013|80-94|In Progress|Correct the defects found by the verification
+TASK-STA-013|80-94|Done|Correct the defects found by the verification

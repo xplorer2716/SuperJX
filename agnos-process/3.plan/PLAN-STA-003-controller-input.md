@@ -79,7 +79,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-013: Correct the defects found by the verification
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Defects of the controller input found by the verification agent on 2026-12-26: number of an IPR message that the sound does not have, port found by its name and then forgotten, change that waits for another one to leave, "all notes off" for an input that never opened. Tests of the criteria that had none.
 - **Requirement refs**: RQ-STA-001, RQ-STA-003, RQ-STA-007, RQ-STA-012, RQ-STA-013, RQ-STA-018, RQ-STA-020, RQ-STA-021, RQ-GUI-021
 - **ADR refs**: ADR-STA-002 (DEC-STA-008, DEC-STA-013), ADR-STA-001 (DEC-STA-005)
@@ -90,5 +90,5 @@ This plan implements the tasks in the format specified below.
   - Given a controller port that refuses to open, When it is chosen, Then nothing is sent.
 - **Dependencies**: TASK-STA-012
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: `plugin` 356 of 356, clean copy of `core` 204 of 204, none skipped. The tests were committed first (`c466745`): four scenarios failed for the four defects, and pass now. New tests for the criteria that the verification found without any: warning after a real message of the controller, no flashing, sources of the application apart from those of the plugin (`StandaloneSourcesTests.cpp`).
+- **Assumptions**: In the six earlier tasks of 2026-12-26, tests and code share one commit: the history does not prove that the tests came first.

@@ -42,7 +42,7 @@ EditorSession::~EditorSession()
     closeOutput();
 }
 
-// RQ-MID-007, RQ-MID-010, RQ-MID-013, RQ-DAW-004, DEC-MID-006: the core gives one change at a time, and the observer is called between
+// RQ-MID-007, RQ-MID-010, RQ-MID-013, RQ-DAW-004, RQ-STA-007, RQ-STA-020, RQ-STA-021, DEC-MID-006: the core gives one change at a time, and the observer is called between
 // two of them, without the lock
 void EditorSession::dispatch()
 {
@@ -55,8 +55,14 @@ void EditorSession::dispatch()
     for (const auto& change : core.takeHostChanges())
         observer.soundChanged(change);
     for (; count > 0; --count)
-        for (const auto& change : core.applyNext())
+    {
+        const auto changes = core.applyNext();
+        // A change of the controller has something to send: the thread is woken before the observer, which may close it
+        if (std::ranges::any_of(changes, isSent, &SoundChange::origin))
+            wakeSending();
+        for (const auto& change : changes)
             observer.soundChanged(change);
+    }
 }
 
 // RQ-DAW-004, DEC-DAW-005, DEC-DAW-012
@@ -256,7 +262,7 @@ void EditorSession::chooseController(const std::string& identifier)
     auto result = ports.openInput(identifier, receiver);
     if (const auto* failure = std::get_if<midi::PortFailure>(&result))
     {
-        core.stopController();
+        core.abandonController();
         observer.portFailed(PortDirection::controller, *failure);
     }
     else

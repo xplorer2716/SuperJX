@@ -159,6 +159,9 @@ public:
     /// Releases the held notes, and makes the messages received until now ignored.
     void stopController();
 
+    /// Ends an opening that has failed: no note can be held.
+    void abandonController();
+
     /// Makes the messages received until now ignored, and gives the number of the next opening of an input.
     std::uint64_t changeInput();
 

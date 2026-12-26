@@ -107,7 +107,7 @@ public:
     void applySettings(const MidiSettings& saved);
 
     /// Settings of the controller input that the user has chosen; those of the application only.
-    [[nodiscard]] const ControllerSettings& controllerSettings() const noexcept;
+    [[nodiscard]] ControllerSettings controllerSettings() const;
 
     /// Restores the settings of the controller input as applySettings() does, which comes first. A port that the other input
     /// uses is a failure.
@@ -199,7 +199,7 @@ private:
     // The chosen ports are written by the message thread only, which needs the lock for this alone
     mutable std::mutex chosenMutex;
     std::array<Side, 3> sides;
-    ControllerSettings controllerChoices; ///< The port is that of its side.
+    ControllerSettings controllerChoices; ///< Without the port, which is that of its side.
     std::string refusedProject;
     std::optional<UnsentSound> unsent;
     const std::function<midi::TimePoint()> now;

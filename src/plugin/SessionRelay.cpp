@@ -202,10 +202,12 @@ void SessionRelay::applySettings(const MidiSettings& saved)
     tellConnection();
 }
 
-// RQ-STA-003, DEC-STA-013
-const ControllerSettings& SessionRelay::controllerSettings() const noexcept
+// RQ-STA-003, DEC-STA-013: the port may have been found by its name, with another identifier
+ControllerSettings SessionRelay::controllerSettings() const
 {
-    return controllerChoices;
+    auto settings = controllerChoices;
+    settings.port = sideOf(PortDirection::controller).chosen;
+    return settings;
 }
 
 // RQ-STA-002, RQ-STA-003, DEC-STA-013
@@ -220,6 +222,7 @@ void SessionRelay::applyController(const ControllerSettings& saved)
 void SessionRelay::useController(const ControllerSettings& settings)
 {
     controllerChoices = settings;
+    controllerChoices.port.reset();
     juce::ignoreUnused(editingSession.choosePlayingChannel(settings.playingChannel));
     editingSession.setNoteRelease(settings.releasesNotes);
     std::vector<editor::ControllerAssignment> assignments;

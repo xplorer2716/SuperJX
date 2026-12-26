@@ -93,8 +93,8 @@ public:
     {
         parameter = choice.identifier();
         name.setText(juce::String::fromUTF8(choice.name().c_str()), juce::dontSendNotification);
-        const auto controller = view.controllerOf(parameter);
-        list.setSelectedItemIndex(controller ? *controller - editor::lowestController + 1 : 0, juce::dontSendNotification);
+        const auto assigned = view.controllerOf(parameter);
+        list.setSelectedItemIndex(assigned ? *assigned - editor::lowestController + 1 : 0, juce::dontSendNotification);
     }
 
     // RQ-STA-013, RQ-DSN-012

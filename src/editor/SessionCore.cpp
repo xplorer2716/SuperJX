@@ -511,6 +511,14 @@ void SessionCore::stopController()
     ++controllerOpening;
 }
 
+// RQ-STA-001, RQ-STA-003
+void SessionCore::abandonController()
+{
+    const std::lock_guard lock(mutex);
+    isControllerOpen = false;
+    ++controllerOpening;
+}
+
 // RQ-MID-007, DEC-MID-006
 std::size_t SessionCore::startDispatch()
 {
@@ -1070,12 +1078,17 @@ std::vector<SoundChange> SessionCore::apply(const NrpnMessage& message, Moment r
     return changes;
 }
 
-// RQ-STA-020, DEC-STA-010
+// RQ-STA-020, DEC-STA-010: a well-formed message can have a number that the sound does not have
 std::vector<SoundChange> SessionCore::take(const jx10::ParameterMessage& message)
 {
     if (message.address.channel != channel)
         return {};
-    return {writeAndQueue(targetOf(message.address), message.changes, Origin::controller)};
+    const auto target = targetOf(message.address);
+    auto known = message.changes;
+    std::erase_if(known, [&](const jx10::ParameterChange& change) { return !holds({target, change.number}); });
+    if (known.empty())
+        return {};
+    return {writeAndQueue(target, known, Origin::controller)};
 }
 
 // RQ-STA-020, RQ-MID-004, RQ-PAT-004, DEC-STA-010: the JX-10 keeps what a short Patch does not hold (FACT-HWT-134), and so does the sound
