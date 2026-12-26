@@ -119,6 +119,7 @@ if(SUPERJX_BUILD_PLUGIN)
     add_executable(superjx_tests_plugin
         PendingMessages.cpp
         editor/SoundMessages.cpp
+        plugin/ControllerSettingsTests.cpp
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp

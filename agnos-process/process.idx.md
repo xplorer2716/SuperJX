@@ -399,5 +399,5 @@ PLAN-STA-003|1-78||Controller input
 TASK-STA-008|20-31|Done|Send the played messages
 TASK-STA-009|32-43|Done|Apply the SysEx and NRPN of the controller
 TASK-STA-010|44-55|Done|Assign controllers to parameters
-TASK-STA-011|56-67|Not Started|Keep the controller settings
+TASK-STA-011|56-67|Done|Keep the controller settings
 TASK-STA-012|68-78|Not Started|Build the MIDI settings window

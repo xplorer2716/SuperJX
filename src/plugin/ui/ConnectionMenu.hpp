@@ -14,6 +14,9 @@ void addPortChoices(juce::PopupMenu& menu, SessionRelay& relay, editor::PortDire
 [[nodiscard]] juce::PopupMenu channelChoices(SessionRelay& relay);
 [[nodiscard]] juce::PopupMenu transportChoices(SessionRelay& relay);
 
+/// Name of a port and why it cannot be used.
+[[nodiscard]] juce::String textOf(const midi::PortFailure& failure);
+
 /// Menu of the MIDI settings, with the ports of the system now and the current choices ticked. Each item applies its choice
 /// to the relay, which must live longer than the menu.
 [[nodiscard]] juce::PopupMenu connectionMenu(SessionRelay& relay);

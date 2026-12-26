@@ -10,6 +10,14 @@ namespace
 {
 
 constexpr int firstFormat = 1;
+constexpr auto identifierKey = "identifier";
+constexpr auto nameKey = "name";
+
+/// Text of JUCE from UTF-8 (RQ-STA-003).
+juce::String toJuce(const std::string& text)
+{
+    return juce::String::fromUTF8(text.c_str());
+}
 
 /// Tells whether one object, and nothing else, makes the text: JUCE ignores what follows the first one (RQ-STA-004).
 bool isOneObject(std::string_view text)
@@ -68,6 +76,34 @@ std::optional<int> numberOf(const juce::var& root, const char* key, int lowest, 
     if (number < lowest || number > highest)
         return std::nullopt;
     return static_cast<int>(number);
+}
+
+// RQ-STA-003, RQ-DAW-007
+juce::var portToJson(const std::optional<midi::PortInfo>& port)
+{
+    if (!port)
+        return {};
+    auto* const object = new juce::DynamicObject();
+    object->setProperty(identifierKey, toJuce(port->identifier));
+    object->setProperty(nameKey, toJuce(port->name));
+    return object;
+}
+
+// RQ-STA-003, RQ-STA-004, RQ-DAW-007
+bool portFromJson(const juce::var& root, const char* key, std::optional<midi::PortInfo>& port)
+{
+    const auto* const object = root.getDynamicObject();
+    if (object == nullptr || !object->hasProperty(key))
+        return false;
+    const auto value = root[key];
+    if (value.isVoid())
+        return true;
+    const auto identifier = value[identifierKey];
+    const auto name = value[nameKey];
+    if (!identifier.isString() || !name.isString() || identifier.toString().isEmpty())
+        return false;
+    port = midi::PortInfo{identifier.toString().toStdString(), name.toString().toStdString()};
+    return true;
 }
 
 // RQ-STA-004, RQ-DAW-012

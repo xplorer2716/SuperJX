@@ -55,15 +55,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-011: Keep the controller settings
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Controller settings in the relay, with the refusal of a port already used by the other input, the report of a failure, and their optional part in the settings file.
 - **Requirement refs**: RQ-STA-001, RQ-STA-002, RQ-STA-003, RQ-STA-004, RQ-STA-009, RQ-STA-018
 - **ADR refs**: ADR-STA-002 (DEC-STA-013), ADR-STA-001 (DEC-STA-004, DEC-STA-005)
 - **Acceptance Criteria**: those of RQ-STA-002, and those of RQ-STA-003, RQ-STA-004 and RQ-STA-018 for these settings
 - **Dependencies**: TASK-STA-010
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: 0 tests failed out of 347 in `plugin`, 0 tests failed out of 201 in the clean copy of `core`, none skipped. The new tests did not compile before the code. Relay: `ControllerSettingsTests.cpp`; file and menus: `SettingsTests.cpp`. Nothing of the controller is in the text of a project.
+- **Assumptions**: A port that has failed is opened again when the same settings are accepted. Settings that are all initial are not written.
 
 ### TASK-STA-012: Build the MIDI settings window
 - **Tier**: L

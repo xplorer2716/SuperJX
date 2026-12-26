@@ -2,10 +2,12 @@
 #pragma once
 
 #include "editor/EditorSession.hpp"
+#include "plugin/ControllerSettings.hpp"
 #include "plugin/MidiSettings.hpp"
 
 #include <juce_events/juce_events.h>
 
+#include <array>
 #include <functional>
 #include <mutex>
 #include <optional>
@@ -80,7 +82,14 @@ public:
     [[nodiscard]] std::vector<midi::PortInfo> availablePorts(editor::PortDirection direction) const;
     [[nodiscard]] PortState portState(editor::PortDirection direction) const;
 
-    void choosePort(editor::PortDirection direction, const std::string& identifier);
+    /// Last failure of a side that is not open, with the name of the port, if there is one.
+    [[nodiscard]] std::optional<midi::PortFailure> failure(editor::PortDirection direction) const;
+
+    /// Tells whether a port is chosen for the other input: both cannot share it.
+    [[nodiscard]] bool isUsedByOtherInput(editor::PortDirection direction, const std::string& identifier) const;
+
+    /// False, without any change, if the other input uses this port.
+    bool choosePort(editor::PortDirection direction, const std::string& identifier);
     void closePort(editor::PortDirection direction);
     void chooseTransport(editor::Transport transport);
 
@@ -96,6 +105,17 @@ public:
     /// Restores settings, without sending a message to the synthesizer and without telling of a choice. A port is found by
     /// its identifier, else by its name if one port only has it; else its side has failed, under the saved name.
     void applySettings(const MidiSettings& saved);
+
+    /// Settings of the controller input that the user has chosen; those of the application only.
+    [[nodiscard]] const ControllerSettings& controllerSettings() const noexcept;
+
+    /// Restores the settings of the controller input as applySettings() does, which comes first. A port that the other input
+    /// uses is a failure.
+    void applyController(const ControllerSettings& saved);
+
+    /// Takes the choices that the user has made together, and tells one choice. A port that stays the same is not closed. False,
+    /// without any change, if both inputs have the same port.
+    [[nodiscard]] bool accept(const MidiSettings& midi, const ControllerSettings& controller);
 
     /// Text of the sound and of the settings, for the project of a host. Any thread can ask for it.
     [[nodiscard]] std::string projectText();
@@ -153,30 +173,37 @@ private:
     void soundChanged(const editor::SoundChange& change) override;
     void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
 
-    [[nodiscard]] std::optional<midi::PortInfo>& failedPort(editor::PortDirection direction) noexcept;
+    /// What the relay knows of one side of the connection.
+    struct Side
+    {
+        std::optional<midi::PortInfo> chosen;
+        std::optional<midi::PortFailure> failure;
+    };
+
+    [[nodiscard]] Side& sideOf(editor::PortDirection direction) noexcept;
+    [[nodiscard]] const Side& sideOf(editor::PortDirection direction) const noexcept;
+    [[nodiscard]] std::optional<midi::PortInfo> openPort(editor::PortDirection direction) const;
+    void useTransport(editor::Transport transport);
+    void useController(const ControllerSettings& settings);
     void noteSending(const editor::SoundChange& change);
     void tellConnection();
     void tellChoice();
     void open(editor::PortDirection direction, const std::string& identifier);
     void close(editor::PortDirection direction);
     void restore(editor::PortDirection direction, const std::optional<midi::PortInfo>& saved);
-    [[nodiscard]] const std::optional<midi::PortInfo>& chosenPort(editor::PortDirection direction) const noexcept;
     void setChosenPort(editor::PortDirection direction, const std::optional<midi::PortInfo>& port);
 
     const jx10::ParameterSet& parameters;
     midi::Ports& ports;
     RelayListener* listener = nullptr;
-    std::optional<midi::PortInfo> failedInput;
-    std::optional<midi::PortInfo> failedOutput;
-    // Written by the message thread only, which needs the lock for this alone
+    // The chosen ports are written by the message thread only, which needs the lock for this alone
     mutable std::mutex chosenMutex;
-    std::optional<midi::PortInfo> chosenInput;
-    std::optional<midi::PortInfo> chosenOutput;
+    std::array<Side, 3> sides;
+    ControllerSettings controllerChoices; ///< The port is that of its side.
     std::string refusedProject;
     std::optional<UnsentSound> unsent;
     const std::function<midi::TimePoint()> now;
     std::optional<midi::TimePoint> blockedAt; ///< Last time that NRPN prevented a sending.
-    midi::FailureReason outputReason = midi::FailureReason::notFound; ///< Of the last failure of an output.
     std::function<void()> choiceMade;
     std::function<void(const editor::SoundChange&)> soundHasChanged;
     // The order of the members ends the session, hence its requests, before what receives them

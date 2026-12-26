@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
+#include "plugin/ControllerSettings.hpp"
 #include "plugin/SessionRelay.hpp"
 
 #include <juce_core/juce_core.h>
@@ -18,10 +19,11 @@ struct LoadedSettings
 {
     MidiSettings settings;
     std::optional<int> windowWidth; ///< Width of the canvas; none if the user has not chosen a size.
-    std::string refusal; ///< Empty if the file was read, or if there is none.
+    std::string refusal{}; ///< Empty if the file was read, or if there is none.
+    ControllerSettings controller{};
 };
 
-/// File of the settings of the standalone application: MIDI settings and size of the window.
+/// File of the settings of the standalone application: MIDI settings, controller input and size of the window.
 class SettingsFile
 {
 public:
@@ -34,7 +36,8 @@ public:
     [[nodiscard]] LoadedSettings load() const;
 
     /// Replaces the file as a whole; false if it cannot be written, the earlier one then stays.
-    [[nodiscard]] bool save(const MidiSettings& settings, std::optional<int> windowWidth = {}) const;
+    [[nodiscard]] bool save(const MidiSettings& settings, std::optional<int> windowWidth = {},
+                            const ControllerSettings& controller = {}) const;
 
     [[nodiscard]] const juce::File& file() const noexcept;
 

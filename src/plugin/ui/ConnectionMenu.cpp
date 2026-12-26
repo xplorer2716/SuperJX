@@ -21,10 +21,13 @@ constexpr auto sendSoundCommand = "Send sound";
 constexpr auto unsentStart = "Project sound not sent: ";
 constexpr auto needsSysEx = "it needs SysEx";
 constexpr auto sendingNeedsSysEx = "Sending the sound needs SysEx";
+constexpr auto controllerStart = "Controller input: ";
+constexpr auto takenByController = " - used by the controller";
+constexpr auto takenBySynthesizer = " - used by the synthesizer";
 constexpr auto refusedStart = "Project not loaded: ";
 
-/// End of the line of a sound that was not sent, after the name of its port (RQ-DAW-011, RQ-DAW-013, RQ-GUI-015).
-juce::String textOf(midi::FailureReason reason)
+/// End of the line of a failure, after the name of its port (RQ-DAW-011, RQ-DAW-013, RQ-STA-001, RQ-GUI-015).
+juce::String endOf(midi::FailureReason reason)
 {
     switch (reason)
     {
@@ -47,7 +50,7 @@ void addSending(juce::PopupMenu& menu, SessionRelay& relay)
     constexpr bool isLineEnabled = false;
     if (const auto& unsent = relay.unsentSound())
         menu.addItem(unsentStart
-                         + (unsent->failure ? juce::String::fromUTF8(unsent->failure->port.name.c_str()) + textOf(unsent->failure->reason)
+                         + (unsent->failure ? textOf(*unsent->failure)
                                             : juce::String(needsSysEx)),
                      isLineEnabled, false, {});
     if (const auto& fault = relay.projectFault(); !fault.empty())
@@ -61,15 +64,25 @@ void addSending(juce::PopupMenu& menu, SessionRelay& relay)
 
 } // namespace
 
-// RQ-GUI-012, RQ-GUI-014, RQ-STA-016, DEC-STA-002: the names are given whole.
+// RQ-MID-010, RQ-STA-001, RQ-DAW-011
+juce::String textOf(const midi::PortFailure& failure)
+{
+    return juce::String::fromUTF8(failure.port.name.c_str()) + endOf(failure.reason);
+}
+
+// RQ-GUI-012, RQ-GUI-014, RQ-STA-002, RQ-STA-016, DEC-STA-002: the names are given whole.
 void addPortChoices(juce::PopupMenu& menu, SessionRelay& relay, PortDirection direction)
 {
     const auto state = relay.portState(direction);
     menu.addItem(noPort, true, state.status == PortStatus::notChosen, [&relay, direction] { relay.closePort(direction); });
     for (const auto& port : relay.availablePorts(direction))
-        menu.addItem(juce::String::fromUTF8(port.name.c_str()), true,
+    {
+        const bool isTaken = relay.isUsedByOtherInput(direction, port.identifier);
+        const juce::String end = isTaken ? (direction == PortDirection::input ? takenByController : takenBySynthesizer) : "";
+        menu.addItem(juce::String::fromUTF8(port.name.c_str()) + end, !isTaken,
                      state.status == PortStatus::open && state.port.identifier == port.identifier,
                      [&relay, direction, identifier = port.identifier] { relay.choosePort(direction, identifier); });
+    }
 }
 
 // RQ-MID-001, RQ-GUI-014, RQ-STA-016, DEC-STA-002
@@ -92,7 +105,7 @@ juce::PopupMenu transportChoices(SessionRelay& relay)
     return transports;
 }
 
-// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-DAW-017, DEC-GUI-005
+// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-DAW-017, RQ-STA-001, DEC-GUI-005: only the application has a controller input
 juce::PopupMenu connectionMenu(SessionRelay& relay)
 {
     juce::PopupMenu menu;
@@ -100,6 +113,8 @@ juce::PopupMenu connectionMenu(SessionRelay& relay)
     addPortChoices(menu, relay, PortDirection::input);
     menu.addSectionHeader(outputTitle);
     addPortChoices(menu, relay, PortDirection::output);
+    if (const auto failure = relay.failure(PortDirection::controller))
+        menu.addItem(controllerStart + textOf(*failure), false, false, {});
     menu.addSeparator();
     menu.addSubMenu(channelTitle, channelChoices(relay));
     menu.addSeparator();
