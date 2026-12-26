@@ -66,3 +66,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=64 left=36`
 - **Assumptions**: The two errors of the linker are not listed: `CMakeLists.txt` already prevents them.
+
+### TASK-PRC-005: Add the verification rule in shorter rules
+- **Tier**: M
+- **Status**: Done
+- **Description**: Verification by another agent before a merge, chosen by the owner on 2026-12-26 among three themes (counter: 24 discrepancies found by verification in the session CTR), and all the rules made shorter, as the owner asked.
+- **Requirement refs**: RQ-BLD-001
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+  - Given the earlier rules, When the new text is compared with them, Then each one is still there.
+- **Dependencies**: TASK-PRC-004
+- **Assignee**: AI
+- **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=56 left=44`. Compared rule by rule with the earlier text.
+- **Assumptions**: The verification also covers the specification, as in the session CTR.
