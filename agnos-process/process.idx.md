@@ -320,7 +320,7 @@ PLAN-DOC-001|1-25||Project presentation
 TASK-DOC-001|15-25|Done|Write the public README
 @agnos-process/3.plan/PLAN-DOC-002-architecture-document.md
 PLAN-DOC-002|1-37||Architecture document
-TASK-DOC-002|14-26|Not Started|Write the architecture document
+TASK-DOC-002|14-26|Done|Write the architecture document
 TASK-DOC-003|27-37|Done|Build the document tools
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-265||Design system tokens with drawn components

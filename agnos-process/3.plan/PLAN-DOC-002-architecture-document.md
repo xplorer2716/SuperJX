@@ -13,7 +13,7 @@ Describes the whole program in one document, from its code and its decisions. No
 
 ### TASK-DOC-002: Write the architecture document
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write `docs/architecture.md`, in English, with Mermaid diagrams and the pictures of TASK-DOC-003: static views, eight scenarios, then the traceability table. Add its link to `README.md`.
   Scenarios: start of the standalone program with its saved settings; edit by the user; change made on the JX-10; automation by the host; reload of a project; note and program change played from the controller; NRPN chosen while a function needs SysEx; loss of a port, then closing.
 - **Requirement refs**: RQ-DOC-004, RQ-DOC-005, RQ-DOC-006
@@ -21,8 +21,8 @@ Describes the whole program in one document, from its code and its decisions. No
 - **Acceptance Criteria** (Gherkin): those of RQ-DOC-004, RQ-DOC-005 and RQ-DOC-006.
 - **Dependencies**: TASK-DOC-003
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: To be filled at closure
+- **Verification**: `check_document.py`: no fault, table up to date. `render_mermaid.cjs`: 14 blocks, 0 refused; all the pictures looked at. Each scenario written from the functions of the code, read whole for the session, the relay, the ports and the processor. Not verified by a second agent, nor looked at on GitHub. No code of the program changed, so no test was run.
+- **Assumptions**: Document in English (AGENTS.md). Differences with the ADR diagrams are told in its section 7, and the ADRs are left as they are.
 
 ### TASK-DOC-003: Build the document tools
 - **Tier**: L
