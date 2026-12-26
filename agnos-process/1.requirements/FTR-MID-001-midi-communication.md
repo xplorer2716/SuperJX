@@ -87,7 +87,7 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
 - **Statement**: IF a value comes from the synthesizer, THEN SuperJX SHALL NOT send it back.
-- **Rationale**: Specification M5.
+- **Rationale**: Specification M5. Exception: an input port shared with the controller, where the origin of a message is unknown (RQ-STA-002).
 - **Priority**: Must
 - **Acceptance Criteria**: Given a received APR message, When the Tone is updated, Then the queue stays empty.
 - **Dependencies**: RQ-MID-007
