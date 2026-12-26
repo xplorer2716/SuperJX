@@ -2,6 +2,7 @@
 #include "editor/EditorSession.hpp"
 
 #include <algorithm>
+#include <chrono>
 #include <span>
 #include <utility>
 #include <variant>
@@ -12,6 +13,9 @@ namespace superjx::editor
 
 namespace
 {
+
+/// Longest wait for the last played messages when an output is closed (DEC-STA-015).
+constexpr std::chrono::milliseconds longestFinish{100};
 
 /// Tells whether a port is missing from the list of its side (RQ-MID-010).
 bool isMissing(const midi::PortInfo& port, const std::vector<midi::PortInfo>& list)
@@ -28,11 +32,14 @@ EditorSession::EditorSession(const jx10::ParameterSet& descriptions, midi::Ports
 {
 }
 
-// RQ-MID-001, DEC-MID-006: the members then close the input, the sending thread with its output, and the state, in this order
+// RQ-MID-001, RQ-STA-012, DEC-MID-006, DEC-STA-015: the output is closed by hand, for the last played messages; the members then
+// close the input and the state
 EditorSession::~EditorSession()
 {
     if (isListening)
         ports.onListChange({});
+    closeController();
+    closeOutput();
 }
 
 // RQ-MID-007, RQ-MID-010, RQ-MID-013, RQ-DAW-004, DEC-MID-006: the core gives one change at a time, and the observer is called between
@@ -236,7 +243,57 @@ void EditorSession::chooseOutput(const std::string& identifier)
     auto info = port->info();
     sending.emplace(std::move(port), core);
     outputInfo = std::move(info);
-    core.startOutput();
+    core.startOutput([this] { sending->wake(); });
+}
+
+// RQ-STA-001, RQ-MID-010, DEC-STA-008
+void EditorSession::chooseController(const std::string& identifier)
+{
+    listenToPorts();
+    closeController();
+    const auto receiver = [this, opening = core.startController()](std::span<const std::uint8_t> message)
+    { core.receiveController(opening, message); };
+    auto result = ports.openInput(identifier, receiver);
+    if (const auto* failure = std::get_if<midi::PortFailure>(&result))
+    {
+        core.stopController();
+        observer.portFailed(PortDirection::controller, *failure);
+    }
+    else
+        openedController = std::get<std::unique_ptr<midi::InputPort>>(std::move(result));
+}
+
+// RQ-STA-001, RQ-STA-012: waits for the end of a reception, so that no note follows the release
+void EditorSession::closeController()
+{
+    if (!openedController)
+        return;
+    openedController.reset();
+    core.stopController();
+}
+
+// RQ-STA-005
+bool EditorSession::choosePlayingChannel(std::optional<int> number)
+{
+    return core.choosePlayingChannel(number);
+}
+
+// RQ-STA-005
+std::optional<int> EditorSession::playingChannel() const
+{
+    return core.playingChannel();
+}
+
+// RQ-STA-012
+void EditorSession::setNoteRelease(bool isOn)
+{
+    core.setNoteRelease(isOn);
+}
+
+// RQ-STA-012
+bool EditorSession::releasesNotes() const
+{
+    return core.releasesNotes();
 }
 
 // RQ-MID-001, DEC-MID-006: waits for the end of a reception, which takes the lock of the core
@@ -246,9 +303,11 @@ void EditorSession::closeInput()
     core.changeInput();
 }
 
-// RQ-MID-001, RQ-MID-009: the queue is emptied first, so that nothing more leaves
+// RQ-MID-001, RQ-MID-009, RQ-STA-012, DEC-STA-015: the queue is emptied first, so that nothing more leaves than what was played
 void EditorSession::closeOutput()
 {
+    if (sending)
+        core.finishOutput(longestFinish);
     core.stopOutput();
     sending.reset();
     outputInfo.reset();
@@ -264,6 +323,12 @@ std::optional<midi::PortInfo> EditorSession::input() const
 std::optional<midi::PortInfo> EditorSession::output() const
 {
     return outputInfo;
+}
+
+// RQ-STA-001
+std::optional<midi::PortInfo> EditorSession::controller() const
+{
+    return openedController ? std::optional(openedController->info()) : std::nullopt;
 }
 
 // RQ-MID-006, RQ-MID-011: the thread is woken before the observer, which may close it. False if there is nothing to tell, since
@@ -287,21 +352,27 @@ void EditorSession::listenToPorts()
     isListening = true;
 }
 
-// RQ-MID-010, DEC-MID-002: the ports are all closed before the observer is called, which may choose others
+// RQ-MID-010, RQ-STA-001, DEC-MID-002: the ports are all closed before the observer is called, which may choose others
 void EditorSession::closeMissingPorts()
 {
     const auto missingInput = input();
     const auto missingOutput = output();
+    const auto missingController = controller();
     const bool isInputMissing = missingInput && isMissing(*missingInput, ports.inputs());
     const bool isOutputMissing = missingOutput && isMissing(*missingOutput, ports.outputs());
+    const bool isControllerMissing = missingController && isMissing(*missingController, ports.inputs());
     if (isInputMissing)
         closeInput();
+    if (isControllerMissing)
+        closeController();
     if (isOutputMissing)
         closeOutput();
     if (isInputMissing)
         observer.portFailed(PortDirection::input, {*missingInput, midi::FailureReason::disconnected});
     if (isOutputMissing)
         observer.portFailed(PortDirection::output, {*missingOutput, midi::FailureReason::disconnected});
+    if (isControllerMissing)
+        observer.portFailed(PortDirection::controller, {*missingController, midi::FailureReason::disconnected});
 }
 
 // RQ-MID-005, RQ-MID-011

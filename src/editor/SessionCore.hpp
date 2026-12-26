@@ -11,6 +11,7 @@
 #include "midi/SendingThread.hpp"
 
 #include <array>
+#include <condition_variable>
 #include <cstddef>
 #include <cstdint>
 #include <deque>
@@ -33,6 +34,10 @@ inline constexpr int highestChannel = 16;
 /// at 31250 baud): this is more than 13 seconds without the message thread, for less than 1 MB. Beyond, the oldest message is
 /// lost, since the last value of a parameter is the one that counts, and the whole sound becomes unconfirmed.
 inline constexpr std::size_t maximumInboxSize = 4096;
+
+/// Entries of played messages that can wait for the sending thread. Beyond, the output blocks: they are all lost, and "all
+/// notes off" replaces them.
+inline constexpr std::size_t maximumPlayedCount = 4096;
 
 /// Values of the sound being edited, with what waits to be sent and to be applied, under one lock. It has no port, no thread
 /// and no clock: the time is an argument. The state changes on the message thread only; what the other threads bring waits
@@ -121,11 +126,31 @@ public:
     [[nodiscard]] bool chooseChannel(int number);
     [[nodiscard]] int currentChannel() const;
 
-    /// Accepts the changes to send from now on. The sending thread of the previous output must have ended.
-    void startOutput();
+    /// Channel from 1 to 16 of what the controller plays, or nothing to follow the control channel; another one is refused, with
+    /// false. The held notes are released on the earlier one.
+    [[nodiscard]] bool choosePlayingChannel(std::optional<int> number);
+    [[nodiscard]] std::optional<int> playingChannel() const;
+
+    /// Chooses whether "all notes off" is sent before what would lose the end of a held note.
+    void setNoteRelease(bool isOn);
+    [[nodiscard]] bool releasesNotes() const;
+
+    /// Accepts the messages to send from now on. The sending thread of the previous output must have ended. The function given
+    /// wakes the new one: it is called by any thread, with the lock held, until stopOutput() returns.
+    void startOutput(std::function<void()> wakeSending = {});
+
+    /// Drops the changes that wait, releases the held notes, then waits until what was played has left, for this time at most.
+    /// Nothing more is accepted.
+    void finishOutput(midi::Duration limit);
 
     /// Drops what waits to be sent, and accepts nothing more until the next start.
     void stopOutput();
+
+    /// Accepts the messages of a controller, and gives the number of this opening.
+    std::uint64_t startController();
+
+    /// Releases the held notes, and makes the messages received until now ignored.
+    void stopController();
 
     /// Makes the messages received until now ignored, and gives the number of the next opening of an input.
     std::uint64_t changeInput();
@@ -145,6 +170,11 @@ public:
 
     /// Keeps a message received by the input with this opening number, until it is applied.
     void receive(std::uint64_t opening, std::span<const std::uint8_t> bytes);
+
+    // Called by the thread of the controller input
+
+    /// Queues a played message, before every change of the sound, or keeps what a message changes until it is applied.
+    void receiveController(std::uint64_t opening, std::span<const std::uint8_t> bytes);
 
     // Called by the sending thread
 
@@ -176,11 +206,24 @@ private:
         NrpnChange change;
     };
 
+    /// Choice of a Patch by the controller, whose number was sent.
+    struct PatchSelection
+    {
+    };
+
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
-    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
+    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage, PatchSelection>;
+
+    /// Input that has received a message.
+    enum class Source
+    {
+        synth,
+        controller
+    };
 
     struct ReceivedMessage
     {
+        Source source = Source::synth;
         std::uint64_t opening = 0;
         Moment receivedAt = 0;
         SoundEdit content;
@@ -192,13 +235,19 @@ private:
         midi::PortFailure failure;
     };
 
-    void keepReceived(std::uint64_t opening, SoundEdit message);
-    void receiveController(std::uint64_t opening, int channelReceived, ControllerValue controller);
+    void keepReceived(Source source, std::uint64_t opening, SoundEdit message);
+    void receiveNumber(std::uint64_t opening, int channelReceived, ControllerValue controller);
 
     /// Asks for a dispatch, after the release of the lock, unless one is already on its way.
     void askDispatch(std::unique_lock<std::mutex> lock);
 
     // Called with the lock held
+    [[nodiscard]] std::uint64_t currentOpening(Source source) const noexcept;
+    void keep(Source source, SoundEdit message);
+    [[nodiscard]] int usedPlayingChannel() const noexcept;
+    void play(std::vector<midi::Bytes> together);
+    void releaseNotes();
+    void selectPatch(int number);
     void applyHost();
     [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
@@ -225,6 +274,7 @@ private:
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::SoundMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ProgramMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const NrpnMessage& message, Moment receivedAt);
+    [[nodiscard]] std::vector<SoundChange> apply(const PatchSelection& selection, Moment receivedAt);
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
@@ -239,10 +289,19 @@ private:
     Transport chosenTransport = Transport::sysEx;
     bool isLinkOn = false;
     int channel = 0; // From 0 to 15, as in the messages
+    std::optional<int> chosenPlayingChannel; // From 0 to 15
+    bool isReleaseOn = false;
     bool isOutputOpen = false;
+    std::function<void()> wake;
+    std::deque<std::vector<midi::Bytes>> played; // Messages that leave together, before the queue
+    bool isPlayedLeaving = false;
+    bool acceptsPlayed = false;
+    std::condition_variable playedHasLeft;
     std::uint64_t outputOpening = 0;
     std::uint64_t inputOpening = 0;
     NrpnReader inputNumbers;
+    bool isControllerOpen = false;
+    std::uint64_t controllerOpening = 0;
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
     bool isMessageLost = false;

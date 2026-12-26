@@ -2,6 +2,7 @@
 #pragma once
 
 #include "editor/Change.hpp"
+#include "editor/Nrpn.hpp"
 #include "jx10/ParameterSet.hpp"
 
 #include <array>
@@ -11,15 +12,6 @@
 
 namespace superjx::editor
 {
-
-/// Controller of a MIDI message, without its channel.
-struct ControllerValue
-{
-    int number = 0;
-    int value = 0;
-
-    bool operator==(const ControllerValue&) const = default;
-};
 
 /// Change of a Tone parameter made by an NRPN message.
 struct NrpnChange

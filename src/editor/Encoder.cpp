@@ -3,7 +3,6 @@
 
 #include "editor/Nrpn.hpp"
 
-#include <cstdint>
 #include <utility>
 
 namespace superjx::editor
@@ -12,18 +11,11 @@ namespace superjx::editor
 namespace
 {
 
-/// Control change message (RQ-MID-003).
-midi::Bytes controller(int channel, int number, int value)
-{
-    return {static_cast<std::uint8_t>(controlChange | channel), static_cast<std::uint8_t>(number),
-            static_cast<std::uint8_t>(value)};
-}
-
 /// NRPN change, made of three controllers (RQ-MID-003).
 std::vector<midi::Bytes> nrpnChange(int channel, int tone, int number, int value)
 {
-    return {controller(channel, nrpnToneController, tone), controller(channel, nrpnNumberController, number),
-            controller(channel, nrpnValueController, value)};
+    return {controllerMessage(channel, {nrpnToneController, tone}), controllerMessage(channel, {nrpnNumberController, number}),
+            controllerMessage(channel, {nrpnValueController, value})};
 }
 
 } // namespace

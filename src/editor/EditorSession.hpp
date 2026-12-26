@@ -19,8 +19,9 @@ namespace superjx::editor
 /// Side of a port.
 enum class PortDirection
 {
-    input,
-    output
+    input,     ///< From the synthesizer.
+    output,    ///< To the synthesizer.
+    controller ///< From a keyboard, a controller or a DAW, whose messages play the synthesizer.
 };
 
 /// Told of what happens in a session, on the message thread and without any lock. It can call the session, to change a value
@@ -143,12 +144,26 @@ public:
     void chooseInput(const std::string& identifier);
     void chooseOutput(const std::string& identifier);
 
+    /// Opens the input of a controller in the same way. What it plays is sent without the message thread.
+    void chooseController(const std::string& identifier);
+
     void closeInput();
     void closeOutput();
+    void closeController();
+
+    /// Channel from 1 to 16 of what the controller plays, or nothing to follow the control channel; another one is refused, with
+    /// false.
+    [[nodiscard]] bool choosePlayingChannel(std::optional<int> number);
+    [[nodiscard]] std::optional<int> playingChannel() const;
+
+    /// Chooses whether "all notes off" is sent before what would lose the end of a held note.
+    void setNoteRelease(bool isOn);
+    [[nodiscard]] bool releasesNotes() const;
 
     /// Open port, or nothing.
     [[nodiscard]] std::optional<midi::PortInfo> input() const;
     [[nodiscard]] std::optional<midi::PortInfo> output() const;
+    [[nodiscard]] std::optional<midi::PortInfo> controller() const;
 
 private:
     bool sendAndTell(const std::vector<SoundChange>& changes);
@@ -164,6 +179,7 @@ private:
     std::optional<midi::PortInfo> outputInfo;
     std::optional<midi::SendingThread> sending;
     std::unique_ptr<midi::InputPort> openedInput;
+    std::unique_ptr<midi::InputPort> openedController;
 };
 
 } // namespace superjx::editor

@@ -19,15 +19,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-008: Send the played messages
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Controller input in the session, line of played messages sent before the queue, playing channel, program changes, system messages and release of the held notes.
 - **Requirement refs**: RQ-STA-001, RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-012, RQ-STA-015
 - **ADR refs**: ADR-STA-002 (DEC-STA-007, DEC-STA-008, DEC-STA-011, DEC-STA-015)
 - **Acceptance Criteria**: those of RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-012 and RQ-STA-015; those of RQ-STA-001 on the ports
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: `plugin` 335 of 335, clean copy of `core` 195 of 195, none skipped. The new tests did not compile before the code. Rules of the messages, with a chosen clock: `PlayedMessagesTests.cpp`; simulated ports and the real sending thread, 1000 notes in 5 ms at P99 while 100 changes wait included: `ControllerPortTests.cpp`. Not tried: real ports, a JX-10, Windows, macOS.
+- **Assumptions**: The end of the session releases the notes in the destructor, for at most 100 ms. The program number shown for the Patch is not changed by a program change, since no document says how the JX-10 numbers it.
 
 ### TASK-STA-009: Apply the SysEx and NRPN of the controller
 - **Tier**: L
