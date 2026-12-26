@@ -406,4 +406,4 @@ TASK-STA-013|80-94|Done|Correct the defects found by the verification
 @agnos-process/3.plan/PLAN-STA-004-port-lights.md
 PLAN-STA-004|1-41||Port lines with activity lights
 TASK-STA-014|16-27|Done|Replace the port display by lights
-TASK-STA-015|28-41|In Progress|Correct the menu of the port lines
+TASK-STA-015|28-41|Done|Correct the menu of the port lines

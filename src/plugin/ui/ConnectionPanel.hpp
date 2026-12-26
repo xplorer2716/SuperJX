@@ -37,6 +37,9 @@ public:
 
     /// Area that opens the menu.
     [[nodiscard]] juce::Rectangle<int> menuArea() const;
+
+    /// How the menu is shown: it belongs to this panel, beside this area.
+    [[nodiscard]] juce::PopupMenu::Options menuOptions();
     [[nodiscard]] KeyButton& transportKey(editor::Transport transport) noexcept;
 
     void paint(juce::Graphics& g) override;

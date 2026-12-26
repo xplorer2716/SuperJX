@@ -27,7 +27,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-015: Correct the menu of the port lines
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: The menu has no component of its own since TASK-STA-014: a second click opens it again instead of closing it, and in a host that runs the plugin in another process on Windows it closes at once. Found by the verification agent on 2026-12-26, with parts that no test checked: timer of the lights, click, hover.
 - **Requirement refs**: RQ-GUI-014, RQ-STA-014, RQ-DSN-005
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-005), ADR-STA-002 (DEC-STA-016)
@@ -37,5 +37,5 @@ This plan implements the tasks in the format specified below.
   - Given the pointer on the lines, When the panel is drawn, Then their edge uses `text.primary`.
 - **Dependencies**: TASK-STA-014
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: `plugin` 361 of 361, clean copy of `core` 204 of 204, none skipped. Tests committed before the code (`d403eb5`). Real program: three clicks on the lines open, close and open the menu. Not tried: a host that runs the plugin in another process, whose case was read in the code of JUCE only.
+- **Assumptions**: The mark of a letter that the typeface does not have is accepted.

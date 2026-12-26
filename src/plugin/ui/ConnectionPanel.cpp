@@ -230,14 +230,22 @@ juce::Rectangle<float> ConnectionPanel::roomOf(const Line& line) const
     return room;
 }
 
-// RQ-GUI-014, DEC-GUI-005: nothing is applied if the window goes while the menu is open.
+// RQ-GUI-014
 void ConnectionPanel::openMenu()
 {
-    connectionMenu(relay).showMenuAsync(juce::PopupMenu::Options{}
-                                            .withTargetScreenArea(localAreaToGlobal(menuArea()))
-                                            .withParentComponent(getParentComponent())
-                                            .withDeletionCheck(*this)
-                                            .withStandardItemHeight(units(design::sizeTargetMinimum)));
+    connectionMenu(relay).showMenuAsync(menuOptions());
+}
+
+// RQ-GUI-014, DEC-GUI-005: nothing is applied if the window goes while the menu is open. The component comes before the area, which it
+// also sets: without it, JUCE does not know which click closes the menu, nor, in a plugin run by another process, that it has the focus.
+juce::PopupMenu::Options ConnectionPanel::menuOptions()
+{
+    return juce::PopupMenu::Options{}
+        .withTargetComponent(*this)
+        .withTargetScreenArea(localAreaToGlobal(menuArea()))
+        .withParentComponent(getParentComponent())
+        .withDeletionCheck(*this)
+        .withStandardItemHeight(units(design::sizeTargetMinimum));
 }
 
 // RQ-GUI-018
