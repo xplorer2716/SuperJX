@@ -68,10 +68,12 @@ add_executable(superjx_tests_editor
     editor/ChangeTests.cpp
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
+    editor/HostChangesTests.cpp
     editor/PatchEditingTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundMessages.cpp
-    editor/ToneEditingTests.cpp)
+    editor/ToneEditingTests.cpp
+    editor/WholeSoundTests.cpp)
 target_link_libraries(superjx_tests_editor PRIVATE superjx_editor superjx_juce_core superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_editor PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
@@ -108,18 +110,27 @@ if(SUPERJX_BUILD_PLUGIN)
 
     # The plugin is tested through the library that its formats share
     add_executable(superjx_tests_plugin
+        PendingMessages.cpp
         editor/SoundMessages.cpp
+        plugin/HostAutomationTests.cpp
+        plugin/HostParametersTests.cpp
+        plugin/HostReportTests.cpp
         plugin/ProcessorTests.cpp
+        plugin/ProjectSendingTests.cpp
+        plugin/ProjectStateTests.cpp
         plugin/SessionRelayTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
-    target_compile_definitions(superjx_tests_plugin PRIVATE $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>)
+    target_compile_definitions(superjx_tests_plugin PRIVATE
+        $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
+        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt")
     target_link_libraries(superjx_tests_plugin PRIVATE
         SuperJX superjx_editor superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
+        PendingMessages.cpp
         ui/AlphaDialTests.cpp
         ui/CommandStripTests.cpp
         ui/ConnectionPanelTests.cpp
@@ -139,6 +150,7 @@ if(SUPERJX_BUILD_PLUGIN)
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
         "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp")
+    target_include_directories(superjx_tests_ui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_ui PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
@@ -151,5 +163,29 @@ if(SUPERJX_BUILD_PLUGIN)
         SuperJX
         superjx_warnings
         Catch2::Catch2WithMain)
+    if(APPLE)
+        target_link_libraries(superjx_tests_plugin PRIVATE "-framework CoreFoundation")
+        target_link_libraries(superjx_tests_ui PRIVATE "-framework CoreFoundation")
+    endif()
     catch_discover_tests(superjx_tests_ui PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+    # Program of Steinberg that checks a VST3 plugin, in a build of its own (RQ-DAW-016, DEC-DAW-011)
+    include(ExternalProject)
+    set(SUPERJX_VALIDATOR_FOLDER "${CMAKE_CURRENT_BINARY_DIR}/vst3-validator")
+    ExternalProject_Add(superjx_vst3_validator
+        SOURCE_DIR "${vst3validator_SOURCE_DIR}"
+        BINARY_DIR "${SUPERJX_VALIDATOR_FOLDER}"
+        CMAKE_ARGS
+            -DCMAKE_BUILD_TYPE=Release
+            -DSMTG_ENABLE_VSTGUI_SUPPORT=OFF
+            -DSMTG_ENABLE_VST3_PLUGIN_EXAMPLES=OFF
+            -DSMTG_ENABLE_VST3_HOSTING_EXAMPLES=OFF
+            -DSMTG_RUN_VST_VALIDATOR=OFF
+        BUILD_COMMAND "${CMAKE_COMMAND}" --build "${SUPERJX_VALIDATOR_FOLDER}" --config Release --target validator
+        INSTALL_COMMAND "")
+
+    add_test(NAME "VST3 validator [RQ-DAW-016]"
+        COMMAND "${SUPERJX_VALIDATOR_FOLDER}/bin/Release/validator${CMAKE_EXECUTABLE_SUFFIX}"
+                "$<TARGET_GENEX_EVAL:SuperJX_VST3,$<TARGET_PROPERTY:SuperJX_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")
+    set_tests_properties("VST3 validator [RQ-DAW-016]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 endif()

@@ -1,13 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/SessionRelay.hpp"
 
+#include "plugin/ProjectState.hpp"
+
 #include <algorithm>
+#include <chrono>
 #include <utility>
+#include <variant>
 
 namespace superjx::plugin
 {
 
 using editor::PortDirection;
+
+namespace
+{
+
+/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the shortest pause between two
+/// messages, as when an output is open.
+constexpr auto hostReadingPeriod = std::chrono::duration_cast<std::chrono::milliseconds>(midi::defaultDelay);
+
+} // namespace
 
 // DEC-GUI-002, DEC-MID-006
 SessionRelay::Dispatcher::Dispatcher(std::function<void()> action) : dispatch(std::move(action)) {}
@@ -30,11 +43,25 @@ void SessionRelay::Dispatcher::handleAsyncUpdate()
     dispatch();
 }
 
-// DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
-SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts)
-    : parameters(parameterSet), ports(systemPorts), dispatcher([this] { editingSession.dispatch(); }),
-      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); })
+// RQ-DAW-004, DEC-DAW-005
+SessionRelay::HostReader::HostReader(std::function<void()> action) : read(std::move(action))
 {
+    startTimer(static_cast<int>(hostReadingPeriod.count()));
+}
+
+// RQ-DAW-004, DEC-DAW-005
+void SessionRelay::HostReader::timerCallback()
+{
+    read();
+}
+
+// RQ-DAW-004, DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
+SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host)
+    : parameters(parameterSet), ports(systemPorts), dispatcher([this] { editingSession.dispatch(); }),
+      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host)
+{
+    if (host != nullptr)
+        hostReader.emplace([this] { editingSession.readHostChanges(); });
 }
 
 // DEC-GUI-002
@@ -81,13 +108,13 @@ PortState SessionRelay::portState(PortDirection direction) const
 // RQ-MID-001, RQ-GUI-014, RQ-STA-003: the port is chosen even if it cannot be opened.
 void SessionRelay::choosePort(PortDirection direction, const std::string& identifier)
 {
-    auto& chosen = chosenPort(direction);
+    const auto& chosen = chosenPort(direction);
     const auto listed = availablePorts(direction);
     const auto found = std::ranges::find(listed, identifier, &midi::PortInfo::identifier);
     if (found != listed.end())
-        chosen = *found;
+        setChosenPort(direction, *found);
     else if (!chosen || chosen->identifier != identifier)
-        chosen = midi::PortInfo{identifier, {}};
+        setChosenPort(direction, midi::PortInfo{identifier, {}});
     open(direction, identifier);
     tellChoice();
 }
@@ -95,7 +122,7 @@ void SessionRelay::choosePort(PortDirection direction, const std::string& identi
 // RQ-MID-001, RQ-MID-009, RQ-GUI-014, RQ-STA-003
 void SessionRelay::closePort(PortDirection direction)
 {
-    chosenPort(direction).reset();
+    setChosenPort(direction, std::nullopt);
     close(direction);
     tellChoice();
 }
@@ -127,9 +154,10 @@ bool SessionRelay::chooseChannel(int channel)
     return isAccepted;
 }
 
-// RQ-STA-003, DEC-STA-005
+// RQ-STA-003, RQ-DAW-007, DEC-STA-005
 MidiSettings SessionRelay::settings() const
 {
+    const std::lock_guard lock(chosenMutex);
     return {chosenInput, chosenOutput, editingSession.channel(), editingSession.transport(), editingSession.delay()};
 }
 
@@ -145,10 +173,63 @@ void SessionRelay::applySettings(const MidiSettings& saved)
     tellConnection();
 }
 
+// RQ-DAW-006, RQ-DAW-007, DEC-DAW-006
+std::string SessionRelay::projectText()
+{
+    return toJson(ProjectState{editingSession.sound(), settings()}, parameters);
+}
+
+// RQ-DAW-006 to RQ-DAW-008, RQ-DAW-010 to RQ-DAW-013, DEC-DAW-006, DEC-DAW-009: the sound comes first, so that nothing of the previous
+// one can leave by the output of the project
+bool SessionRelay::loadProject(std::string_view text)
+{
+    const auto read = projectStateFromJson(text, parameters);
+    if (const auto* refusal = std::get_if<SettingsRefusal>(&read))
+    {
+        refusedProject = refusal->reason;
+        return false;
+    }
+    refusedProject.clear();
+    const auto& project = std::get<ProjectState>(read);
+    editingSession.replaceSound(project.sound);
+    applySettings(project.settings);
+    unsent.reset();
+    if (!sendSound() && chosenOutput)
+        unsent = midi::PortFailure{*chosenOutput, outputReason};
+    return true;
+}
+
+// RQ-DAW-008, RQ-DAW-011, RQ-DAW-017
+bool SessionRelay::sendSound()
+{
+    if (!editingSession.sendSound())
+        return false;
+    unsent.reset();
+    return true;
+}
+
+// RQ-DAW-011
+const std::optional<midi::PortFailure>& SessionRelay::unsentSound() const noexcept
+{
+    return unsent;
+}
+
+// RQ-DAW-012
+const std::string& SessionRelay::projectFault() const noexcept
+{
+    return refusedProject;
+}
+
 // RQ-STA-003
 void SessionRelay::onChoice(std::function<void()> function)
 {
     choiceMade = std::move(function);
+}
+
+// RQ-DAW-005
+void SessionRelay::onSoundChange(std::function<void(const editor::SoundChange&)> function)
+{
+    soundHasChanged = std::move(function);
 }
 
 // RQ-MID-001: a failure is told by portFailed()
@@ -177,7 +258,7 @@ void SessionRelay::close(PortDirection direction)
 // RQ-STA-003: by identifier, else by the only port of the same name. A port that is not found keeps its saved name.
 void SessionRelay::restore(PortDirection direction, const std::optional<midi::PortInfo>& saved)
 {
-    chosenPort(direction) = saved;
+    setChosenPort(direction, saved);
     if (!saved)
     {
         close(direction);
@@ -191,15 +272,19 @@ void SessionRelay::restore(PortDirection direction, const std::optional<midi::Po
     {
         close(direction);
         failedPort(direction) = saved;
+        if (direction == PortDirection::output)
+            outputReason = midi::FailureReason::notFound;
         return;
     }
-    chosenPort(direction) = *found;
+    setChosenPort(direction, *found);
     open(direction, found->identifier);
 }
 
-// RQ-MID-007, DEC-GUI-002
+// RQ-MID-007, RQ-DAW-005, DEC-GUI-002
 void SessionRelay::soundChanged(const editor::SoundChange& change)
 {
+    if (soundHasChanged)
+        soundHasChanged(change);
     if (listener != nullptr)
         listener->soundChanged(change);
 }
@@ -212,6 +297,8 @@ void SessionRelay::portFailed(PortDirection direction, const midi::PortFailure& 
     if (const auto& chosen = chosenPort(direction); port.name.empty() && chosen && chosen->identifier == port.identifier)
         port.name = chosen->name;
     failedPort(direction) = port;
+    if (direction == PortDirection::output)
+        outputReason = failure.reason;
     tellConnection();
 }
 
@@ -222,9 +309,16 @@ std::optional<midi::PortInfo>& SessionRelay::failedPort(PortDirection direction)
 }
 
 // RQ-STA-003
-std::optional<midi::PortInfo>& SessionRelay::chosenPort(PortDirection direction) noexcept
+const std::optional<midi::PortInfo>& SessionRelay::chosenPort(PortDirection direction) const noexcept
 {
     return direction == PortDirection::input ? chosenInput : chosenOutput;
+}
+
+// RQ-STA-003, RQ-DAW-007
+void SessionRelay::setChosenPort(PortDirection direction, const std::optional<midi::PortInfo>& port)
+{
+    const std::lock_guard lock(chosenMutex);
+    (direction == PortDirection::input ? chosenInput : chosenOutput) = port;
 }
 
 // RQ-STA-003: a copy, since the function can replace itself

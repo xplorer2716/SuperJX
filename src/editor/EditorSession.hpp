@@ -53,8 +53,10 @@ public:
     /// The function given asks the owner to call dispatch() later, on the message thread. Any thread can call it, until the
     /// destructor returns; it must neither wait for the message thread, nor call dispatch() itself, nor throw. The owner must
     /// cancel a request still pending when it destroys the session: dispatch() must not be called on a destroyed session.
+    ///
+    /// The host, if there is one, must live longer too. Its changes are read by another thread while an output is open.
     EditorSession(const jx10::ParameterSet& descriptions, midi::Ports& systemPorts, SessionObserver& sessionObserver,
-                  std::function<void()> dispatchRequest);
+                  std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr);
     EditorSession(const EditorSession&) = delete;
     EditorSession& operator=(const EditorSession&) = delete;
 
@@ -63,6 +65,10 @@ public:
 
     /// Applies what the other threads have brought. It is called after each request.
     void dispatch();
+
+    /// Applies and tells what the host has changed. The owner calls it regularly if there is a host; it does nothing while an
+    /// output is open, since the changes are then read and sent without the message thread, and told by dispatch().
+    void readHostChanges();
 
     /// Keeps a value, tells it, and sends it if its origin, the transport and the output allow it. While the link is on, a
     /// parameter of a Tone that the user changes takes the same value in the other one. Refuses, with false, a
@@ -89,9 +95,20 @@ public:
     /// false, a range other than 2, 3, 4, 7 or 12 semitones.
     [[nodiscard]] bool chooseBendRange(int semitones);
 
+    /// Replaces the whole sound by that of a project, forgets what waits to be sent, and tells it. It sends nothing. The sizes
+    /// must be those of the sound, and only a value that a whole Patch can lack can be unknown.
+    void replaceSound(const SoundValues& values);
+
+    /// Whole sound, with what the host has changed until now. Any thread can ask for it.
+    [[nodiscard]] SoundValues sound();
+
     /// Sends the whole Patch. Its unknown values, which an old file does not have, become 0, which is told. False if the
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
+
+    /// Sends the whole sound by SysEx, whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
+    /// unknown values become 0, which is told. False without an open output.
+    [[nodiscard]] bool sendSound();
 
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;

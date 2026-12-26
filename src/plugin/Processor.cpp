@@ -14,11 +14,19 @@ constexpr int onlyProgram = 0;
 constexpr int programCount = 1;
 } // namespace
 
-// RQ-BLD-002, DEC-DAW-001, DEC-MID-002, DEC-GUI-001: no port is opened here, since hosts create plugins only to list them.
+// RQ-BLD-002, RQ-DAW-001, RQ-DAW-005, DEC-DAW-001, DEC-DAW-010, DEC-MID-002, DEC-GUI-001: no port is opened here, since hosts
+// create plugins only to list them.
 Processor::Processor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      relay(jx10::ParameterSet::vecoven3(), ports)
+      hostParameters(jx10::ParameterSet::vecoven3(), *this), relay(jx10::ParameterSet::vecoven3(), ports, &hostParameters)
 {
+    relay.onSoundChange(
+        [this](const editor::SoundChange& change)
+        {
+            if (!hostParameters.report(change, relay.session()) && change.origin != editor::Origin::project)
+                tellModified();
+        });
+    relay.onChoice([this] { tellModified(); });
 }
 
 // RQ-STA-016, DEC-STA-002
@@ -97,20 +105,33 @@ int Processor::getCurrentProgram()
 // RQ-BLD-002
 void Processor::setCurrentProgram(int) {}
 
-// RQ-BLD-002
+// RQ-DAW-016: the VST3 validator refuses a program without a name.
 const juce::String Processor::getProgramName(int)
 {
-    return {};
+    return getName();
 }
 
 // RQ-BLD-002
 void Processor::changeProgramName(int, const juce::String&) {}
 
-// RQ-BLD-002: nothing to save before the parameters exist (RQ-DAW-006).
-void Processor::getStateInformation(juce::MemoryBlock&) {}
+// RQ-DAW-006, RQ-DAW-007: any thread can ask for it.
+void Processor::getStateInformation(juce::MemoryBlock& state)
+{
+    const auto text = relay.projectText();
+    state.replaceAll(text.data(), text.size());
+}
 
-// RQ-BLD-002
-void Processor::setStateInformation(const void*, int) {}
+// RQ-DAW-006, RQ-DAW-007, RQ-DAW-012: VST3 calls it on the message thread. The relay keeps the reason of a refusal.
+void Processor::setStateInformation(const void* data, int size)
+{
+    relay.loadProject({static_cast<const char*>(data), static_cast<std::size_t>(size)});
+}
+
+// RQ-DAW-005, RQ-DAW-007, DEC-DAW-010
+void Processor::tellModified()
+{
+    updateHostDisplay(ChangeDetails{}.withNonParameterStateChanged(true));
+}
 
 } // namespace superjx::plugin
 

@@ -3,7 +3,9 @@
 
 #include "jx10/SysEx.hpp"
 
+#include <array>
 #include <cstddef>
+#include <optional>
 #include <vector>
 
 namespace superjx::editor
@@ -27,6 +29,9 @@ struct ParameterId
 
     bool operator==(const ParameterId&) const = default;
 };
+
+/// All the values of a sound, by target, then by SysEx number; nothing for an unknown one.
+using SoundValues = std::array<std::vector<std::optional<int>>, targetCount>;
 
 /// Who changed a value.
 enum class Origin

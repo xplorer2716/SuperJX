@@ -328,6 +328,46 @@ SCENARIO("A value is shown as on the JX-10", "[RQ-PRM-006][DEC-PRM-005]")
     }
 }
 
+SCENARIO("The steps are given in the order of what they show", "[RQ-DAW-001][RQ-GUI-003]")
+{
+    GIVEN("a parameter with negative steps, one without, and a continuous one")
+    {
+        const auto& set = ParameterSet::vecoven3();
+        THEN("the negative steps come first, and a continuous parameter has none")
+        {
+            const auto shifts = set.find("patch.upper.chromaticShift")->stepValuesInOrder();
+            REQUIRE(shifts.size() == 49);
+            CHECK(shifts.front() == 104);
+            CHECK(shifts[23] == 127);
+            CHECK(shifts[24] == 0);
+            CHECK(shifts.back() == 24);
+            CHECK(set.find("tone.dco1.range")->stepValuesInOrder() == std::vector{0x00, 0x20, 0x40, 0x60});
+            CHECK(set.find("tone.vcf.cutoff")->stepValuesInOrder().empty());
+        }
+    }
+}
+
+SCENARIO("A parameter spread over two is found with its extension", "[RQ-DAW-002][RQ-PAT-002][RQ-PAT-003]")
+{
+    GIVEN("the parameters of the JX-10")
+    {
+        const auto& set = ParameterSet::vecoven3();
+        THEN("only the key mode and the bend range have one")
+        {
+            for (const auto& parameter : set.parameters())
+            {
+                INFO(parameter.id);
+                const bool isSpread = parameter.id == "patch.common.keyMode" || parameter.id == "patch.common.bendRange";
+                const auto* extension = set.extensionOf(parameter);
+                CHECK((extension != nullptr) == isSpread);
+                CHECK((extension == nullptr || extension->isExtension()));
+                CHECK(parameter.isExtension() == (parameter.id == "patch.common.keyModeExtension"
+                                                  || parameter.id == "patch.common.bendRangeExtension"));
+            }
+        }
+    }
+}
+
 SCENARIO("A parameter added to the file needs no code", "[RQ-PRM-001]")
 {
     GIVEN("a file that describes other parameters")

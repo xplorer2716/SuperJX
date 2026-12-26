@@ -12,6 +12,8 @@
 
 #include <catch2/catch_test_macros.hpp>
 
+#include <algorithm>
+#include <chrono>
 #include <memory>
 #include <string>
 #include <vector>
@@ -265,6 +267,70 @@ SCENARIO("A closed window is told nothing", "[RQ-GUI-012][DEC-GUI-002]")
             {
                 bench.open();
                 CHECK(bench.line(1) == "OUT JX-10 OUT       ");
+            }
+        }
+    }
+}
+
+SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DAW-012][RQ-DAW-017][RQ-GUI-015]")
+{
+    /// All the texts of a menu that are not the name of a section (RQ-DAW-017).
+    const auto textsOf = [](SessionRelay& relay)
+    {
+        std::vector<juce::String> texts;
+        const auto menu = connectionMenu(relay);
+        juce::PopupMenu::MenuItemIterator iterator(menu);
+        while (iterator.next())
+            if (!iterator.getItem().isSectionHeader && !iterator.getItem().isSeparator)
+                texts.push_back(iterator.getItem().text);
+        return texts;
+    };
+    const auto isSendingEnabled = [](SessionRelay& relay)
+    {
+        const auto items = itemsOf(connectionMenu(relay));
+        const auto found = std::ranges::find_if(items, [](const juce::PopupMenu::Item& item) { return item.text == "Send sound"; });
+        REQUIRE(found != items.end());
+        return found->isEnabled;
+    };
+    GIVEN("a window without an open output")
+    {
+        Bench bench;
+        bench.relay->closePort(PortDirection::output);
+        THEN("the command is unavailable, and no line explains anything")
+        {
+            CHECK_FALSE(isSendingEnabled(*bench.relay));
+            CHECK(textsOf(*bench.relay).back() == "Send sound");
+            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "CONTROL CHANNEL");
+        }
+        WHEN("a project whose output is refused is loaded, then the output is opened and the command chosen")
+        {
+            bench.relay->choosePort(PortDirection::output, output.identifier);
+            const auto text = bench.relay->projectText();
+            bench.relay->closePort(PortDirection::output);
+            bench.ports.refuseOutput(output.identifier, midi::FailureReason::alreadyUsed);
+            REQUIRE(bench.relay->loadProject(text));
+            const auto unsent = textsOf(*bench.relay);
+            const bool wasEnabled = isSendingEnabled(*bench.relay);
+            bench.ports.addOutput({"out-3", "Third"});
+            bench.relay->choosePort(PortDirection::output, "out-3");
+            const auto stillUnsent = textsOf(*bench.relay);
+            choose(*bench.relay, "Send sound");
+            THEN("a line gives the port and the reason until the three messages leave")
+            {
+                const juce::String line = "Project sound not sent: " + juce::String(output.name) + " is in use";
+                CHECK(std::ranges::count(unsent, line) == 1);
+                CHECK_FALSE(wasEnabled);
+                CHECK(std::ranges::count(stillUnsent, line) == 1);
+                CHECK(std::ranges::count(textsOf(*bench.relay), line) == 0);
+                CHECK(bench.ports.waitUntilSent("out-3", 3, std::chrono::seconds(5)));
+            }
+        }
+        WHEN("a project that cannot be read is loaded")
+        {
+            REQUIRE_FALSE(bench.relay->loadProject("{"));
+            THEN("a line gives the reason")
+            {
+                CHECK(std::ranges::count(textsOf(*bench.relay), juce::String("Project not loaded: the text is not valid JSON")) == 1);
             }
         }
     }

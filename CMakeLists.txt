@@ -83,6 +83,18 @@ if(SUPERJX_BUILD_TESTS)
     list(APPEND CMAKE_MODULE_PATH "${Catch2_SOURCE_DIR}/extras")
     include(CTest)
     include(Catch)
+
+    # Only its sources, for its program `validator` (RQ-DAW-016, DEC-DAW-011): the folder that it names does not exist, so that
+    # its build files, which change global settings, are not read here
+    if(SUPERJX_BUILD_PLUGIN)
+        FetchContent_Declare(VST3Validator
+            GIT_REPOSITORY https://github.com/steinbergmedia/vst3sdk.git
+            GIT_TAG v3.8.0_build_66
+            GIT_SHALLOW TRUE
+            GIT_SUBMODULES base cmake pluginterfaces public.sdk
+            SOURCE_SUBDIR superjx-none)
+        FetchContent_MakeAvailable(VST3Validator)
+    endif()
 endif()
 
 # Layers, lowest first (RQ-BLD-004, DEC-BLD-003)

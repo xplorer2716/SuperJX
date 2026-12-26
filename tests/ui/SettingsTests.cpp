@@ -35,11 +35,12 @@ const midi::PortInfo output{"out-1", "Entr\xC3\xA9"
 /// Settings that differ from the initial ones in every value (RQ-STA-003).
 const MidiSettings chosen{input, output, 12, Transport::nrpn, 50ms};
 
-/// Folder of one test, deleted with it: the file of the user is never used (RQ-STA-003).
+/// Folder of one test, deleted with it: the file of the user is never used (RQ-STA-003). Its name is its own, since tests run
+/// side by side.
 struct Folder
 {
     const juce::File folder = juce::File::getSpecialLocation(juce::File::tempDirectory)
-                                  .getNonexistentChildFile("superjx-settings-test", {}, false);
+                                  .getChildFile("superjx-settings-test-" + juce::Uuid().toString());
     const juce::File file = folder.getChildFile("SuperJX").getChildFile("settings.json");
 
     Folder() { REQUIRE(folder.createDirectory().wasOk()); }
@@ -493,8 +494,12 @@ SCENARIO("The size of the window is kept beside the MIDI settings", "[RQ-STA-019
         run.keeper->chooseWindowWidth(1800);
         WHEN("one second passes, without any other change nor end of the program")
         {
-            juce::Timer::callAfterDelay(1000, [] { juce::MessageManager::getInstance()->stopDispatchLoop(); });
-            juce::MessageManager::getInstance()->runDispatchLoop();
+            // Without the loop of JUCE, which returned at once on macOS
+            for (const auto end = std::chrono::steady_clock::now() + 1s; std::chrono::steady_clock::now() < end;)
+            {
+                std::this_thread::sleep_for(10ms);
+                juce::Timer::callPendingTimersSynchronously();
+            }
             THEN("it is in the file, and a MIDI choice keeps it")
             {
                 CHECK(SettingsFile(folder.file).load().windowWidth == 1800);

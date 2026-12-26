@@ -67,11 +67,19 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 
 ### DEC-DAW-009: Whole sound as one queue replacement
 - **Statement**: The `editor` layer SHALL use one operation that empties the waiting messages of its plugin and queues the whole sound, with a new origin `project`, for sending a reloaded state (RQ-DAW-008).
-- **Rationale**: A waiting change belongs to the previous sound. The origin `project` updates the values shown by the host without sending 117 separate messages, which would take 2.3 s. The five messages hold 213 bytes, thus 68 ms of MIDI transmission.
+- **Rationale**: A waiting change belongs to the previous sound. The origin `project` updates the values shown by the host without sending 117 separate messages, which would take 2.3 s. The three messages hold 195 bytes (61 for the Patch, 67 for each Tone), thus 62 ms of MIDI transmission.
 
 ### DEC-DAW-010: Host notification from the message thread
 - **Statement**: The plugin SHALL use the message thread for giving the host the changes of the user and of the synthesizer, and keep the given values until they come back, for at most one second, for ignoring this echo (RQ-DAW-005).
 - **Rationale**: VST3 [requires](https://github.com/juce-framework/JUCE/blob/9.0.7/modules/juce_audio_processors_headless/format_types/VST3_SDK/pluginterfaces/vst/ivsteditcontroller.h#L221-L235) edits from the user interface thread, between a start and an end of gesture. Each edit then returns through the audio thread; JUCE ignores it if it equals the current value, but not when an older value arrives during a fast movement: it would be sent to the JX-10. A change without a host parameter uses `withNonParameterStateChanged`, which JUCE turns into a modified project.
+
+### DEC-DAW-011: Steinberg validator among the tests
+- **Statement**: The build SHALL use the `validator` program of the VST3 SDK, at the fixed tag `v3.8.0_build_66`, as a test of the `plugin` preset for checking each built plugin (RQ-DAW-016).
+- **Rationale**: JUCE includes the SDK without this program. It is under the MIT licence, serves for the tests only and is not distributed. Tried on 2026-12-25 on Linux: it is compiled in 11 s with four cores, without VSTGUI nor the examples, and finds one fault in the present plugin, a program without a name (46 tests passed, 1 failed). Not tried on Windows nor on macOS.
+
+### DEC-DAW-012: Periodic reading of the mailbox
+- **Statement**: The sending thread SHALL use a wait of at most one delay while an output is open for reading the changes of the host without being woken by the audio thread.
+- **Rationale**: Waking a thread needs a lock or a call to the system, which RQ-DAW-014 excludes from the audio callback. A change waits at most one more delay, which RQ-DAW-015 allows. The cost is about 50 readings of 117 flags per second. Without an open output, a timer of the message thread reads the mailbox (DEC-DAW-005).
 
 ## Consequences
 - **Easier**: same behaviour in every host, whatever it does with SysEx; projects readable without SuperJX.

@@ -82,8 +82,8 @@ constexpr bool isSent(Origin origin) noexcept
 
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
 // hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
-SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest)
-    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), nrpnEncoder(descriptions)
+SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges)
+    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
     {
@@ -156,30 +156,78 @@ std::vector<SoundChange> SessionCore::setName(Target target, std::string_view na
     for (int number = field.firstSysexNumber; const char character : *characters)
         values.push_back({number++, character});
     const std::lock_guard lock(mutex);
-    return {writeAndQueue(target, values)};
+    return {writeAndQueue(target, values, Origin::user)};
 }
 
 // RQ-PAT-002
 std::vector<SoundChange> SessionCore::chooseKeyMode(KeyMode mode)
 {
-    const auto& chosen = *std::ranges::find(keyModes, mode, &KeyModeValues::mode);
     const std::lock_guard lock(mutex);
-    return {writeAndQueue(Target::patch,
-                          {{patchNumber(keyModeId), chosen.value}, {patchNumber(keyModeExtensionId), chosen.extension}})};
+    return {writeAndQueue(Target::patch, valuesOf(mode), Origin::user)};
 }
 
 // RQ-PAT-003
 std::vector<SoundChange> SessionCore::chooseBendRange(int semitones)
 {
-    const auto chosen = std::ranges::find(bendRanges, semitones, &BendRangeValues::semitones);
-    if (chosen == bendRanges.end())
+    const auto values = valuesOf(BendRange{semitones});
+    if (values.empty())
         return {};
-    std::vector<jx10::ParameterChange> values;
-    if (chosen->value)
-        values.push_back({patchNumber(bendRangeId), *chosen->value});
-    values.push_back({patchNumber(bendRangeExtensionId), chosen->extension});
     const std::lock_guard lock(mutex);
-    return {writeAndQueue(Target::patch, values)};
+    return {writeAndQueue(Target::patch, values, Origin::user)};
+}
+
+// RQ-DAW-004, DEC-DAW-005
+void SessionCore::readHost()
+{
+    const std::lock_guard lock(mutex);
+    applyHost();
+}
+
+// RQ-DAW-004, DEC-MID-006
+std::vector<SoundChange> SessionCore::takeHostChanges()
+{
+    const std::lock_guard lock(mutex);
+    return std::exchange(untoldHostChanges, {});
+}
+
+// RQ-DAW-006, DEC-DAW-009: the synthesizer has another sound, whose program number is not that of the project
+std::vector<SoundChange> SessionCore::replaceSound(const SoundValues& values)
+{
+    const std::lock_guard lock(mutex);
+    if (host != nullptr)
+        (void)host->take();
+    untoldHostChanges.clear();
+    queue.removeIf([](const midi::Key&) { return true; });
+    std::vector<SoundChange> changes;
+    for (const auto target : {Target::toneA, Target::toneB, Target::patch})
+    {
+        auto& sound = soundOf(target);
+        sound.isUnconfirmed = true;
+        sound.program.reset();
+        SoundChange change{target, Origin::project, {}};
+        for (ParameterId parameter{target, 0}; holds(parameter); ++parameter.number)
+        {
+            cellOf(parameter) = {values[static_cast<std::size_t>(target)][static_cast<std::size_t>(parameter.number)],
+                                 ++lastMoment};
+            change.numbers.push_back(parameter.number);
+        }
+        changes.push_back(std::move(change));
+    }
+    return changes;
+}
+
+// RQ-DAW-006
+SoundValues SessionCore::sound()
+{
+    std::unique_lock lock(mutex);
+    applyHost();
+    SoundValues values;
+    for (const auto target : {Target::toneA, Target::toneB, Target::patch})
+        for (const auto& cell : soundOf(target).cells)
+            values[static_cast<std::size_t>(target)].push_back(cell.value);
+    if (!untoldHostChanges.empty())
+        askDispatch(std::move(lock));
+    return values;
 }
 
 // RQ-PAT-004, RQ-MID-004, RQ-MID-006: after a Patch message without 33H and 34H, the JX-10 keeps those of its present Patch
@@ -189,14 +237,22 @@ std::optional<std::vector<SoundChange>> SessionCore::sendPatch()
     const std::lock_guard lock(mutex);
     if (!isOutputOpen || chosenEncoder().wholeUnavailability())
         return std::nullopt;
-    std::vector<jx10::ParameterChange> missing;
-    for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
-        if (!cellOf(parameter).value)
-            missing.push_back({parameter.number, missingPatchValue});
-    std::vector<SoundChange> changes;
-    if (!missing.empty())
-        changes.push_back(writeAndQueue(Target::patch, missing));
+    auto changes = completePatch(Origin::user);
     queueWhole(Target::patch);
+    return changes;
+}
+
+// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-PAT-004, DEC-DAW-009: a whole sound always leaves by SysEx. The Patch is the
+// first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
+std::optional<std::vector<SoundChange>> SessionCore::sendSound()
+{
+    const std::lock_guard lock(mutex);
+    if (!isOutputOpen)
+        return std::nullopt;
+    auto changes = completePatch(Origin::project);
+    queue.removeIf([](const midi::Key&) { return true; });
+    for (const auto target : {Target::patch, Target::toneA, Target::toneB})
+        queueWhole(target);
     return changes;
 }
 
@@ -359,11 +415,24 @@ void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> b
         std::move(*message));
 }
 
-// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
-// SysEx. Only known values with valid numbers are queued, so that the encoders cannot throw.
+// RQ-DAW-004, RQ-DAW-015, DEC-DAW-005, DEC-DAW-012: the audio thread wakes nobody, so that the host is read again after one
+// delay at most
 midi::NextMessages SessionCore::next(midi::TimePoint now)
 {
-    const std::lock_guard lock(mutex);
+    std::unique_lock lock(mutex);
+    applyHost();
+    auto answer = nextQueued(now);
+    if (host != nullptr)
+        answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), now + queue.delay());
+    if (!untoldHostChanges.empty())
+        askDispatch(std::move(lock));
+    return answer;
+}
+
+// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
+// SysEx. Only known values with valid numbers are queued, so that the encoders cannot throw.
+midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
+{
     const auto key = queue.take(now);
     if (!key)
         return {{}, queue.nextTime()};
@@ -478,10 +547,37 @@ void SessionCore::queueChange(ParameterId parameter)
         queue.add(keyOf(parameter));
 }
 
-// RQ-TON-004, RQ-PAT-002, RQ-PAT-003, RQ-PAT-005: values that the user sets together, told at once
-SoundChange SessionCore::writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values)
+// RQ-DAW-002, RQ-DAW-004, DEC-DAW-005, DEC-MID-004: each change acts alone, whatever the link. What to tell is joined for each
+// target, since the message thread can be late.
+void SessionCore::applyHost()
 {
-    SoundChange change{target, Origin::user, {}};
+    if (host == nullptr)
+        return;
+    for (const auto& hostChange : host->take())
+    {
+        SoundChange change;
+        if (const auto* single = std::get_if<HostValue>(&hostChange))
+            change = writeAndQueue(single->parameter.target, {{single->parameter.number, single->value}}, Origin::host);
+        else if (const auto* mode = std::get_if<KeyMode>(&hostChange))
+            change = writeAndQueue(Target::patch, valuesOf(*mode), Origin::host);
+        else
+            change = writeAndQueue(Target::patch, valuesOf(std::get<BendRange>(hostChange)), Origin::host);
+        const auto untold = std::ranges::find(untoldHostChanges, change.target, &SoundChange::target);
+        if (untold == untoldHostChanges.end())
+        {
+            untoldHostChanges.push_back(change);
+            continue;
+        }
+        for (const int number : change.numbers)
+            if (std::ranges::find(untold->numbers, number) == untold->numbers.end())
+                untold->numbers.push_back(number);
+    }
+}
+
+// RQ-TON-004, RQ-PAT-002, RQ-PAT-003, RQ-PAT-005, RQ-DAW-004: values set together, told at once
+SoundChange SessionCore::writeAndQueue(Target target, const std::vector<jx10::ParameterChange>& values, Origin origin)
+{
+    SoundChange change{target, origin, {}};
     for (const auto& [number, value] : values)
     {
         write({target, number}, value);
@@ -489,6 +585,26 @@ SoundChange SessionCore::writeAndQueue(Target target, const std::vector<jx10::Pa
         change.numbers.push_back(number);
     }
     return change;
+}
+
+// RQ-PAT-002, RQ-DAW-002: values of both parameters of a key mode
+std::vector<jx10::ParameterChange> SessionCore::valuesOf(KeyMode mode) const
+{
+    const auto& chosen = *std::ranges::find(keyModes, mode, &KeyModeValues::mode);
+    return {{patchNumber(keyModeId), chosen.value}, {patchNumber(keyModeExtensionId), chosen.extension}};
+}
+
+// RQ-PAT-003, RQ-DAW-002: values of the parameters of a bend range; none if the JX-10 does not have it
+std::vector<jx10::ParameterChange> SessionCore::valuesOf(BendRange range) const
+{
+    const auto chosen = std::ranges::find(bendRanges, range.semitones, &BendRangeValues::semitones);
+    if (chosen == bendRanges.end())
+        return {};
+    std::vector<jx10::ParameterChange> values;
+    if (chosen->value)
+        values.push_back({patchNumber(bendRangeId), *chosen->value});
+    values.push_back({patchNumber(bendRangeExtensionId), chosen->extension});
+    return values;
 }
 
 // RQ-PAT-002, RQ-PAT-003, DEC-PRM-003: the ROM family must describe this parameter
@@ -505,8 +621,20 @@ void SessionCore::queueWhole(Target target)
     queue.add(whole);
 }
 
+// RQ-PAT-004, RQ-DAW-008: gives a value to those that an old file does not have, and what to tell if there are some
+std::vector<SoundChange> SessionCore::completePatch(Origin origin)
+{
+    std::vector<jx10::ParameterChange> missing;
+    for (ParameterId parameter{Target::patch, 0}; holds(parameter); ++parameter.number)
+        if (!cellOf(parameter).value)
+            missing.push_back({parameter.number, missingPatchValue});
+    if (missing.empty())
+        return {};
+    return {writeAndQueue(Target::patch, missing, origin)};
+}
+
 // RQ-TON-002, RQ-MID-006: message of a whole sound, with the values of this moment. They are all known: only those of a Patch
-// can become unknown, never while it waits, and sendPatch() completes them.
+// can become unknown, never while it waits, and completePatch() comes first.
 std::vector<midi::Bytes> SessionCore::takeWhole(Target target)
 {
     jx10::Bytes values;

@@ -50,7 +50,7 @@ Rules of this project, added to the AGNOS process.
 - **Folder names**: never name a source or test folder `build`, which `.gitignore` excludes everywhere.
 - **Current folder**: a `cd` stays in effect for the next commands. Use a subshell, `( cd <folder> && ... )`.
 
-## C++ and JUCE compilation traps (RQ-BLD-005, TASK-PRC-002)
+## C++ and JUCE compilation traps (RQ-BLD-005, TASK-PRC-002, TASK-PRC-004)
 
 - **`<iterator>`** is needed for `std::back_inserter`.
 - **Deprecated functions are errors**: `AffineTransform::getScaleFactor()` is one.
@@ -58,3 +58,7 @@ Rules of this project, added to the AGNOS process.
 - **Colour channels**: the difference of two channels is an `int`; cast it before it becomes a `float`.
 - **Raw visual values**: the test of RQ-DSN-010 refuses `x / 2` inside a drawing call; name the result first.
 - **Errors of the editor on new C++ files** ("file not found") come from its missing include paths: only the build counts.
+- **GCC, on Linux, refuses code that MSVC accepts**:
+  - a new member of an aggregate needs an explicit default, such as `wave{}`, or each older use that omits it is refused;
+  - a loop on pairs is written `for (const auto& [a, b] : ...)`: without `&`, each pair is copied;
+  - a reference returned by a function must not be kept when an argument is a temporary, such as a literal made into a `std::string`.

@@ -7,8 +7,10 @@
 #include <juce_events/juce_events.h>
 
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace superjx::plugin
@@ -52,8 +54,9 @@ public:
 class SessionRelay final : private editor::SessionObserver
 {
 public:
-    /// The descriptions and the ports must live longer. No port is used before the first choice of one of them.
-    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts);
+    /// The descriptions, the ports and the host, if there is one, must live longer. No port is used before the first choice of
+    /// one of them.
+    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr);
 
     /// Replaces the listener; null for none.
     void setListener(RelayListener* newListener);
@@ -78,15 +81,35 @@ public:
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int channel);
 
-    /// Settings that the user has chosen. A port that has failed or gone stays chosen.
+    /// Settings that the user has chosen. A port that has failed or gone stays chosen. Any thread can ask for them.
     [[nodiscard]] MidiSettings settings() const;
 
     /// Restores settings, without sending a message to the synthesizer and without telling of a choice. A port is found by
     /// its identifier, else by its name if one port only has it; else its side has failed, under the saved name.
     void applySettings(const MidiSettings& saved);
 
+    /// Text of the sound and of the settings, for the project of a host. Any thread can ask for it.
+    [[nodiscard]] std::string projectText();
+
+    /// Replaces the sound and the settings by those of a project, without telling of a choice, and sends the sound if the output
+    /// of the project is open. False if the text has a fault: nothing changes then.
+    bool loadProject(std::string_view text);
+
+    /// Sends the whole sound. False without an open output.
+    bool sendSound();
+
+    /// Output that prevented the sending of the sound of a project, and why, until this sound is sent.
+    [[nodiscard]] const std::optional<midi::PortFailure>& unsentSound() const noexcept;
+
+    /// Why the last project was refused; empty if it was not.
+    [[nodiscard]] const std::string& projectFault() const noexcept;
+
     /// Replaces the function called after each choice of a setting; an empty one stops the calls.
     void onChoice(std::function<void()> function);
+
+    /// Replaces the function called after each change of the sound, whether there is a window or not; an empty one stops the
+    /// calls.
+    void onSoundChange(std::function<void(const editor::SoundChange&)> function);
 
 private:
     /// Joins the requests of the other threads into one call on the message thread; cancels it at its destruction.
@@ -103,6 +126,18 @@ private:
         const std::function<void()> dispatch;
     };
 
+    /// Calls an action regularly on the message thread, until its destruction.
+    class HostReader final : private juce::Timer
+    {
+    public:
+        explicit HostReader(std::function<void()> action);
+
+    private:
+        void timerCallback() override;
+
+        const std::function<void()> read;
+    };
+
     void soundChanged(const editor::SoundChange& change) override;
     void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
 
@@ -112,19 +147,27 @@ private:
     void open(editor::PortDirection direction, const std::string& identifier);
     void close(editor::PortDirection direction);
     void restore(editor::PortDirection direction, const std::optional<midi::PortInfo>& saved);
-    [[nodiscard]] std::optional<midi::PortInfo>& chosenPort(editor::PortDirection direction) noexcept;
+    [[nodiscard]] const std::optional<midi::PortInfo>& chosenPort(editor::PortDirection direction) const noexcept;
+    void setChosenPort(editor::PortDirection direction, const std::optional<midi::PortInfo>& port);
 
     const jx10::ParameterSet& parameters;
     midi::Ports& ports;
     RelayListener* listener = nullptr;
     std::optional<midi::PortInfo> failedInput;
     std::optional<midi::PortInfo> failedOutput;
+    // Written by the message thread only, which needs the lock for this alone
+    mutable std::mutex chosenMutex;
     std::optional<midi::PortInfo> chosenInput;
     std::optional<midi::PortInfo> chosenOutput;
+    std::string refusedProject;
+    std::optional<midi::PortFailure> unsent;
+    midi::FailureReason outputReason = midi::FailureReason::notFound; ///< Of the last failure of an output.
     std::function<void()> choiceMade;
+    std::function<void(const editor::SoundChange&)> soundHasChanged;
     // The order of the members ends the session, hence its requests, before what receives them
     Dispatcher dispatcher;
     editor::EditorSession editingSession;
+    std::optional<HostReader> hostReader; // Only with a host
 };
 
 } // namespace superjx::plugin

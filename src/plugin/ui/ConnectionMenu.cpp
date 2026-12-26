@@ -17,6 +17,40 @@ constexpr int firstChannel = 1;
 constexpr int lastChannel = 16;
 constexpr auto sysExName = "SysEx";
 constexpr auto nrpnName = "NRPN";
+constexpr auto sendSoundCommand = "Send sound";
+constexpr auto unsentStart = "Project sound not sent: ";
+constexpr auto refusedStart = "Project not loaded: ";
+
+/// End of the line of a sound that was not sent, after the name of its port (RQ-DAW-011, RQ-DAW-013, RQ-GUI-015).
+juce::String textOf(midi::FailureReason reason)
+{
+    switch (reason)
+    {
+    case midi::FailureReason::notFound:
+        return " is missing";
+    case midi::FailureReason::refused:
+        return " cannot be opened";
+    case midi::FailureReason::alreadyUsed:
+        return " is in use";
+    case midi::FailureReason::disconnected:
+        return " was disconnected";
+    }
+    return {};
+}
+
+/// Adds the command that sends the whole sound, below the reason why a project was not sent or not loaded (RQ-DAW-011,
+/// RQ-DAW-012, RQ-DAW-017).
+void addSending(juce::PopupMenu& menu, SessionRelay& relay)
+{
+    constexpr bool isLineEnabled = false;
+    if (const auto& unsent = relay.unsentSound())
+        menu.addItem(unsentStart + juce::String::fromUTF8(unsent->port.name.c_str()) + textOf(unsent->reason), isLineEnabled, false,
+                     {});
+    if (const auto& fault = relay.projectFault(); !fault.empty())
+        menu.addItem(refusedStart + juce::String::fromUTF8(fault.c_str()), isLineEnabled, false, {});
+    const bool isOpen = relay.portState(PortDirection::output).status == PortStatus::open;
+    menu.addItem(sendSoundCommand, isOpen, false, [&relay] { relay.sendSound(); });
+}
 
 } // namespace
 
@@ -51,7 +85,7 @@ juce::PopupMenu transportChoices(SessionRelay& relay)
     return transports;
 }
 
-// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, DEC-GUI-005
+// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-DAW-017, DEC-GUI-005
 juce::PopupMenu connectionMenu(SessionRelay& relay)
 {
     juce::PopupMenu menu;
@@ -61,6 +95,8 @@ juce::PopupMenu connectionMenu(SessionRelay& relay)
     addPortChoices(menu, relay, PortDirection::output);
     menu.addSeparator();
     menu.addSubMenu(channelTitle, channelChoices(relay));
+    menu.addSeparator();
+    addSending(menu, relay);
     return menu;
 }
 

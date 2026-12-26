@@ -23,8 +23,8 @@ bool isMissing(const midi::PortInfo& port, const std::vector<midi::PortInfo>& li
 
 // RQ-MID-009, DEC-MID-002: the ports are left alone, since a host also creates the plugin to list it
 EditorSession::EditorSession(const jx10::ParameterSet& descriptions, midi::Ports& systemPorts, SessionObserver& sessionObserver,
-                             std::function<void()> dispatchRequest)
-    : ports(systemPorts), observer(sessionObserver), core(descriptions, std::move(dispatchRequest))
+                             std::function<void()> dispatchRequest, HostChanges* hostChanges)
+    : ports(systemPorts), observer(sessionObserver), core(descriptions, std::move(dispatchRequest), hostChanges)
 {
 }
 
@@ -35,7 +35,7 @@ EditorSession::~EditorSession()
         ports.onListChange({});
 }
 
-// RQ-MID-007, RQ-MID-010, RQ-MID-013, DEC-MID-006: the core gives one change at a time, and the observer is called between
+// RQ-MID-007, RQ-MID-010, RQ-MID-013, RQ-DAW-004, DEC-MID-006: the core gives one change at a time, and the observer is called between
 // two of them, without the lock
 void EditorSession::dispatch()
 {
@@ -45,9 +45,21 @@ void EditorSession::dispatch()
         closeOutput();
         observer.portFailed(PortDirection::output, *failure);
     }
+    for (const auto& change : core.takeHostChanges())
+        observer.soundChanged(change);
     for (; count > 0; --count)
         for (const auto& change : core.applyNext())
             observer.soundChanged(change);
+}
+
+// RQ-DAW-004, DEC-DAW-005, DEC-DAW-012
+void EditorSession::readHostChanges()
+{
+    if (sending)
+        return;
+    core.readHost();
+    for (const auto& change : core.takeHostChanges())
+        observer.soundChanged(change);
 }
 
 // RQ-TON-001, RQ-TON-003, RQ-MID-006, RQ-MID-009, DEC-MID-004
@@ -98,10 +110,33 @@ bool EditorSession::chooseBendRange(int semitones)
     return sendAndTell(core.chooseBendRange(semitones));
 }
 
+// RQ-DAW-006, DEC-DAW-009
+void EditorSession::replaceSound(const SoundValues& values)
+{
+    sendAndTell(core.replaceSound(values));
+}
+
+// RQ-DAW-006
+SoundValues EditorSession::sound()
+{
+    return core.sound();
+}
+
 // RQ-PAT-004: there is something to tell only if unknown values were completed
 bool EditorSession::sendPatch()
 {
     const auto changes = core.sendPatch();
+    if (!changes)
+        return false;
+    if (!sendAndTell(*changes))
+        wakeSending();
+    return true;
+}
+
+// RQ-DAW-008, RQ-DAW-017: there is something to tell only if unknown values were completed
+bool EditorSession::sendSound()
+{
+    const auto changes = core.sendSound();
     if (!changes)
         return false;
     if (!sendAndTell(*changes))

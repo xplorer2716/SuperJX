@@ -52,6 +52,12 @@ struct Parameter
     /// Position that holds a raw value; only for a stepped parameter.
     [[nodiscard]] std::size_t stepAt(int rawValue) const noexcept;
 
+    /// Raw values of the steps in the order of what they show, the negative ones first; empty for a continuous parameter.
+    [[nodiscard]] std::vector<int> stepValuesInOrder() const;
+
+    /// Tells whether it holds the last steps of another parameter.
+    [[nodiscard]] bool isExtension() const noexcept;
+
     /// Text of a raw value, as the JX-10 shows it.
     [[nodiscard]] std::string displayText(int rawValue) const;
 };
@@ -96,6 +102,9 @@ public:
 
     /// Parameter with this identifier, or null.
     [[nodiscard]] const Parameter* find(std::string_view id) const noexcept;
+
+    /// Parameter that holds the last steps of this one, or null. Its first step means that this one decides.
+    [[nodiscard]] const Parameter* extensionOf(const Parameter& parameter) const noexcept;
 
     /// Parameter with this SysEx number, or null.
     [[nodiscard]] const Parameter* findBySysex(Level level, int number) const noexcept;

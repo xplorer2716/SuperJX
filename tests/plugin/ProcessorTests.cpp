@@ -42,13 +42,13 @@ SCENARIO("The host sees an instrument with one stereo output", "[RQ-BLD-002][DEC
             CHECK(processor.checkBusesLayoutSupported(two));
         }
 
-        THEN("it has one program without name, that a request leaves as it is")
+        THEN("it has one program with the name of the plugin, that a request leaves as it is")
         {
             processor.setCurrentProgram(1);
             processor.changeProgramName(0, "Other");
             CHECK(processor.getNumPrograms() == 1);
             CHECK(processor.getCurrentProgram() == 0);
-            CHECK(processor.getProgramName(0).isEmpty());
+            CHECK(processor.getProgramName(0) == "SuperJX");
         }
     }
 }
@@ -102,21 +102,24 @@ SCENARIO("The plugin gives a window", "[RQ-BLD-002]")
     }
 }
 
-SCENARIO("A state without content is accepted", "[RQ-BLD-002]")
+SCENARIO("A state without content is refused without harm", "[RQ-BLD-002][RQ-DAW-012]")
 {
     GIVEN("a plugin")
     {
         const std::unique_ptr<juce::AudioProcessor> processor{createPluginFilter()};
+        juce::MemoryBlock before;
+        processor->getStateInformation(before);
 
-        WHEN("its state is saved then given back")
+        WHEN("an empty state is given back")
         {
-            juce::MemoryBlock state;
-            processor->getStateInformation(state);
-            processor->setStateInformation(state.getData(), static_cast<int>(state.getSize()));
+            processor->setStateInformation(nullptr, 0);
 
-            THEN("nothing is held yet")
+            THEN("its state is the same as before")
             {
-                CHECK(state.isEmpty());
+                juce::MemoryBlock after;
+                processor->getStateInformation(after);
+                CHECK_FALSE(before.isEmpty());
+                CHECK(after == before);
             }
         }
     }
