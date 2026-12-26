@@ -26,12 +26,12 @@ Describes the whole program in one document, from its code and its decisions. No
 
 ### TASK-DOC-003: Build the document tools
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Write the skill `architecture-doc`: model of the code read by tree-sitter, drawing of the dense static views with ELK and matplotlib, traceability table, check of the document.
 - **Requirement refs**: RQ-DOC-006, RQ-DOC-007, RQ-DOC-008
 - **ADR refs**: ADR-DOC-001
 - **Acceptance Criteria** (Gherkin): those of RQ-DOC-007 and RQ-DOC-008.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: To be filled at closure
-- **Assumptions**: To be filled at closure
+- **Verification**: Pictures drawn twice: same bytes. An unknown class in `views.json` stops the drawing and is named. An unknown identifier, file, code name and diagram function, and a changed table, written on purpose: each one reported, exit code 1. Restored: "no fault", exit code 0. Requirements without code: RQ-CIN-005, RQ-GUI-019, RQ-SYX-010; without test: RQ-BLD-001, RQ-BLD-005, RQ-CIN-005. No automatic test was written nor run (session without tests).
+- **Assumptions**: The tools are a skill of the project, as those of the fact index. Tried on Linux only.
