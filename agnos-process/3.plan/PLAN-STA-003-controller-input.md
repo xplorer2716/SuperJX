@@ -31,15 +31,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-009: Apply the SysEx and NRPN of the controller
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: IPR, APR and NRPN messages of the controller input applied as changes and sent with the chosen transport, with the reader of TASK-MID-013.
 - **Requirement refs**: RQ-STA-020, RQ-STA-021, RQ-GUI-021
 - **ADR refs**: ADR-STA-002 (DEC-STA-009, DEC-STA-010)
 - **Acceptance Criteria**: those of RQ-STA-020 and RQ-STA-021, and those of RQ-GUI-021 for the controller
 - **Dependencies**: TASK-STA-008, TASK-MID-012, TASK-MID-013
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: 0 tests failed out of 337 in `plugin`, 0 tests failed out of 197 in the clean copy of `core`, none skipped. The new tests did not compile before the code. `ControllerChangesTests.cpp` checks each criterion; the warning with NRPN: `SessionRelayTests.cpp`. Not tried with a real controller.
+- **Assumptions**: A change is kept and shown without an output too, as one of the user. The last changes of a controller that is closed before the message thread reads them are lost.
 
 ### TASK-STA-010: Assign controllers to parameters
 - **Tier**: L

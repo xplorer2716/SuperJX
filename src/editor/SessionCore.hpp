@@ -212,21 +212,17 @@ private:
     };
 
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
-    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage, PatchSelection>;
+    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
 
-    /// Input that has received a message.
-    enum class Source
-    {
-        synth,
-        controller
-    };
+    /// Messages of the controller that wait for the message thread.
+    using ControllerEdit = std::variant<jx10::ParameterMessage, jx10::SoundMessage, NrpnMessage, PatchSelection>;
+
 
     struct ReceivedMessage
     {
-        Source source = Source::synth;
-        std::uint64_t opening = 0;
+        std::uint64_t opening = 0; ///< Of the input that received it.
         Moment receivedAt = 0;
-        SoundEdit content;
+        std::variant<SoundEdit, ControllerEdit> content;
     };
 
     struct OutputFailure
@@ -235,15 +231,14 @@ private:
         midi::PortFailure failure;
     };
 
-    void keepReceived(Source source, std::uint64_t opening, SoundEdit message);
+    void keepReceived(std::uint64_t opening, SoundEdit message);
     void receiveNumber(std::uint64_t opening, int channelReceived, ControllerValue controller);
 
     /// Asks for a dispatch, after the release of the lock, unless one is already on its way.
     void askDispatch(std::unique_lock<std::mutex> lock);
 
     // Called with the lock held
-    [[nodiscard]] std::uint64_t currentOpening(Source source) const noexcept;
-    void keep(Source source, SoundEdit message);
+    void keep(std::uint64_t opening, std::variant<SoundEdit, ControllerEdit> content);
     [[nodiscard]] int usedPlayingChannel() const noexcept;
     void play(std::vector<midi::Bytes> together);
     void releaseNotes();
@@ -274,7 +269,11 @@ private:
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::SoundMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ProgramMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const NrpnMessage& message, Moment receivedAt);
-    [[nodiscard]] std::vector<SoundChange> apply(const PatchSelection& selection, Moment receivedAt);
+    // Changes of the controller, which are sent
+    [[nodiscard]] std::vector<SoundChange> take(const jx10::ParameterMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const jx10::SoundMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const NrpnMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const PatchSelection& selection);
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
@@ -302,6 +301,8 @@ private:
     NrpnReader inputNumbers;
     bool isControllerOpen = false;
     std::uint64_t controllerOpening = 0;
+    NrpnReader controllerNumbers;
+    Moment patchSelectedAt = 0; ///< Reception of the last program change of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
     bool isMessageLost = false;

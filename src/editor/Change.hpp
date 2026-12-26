@@ -39,7 +39,8 @@ enum class Origin
     user,
     host,
     synth,
-    project
+    project,
+    controller ///< A message of the controller input that names its Tone.
 };
 
 /// Tells whether each change with this origin is sent. A value of the synthesizer never is, and a project is sent as a whole

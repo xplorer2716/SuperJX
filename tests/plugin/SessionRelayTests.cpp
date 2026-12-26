@@ -261,9 +261,9 @@ SCENARIO("What NRPN prevents from being sent is remembered", "[RQ-GUI-021][RQ-MI
                 CHECK_FALSE(relay.isSendingBlocked());
             }
         }
-        WHEN("a Patch parameter is changed by the user or by the host")
+        WHEN("a Patch parameter is changed by the user, by the host or by a controller")
         {
-            REQUIRE(relay.session().change(portamentoTime, newValue, GENERATE(Origin::user, Origin::host)));
+            REQUIRE(relay.session().change(portamentoTime, newValue, GENERATE(Origin::user, Origin::host, Origin::controller)));
             const bool isBlocked = relay.isSendingBlocked();
             now += std::chrono::milliseconds(1999);
             REQUIRE(relay.session().change(cutoffA, newValue, Origin::user));

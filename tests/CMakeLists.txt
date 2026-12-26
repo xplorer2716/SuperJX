@@ -66,6 +66,7 @@ catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOU
 
 add_executable(superjx_tests_editor
     editor/ChangeTests.cpp
+    editor/ControllerChangesTests.cpp
     editor/ControllerPortTests.cpp
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
