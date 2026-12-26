@@ -100,6 +100,10 @@ public:
     void getIdealPopupMenuItemSize(const juce::String& text, bool isSeparator, int standardMenuItemHeight, int& idealWidth,
                                    int& idealHeight) override;
 
+    // Window of the settings of the standalone program
+    juce::Font getComboBoxFont(juce::ComboBox& list) override;
+    juce::Font getTextButtonFont(juce::TextButton& button, int height) override;
+
     // Menu bar of the standalone program
     int getDefaultMenuBarHeight() override;
     juce::Font getMenuBarFont(juce::MenuBarComponent& menuBar, int itemIndex, const juce::String& itemText) override;

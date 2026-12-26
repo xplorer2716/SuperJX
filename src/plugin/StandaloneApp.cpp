@@ -5,6 +5,7 @@
 #include "plugin/SettingsFile.hpp"
 #include "plugin/ui/ApplicationContent.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/SettingsView.hpp"
 
 #include "design/Tokens.hpp"
 
@@ -18,6 +19,36 @@ namespace
 
 constexpr int quitRetryMilliseconds = 100;
 constexpr auto acknowledge = "OK";
+constexpr auto settingsTitle = "MIDI settings";
+
+/// Window of the MIDI settings, which is not modal (RQ-STA-013, DEC-STA-014).
+class SettingsWindow final : public juce::DocumentWindow
+{
+public:
+    // RQ-STA-013, DEC-STA-014
+    SettingsWindow(SessionRelay& relay, juce::Component& beside, std::function<void()> closeWindow)
+        : DocumentWindow(settingsTitle, ui::toJuce(design::surfacePanelDark), DocumentWindow::closeButton),
+          view(relay, closeWindow), closed(std::move(closeWindow))
+    {
+        setUsingNativeTitleBar(true);
+        setContentNonOwned(&view, true);
+        setResizable(false, false);
+        centreAroundComponent(&beside, getWidth(), getHeight());
+        setVisible(true);
+    }
+
+    // DEC-STA-014
+    ~SettingsWindow() override { clearContentComponent(); }
+
+    // RQ-STA-001: as "Cancel"
+    void closeButtonPressed() override { closed(); }
+
+private:
+    ui::SettingsView view;
+    const std::function<void()> closed;
+
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SettingsWindow)
+};
 
 /// Window of the application, with the title bar of the system: the limits and the proportions of the editor, the menu bar
 /// and the frame added (RQ-STA-016, RQ-DSN-008, DEC-STA-001, DEC-STA-003).
@@ -38,12 +69,14 @@ public:
             content.restoreWidth(*width);
         centreWithSize(getWidth(), getHeight());
         setVisible(true);
+        content.menu().onSettings = [this, &processor] { openSettings(processor.sessionRelay()); };
         content.onWidthChange([&keeper](int width) { keeper.chooseWindowWidth(width); });
     }
 
     // DEC-STA-001
     ~StandaloneWindow() override
     {
+        settings.reset();
         setConstrainer(nullptr);
         clearContentComponent();
     }
@@ -93,6 +126,25 @@ private:
         return {};
     }
 
+    /// Opens the window of the settings, or brings it to the front: there is only one (RQ-STA-013, DEC-STA-014).
+    void openSettings(SessionRelay& relay)
+    {
+        if (settings == nullptr)
+            settings = std::make_unique<SettingsWindow>(relay, *this, [this] { closeSettings(); });
+        settings->toFront(true);
+    }
+
+    /// Closes it once the call of its button has ended, which is still in progress (DEC-STA-014).
+    void closeSettings()
+    {
+        juce::MessageManager::callAsync(
+            [window = juce::Component::SafePointer<StandaloneWindow>(this)]
+            {
+                if (window != nullptr)
+                    window->settings.reset();
+            });
+    }
+
     /// Part of the screen of the window that its content can take (RQ-STA-016).
     juce::Rectangle<int> screenRoom() const
     {
@@ -104,6 +156,7 @@ private:
 
     ui::ApplicationContent content;
     Constrainer constrainer;
+    std::unique_ptr<SettingsWindow> settings;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(StandaloneWindow)
 };

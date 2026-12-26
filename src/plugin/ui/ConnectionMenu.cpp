@@ -50,8 +50,7 @@ void addSending(juce::PopupMenu& menu, SessionRelay& relay)
     constexpr bool isLineEnabled = false;
     if (const auto& unsent = relay.unsentSound())
         menu.addItem(unsentStart
-                         + (unsent->failure ? textOf(*unsent->failure)
-                                            : juce::String(needsSysEx)),
+                         + (unsent->failure ? textOf(*unsent->failure) : juce::String(needsSysEx)),
                      isLineEnabled, false, {});
     if (const auto& fault = relay.projectFault(); !fault.empty())
         menu.addItem(refusedStart + juce::String::fromUTF8(fault.c_str()), isLineEnabled, false, {});
@@ -63,6 +62,12 @@ void addSending(juce::PopupMenu& menu, SessionRelay& relay)
 }
 
 } // namespace
+
+// RQ-MID-002, RQ-STA-013, RQ-STA-016
+juce::String nameOf(editor::Transport transport)
+{
+    return transport == editor::Transport::sysEx ? sysExName : nrpnName;
+}
 
 // RQ-MID-010, RQ-STA-001, RQ-DAW-011
 juce::String textOf(const midi::PortFailure& failure)
@@ -99,8 +104,8 @@ juce::PopupMenu channelChoices(SessionRelay& relay)
 juce::PopupMenu transportChoices(SessionRelay& relay)
 {
     juce::PopupMenu transports;
-    for (const auto& [transport, name] : {std::pair{editor::Transport::sysEx, sysExName}, {editor::Transport::nrpn, nrpnName}})
-        transports.addItem(name, true, relay.session().transport() == transport,
+    for (const auto transport : {editor::Transport::sysEx, editor::Transport::nrpn})
+        transports.addItem(nameOf(transport), true, relay.session().transport() == transport,
                            [&relay, chosen = transport] { relay.chooseTransport(chosen); });
     return transports;
 }

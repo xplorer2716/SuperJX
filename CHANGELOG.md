@@ -36,6 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Command "Send sound" in the menu of the connection state: sends the whole sound to the JX-10.
 - With NRPN chosen, no SysEx message leaves: what needs it, a project included, is kept and not sent. The main display then says
   "NOT SENT: NEEDS SYSEX", and the menu of the connection state gives the reason.
+- Controller input in the standalone program, for a keyboard, a controller or a DAW: notes, controllers, program changes and
+  clock are sent to the JX-10 at once, on a channel of their own if needed. The SysEx and NRPN parameter messages of a controller
+  change the sound, the window and the JX-10.
+- Window "MIDI > Settings..." in the standalone program: the three ports, the channels, the transport, the delay, "all notes off"
+  before what would leave a note held, and a controller for each of the 117 parameters.
+- The changes made on the JX-10 are followed by NRPN too.
 
 ### Fixed
 

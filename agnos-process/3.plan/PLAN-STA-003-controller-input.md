@@ -67,12 +67,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-012: Build the MIDI settings window
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Window with a copy of the settings and the controller table, opened by the menu MIDI, applied when it is accepted.
 - **Requirement refs**: RQ-STA-001, RQ-STA-002, RQ-STA-009, RQ-STA-013, RQ-STA-016
 - **ADR refs**: ADR-STA-002 (DEC-STA-014), ADR-STA-001 (DEC-STA-002, DEC-STA-005), ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-STA-013 and RQ-STA-009, and those of RQ-STA-001 and RQ-STA-002 on the acceptance
 - **Dependencies**: TASK-STA-011
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: 1 tests failed out of 351 in `plugin`, 1 tests failed out of 201 in the clean copy of `core`, none skipped. The new tests did not compile before the code. `SettingsViewTests.cpp` checks each criterion, `MainMenuTests.cpp` the entry of the menu. Real program: the menu opens the window, whose capture was read. Not tried: Windows, macOS, real ports.
+- **Assumptions**: The option of the held notes is a list Yes or No, as the other settings. The window has a fixed size. After a failure of the controller input, it stays open.

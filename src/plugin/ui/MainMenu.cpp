@@ -13,7 +13,6 @@ namespace
 {
 
 using editor::PortDirection;
-using namespace std::chrono_literals;
 
 constexpr auto midiTitle = "MIDI";
 constexpr auto optionsTitle = "Options";
@@ -22,16 +21,21 @@ constexpr auto outputTitle = "Output";
 constexpr auto channelTitle = "Control channel";
 constexpr auto transportTitle = "Transport";
 constexpr auto delayTitle = "Delay between messages";
+constexpr auto settingsTitle = "Settings...";
 constexpr auto sizeTitle = "Window size";
 constexpr auto delayUnit = " ms";
 constexpr auto sizeUnit = " %";
 constexpr int midiIndex = 0;
-/// The shortest delay is the one that is enough for a JX-10 (RQ-STA-016, FACT-GBM-023).
-constexpr std::array<std::chrono::milliseconds, 4> delays{20ms, 30ms, 50ms, 100ms};
 /// Sizes of the window, in percent of the canvas (RQ-STA-016).
 constexpr std::array sizes{75, 100, 125, 150, 175, 200};
 
 } // namespace
+
+// RQ-STA-016, FACT-GBM-023
+juce::String textOf(midi::Duration delay)
+{
+    return juce::String(std::chrono::duration_cast<std::chrono::milliseconds>(delay).count()) + delayUnit;
+}
 
 // DEC-STA-002
 MainMenu::MainMenu(SessionRelay& sessionRelay, WindowSize& size) : relay(sessionRelay), windowSize(size) {}
@@ -51,7 +55,7 @@ juce::PopupMenu MainMenu::getMenuForIndex(int index, const juce::String&)
 // RQ-STA-016: each item applies its own choice.
 void MainMenu::menuItemSelected(int, int) {}
 
-// RQ-STA-016, DEC-STA-002
+// RQ-STA-013, RQ-STA-016, DEC-STA-002
 juce::PopupMenu MainMenu::midiMenu() const
 {
     juce::PopupMenu menu;
@@ -65,10 +69,11 @@ juce::PopupMenu MainMenu::midiMenu() const
     menu.addSubMenu(transportTitle, transportChoices(relay));
 
     juce::PopupMenu pauses;
-    for (const auto delay : delays)
-        pauses.addItem(juce::String(delay.count()) + delayUnit, true, relay.session().delay() == delay,
+    for (const auto delay : offeredDelays)
+        pauses.addItem(textOf(delay), true, relay.session().delay() == delay,
                        [&target = relay, delay] { target.chooseDelay(delay); });
     menu.addSubMenu(delayTitle, pauses);
+    menu.addItem(settingsTitle, onSettings);
     return menu;
 }
 

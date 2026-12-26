@@ -716,9 +716,9 @@ A component token refers to the semantic token shown.
 ### Settings window
 | Field | Value |
 |---|---|
-| Anatomy | rows of a label and a list, a check box or a field; table of one row per parameter, with its name and its controller; line of the refusal; keys that clear the table, cancel and accept |
+| Anatomy | rows of a label and a list; table of one row per parameter, with its name and its controller; line of the refusal; keys that clear the table, cancel and accept |
 | States implemented | idle, hover, pressed, focused, selected (row of the table), disabled, error (refusal) |
-| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.groove`, `border.control`, `text.primary`, `text.disabled`, `type.menu`, `size.targetMinimum`, `space.tight`, `space.default`, `space.loose`, `layout.columnWidth`, `layout.columnWidth` for the height too; a refusal has `text.primary` and the light `light.failure` |
+| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.groove`, `border.control`, `text.primary`, `text.disabled`, `type.menu`, `size.targetMinimum`, `surface.keyEdge`, `space.tight`, `space.default`, `space.loose`, `size.controlHeight` for the width of a key, `layout.columnWidth` for the width and the height; a refusal has `text.primary` and the light `light.failure` |
 | Variants | none; standalone application only. Not scaled with the canvas, like the menu bar |
 | Behaviour owner | RQ-STA-009, RQ-STA-013 |
 

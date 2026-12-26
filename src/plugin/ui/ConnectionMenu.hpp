@@ -14,6 +14,9 @@ void addPortChoices(juce::PopupMenu& menu, SessionRelay& relay, editor::PortDire
 [[nodiscard]] juce::PopupMenu channelChoices(SessionRelay& relay);
 [[nodiscard]] juce::PopupMenu transportChoices(SessionRelay& relay);
 
+/// Name of a transport.
+[[nodiscard]] juce::String nameOf(editor::Transport transport);
+
 /// Name of a port and why it cannot be used.
 [[nodiscard]] juce::String textOf(const midi::PortFailure& failure);
 

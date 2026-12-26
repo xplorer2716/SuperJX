@@ -153,11 +153,13 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/PatchAreaTests.cpp
         ui/SegmentDisplayTests.cpp
         ui/SettingsTests.cpp
+        ui/SettingsViewTests.cpp
         ui/ToneColumnTests.cpp
         ui/WindowBench.cpp
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
-        "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp")
+        "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp"
+        "${PROJECT_SOURCE_DIR}/src/plugin/ui/SettingsView.cpp")
     target_include_directories(superjx_tests_ui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_ui PRIVATE

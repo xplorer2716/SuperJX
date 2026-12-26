@@ -169,7 +169,7 @@ int entryTextWidth(ControlLookAndFeel& look, const juce::String& text, juce::Rec
 
 } // namespace
 
-SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-016][RQ-STA-017][DEC-STA-002]")
+SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-016][RQ-STA-017][RQ-STA-013][DEC-STA-002]")
 {
     GIVEN("the menus")
     {
@@ -178,7 +178,7 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
         {
             CHECK(bench.menu->getMenuBarNames() == juce::StringArray{"MIDI", "Options"});
             CHECK(textsOf(bench.menu->getMenuForIndex(midiIndex, "MIDI")) ==
-                  Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages"});
+                  Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages", "Settings..."});
             CHECK(textsOf(bench.menu->getMenuForIndex(optionsIndex, "Options")) == Texts{"Window size"});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Input")) == Texts{"None", input.name});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Output")) == Texts{"None", output.name, otherOutput.name});
@@ -207,6 +207,16 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
             THEN("this input alone is ticked")
             {
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Input")) == Texts{input.name});
+            }
+        }
+        WHEN("the settings are asked for")
+        {
+            int openings = 0;
+            bench.menu->onSettings = [&openings] { ++openings; };
+            choose(bench.menu->getMenuForIndex(midiIndex, "MIDI"), "Settings...");
+            THEN("the application is told")
+            {
+                CHECK(openings == 1);
             }
         }
         WHEN("a port is connected after the start")

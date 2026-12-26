@@ -182,6 +182,15 @@ ControlLookAndFeel::ControlLookAndFeel()
     setColour(juce::PopupMenu::headerTextColourId, toJuce(design::accentFunction));
     setColour(juce::PopupMenu::highlightedBackgroundColourId, toJuce(design::surfaceKeyLight));
     setColour(juce::PopupMenu::highlightedTextColourId, toJuce(design::textPrimary));
+    setColour(juce::Label::textColourId, toJuce(design::textPrimary));
+    setColour(juce::ComboBox::backgroundColourId, toJuce(design::surfaceKey));
+    setColour(juce::ComboBox::textColourId, toJuce(design::textPrimary));
+    setColour(juce::ComboBox::arrowColourId, toJuce(design::textPrimary));
+    setColour(juce::ComboBox::outlineColourId, toJuce(design::surfaceGroove));
+    setColour(juce::ComboBox::focusedOutlineColourId, toJuce(design::textPrimary));
+    setColour(juce::TextButton::buttonColourId, toJuce(design::surfaceKey));
+    setColour(juce::TextButton::textColourOffId, toJuce(design::textPrimary));
+    setColour(juce::ScrollBar::thumbColourId, toJuce(design::borderControl));
 }
 
 // RQ-GUI-003, RQ-DSN-005, RQ-DSN-013, DEC-DSN-005
@@ -374,6 +383,18 @@ void ControlLookAndFeel::getIdealPopupMenuItemSize(const juce::String& text, boo
 {
     const int height = standardMenuItemHeight > 0 ? standardMenuItemHeight : static_cast<int>(design::sizeTargetMinimum);
     LookAndFeel_V4::getIdealPopupMenuItemSize(text, isSeparator, height, idealWidth, idealHeight);
+}
+
+// RQ-STA-013, RQ-DSN-009, RQ-DSN-015
+juce::Font ControlLookAndFeel::getComboBoxFont(juce::ComboBox&)
+{
+    return fonts->menu();
+}
+
+// RQ-STA-013, RQ-DSN-009, RQ-DSN-015
+juce::Font ControlLookAndFeel::getTextButtonFont(juce::TextButton&, int)
+{
+    return fonts->menu();
 }
 
 // RQ-STA-016, DEC-STA-003
