@@ -29,12 +29,12 @@ already reads C++ with tree-sitter for its fact index (DEC-IDX-005, DEC-IDX-009)
 
 ### DEC-DOC-005: Traceability table written by a tool
 - **Statement**: The tools SHALL use the identifiers of the comments, of the test tags and of the ADRs to write the traceability table between two marks of the document (RQ-DOC-006, RQ-DOC-008).
-- **Rationale**: Each row is then proved by its files. An ADR, not the code, says which decision answers a requirement.
+- **Rationale**: Each row is then proved by its files. An ADR, not the code, says which decision answers a requirement; the ADR itself is given if none of its decisions cites it.
 
 ## Consequences
 - **Easier**: seeing what a change broke in the document; finding a requirement without code or without test.
 - **Harder**: a new class appears in a view only once it is added to the list of this view.
-- **Constrained**: the tools need Python, Node.js and a network connection at their first use. The scenarios are checked for their names and their syntax only: their order must be read again by a person or an agent after a change.
+- **Constrained**: the tools need Python, Node.js and a network connection at their first use. The scenarios are checked for their names, for the owner of the first function of a message and for their syntax only: their order must be read again by a person or an agent after a change.
 
 ## Alternatives Considered
 - **Mermaid for all the diagrams**: one tool only, but the views of tens of classes are hard to read; the owner chose ELK.

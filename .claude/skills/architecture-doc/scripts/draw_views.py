@@ -95,7 +95,7 @@ def classes_graph(groups):
             if layer_of(declared.path) != layer:
                 sys.exit(f"draw_views: {name} is in the layer {layer_of(declared.path)}, and not in {layer}")
             detail = PurePosixPath(declared.path).name
-            boxes.append(box(name, name, f"«interface» {detail}" if declared.is_abstract else detail) | {"layer": layer})
+            boxes.append(box(name, name, f"«{declared.abstraction}» {detail}" if declared.abstraction else detail) | {"layer": layer})
         children.append({"id": f"group {layer}", "children": boxes, "group": layer, "layoutOptions": GROUP_OPTIONS})
     edges = [{"id": f"{start} {relation} {end}", "sources": [start], "targets": [end], "relation": relation}
              for start, relation, end in relations(names)]

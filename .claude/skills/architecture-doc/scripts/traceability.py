@@ -18,6 +18,7 @@ TOOL_FILES = ("cmake", "tools", ".github/workflows", "CMakeLists.txt", "CMakePre
 TEST_FILES = ("tests",)
 READABLE = {".cpp", ".hpp", ".cmake", ".txt", ".json", ".yml", ".yaml", ".py", ".sh", ".md", ".mjs", ".cjs"}
 OWN_FOLDER = ".claude/skills/architecture-doc/"
+SKILL_TESTS = re.compile(r"^\.claude/skills/[^/]+/tests/")  # Their identifiers are samples
 
 
 @cache
@@ -55,13 +56,24 @@ def decisions():
 
 
 @cache
+def records():
+    """ADRs whose text cites each requirement, for those that no decision cites (DEC-DOC-005)."""
+    found = {}
+    for identifier in index():
+        if identifier.startswith("ADR-"):
+            for cited in identifiers_in(definition(identifier)):
+                found.setdefault(cited, set()).add(identifier)
+    return found
+
+
+@cache
 def citations():
     """Identifiers cited by the files of the program and of its tools, and by the tests (DEC-DOC-005)."""
     code = {path: source.cited for path, source in source_files().items()}
     tests = {}
     for group, patterns in ((code, TOOL_FILES), (tests, TEST_FILES)):
         for path in tracked_files(*patterns):
-            if path not in code and Path(path).suffix in READABLE and not path.startswith(OWN_FOLDER):
+            if path not in code and Path(path).suffix in READABLE and not path.startswith(OWN_FOLDER) and not SKILL_TESTS.match(path):
                 text = " ".join((ROOT / path).read_text(encoding="utf-8").replace("//", " ").split())
                 group[path] = identifiers_in(text)
     return code, tests
@@ -106,7 +118,7 @@ def table():
                   f"Source: [{PurePosixPath(document).name}](../{document})", "",
                   "| Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |", "|---|---|---|---|"]
         for requirement in requirements:
-            chosen = ", ".join(sorted(decisions().get(requirement, ()))) or NONE
+            chosen = ", ".join(sorted(decisions().get(requirement) or records().get(requirement, ()))) or NONE
             lines.append(f"| **{requirement}** {index()[requirement][3]} | {chosen} | "
                          f"{shown(files_citing(requirement, code), 'src/')} | {shown(files_citing(requirement, tests), 'tests/')} |")
         lines += ["", "</details>", ""]

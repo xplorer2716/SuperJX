@@ -26,13 +26,21 @@ npm install --prefix .claude/skills/architecture-doc
    `<python> .claude/skills/architecture-doc/scripts/draw_views.py [view]`
 3. Refresh the index with the skill `agnos-index`, then the table:
    `<python> .claude/skills/architecture-doc/scripts/traceability.py`
-4. Check the names, the files, the identifiers and the table:
+4. Check the names, the files, the links, the identifiers and the table (limits below):
    `<python> .claude/skills/architecture-doc/scripts/check_document.py`
 5. Draw the Mermaid blocks, where Playwright is installed (a second argument is a folder for the pictures):
    `node .claude/skills/architecture-doc/scripts/render_mermaid.cjs docs/architecture.md`
 6. Look at the pictures that changed, then commit them with the document.
 
 The check fails on a fault. The requirements without code or test are listed only: section 8 of the document gives their reasons.
+
+## Limits of the check
+
+- In a diagram, the function that starts a message must be one of its receiver. The other functions of the message, and those of a
+  message to itself, must only exist somewhere in the code.
+- A class of one word, such as "Canvas", is not recognised inside the sentence of a diagram.
+- A member that a class could inherit from JUCE must only be written somewhere in the code.
+- The relations of the class diagrams written by hand, and the order of the scenarios, are not checked.
 
 ## Files
 

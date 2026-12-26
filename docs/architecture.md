@@ -66,7 +66,7 @@ One static library per layer (DEC-BLD-003), so that a forbidden dependency does 
 | `src/midi_juce` | MIDI devices of the system, through JUCE | The synthesizer | DEC-MID-002, DEC-DAW-008 |
 | `src/design` | Visual values, generated from `data/design-tokens.json` | Everything else | DEC-DSN-001 to DEC-DSN-004 |
 | `src/plugin` | Host, settings, life of the session | — | ADR-DAW-001, ADR-STA-001 |
-| `src/plugin/ui` | Drawing and gestures | Ports, messages | ADR-GUI-001, ADR-DSN-001 |
+| `src/plugin/ui` | Drawing and gestures, names of the ports | Messages, opening of the ports | ADR-GUI-001, ADR-DSN-001 |
 
 `src/plugin` and `src/plugin/ui` include each other: they are two folders of **one** target. `Processor` creates the window, which reads the
 relay. The number of files counts headers and sources; `Tokens.hpp`, generated in the build folder, is not among them.
@@ -90,14 +90,14 @@ flowchart BT
 ```
 
 - The four sources at the bottom right are compiled in the program only: the plugin has no code to read its settings (RQ-STA-018, DEC-STA-005).
-- The `core` preset builds the layers without the plugin, `plugin` builds everything (RQ-BLD-002, RQ-BLD-003). Each layer has its test
+- The `core` preset builds the layers that need no device nor window: neither `midi_juce` nor the plugin; `plugin` builds everything (RQ-BLD-002, RQ-BLD-003). Each layer has its test
   program; the Steinberg validator checks the plugin (RQ-DAW-016, DEC-DAW-011).
 - JUCE and Catch2 come at fixed versions (RQ-BLD-001, DEC-BLD-001, DEC-BLD-002, DEC-BLD-006).
 
 ## 3. Classes
 
 Relations read in the code by tree-sitter (DEC-DOC-002): "holds" is a member by value or by a smart pointer, "refers to" a member that
-is a reference or a pointer.
+is a reference or a pointer. «interface» marks a class with pure virtual functions only, «abstract» one that has code too.
 
 ### 3.1 Whole program
 
@@ -138,6 +138,8 @@ Four interfaces turn the dependencies around, so that the low layers know nothin
 
 ![Classes of the window](images/architecture/classes-window.svg)
 
+- `ApplicationContent` holds the `EditorWindow` in the program, and the host holds it in a plugin. Both know it as a
+  `juce::AudioProcessorEditor`, so the pictures have no arrow for it.
 - `EditorWindow` is the only one that knows the scale; `Canvas` has a fixed logical size (RQ-DSN-008, DEC-DSN-007).
 - No control holds a value: `ParameterControl` reads the session and gives it the gestures of the user (DEC-GUI-004).
 - The places are computed from the parameter descriptions and the tokens, without JUCE, in `src/plugin/ui/ControlLayout.cpp` (DEC-GUI-003).
@@ -189,13 +191,20 @@ flowchart LR
 
 | Thread | Life | May | Must not |
 |---|---|---|---|
-| Message | The program or the host | Change the sound, open and close ports, draw | Wait for a sending of the queue |
+| Message | The program or the host | Change the sound, open and close ports, draw | Wait for the queue. Closing or changing the output waits for the played messages, 100 ms at most, then for the current message |
 | Sending | While an output is open (RQ-MID-009) | Call `OutputPort::send()`, which can block; apply the changes of the host | Call the window or the observer |
 | MIDI input, one for each port | While the port is open | Fill the inbox and the played line | Wait for the message thread (DEC-STA-008) |
 | Audio | The host | Write in the mailbox | Allocate, lock, call a device (RQ-DAW-014) |
 
-**Who owns the state.** The message thread makes every change of the sound, with one exception: the sending thread applies the changes
-of the host just before it encodes a message, so that automation goes on when the message thread is busy (DEC-MID-006, DEC-DAW-005).
+**Who owns the state.** The message thread makes every change of the sound, except those of the host, which wait in the mailbox and are
+applied under the lock by the first of three threads:
+
+- the sending thread, just before it encodes a message, so that automation goes on when the message thread is busy (DEC-MID-006, DEC-DAW-005);
+- the thread on which the host asks for the state of the project, whatever it is: `SessionCore::sound()` applies them first, so that
+  the project holds the last values (RQ-DAW-006). DEC-MID-006 does not name this case (section 7);
+- the message thread, every 20 ms, while no output is open, hence no sending thread (DEC-DAW-005).
+
+In all cases, the window is told on the message thread.
 
 **Locks.** An arrow means "can be taken while the first is held". There is no cycle.
 
@@ -215,7 +224,7 @@ messages have 100 ms at most to leave (RQ-STA-012, DEC-STA-015).
 
 **Timers of the message thread**: 20 ms in `SessionRelay::HostReader`, useful only without an open output (DEC-DAW-005); 25 times per
 second for the lights of the ports, while the window is open (DEC-STA-016); 500 ms after the last change of size of the program
-(DEC-STA-006).
+(DEC-STA-006); one retry after 100 ms when the program quits with a menu open.
 
 ## 5. Data
 
@@ -264,6 +273,43 @@ one choice for two parameters (RQ-DAW-002, DEC-STA-012).
 | `ProjectState` | Project of the host | `Processor::getStateInformation()` | JSON: format, ROM, bytes of both Tones and of the Patch in hexadecimal, `MidiSettings` | RQ-DAW-006, RQ-DAW-007, DEC-DAW-006 |
 | `MidiSettings`, `ControllerSettings`, width of the window | `SuperJX/settings.json` in the data folder of the user | `SettingsKeeper` | JSON: ports, channel, transport, delay, then the optional parts of the program | RQ-STA-003, RQ-STA-019, DEC-STA-004, DEC-STA-006, DEC-STA-013 |
 
+```mermaid
+classDiagram
+    direction LR
+    class ProjectState {
+        sound
+        settings
+    }
+    class MidiSettings {
+        input, output
+        channel
+        transport
+        delay
+    }
+    class LoadedSettings {
+        settings
+        windowWidth
+        controller
+    }
+    class ControllerSettings {
+        port
+        playingChannel
+        releasesNotes
+        assignments
+    }
+    class PortInfo {
+        identifier
+        name
+    }
+    ProjectState *-- MidiSettings
+    LoadedSettings *-- MidiSettings
+    LoadedSettings *-- ControllerSettings
+    MidiSettings o-- "0..2" PortInfo
+    ControllerSettings o-- "0..1" PortInfo
+```
+
+`LoadedSettings` is what `settings.json` gives. A port is saved with its identifier and its name, to be found again (6.1).
+
 A text is checked whole before anything changes: a fault refuses it all (RQ-DAW-012, RQ-STA-004). A project never holds the
 controller settings (RQ-STA-018). SuperJX has no library of sounds yet.
 
@@ -272,10 +318,10 @@ controller settings (RQ-STA-018). SuperJX has no library of sounds yet.
 | Message | Carries | Sent for | Received from |
 |---|---|---|---|
 | IPR (`ParameterMessage`) | One or more values | One change, with SysEx | JX-10, controller |
-| APR (`SoundMessage`) | A whole Tone or Patch | Copy of a Tone, whole Patch, project | JX-10, controller |
+| APR (`SoundMessage`) | A whole Tone or Patch | Copy of a Tone, whole sound of a project or on request, sound received from the controller | JX-10, controller |
 | PGR (`ProgramMessage`) | A program number | Never | JX-10 |
 | BLD (`BulkToneMessage`) | A Tone of the memory | Never | Decoded, then ignored by the session |
-| NRPN | One Tone value, in three controllers | One change, with NRPN | JX-10, controller |
+| NRPN | One value of a Tone, or of both, in three controllers | One change, with NRPN; one for both Tones when A+B is on | JX-10, controller |
 
 RQ-SYX-001 to RQ-SYX-008, RQ-MID-003, RQ-MID-015, RQ-STA-020, RQ-STA-021.
 
@@ -307,26 +353,31 @@ sequenceDiagram
     S->>C: starting sound, unconfirmed
     A->>K: constructor
     K->>K: SettingsFile::load()
-    alt file refused
-        K-->>A: report(), shown later, initial settings kept
-    end
     K->>R: applySettings()
     R->>S: channel, transport, delay
     R->>P: inputs(), outputs()
     Note over R: port found by identifier, else by its only name
-    R->>S: chooseInput(), chooseOutput()
-    S->>P: openInput(), openOutput()
-    alt output opened
-        S->>S: SendingThread created
-        S->>C: startOutput()
-    else refused or missing
-        S-->>R: portFailed(), kept for the window
+    alt saved port not in the list
+        R->>R: failure kept under the saved name, nothing is opened
+    else found
+        R->>S: chooseInput(), chooseOutput()
+        S->>P: openInput(), openOutput()
+        alt output opened
+            S->>S: SendingThread created
+            S->>C: startOutput()
+        else refused
+            S-->>R: portFailed(), kept for the window
+        end
     end
     K->>R: applyController(), third port and assignments
+    opt file refused
+        K-->>A: report(), shown later, the initial settings are in use
+    end
     K->>R: onChoice(), each later choice is saved
     A->>W: constructor
-    W->>R: offerController(), then setListener() by EditorWindow
-    W->>W: reads the whole state and shows it
+    W->>R: offerController()
+    W->>W: Canvas reads the whole state and shows it
+    W->>R: setListener(), by EditorWindow
 ```
 
 Decisions: DEC-STA-001, DEC-STA-004, DEC-STA-013, DEC-GUI-002, DEC-MID-002. In a host, the same `Processor` is created without
@@ -419,7 +470,8 @@ sequenceDiagram
 - The editor wins over a value received before its own change, since its message reaches the JX-10 last (DEC-MID-007).
 - A program change gives a number, not values: the Tone, or the Patch with both Tones, is marked as unconfirmed until its APR message
   comes (RQ-MID-013).
-- The inbox holds 4096 messages. Beyond, the oldest is lost and the whole sound becomes unconfirmed.
+- The inbox holds 4096 messages. Beyond, the oldest is lost; if it came from the present synthesizer input, the whole sound
+  becomes unconfirmed.
 
 ### 6.4 Automation by the host
 
@@ -456,13 +508,13 @@ sequenceDiagram
     R->>W: soundChanged(), by dispatch()
     Note over H,W: the other direction
     R->>P: report(), after a change of the user, the JX-10 or a project
-    P->>H: setValueNotifyingHost(), within a gesture
+    P->>H: setValueNotifyingHost(), within a gesture, its lock released
     H->>M: the same value comes back
     Note over P: known for one second, ignored by takeEcho()
 ```
 
-RQ-DAW-001 to RQ-DAW-005, RQ-DAW-014, RQ-DAW-015; DEC-DAW-005, DEC-DAW-010, DEC-DAW-012. Without an open output there is no sending
-thread: `SessionRelay::HostReader` calls `EditorSession::readHostChanges()` every 20 ms.
+RQ-DAW-001 to RQ-DAW-005, RQ-DAW-014, RQ-DAW-015; DEC-DAW-005, DEC-DAW-010, DEC-DAW-012. A change that has no host parameter, such as a
+name, only marks the project as modified (`Processor::tellModified()`). Without an open output there is no sending thread: `SessionRelay::HostReader` calls `EditorSession::readHostChanges()` every 20 ms.
 
 ### 6.5 Reload of a project
 
@@ -491,16 +543,19 @@ sequenceDiagram
         R->>S: replaceSound(), before any port opens
         S->>C: replaceSound(), queue emptied, sound unconfirmed
         S-->>R: soundChanged(), origin project
-        R->>S: applySettings(), then ports opened as in 6.1
+        R->>R: applySettings(), channel, transport, delay, then ports as in 6.1
         R->>S: sendSound()
-        S->>C: sendSound(), Patch, Tone A, Tone B queued
+        S->>C: sendSound()
         alt SysEx chosen and output open
+            C->>C: Patch, Tone A, Tone B queued
             S->>T: wake()
             T->>C: next(now)
             T->>JX: APR Patch, APR Tone A, APR Tone B
-        else no output, or NRPN chosen
+        else output chosen, but not open or with NRPN
             C-->>S: nothing queued
-            R->>R: UnsentSound, with its reason
+            R->>R: UnsentSound, with its reason, and the warning of 6.7 if NRPN is the only one
+        else no output chosen
+            C-->>S: nothing queued, nothing to report
         end
     end
 ```
@@ -530,6 +585,7 @@ sequenceDiagram
         participant T as SendingThread
     end
     box rgb(253,232,215) Message thread
+        participant R as SessionRelay
         participant S as EditorSession
     end
     participant JX as JX-10
@@ -545,13 +601,15 @@ sequenceDiagram
     opt release of the notes chosen
         C->>C: all notes off, played first
     end
-    C->>S: dispatch asked
+    C->>R: dispatch asked
+    R->>S: dispatch()
     T->>JX: program change, on the control channel
     S->>C: applyNext()
     C-->>S: Patch and both Tones unconfirmed
     K->>I: assigned controller
     I->>C: receiveController(), put in the inbox
-    C->>S: dispatch asked
+    C->>R: dispatch asked
+    R->>S: dispatch()
     S->>C: applyNext(), change with the origin user
     S->>T: wake()
     T->>JX: IPR or NRPN, after the pause
@@ -590,7 +648,7 @@ sequenceDiagram
     H->>C: Patch parameter automated by 6.4, kept but not queued
     S->>R: soundChanged()
     R->>S: unavailability()
-    R->>R: noteSending(), sending blocked
+    R->>R: noteSending(), sending blocked if an output is open
     R->>W: soundChanged()
     W->>W: "NOT SENT: NEEDS SYSEX"
     alt SysEx chosen
@@ -659,16 +717,23 @@ stateDiagram-v2
 
 ## 7. Differences between the ADRs and the code
 
-The decisions are followed. Some names and details of the ADR diagrams, drawn before the code, are not those of the code:
+The decisions are followed, except on one point: DEC-MID-006 names the sending thread as the only one, beside the message thread, that
+applies the values of the host, whereas `SessionCore::sound()` applies them too, on the thread that asks for the state of the project.
+
+Some names and details of the ADR diagrams, drawn before the code, are not those of the code:
 
 | ADR | In its diagrams | In the code |
 |---|---|---|
 | ADR-MID-001 | Interface "Transport", with "SysexTransport" and "NrpnTransport" | Interface `Encoder`, with `SysExEncoder` and `NrpnEncoder`; `Transport` is the enumeration of the choice |
 | ADR-MID-001 | The sending thread and the queue are linked to `EditorSession` | `SessionCore` holds the queue and is the `MessageSource` of the thread |
+| ADR-MID-001 | "MidiInputPort", "MidiOutputPort", "JuceInput", "JuceOutput", "SimulatedInput", "SimulatedOutput" | `InputPort`, `OutputPort`, `JucePorts::Input`, `JucePorts::Output`, `SimulatedPorts::Input`, `SimulatedPorts::Output` |
+| ADR-GUI-001 | `ParameterControl` is linked to the relay, and held by `Canvas` | It refers to `EditorSession`, and `ControlSections` holds it, in a `ToneColumn` or in the `PatchArea` |
+| ADR-DAW-001 | "SuperJxProcessor" holds the mailbox, which has "write" and "takeChanges" and gives its changes to the session | `Processor` holds `HostParameters`, which holds `HostMailbox`, with `HostMailbox::put()` and `HostMailbox::take()`; the session asks for the changes through `HostChanges` |
 | ADR-DAW-001 | The ports are opened before the sound is loaded, by "load(sound)" | `replaceSound()` comes before the ports, then `sendSound()` (6.5) |
 | ADR-DAW-001 | "OutputReservation", linked to the session | `Reservation`, held by `JucePorts::Output` |
 | ADR-STA-001 | The application holds `SettingsFile`, the window holds `MainMenu` | `SettingsKeeper` holds the file, `ApplicationContent` holds the menu |
 | ADR-STA-002 | Classes "PlayedLine" and "Inbox" | Members of `SessionCore` |
+| ADR-STA-002 | "positionFor", in `SoundChoice` | `SoundChoice::changeFor()` |
 
 Points that the architecture leaves open:
 
@@ -680,6 +745,9 @@ Points that the architecture leaves open:
 
 The table comes from the identifiers written in the ADRs, in the comments of the code and in the tests (DEC-DOC-005). A file without a
 folder prefix is in `src/` or `tests/`, as the column says; the others are given from the root.
+
+The column of the decisions gives those that cite the requirement or that it cites; if there is none, the ADRs whose text cites it. A dash
+means that no ADR does; a comment of the code can name a decision all the same, as DEC-MID-002 for RQ-MID-010.
 
 A requirement without code or without test is not always a fault:
 
@@ -702,7 +770,7 @@ Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-0
 | Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |
 |---|---|---|---|
 | **RQ-BLD-001** Dependency retrieval at fixed versions | DEC-BLD-001 | `.claude/skills/linux-checks/scripts/checks.sh`, `CMakeLists.txt` | — |
-| **RQ-BLD-002** Plugin and standalone deliverables | — | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/StandaloneApp.cpp` | `plugin/ProcessorTests.cpp` |
+| **RQ-BLD-002** Plugin and standalone deliverables | ADR-BLD-001 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/StandaloneApp.cpp` | `plugin/ProcessorTests.cpp` |
 | **RQ-BLD-003** Test execution without user interface | DEC-CIN-005, DEC-DSN-004, DEC-PRM-002 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `.github/workflows/ci.yml`, `CMakeLists.txt` | `CMakeLists.txt`, `design/DocumentText.hpp`, `design/LayoutTests.cpp` |
 | **RQ-BLD-004** Dependency direction between layers | DEC-BLD-003, DEC-DSN-004 | `CMakeLists.txt`, `design/CMakeLists.txt`, `tools/hardware_check/CMakeLists.txt` | `design/TokensTests.cpp`, `structure/LayerIncludes.cpp`, `structure/LayerIncludesTests.cpp` |
 | **RQ-BLD-005** Compiler warning count | DEC-BLD-004, DEC-CIN-004 | `CMakeLists.txt` | — |
@@ -803,7 +871,7 @@ Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-0
 | **RQ-GUI-012** Connection state | DEC-GUI-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/component_sheet/Main.cpp` | `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-013** Unavailable functions greyed | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/CommandStripTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
 | **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
-| **RQ-GUI-015** Language of the interface | — | `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp` |
+| **RQ-GUI-015** Language of the interface | ADR-GUI-001 | `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp` |
 | **RQ-GUI-017** Value change with the alpha dial | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/ControlsTests.cpp` |
 | **RQ-GUI-018** Choice of the transport | — | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionPanel.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-021** Warning of a blocked sending | DEC-GUI-005, DEC-GUI-007 | `plugin/SessionRelay.cpp`, `plugin/ui/Canvas.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/DisplaysTests.cpp` |
@@ -823,15 +891,15 @@ Source: [FTR-MID-001-midi-communication.md](../agnos-process/1.requirements/FTR-
 | **RQ-MID-003** NRPN number for each target | DEC-STA-009 | `editor/Encoder.cpp`, `editor/NrpnReader.cpp`, `editor/SessionCore.cpp`, `tools/hardware_check/CMakeLists.txt`, `tools/hardware_check/Describe.cpp`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EncoderTests.cpp`, `editor/NrpnReaderTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/HardwareCheckTests.cpp` |
 | **RQ-MID-004** Report of functions without transport | DEC-MID-005 | `editor/EditorSession.cpp`, `editor/Encoder.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp` | `editor/EditorSessionTests.cpp`, `editor/EncoderTests.cpp`, `editor/PatchEditingTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
 | **RQ-MID-005** Delay between outgoing messages | DEC-STA-007 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `midi/SendingThread.cpp`, `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `tools/window_timing/Main.cpp` | `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PlayedMessagesTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendQueueTests.cpp`, `midi/SendingThreadTests.cpp` |
-| **RQ-MID-006** Replacement of outdated waiting values | DEC-DAW-005, DEC-MID-003 | `.claude/skills/facts-index/tests/test_cpp.py`, `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PatchEditingTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `midi/SendQueueTests.cpp` |
-| **RQ-MID-007** Following of changes made on the synthesizer | — | `editor/Change.cpp`, `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `tools/hardware_check/Describe.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp`, `tools/hardware_check/Main.cpp`, `tools/hardware_check/RecordingPorts.cpp` | `editor/ChangeTests.cpp`, `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/DescribeTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp`, `ui/WindowBench.cpp` |
+| **RQ-MID-006** Replacement of outdated waiting values | DEC-DAW-005, DEC-MID-003 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PatchEditingTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `midi/SendQueueTests.cpp` |
+| **RQ-MID-007** Following of changes made on the synthesizer | ADR-GUI-001 | `editor/Change.cpp`, `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `tools/hardware_check/Describe.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp`, `tools/hardware_check/Main.cpp`, `tools/hardware_check/RecordingPorts.cpp` | `editor/ChangeTests.cpp`, `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/DescribeTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp`, `ui/WindowBench.cpp` |
 | **RQ-MID-008** Loop prevention | DEC-GUI-004, DEC-MID-004 | `editor/Change.cpp`, `editor/SessionCore.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp` | `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `plugin/HostReportTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-MID-009** Operation without a synthesizer | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendingThread.cpp`, `plugin/SessionRelay.cpp` | `editor/EditorSessionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `midi/SendingThreadTests.cpp` |
 | **RQ-MID-010** Report of a port failure | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendingThread.cpp`, `midi/SimulatedPorts.cpp`, `midi_juce/JucePorts.cpp`, `midi_juce/ListWatch.cpp`, `midi_juce/Messages.cpp`, `midi_juce/Reservation.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/SettingsView.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp`, `tools/hardware_check/Main.cpp`, `tools/hardware_check/RecordingPorts.cpp`, `tools/hardware_check/StreamTerminal.cpp` | `editor/ControllerPortTests.cpp`, `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/SessionCoreTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp`, `midi_juce/JucePortsTests.cpp`, `midi_juce/ListWatchTests.cpp`, `midi_juce/MessagesTests.cpp`, `midi_juce/ReservationTests.cpp`, `plugin/ControllerSettingsTests.cpp`, `plugin/ProcessorTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-MID-013** Report of an unconfirmed program change | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp` | `editor/CoreBench.hpp`, `editor/SessionCoreTests.cpp` |
 | **RQ-MID-014** Neutral starting sound | DEC-PRM-006 | `editor/SessionCore.cpp`, `jx10/ParameterSet.cpp` | `editor/SessionCoreTests.cpp`, `editor/SoundMessages.hpp`, `jx10/ParameterSetTests.cpp` |
 | **RQ-MID-015** Following of NRPN changes from the synthesizer | DEC-STA-009 | `editor/NrpnReader.cpp`, `editor/SessionCore.cpp`, `jx10/ParameterSet.cpp` | `editor/NrpnReaderTests.cpp`, `editor/NrpnReceptionTests.cpp` |
-| **RQ-MID-011** Duration of a change request | — | `editor/EditorSession.cpp`, `midi/SendingThread.cpp`, `midi/SimulatedPorts.cpp`, `plugin/SessionRelay.cpp` | `editor/EditorSessionTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp` |
+| **RQ-MID-011** Duration of a change request | ADR-MID-001 | `editor/EditorSession.cpp`, `midi/SendingThread.cpp`, `midi/SimulatedPorts.cpp`, `plugin/SessionRelay.cpp` | `editor/EditorSessionTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp` |
 | **RQ-MID-012** Test coverage without hardware | DEC-GUI-002, DEC-MID-001 | `midi/SendQueue.cpp`, `midi/SimulatedPorts.cpp` | `CMakeLists.txt`, `PendingMessages.cpp`, `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/SoundMessages.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `hardware_check/StreamTerminalTests.cpp`, `midi/SendQueueTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp`, `midi_juce/JucePortsTests.cpp`, `plugin/HostBench.hpp`, `plugin/ProcessorTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/WindowBench.{cpp,hpp}` |
 
 </details>
@@ -859,11 +927,11 @@ Source: [FTR-PRM-001-parameter-descriptions.md](../agnos-process/1.requirements/
 | Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |
 |---|---|---|---|
 | **RQ-PRM-001** Parameter description outside the code | DEC-PRM-001, DEC-PRM-005 | `jx10/ParameterSet.cpp`, `plugin/SessionRelay.cpp` | `jx10/ParameterSetTests.cpp`, `plugin/HostReportTests.cpp` |
-| **RQ-PRM-002** Tone parameter coverage | — | `jx10/ParameterSet.cpp` | `jx10/ParameterFactsTests.cpp`, `jx10/ParameterSetTests.cpp` |
-| **RQ-PRM-003** Patch parameter coverage | — | `jx10/ParameterSet.cpp` | `jx10/ParameterFactsTests.cpp`, `jx10/ParameterSetTests.cpp` |
+| **RQ-PRM-002** Tone parameter coverage | ADR-PRM-001 | `jx10/ParameterSet.cpp` | `jx10/ParameterFactsTests.cpp`, `jx10/ParameterSetTests.cpp` |
+| **RQ-PRM-003** Patch parameter coverage | ADR-PRM-001 | `jx10/ParameterSet.cpp` | `jx10/ParameterFactsTests.cpp`, `jx10/ParameterSetTests.cpp` |
 | **RQ-PRM-004** Position of stepped values | — | `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp` | `jx10/ParameterSetTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-PRM-006** Displayed scale of continuous values | DEC-PRM-005 | `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp` | `jx10/ParameterSetTests.cpp`, `plugin/HostParametersTests.cpp`, `ui/AlphaDialTests.cpp`, `ui/DisplaysTests.cpp` |
-| **RQ-PRM-005** Rejection of an invalid description | — | `jx10/ParameterSet.cpp`, `jx10/Protocol.cpp`, `jx10/SysEx.cpp` | `jx10/ParameterSetTests.cpp`, `jx10/ProtocolTests.cpp` |
+| **RQ-PRM-005** Rejection of an invalid description | ADR-PRM-001 | `jx10/ParameterSet.cpp`, `jx10/Protocol.cpp`, `jx10/SysEx.cpp` | `jx10/ParameterSetTests.cpp`, `jx10/ProtocolTests.cpp` |
 
 </details>
 
@@ -878,23 +946,23 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 | **RQ-STA-002** Rejection of a shared input port | DEC-STA-014 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/SettingsView.cpp` | `plugin/ControllerSettingsTests.cpp`, `ui/SettingsTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-STA-003** Restoration of the MIDI settings | DEC-STA-013 | `editor/SessionCore.cpp`, `plugin/ControllerSettings.cpp`, `plugin/JsonText.cpp`, `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp` | `editor/ControllerPortTests.cpp`, `plugin/ControllerSettingsTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-004** Start without readable settings | — | `plugin/ControllerSettings.cpp`, `plugin/JsonText.cpp`, `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp` | `ui/SettingsTests.cpp` |
-| **RQ-STA-005** Transmission of played messages | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/SettingsView.cpp` | `editor/ControllerChangesTests.cpp`, `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp` |
+| **RQ-STA-005** Transmission of played messages | ADR-STA-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/SettingsView.cpp` | `editor/ControllerChangesTests.cpp`, `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp` |
 | **RQ-STA-006** Patch selection from the controller | DEC-STA-011 | `editor/SessionCore.cpp` | `editor/PlayedMessagesTests.cpp` |
 | **RQ-STA-007** Parameter changes by assigned controllers | DEC-STA-010 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp` | `editor/ControllerAssignmentTests.cpp`, `editor/ControllerPortTests.cpp` |
 | **RQ-STA-008** Conversion of controller values | — | `editor/SessionCore.cpp`, `editor/SoundChoices.cpp` | `editor/SoundChoicesTests.cpp` |
 | **RQ-STA-009** Assignment of controllers to parameters | DEC-STA-012 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `plugin/ControllerSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/SettingsView.cpp` | `editor/ControllerAssignmentTests.cpp`, `editor/SoundChoicesTests.cpp`, `plugin/ControllerSettingsTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-STA-010** Priority of the pointer over a controller | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `plugin/ui/ParameterControl.cpp` | `editor/ControllerAssignmentTests.cpp`, `ui/ToneColumnTests.cpp` |
-| **RQ-STA-011** Transmission of system messages | — | `editor/SessionCore.cpp` | `editor/PlayedMessagesTests.cpp` |
+| **RQ-STA-011** Transmission of system messages | ADR-STA-002 | `editor/SessionCore.cpp` | `editor/PlayedMessagesTests.cpp` |
 | **RQ-STA-020** Parameter changes by controller SysEx | DEC-STA-010 | `editor/Change.cpp`, `editor/EditorSession.cpp`, `editor/SessionCore.cpp` | `editor/ControllerChangesTests.cpp`, `editor/ControllerPortTests.cpp`, `plugin/ControllerSettingsTests.cpp` |
 | **RQ-STA-021** Parameter changes by controller NRPN | DEC-STA-009, DEC-STA-010 | `editor/EditorSession.cpp`, `editor/NrpnReader.cpp`, `editor/SessionCore.cpp`, `jx10/ParameterSet.cpp` | `editor/ControllerChangesTests.cpp`, `editor/ControllerPortTests.cpp`, `editor/NrpnReaderTests.cpp` |
 | **RQ-STA-012** Release of held notes | DEC-STA-015 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp` | `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp`, `plugin/ControllerSettingsTests.cpp` |
-| **RQ-STA-013** MIDI settings window | — | `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/SettingsView.cpp` | `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsViewTests.cpp` |
+| **RQ-STA-013** MIDI settings window | ADR-STA-001 | `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/SettingsView.cpp` | `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-STA-014** Display of the port activity | DEC-STA-016 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/Light.cpp` | `ui/ConnectionPanelTests.cpp` |
 | **RQ-STA-016** Menu bar of the application | DEC-STA-014 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp` | `editor/EditorSessionTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
-| **RQ-STA-017** Absence of audio | — | `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp` | `ui/MainMenuTests.cpp` |
+| **RQ-STA-017** Absence of audio | ADR-STA-001 | `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp` | `ui/MainMenuTests.cpp` |
 | **RQ-STA-018** Separation from the hosted plugin | DEC-GUI-005, DEC-STA-005, DEC-STA-013 | `plugin/CMakeLists.txt`, `plugin/SessionRelay.cpp`, `plugin/SettingsFile.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/SettingsView.cpp` | `CMakeLists.txt`, `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-019** Restoration of the window size | DEC-STA-006 | `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp` | `ui/SettingsTests.cpp` |
-| **RQ-STA-015** Transmission time of played messages | — | `editor/SessionCore.cpp` | `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp` |
+| **RQ-STA-015** Transmission time of played messages | ADR-STA-002 | `editor/SessionCore.cpp` | `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp` |
 
 </details>
 

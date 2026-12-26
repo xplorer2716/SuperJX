@@ -34,7 +34,8 @@ class Type:
     path: str
     bases: list = field(default_factory=list)
     members: list = field(default_factory=list)  # (relation, name of the type)
-    is_abstract: bool = False
+    declared: set = field(default_factory=set)  # Names of its own members
+    abstraction: str = ""  # "interface" if it has pure virtual functions only, "abstract" if it has others
 
 
 @dataclass
@@ -117,10 +118,15 @@ def _bases(node):
     return [text_of(base).split("::")[-1] for base in clause.named_children if base.type in ("type_identifier", "qualified_identifier")]
 
 
-def _is_abstract(body):
-    """Tells whether a type has a pure virtual function (RQ-DOC-007)."""
-    return any(item.type == "field_declaration" and re.search(r"=\s*0\s*;$", text_of(item)) and "virtual" in text_of(item)
-               for item in body.named_children)
+def _abstraction(body, name):
+    """Tells an interface, which has pure virtual functions only, from an abstract class with code of its own (RQ-DOC-007)."""
+    special = {name, f"~{name}", "operator="}
+    functions = [item for item in body.named_children
+                 if CPP.symbol_of(item).kind in ("declaration", "function") and not set(CPP.symbol_of(item).names) <= special]
+    pure = [item for item in functions if re.search(r"=\s*0\s*;$", text_of(item))]
+    if not pure:
+        return ""
+    return "interface" if len(pure) == len(functions) else "abstract"
 
 
 def _types(node, path, scope=()):
@@ -130,8 +136,9 @@ def _types(node, path, scope=()):
         if symbol.kind in TYPE_KINDS:
             name = "::".join((*scope, symbol.names[0]))
             specifier = symbol.members.parent
-            yield Type(name, symbol.kind, path, _bases(specifier), list(_members(symbol.members)),
-                       _is_abstract(symbol.members))
+            declared = {each for item in symbol.members.named_children for each in CPP.symbol_of(item).names}
+            yield Type(name, symbol.kind, path, _bases(specifier), list(_members(symbol.members)), declared,
+                       _abstraction(symbol.members, symbol.names[0]))
             yield from _types(symbol.members, path, (name,))
         elif symbol.members is not None:
             yield from _types(symbol.members, path, scope)
@@ -159,6 +166,7 @@ def source_files():
     return {path: read_source(path) for path in tracked_files(SOURCES) if Path(path).suffix in CPP_SUFFIXES}
 
 
+@cache
 def all_types():
     """Types of the program, by name; two of them with one name are a list (RQ-DOC-007)."""
     types = {}
@@ -166,6 +174,14 @@ def all_types():
         for each in source.types:
             types.setdefault(each.name, []).append(each)
     return types
+
+
+def has_member(name, member):
+    """Tells whether a type of the program or one of its bases declares a member, or is built or destroyed by it (RQ-DOC-008)."""
+    own = name.split("::")[-1]
+    return any(member in each.declared or member in (own, f"~{own}")
+               or any(base != name and has_member(base, member) for base in each.bases)
+               for each in all_types().get(name, []))
 
 
 def resolved(target, scope, names):

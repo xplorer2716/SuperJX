@@ -49,7 +49,7 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
 ### RQ-DOC-004: Static architecture in one document
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The file `docs/architecture.md` SHALL describe the context of the program, its layers with their allowed dependencies, the main classes of each layer with their relations, its threads, its stored data and its deliverables, with a diagram for each of these views.
+- **Statement**: The file `docs/architecture.md` SHALL describe the context of the program, its layers with their allowed dependencies, the classes listed in the `views.json` of its tools with their relations, its threads, its stored data and its deliverables, with a diagram for each of these views.
 - **Rationale**: Asked by the owner. Each ADR shows one subject: nothing shows the whole.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -61,7 +61,7 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
 ### RQ-DOC-005: Main scenarios of the architecture
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The file `docs/architecture.md` SHALL describe the dynamic behaviour by the most important scenarios, each with a sequence diagram that tells the thread of each step and the objects of RQ-DOC-004 that take part.
+- **Statement**: The file `docs/architecture.md` SHALL describe the dynamic behaviour by eight scenarios (start of the standalone program, change by the user, change on the JX-10, automation by the host, reload of a project, notes and program change from the controller, function without a transport, loss of a port with the closing), each with a sequence diagram that tells the thread of each step and the objects of RQ-DOC-004 that take part.
 - **Rationale**: Asked by the owner. The program works with several threads: the classes alone do not show who calls whom, nor when.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -95,7 +95,7 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
 ### RQ-DOC-008: Check of the architecture document
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN its check is run, the project SHALL report each identifier, file or code name cited by `docs/architecture.md` that does not exist, a traceability table that is not up to date, and each requirement that nothing cites.
+- **Statement**: WHEN its check is run, the project SHALL report each identifier, file, link or code name cited by the text or the diagrams of `docs/architecture.md` that does not exist, within the limits written in the `SKILL.md` of its tools, a traceability table that is not up to date, and each requirement that nothing cites.
 - **Rationale**: Asked by the owner. Without a check, the document would become wrong at the first change of a name.
 - **Priority**: Should
 - **Acceptance Criteria**:
