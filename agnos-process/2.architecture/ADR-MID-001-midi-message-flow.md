@@ -30,7 +30,7 @@ pass SysEx, and a port may already be taken (specification section 7): neither h
 
 ### DEC-MID-005: Transport strategy for Tone changes
 - **Statement**: The `editor` layer SHALL use one encoder per transport, SysEx or NRPN, each declaring what it can send, for choosing the transport and reporting the unavailable functions (RQ-MID-002, RQ-MID-004).
-- **Rationale**: The rest of the editor does not know the transport. The choice applies to Tone parameters; what only SysEx can carry is reported as unavailable with NRPN, but an entry that already waits when NRPN is chosen still leaves as SysEx.
+- **Rationale**: The rest of the editor does not know the transport. The choice applies to Tone parameters; what only SysEx can carry is reported as unavailable with NRPN, and an entry that already waits and that NRPN cannot carry is removed when NRPN is chosen: since 2026-12-26, no SysEx message leaves then (owner).
 
 ### DEC-MID-006: Message thread as owner of the state
 - **Statement**: The `editor` layer SHALL use the message thread for every change of its state, with an inbox for the received messages, except the host values, which the sending thread takes just before it encodes a message.

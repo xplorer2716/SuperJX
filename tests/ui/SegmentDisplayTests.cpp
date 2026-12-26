@@ -27,8 +27,8 @@ namespace
 
 constexpr float fullScale = 1.0F;
 constexpr float doubleScale = 2.0F;
-constexpr DisplayKind everyKind[]{DisplayKind::main, DisplayKind::toneName, DisplayKind::connectionState};
-constexpr DisplayKind smallKinds[]{DisplayKind::toneName, DisplayKind::connectionState};
+constexpr DisplayKind everyKind[]{DisplayKind::main, DisplayKind::toneName};
+constexpr DisplayKind smallKinds[]{DisplayKind::toneName};
 
 /// Image of a display alone, in memory, at a scale and at a place in physical pixels (RQ-DSN-007, RQ-DSN-008).
 juce::Image drawn(SegmentDisplay& display, float scale, juce::Point<float> place = {})
@@ -1004,20 +1004,18 @@ SCENARIO("The cells never go out of the glass", "[RQ-DSN-008][DEC-DSN-008]")
 SCENARIO("Each display has the size of the design system", "[RQ-DSN-007][RQ-DSN-013]")
 {
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
-    GIVEN("the three displays")
+    GIVEN("both kinds of display")
     {
         THEN("their sizes are those written in section 2.7 of FTR-DSN-001")
         {
             const auto boundsOf = [](DisplayKind kind) { return SegmentDisplay(kind).getLocalBounds(); };
             CHECK(boundsOf(DisplayKind::main) == juce::Rectangle<int>(552, 70 + 2 * 7));
             CHECK(boundsOf(DisplayKind::toneName) == juce::Rectangle<int>(176, 28));
-            CHECK(boundsOf(DisplayKind::connectionState) == juce::Rectangle<int>(216, 54));
         }
-        THEN("they have 2 lines of 32, 1 of 10 and 2 of 20 characters")
+        THEN("they have 2 lines of 32 and 1 of 10 characters")
         {
             CHECK(measuresOf(DisplayKind::main).rows * measuresOf(DisplayKind::main).columns == 2 * 32);
             CHECK(measuresOf(DisplayKind::toneName).rows * measuresOf(DisplayKind::toneName).columns == 10);
-            CHECK(measuresOf(DisplayKind::connectionState).rows * measuresOf(DisplayKind::connectionState).columns == 2 * 20);
         }
     }
 }
@@ -1027,11 +1025,10 @@ SCENARIO("The lines have the distance of the design system", "[RQ-DSN-007]")
     const juce::ScopedJuceInitialiser_GUI juceLibrary;
     GIVEN("a bar drawn on the first line, then on the second one")
     {
-        THEN("both are 26 units apart on the main display and 23 on the connection state")
+        THEN("both are 26 units apart on the main display")
         {
             const auto pitchOf = [](DisplayKind kind) { return rowOfDash(kind, 1, doubleScale) - rowOfDash(kind, 0, doubleScale); };
             CHECK(pitchOf(DisplayKind::main) == 2 * 26);
-            CHECK(pitchOf(DisplayKind::connectionState) == 2 * 23);
         }
     }
 }

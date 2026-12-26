@@ -331,7 +331,7 @@ SCENARIO("The settings of the session apply to the next messages", "[RQ-MID-001]
 
         WHEN("NRPN and channel 2 are chosen, then \"LPF Cutoff\" and \"Portamento time\" change")
         {
-            bench.session->chooseTransport(Transport::nrpn);
+            (void)bench.session->chooseTransport(Transport::nrpn);
             const bool isAccepted = bench.session->chooseChannel(2);
             const bool isUnknownAccepted = bench.session->chooseChannel(17);
             bench.userSets(portamentoTime, 64);

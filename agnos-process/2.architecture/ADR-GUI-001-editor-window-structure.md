@@ -44,6 +44,10 @@ update by event and no permanent timer (FACT-XPR-684). Its window is the whole a
 - **Statement**: The fluorescent display SHALL take the keyboard itself, with a text state without JUCE that holds the characters and the cursor, for the entry of names (RQ-GUI-011).
 - **Rationale**: The characters keep their place and their segments while they are typed. A `juce::TextEditor` above the display would need another typeface, and would hide what it replaces. Some hosts keep keys such as the space bar for themselves: to be checked in the prototype of ADR-DAW-001.
 
+### DEC-GUI-007: Blocked sending remembered by the relay
+- **Statement**: The relay SHALL use one mark, set when a change or a sound stays unsent because of NRPN and removed when SysEx is chosen or, after 2 seconds, when a change is sent, for the warning of RQ-GUI-021.
+- **Rationale**: The project is often loaded before the window exists: the mark must live as long as the session (DEC-GUI-001). The canvas reads it with each change and each window that opens, and writes its warning over the edited value, which it keeps to show it again. Without an open output, NRPN is not the cause: the connection state tells it.
+
 ## Consequences
 - **Easier**: testing places, relay and name entry without a screen; adding a parameter in the description only; adding the host parameters later as another user of the relay.
 - **Harder**: the window must read everything again when it opens, since it was told nothing while closed.

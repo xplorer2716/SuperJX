@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "editor/SessionCore.hpp"
 
+#include "editor/Nrpn.hpp"
 #include "jx10/Protocol.hpp"
 
 #include <algorithm>
@@ -71,11 +72,58 @@ constexpr ParameterId parameterOf(midi::Key key) noexcept
     return {static_cast<Target>(key.target), key.item};
 }
 
-/// Tells whether each change with this origin is sent. A value of the synthesizer never is (RQ-MID-008), and a project is
-/// sent as a whole sound (DEC-MID-004).
-constexpr bool isSent(Origin origin) noexcept
+constexpr int channelMask = 0x0F;
+constexpr std::size_t controllerSize = 3;
+
+/// Controller of a message; nothing for another message (RQ-MID-015).
+std::optional<ControllerValue> controllerOf(std::span<const std::uint8_t> bytes)
 {
-    return origin == Origin::user || origin == Origin::host;
+    if (bytes.size() != controllerSize || (bytes[0] & ~channelMask) != controlChange || !jx10::isDataValue(bytes[1])
+        || !jx10::isDataValue(bytes[2]))
+        return std::nullopt;
+    return ControllerValue{bytes[1], bytes[2]};
+}
+
+constexpr int noteOff = 0x80;
+constexpr int programChange = 0xC0;
+constexpr int channelPressure = 0xD0;
+constexpr int systemStart = 0xF0;
+constexpr int allNotesOffController = 123;
+
+/// Number of bytes of a message with this first byte; 0 for one that MIDI does not define, a SysEx message included
+/// (RQ-STA-005, RQ-STA-011).
+constexpr std::size_t sizeOf(int status) noexcept
+{
+    if (status < noteOff)
+        return 0;
+    if (status < systemStart)
+        return (status & ~channelMask) == programChange || (status & ~channelMask) == channelPressure ? 2 : 3;
+    switch (status)
+    {
+    case 0xF1:
+    case 0xF3:
+        return 2;
+    case 0xF2:
+        return 3;
+    case 0xF6:
+    case 0xF8:
+    case 0xFA:
+    case 0xFB:
+    case 0xFC:
+    case 0xFE:
+    case 0xFF:
+        return 1;
+    default:
+        return 0;
+    }
+}
+
+/// Tells whether the bytes are one whole message that can be played: an output takes anything else for a failure
+/// (RQ-STA-005, RQ-STA-011, DEC-STA-007).
+bool isPlayable(std::span<const std::uint8_t> bytes)
+{
+    return !bytes.empty() && bytes.size() == sizeOf(bytes.front())
+           && std::ranges::all_of(bytes.subspan(1), [](int byte) { return jx10::isDataValue(byte); });
 }
 
 } // namespace
@@ -83,7 +131,8 @@ constexpr bool isSent(Origin origin) noexcept
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
 // hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
 SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges)
-    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions)
+    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions),
+      inputNumbers(descriptions), controllerNumbers(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
     {
@@ -93,12 +142,18 @@ SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<v
     }
 }
 
-// RQ-TON-001, RQ-TON-003, RQ-MID-004, RQ-MID-006, RQ-MID-008, RQ-MID-009, DEC-MID-004
+// RQ-TON-001, RQ-MID-008
 std::vector<SoundChange> SessionCore::change(ParameterId parameter, int value, Origin origin)
 {
     const std::lock_guard lock(mutex);
     if (origin == Origin::synth || !holds(parameter) || !jx10::isDataValue(value))
         return {};
+    return write(parameter, value, origin);
+}
+
+// RQ-TON-001, RQ-TON-003, RQ-MID-004, RQ-MID-006, RQ-MID-009, RQ-STA-007, DEC-MID-004
+std::vector<SoundChange> SessionCore::write(ParameterId parameter, int value, Origin origin)
+{
     std::vector changed{parameter};
     if (isShared(parameter, origin))
         changed.push_back({otherTone(parameter.target), parameter.number});
@@ -242,12 +297,11 @@ std::optional<std::vector<SoundChange>> SessionCore::sendPatch()
     return changes;
 }
 
-// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-PAT-004, DEC-DAW-009: a whole sound always leaves by SysEx. The Patch is the
-// first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
+// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-MID-004, RQ-PAT-004, DEC-DAW-009: the Patch is the first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
 std::optional<std::vector<SoundChange>> SessionCore::sendSound()
 {
     const std::lock_guard lock(mutex);
-    if (!isOutputOpen)
+    if (!isOutputOpen || chosenEncoder().wholeUnavailability())
         return std::nullopt;
     auto changes = completePatch(Origin::project);
     queue.removeIf([](const midi::Key&) { return true; });
@@ -307,11 +361,21 @@ midi::Duration SessionCore::currentDelay() const
     return queue.delay();
 }
 
-// RQ-MID-002: the messages are made when they leave, so that what waits needs no change
-void SessionCore::chooseTransport(Transport transport)
+// RQ-MID-002, RQ-MID-004, DEC-MID-005: the messages are made when they leave, so that what stays needs no change
+bool SessionCore::chooseTransport(Transport transport)
 {
     const std::lock_guard lock(mutex);
     chosenTransport = transport;
+    bool isDropped = false;
+    queue.removeIf(
+        [&](const midi::Key& key)
+        {
+            const auto reason = key.item == wholeSound ? chosenEncoder().wholeUnavailability()
+                                                       : chosenEncoder().unavailability(parameterOf(key));
+            isDropped = isDropped || reason.has_value();
+            return reason.has_value();
+        });
+    return isDropped;
 }
 
 // RQ-MID-002, RQ-GUI-012
@@ -321,14 +385,50 @@ Transport SessionCore::currentTransport() const
     return chosenTransport;
 }
 
-// RQ-MID-001
+// RQ-MID-001, RQ-STA-005, RQ-STA-012
 bool SessionCore::chooseChannel(int number)
 {
     if (number < lowestChannel || number > highestChannel)
         return false;
     const std::lock_guard lock(mutex);
+    if (!chosenPlayingChannel && number != channel + lowestChannel)
+        releaseNotes();
     channel = number - lowestChannel;
     return true;
+}
+
+// RQ-STA-005, RQ-STA-012
+bool SessionCore::choosePlayingChannel(std::optional<int> number)
+{
+    if (number && (*number < lowestChannel || *number > highestChannel))
+        return false;
+    const std::lock_guard lock(mutex);
+    const auto chosen = number ? std::optional(*number - lowestChannel) : std::nullopt;
+    if (chosen.value_or(channel) != usedPlayingChannel())
+        releaseNotes();
+    chosenPlayingChannel = chosen;
+    return true;
+}
+
+// RQ-STA-005
+std::optional<int> SessionCore::playingChannel() const
+{
+    const std::lock_guard lock(mutex);
+    return chosenPlayingChannel ? std::optional(*chosenPlayingChannel + lowestChannel) : std::nullopt;
+}
+
+// RQ-STA-012
+void SessionCore::setNoteRelease(bool isOn)
+{
+    const std::lock_guard lock(mutex);
+    isReleaseOn = isOn;
+}
+
+// RQ-STA-012
+bool SessionCore::releasesNotes() const
+{
+    const std::lock_guard lock(mutex);
+    return isReleaseOn;
 }
 
 // RQ-MID-001, RQ-GUI-012
@@ -338,19 +438,49 @@ int SessionCore::currentChannel() const
     return channel + lowestChannel;
 }
 
-// RQ-MID-001, RQ-MID-009
-void SessionCore::startOutput()
+// RQ-STA-007, RQ-STA-009
+void SessionCore::assignControllers(std::vector<ControllerAssignment> newAssignments)
+{
+    const std::lock_guard lock(mutex);
+    assignments = std::move(newAssignments);
+}
+
+// RQ-STA-010
+void SessionCore::holdParameter(std::optional<ParameterId> parameter)
+{
+    const std::lock_guard lock(mutex);
+    heldParameter = parameter;
+}
+
+// RQ-MID-001, RQ-MID-009, RQ-STA-005, DEC-STA-008
+void SessionCore::startOutput(std::function<void()> wakeSending)
 {
     const std::lock_guard lock(mutex);
     ++outputOpening;
     isOutputOpen = true;
+    acceptsPlayed = true;
+    wake = std::move(wakeSending);
 }
 
-// RQ-MID-001, RQ-MID-009
+// RQ-STA-012, DEC-STA-015: failed() ends the wait too
+void SessionCore::finishOutput(midi::Duration limit)
+{
+    std::unique_lock lock(mutex);
+    queue.removeIf([](const midi::Key&) { return true; });
+    releaseNotes();
+    acceptsPlayed = false;
+    playedHasLeft.wait_for(lock, limit, [this] { return played.empty() && !isPlayedLeaving; });
+}
+
+// RQ-MID-001, RQ-MID-009, RQ-STA-005: the thread to wake is about to end
 void SessionCore::stopOutput()
 {
     const std::lock_guard lock(mutex);
     isOutputOpen = false;
+    acceptsPlayed = false;
+    wake = {};
+    played.clear();
+    isPlayedLeaving = false;
     queue.removeIf([](const midi::Key&) { return true; });
 }
 
@@ -359,7 +489,34 @@ std::uint64_t SessionCore::changeInput()
 {
     const std::lock_guard lock(mutex);
     isMessageLost = false;
+    inputNumbers.restart();
     return ++inputOpening;
+}
+
+// RQ-STA-001, DEC-STA-008
+std::uint64_t SessionCore::startController()
+{
+    const std::lock_guard lock(mutex);
+    isControllerOpen = true;
+    controllerNumbers.restart();
+    return ++controllerOpening;
+}
+
+// RQ-STA-001, RQ-STA-012
+void SessionCore::stopController()
+{
+    const std::lock_guard lock(mutex);
+    releaseNotes();
+    isControllerOpen = false;
+    ++controllerOpening;
+}
+
+// RQ-STA-001, RQ-STA-003
+void SessionCore::abandonController()
+{
+    const std::lock_guard lock(mutex);
+    isControllerOpen = false;
+    ++controllerOpening;
 }
 
 // RQ-MID-007, DEC-MID-006
@@ -380,9 +537,9 @@ std::optional<midi::PortFailure> SessionCore::takeFailure()
     return taken->failure;
 }
 
-// RQ-MID-001, RQ-MID-007, RQ-MID-008, RQ-MID-013, DEC-MID-006: the messages stay in the inbox until their turn, since the
-// observer of the previous one may have changed the input. A lost message is older than all those that wait, so that a whole
-// Tone or Patch among them confirms its values.
+// RQ-MID-001, RQ-MID-007, RQ-MID-008, RQ-MID-013, RQ-STA-020, RQ-STA-021, DEC-MID-006, DEC-STA-011: the messages stay in the inbox
+// until their turn, since the observer of the previous one may have changed the input. A lost message is older than all those that
+// wait, so that a whole Tone or Patch among them confirms its values.
 std::vector<SoundChange> SessionCore::applyNext()
 {
     const std::lock_guard lock(mutex);
@@ -390,18 +547,30 @@ std::vector<SoundChange> SessionCore::applyNext()
         return {};
     const auto received = std::move(inbox.front());
     inbox.pop_front();
+    if (const auto* const edit = std::get_if<ControllerEdit>(&received.content))
+    {
+        if (received.opening != controllerOpening || received.receivedAt < patchSelectedAt)
+            return {};
+        return std::visit([this](const auto& message) { return take(message); }, *edit);
+    }
     if (received.opening != inputOpening)
         return {};
     auto changes = std::exchange(isMessageLost, false) ? doubtWholeSound() : std::vector<SoundChange>{};
-    const auto applied = std::visit([&](const auto& message) { return apply(message, received.receivedAt); }, received.content);
+    const auto applied =
+        std::visit([&](const auto& message) { return apply(message, received.receivedAt); }, std::get<SoundEdit>(received.content));
     changes.insert(changes.end(), applied.begin(), applied.end());
     return changes;
 }
 
-// RQ-MID-007, DEC-MID-006: what is not a message of the JX-10, such as an active sensing, is refused at its first bytes. It
-// takes neither the lock nor the message thread, like a bulk dump.
+// RQ-MID-007, RQ-MID-015, DEC-MID-006: what is not a message of the JX-10, such as an active sensing, is refused at its first
+// bytes. It takes neither the lock nor the message thread, like a bulk dump.
 void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> bytes)
 {
+    if (const auto controller = controllerOf(bytes); controller && NrpnReader::reads(controller->number))
+    {
+        receiveNumber(opening, bytes[0] & channelMask, *controller);
+        return;
+    }
     auto decoded = jx10::decode(bytes);
     auto* message = std::get_if<jx10::Message>(&decoded);
     if (message == nullptr)
@@ -415,13 +584,94 @@ void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> b
         std::move(*message));
 }
 
-// RQ-DAW-004, RQ-DAW-015, DEC-DAW-005, DEC-DAW-012: the audio thread wakes nobody, so that the host is read again after one
-// delay at most
+// RQ-STA-014, DEC-STA-016
+std::uint32_t SessionCore::sentCount() const noexcept
+{
+    return sentMessages;
+}
+
+// RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-020, RQ-STA-021, DEC-STA-008, DEC-STA-009: nothing here waits for the message thread. Of the
+// SysEx messages, only those that change the sound being edited are taken.
+void SessionCore::receiveController(std::uint64_t opening, std::span<const std::uint8_t> bytes)
+{
+    std::optional<ControllerEdit> edit;
+    if (!bytes.empty() && bytes.front() == systemStart)
+    {
+        auto decoded = jx10::decode(bytes);
+        auto* const message = std::get_if<jx10::Message>(&decoded);
+        if (message == nullptr)
+            return;
+        if (auto* const parameter = std::get_if<jx10::ParameterMessage>(message))
+            edit = std::move(*parameter);
+        else if (auto* const sound = std::get_if<jx10::SoundMessage>(message))
+            edit = std::move(*sound);
+        else
+            return;
+    }
+    else if (!isPlayable(bytes))
+        return;
+
+    std::unique_lock lock(mutex);
+    if (opening != controllerOpening)
+        return;
+    if (const auto controller = controllerOf(bytes))
+    {
+        if (isAssigned(controller->number))
+            edit = *controller;
+        else if (NrpnReader::reads(controller->number))
+        {
+            const int channelReceived = bytes.front() & channelMask;
+            const auto reading = controllerNumbers.read(channelReceived, *controller);
+            if (const auto* const other = std::get_if<std::vector<ControllerValue>>(&reading))
+            {
+                std::vector<midi::Bytes> together;
+                for (const auto& each : *other)
+                    together.push_back(controllerMessage(usedPlayingChannel(), each));
+                play(std::move(together));
+            }
+            const auto* const change = std::get_if<NrpnChange>(&reading);
+            if (change == nullptr)
+                return;
+            edit = NrpnMessage{channelReceived, *change};
+        }
+    }
+    if (edit)
+    {
+        keep(opening, std::move(*edit));
+        askDispatch(std::move(lock));
+        return;
+    }
+    if (!acceptsPlayed)
+        return;
+    const int status = bytes.front();
+    if ((status & ~channelMask) == programChange)
+    {
+        selectPatch(bytes[1]);
+        askDispatch(std::move(lock));
+        return;
+    }
+    midi::Bytes message(bytes.begin(), bytes.end());
+    if (status < systemStart)
+        message.front() = static_cast<std::uint8_t>((status & ~channelMask) | usedPlayingChannel());
+    play({std::move(message)});
+}
+
+// RQ-DAW-004, RQ-DAW-015, RQ-STA-015, DEC-DAW-005, DEC-DAW-012, DEC-STA-007: the audio thread wakes nobody, so that the host is
+// read again after one delay at most. What is played goes before the changes, without a pause.
 midi::NextMessages SessionCore::next(midi::TimePoint now)
 {
     std::unique_lock lock(mutex);
     applyHost();
-    auto answer = nextQueued(now);
+    midi::NextMessages answer;
+    if (played.empty())
+        answer = nextQueued(now);
+    else
+    {
+        answer.messages = std::move(played.front());
+        played.pop_front();
+        isPlayedLeaving = true;
+    }
+    isLeavingCounted = !answer.messages.empty() && !isActiveSensing(answer.messages.front());
     if (host != nullptr)
         answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), now + queue.delay());
     if (!untoldHostChanges.empty())
@@ -429,8 +679,8 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
     return answer;
 }
 
-// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
-// SysEx. Only known values with valid numbers are queued, so that the encoders cannot throw.
+// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: only known values with valid numbers, that
+// the transport can carry, are queued, so that the encoders cannot throw.
 midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
 {
     const auto key = queue.take(now);
@@ -442,15 +692,21 @@ midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
     beingSent = {parameter};
     if (auto messages = takeForBothTones(parameter); !messages.empty())
         return {std::move(messages), std::nullopt};
-    const auto& chosen = chosenEncoder();
-    const Encoder& encoder = chosen.unavailability(parameter) ? sysExEncoder : chosen;
-    return {encoder.encode(parameter, *cellOf(parameter).value, channel), std::nullopt};
+    return {chosenEncoder().encode(parameter, *cellOf(parameter).value, channel), std::nullopt};
 }
 
-// RQ-MID-005, DEC-MID-007: called after each answer of next()
+// RQ-MID-005, RQ-STA-015, DEC-MID-007, DEC-STA-007: called after each answer of next(). The pause counts from the last change: a
+// clock would otherwise hold them all.
 void SessionCore::sent(midi::TimePoint start, midi::TimePoint returned, std::size_t byteCount)
 {
     const std::lock_guard lock(mutex);
+    if (isLeavingCounted)
+        ++sentMessages;
+    if (std::exchange(isPlayedLeaving, false))
+    {
+        playedHasLeft.notify_all();
+        return;
+    }
     queue.messageSent(start, returned, byteCount);
     ++lastMoment;
     for (const auto& parameter : beingSent)
@@ -458,11 +714,15 @@ void SessionCore::sent(midi::TimePoint start, midi::TimePoint returned, std::siz
     beingSent.clear();
 }
 
-// RQ-MID-010, DEC-MID-006, DEC-MID-007: the value has not left, so that a received one can replace it
+// RQ-MID-010, RQ-STA-005, DEC-MID-006, DEC-MID-007: the value has not left, so that a received one can replace it
 void SessionCore::failed(const midi::PortFailure& failure)
 {
     std::unique_lock lock(mutex);
     beingSent.clear();
+    played.clear();
+    isPlayedLeaving = false;
+    acceptsPlayed = false;
+    playedHasLeft.notify_all();
     outputFailure = OutputFailure{outputOpening, failure};
     askDispatch(std::move(lock));
 }
@@ -471,13 +731,88 @@ void SessionCore::failed(const midi::PortFailure& failure)
 void SessionCore::keepReceived(std::uint64_t opening, SoundEdit message)
 {
     std::unique_lock lock(mutex);
+    keep(opening, std::move(message));
+    askDispatch(std::move(lock));
+}
+
+// RQ-MID-001, RQ-MID-007, RQ-MID-013, RQ-STA-020, DEC-MID-006
+void SessionCore::keep(std::uint64_t opening, std::variant<SoundEdit, ControllerEdit> content)
+{
     if (inbox.size() == maximumInboxSize)
     {
-        isMessageLost = isMessageLost || inbox.front().opening == inputOpening;
+        const auto& lost = inbox.front();
+        isMessageLost = isMessageLost || (std::holds_alternative<SoundEdit>(lost.content) && lost.opening == inputOpening);
         inbox.pop_front();
     }
-    inbox.push_back({opening, ++lastMoment, std::move(message)});
-    askDispatch(std::move(lock));
+    inbox.push_back({opening, ++lastMoment, std::move(content)});
+}
+
+// RQ-STA-005
+int SessionCore::usedPlayingChannel() const noexcept
+{
+    return chosenPlayingChannel.value_or(channel);
+}
+
+// RQ-STA-005, RQ-STA-011, RQ-STA-015, DEC-STA-007, DEC-STA-008: a line that is full means that the output blocks, and the end of a
+// note may be among what is lost
+void SessionCore::play(std::vector<midi::Bytes> together)
+{
+    if (!acceptsPlayed)
+        return;
+    if (played.size() == maximumPlayedCount)
+    {
+        played.clear();
+        played.push_back({controllerMessage(usedPlayingChannel(), {allNotesOffController, 0})});
+    }
+    played.push_back(std::move(together));
+    if (wake)
+        wake();
+}
+
+// RQ-STA-012: without a controller input, no note is held by SuperJX
+void SessionCore::releaseNotes()
+{
+    if (isReleaseOn && isControllerOpen)
+        play({controllerMessage(usedPlayingChannel(), {allNotesOffController, 0})});
+}
+
+// RQ-STA-007
+bool SessionCore::isAssigned(int controller) const noexcept
+{
+    return std::ranges::find(assignments, controller, &ControllerAssignment::controller) != assignments.end();
+}
+
+// RQ-STA-010, RQ-TON-003: with the link on, the pointer moves both Tones
+bool SessionCore::isHeld(const SoundChoice& choice) const noexcept
+{
+    if (!heldParameter || !choice.holds(heldParameter->number))
+        return false;
+    const bool isForBoth = isLinkOn && levelOf(choice.target) == jx10::Level::tone && levelOf(heldParameter->target) == jx10::Level::tone;
+    return choice.target == heldParameter->target || isForBoth;
+}
+
+// RQ-STA-006, RQ-STA-012, DEC-STA-011: what waits belongs to the earlier Patch
+void SessionCore::selectPatch(int number)
+{
+    releaseNotes();
+    queue.removeIf([](const midi::Key&) { return true; });
+    play({{static_cast<std::uint8_t>(programChange | channel), static_cast<std::uint8_t>(number)}});
+    keep(controllerOpening, ControllerEdit{PatchSelection{}});
+    patchSelectedAt = lastMoment;
+}
+
+// RQ-MID-015, DEC-STA-009
+void SessionCore::receiveNumber(std::uint64_t opening, int channelReceived, ControllerValue controller)
+{
+    NrpnReading reading;
+    {
+        const std::lock_guard lock(mutex);
+        if (opening != inputOpening)
+            return;
+        reading = inputNumbers.read(channelReceived, controller);
+    }
+    if (const auto* const change = std::get_if<NrpnChange>(&reading))
+        keepReceived(opening, NrpnMessage{channelReceived, *change});
 }
 
 // RQ-MID-007, RQ-MID-010, DEC-MID-006
@@ -734,6 +1069,102 @@ std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message,
         return doubtWholeSound();
     soundOf(target).isUnconfirmed = true;
     return {{target, Origin::synth, {}}};
+}
+
+// RQ-MID-015, RQ-MID-008: the JX-10 sends most of these values by IPR just before, which is then not told again
+std::vector<SoundChange> SessionCore::apply(const NrpnMessage& message, Moment receivedAt)
+{
+    if (message.channel != channel)
+        return {};
+    std::vector<SoundChange> changes;
+    for (const auto tone : {Target::toneA, Target::toneB})
+    {
+        const ParameterId parameter{tone, message.change.number};
+        if (message.change.tone.value_or(tone) == tone && cellOf(parameter).value != message.change.value
+            && assignReceived(parameter, message.change.value, receivedAt))
+            changes.push_back({tone, Origin::synth, {parameter.number}});
+    }
+    return changes;
+}
+
+// RQ-STA-020, DEC-STA-010: a well-formed message can have a number that the sound does not have
+std::vector<SoundChange> SessionCore::take(const jx10::ParameterMessage& message)
+{
+    if (message.address.channel != channel)
+        return {};
+    const auto target = targetOf(message.address);
+    auto known = message.changes;
+    std::erase_if(known, [&](const jx10::ParameterChange& change) { return !holds({target, change.number}); });
+    if (known.empty())
+        return {};
+    return {writeAndQueue(target, known, Origin::controller)};
+}
+
+// RQ-STA-020, RQ-MID-004, RQ-PAT-004, DEC-STA-010: the JX-10 keeps what a short Patch does not hold (FACT-HWT-134), and so does the sound
+std::vector<SoundChange> SessionCore::take(const jx10::SoundMessage& message)
+{
+    if (message.address.channel != channel)
+        return {};
+    SoundChange change{targetOf(message.address), Origin::controller, {}};
+    for (ParameterId parameter{change.target, 0}; holds(parameter); ++parameter.number)
+        if (const auto value = message.valueOf(parameter.number))
+        {
+            write(parameter, *value);
+            change.numbers.push_back(parameter.number);
+        }
+    if (isOutputOpen && !chosenEncoder().wholeUnavailability())
+    {
+        if (change.target == Target::patch)
+            for (const auto& completed : completePatch(Origin::controller))
+                change.numbers.insert(change.numbers.end(), completed.numbers.begin(), completed.numbers.end());
+        queueWhole(change.target);
+    }
+    return {change};
+}
+
+// RQ-STA-021, DEC-STA-010
+std::vector<SoundChange> SessionCore::take(const NrpnMessage& message)
+{
+    std::vector<SoundChange> changes;
+    for (const auto tone : {Target::toneA, Target::toneB})
+        if (message.change.tone.value_or(tone) == tone)
+            changes.push_back(writeAndQueue(tone, {{message.change.number, message.change.value}}, Origin::controller));
+    return changes;
+}
+
+// RQ-STA-006, RQ-MID-013: no document says whether the JX-10 then sends its values
+std::vector<SoundChange> SessionCore::take(const PatchSelection&)
+{
+    return doubtWholeSound();
+}
+
+// RQ-STA-007, RQ-STA-008, RQ-STA-010, DEC-STA-010
+std::vector<SoundChange> SessionCore::take(const ControllerValue& assigned)
+{
+    std::vector<SoundChange> changes;
+    for (const auto& [choice, controller] : assignments)
+    {
+        if (controller != assigned.number || isHeld(choice))
+            continue;
+        const auto change = choice.changeFor(assigned.value);
+        if (const auto* const single = std::get_if<HostValue>(&change))
+        {
+            const auto written = write(single->parameter, single->value, Origin::user);
+            changes.insert(changes.end(), written.begin(), written.end());
+        }
+        else if (const auto* const mode = std::get_if<KeyMode>(&change))
+            changes.push_back(writeAndQueue(Target::patch, valuesOf(*mode), Origin::user));
+        else
+            changes.push_back(writeAndQueue(Target::patch, valuesOf(std::get<BendRange>(change)), Origin::user));
+    }
+    return changes;
+}
+
+// RQ-STA-014
+bool isActiveSensing(std::span<const std::uint8_t> message) noexcept
+{
+    constexpr std::uint8_t activeSensing = 0xFE;
+    return !message.empty() && message.front() == activeSensing;
 }
 
 } // namespace superjx::editor

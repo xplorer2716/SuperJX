@@ -21,12 +21,19 @@ juce::Rectangle<int> editorSize(int percent)
     return {juce::roundToInt(design::canvasWidth * scale), juce::roundToInt(design::canvasHeight * scale)};
 }
 
+/// Editor of the processor, with a controller input, which the plugin does not have (RQ-GUI-012, RQ-STA-018).
+juce::AudioProcessorEditor* createWindow(Processor& processor)
+{
+    processor.sessionRelay().offerController();
+    return processor.createEditorAndMakeActive();
+}
+
 } // namespace
 
 // RQ-STA-016, DEC-STA-001 to DEC-STA-003
 ApplicationContent::ApplicationContent(Processor& owner, Room availableRoom)
     : processor(owner), room(std::move(availableRoom)), mainMenu(owner.sessionRelay(), *this),
-      window(owner.createEditorAndMakeActive())
+      window(createWindow(owner))
 {
     setLookAndFeel(&look.get()); // for the bar and its menus
 #if JUCE_MAC

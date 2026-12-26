@@ -2,9 +2,13 @@
 #include "plugin/ui/ConnectionPanel.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/Colours.hpp"
 #include "plugin/ui/ConnectionMenu.hpp"
 #include "plugin/ui/ConnectionText.hpp"
-#include "plugin/ui/Light.hpp"
+
+#include <algorithm>
+#include <chrono>
+#include <utility>
 
 namespace superjx::plugin::ui
 {
@@ -19,23 +23,11 @@ constexpr auto panelTitle = "MIDI";
 constexpr auto transportCaption = "TRANSPORT";
 constexpr auto sysExLabel = "SYSEX";
 constexpr auto nrpnLabel = "NRPN";
-constexpr int inputRow = 0;
-constexpr int outputRow = 1;
-
-/// Light of a port (RQ-GUI-012, section 4 of FTR-DSN-001).
-LightState lightOf(PortStatus status)
-{
-    switch (status)
-    {
-        case PortStatus::open:
-            return LightState::open;
-        case PortStatus::failed:
-            return LightState::failure;
-        case PortStatus::notChosen:
-            break;
-    }
-    return LightState::off;
-}
+constexpr auto channelStart = "CH ";
+constexpr auto failedText = "FAILED";
+constexpr int readingsPerSecond = 25;
+/// Time during which a light stays bright after a message (RQ-STA-014).
+constexpr std::chrono::milliseconds activityTime{120};
 
 /// Whole units of a token (RQ-DSN-008).
 constexpr int units(float length)
@@ -51,38 +43,101 @@ KeyFigure keyFigure(const char* label)
 
 } // namespace
 
-// RQ-GUI-012, RQ-GUI-014, RQ-GUI-018, section 2.3 of FTR-DSN-001
+// RQ-GUI-012, RQ-GUI-014, RQ-GUI-018, RQ-STA-014, RQ-STA-018, DEC-STA-016, section 2.3 of FTR-DSN-001: what passed before is not shown
 ConnectionPanel::ConnectionPanel(SessionRelay& sessionRelay)
     : relay(sessionRelay), sysExKey(keyFigure(sysExLabel)), nrpnKey(keyFigure(nrpnLabel))
 {
     setBounds(units(design::canvasWidth - design::spaceLoose - design::layoutConnectionWidth), 0,
               units(design::layoutConnectionWidth), units(design::layoutHeaderHeight - design::strokeGrooveEdge));
-    // The lights are on the left of the display
-    display.setTopLeftPosition(units(design::spaceLoose + design::spaceTight), units(design::layoutStateOffset));
-    display.addMouseListener(this, false);
-    addAndMakeVisible(display);
+    for (const auto direction : {PortDirection::input, PortDirection::output, PortDirection::controller})
+        if (direction != PortDirection::controller || relay.offersController())
+            lines.push_back({direction, {}, {}, relay.session().messageCount(direction)});
 
     auto keys = keyColumn();
     addKey(sysExKey, Transport::sysEx, keys.removeFromTop(units(design::sizeKeyPitch)));
     addKey(nrpnKey, Transport::nrpn, keys);
     refresh();
+    startTimerHz(readingsPerSecond);
 }
 
 // RQ-GUI-012, RQ-GUI-018
 void ConnectionPanel::refresh()
 {
     const auto& session = relay.session();
-    display.setLine(inputRow, inputLine(relay.portState(PortDirection::input), session.channel()));
-    display.setLine(outputRow, outputLine(relay.portState(PortDirection::output)));
+    for (auto& each : lines)
+    {
+        each.state = relay.portState(each.direction);
+        if (each.state.status == PortStatus::failed)
+            each.end = failedText;
+        else
+            each.end = each.direction == PortDirection::input ? channelStart + juce::String(session.channel()) : juce::String();
+    }
     sysExKey.setLit(session.transport() == Transport::sysEx);
     nrpnKey.setLit(session.transport() == Transport::nrpn);
     repaint();
 }
 
-// RQ-GUI-012
-const SegmentDisplay& ConnectionPanel::stateDisplay() const noexcept
+// RQ-STA-014, DEC-STA-016
+void ConnectionPanel::updateActivity(midi::TimePoint now)
 {
-    return display;
+    for (auto& each : lines)
+    {
+        const auto light = lightOf(each.direction);
+        const auto count = relay.session().messageCount(each.direction);
+        if (std::exchange(each.messages, count) != count)
+            each.brightAt = now;
+        else if (each.brightAt && now - *each.brightAt >= activityTime)
+            each.brightAt.reset();
+        if (lightOf(each.direction) != light)
+            repaint(areaOf(each).withRight(design::layoutPortLabelInset).expanded(design::spaceTight).getSmallestIntegerContainer());
+    }
+}
+
+// RQ-STA-014, DEC-STA-016
+void ConnectionPanel::timerCallback()
+{
+    updateActivity(midi::Clock::now());
+}
+
+// RQ-GUI-012
+juce::String ConnectionPanel::line(PortDirection direction) const
+{
+    const auto* const found = find(direction);
+    if (found == nullptr)
+        return {};
+    return (captionOf(direction) + " " + shownName(direction) + " " + found->end).trimEnd();
+}
+
+// RQ-GUI-012
+juce::String ConnectionPanel::shownName(PortDirection direction) const
+{
+    const auto* const found = find(direction);
+    return found == nullptr ? juce::String()
+                            : cutToWidth(portText(direction, found->state), fonts->label(), roomOf(*found).getWidth());
+}
+
+// RQ-GUI-012
+juce::Rectangle<float> ConnectionPanel::nameRoom(PortDirection direction) const
+{
+    const auto* const found = find(direction);
+    return found == nullptr ? juce::Rectangle<float>() : roomOf(*found);
+}
+
+// RQ-GUI-012, RQ-STA-014, section 4 of FTR-DSN-001
+LightState ConnectionPanel::lightOf(PortDirection direction) const
+{
+    const auto* const found = find(direction);
+    if (found == nullptr || found->state.status == PortStatus::notChosen)
+        return LightState::off;
+    if (found->state.status == PortStatus::failed)
+        return LightState::failure;
+    return found->brightAt ? LightState::active : LightState::open;
+}
+
+// RQ-GUI-014, RQ-DSN-012
+juce::Rectangle<int> ConnectionPanel::menuArea() const
+{
+    return areaOf(lines.front()).getUnion(areaOf(lines.back())).toNearestInt();
 }
 
 // RQ-GUI-018
@@ -91,19 +146,30 @@ KeyButton& ConnectionPanel::transportKey(Transport transport) noexcept
     return transport == Transport::sysEx ? sysExKey : nrpnKey;
 }
 
-// RQ-GUI-012, RQ-DSN-005, RQ-DSN-013
+// RQ-GUI-012, RQ-STA-014, RQ-DSN-005, RQ-DSN-013
 void ConnectionPanel::paint(juce::Graphics& g)
 {
     const auto area = getLocalBounds().toFloat();
     look->drawSectionTitle(g, panelTitle,
                            area.withY(design::layoutHeaderTitleOffset - design::typeLabel / 2).withHeight(design::typeLabel),
                            true);
-    display.paintSurroundings(g);
-    for (const auto& [direction, row] : {std::pair{PortDirection::input, inputRow}, {PortDirection::output, outputRow}})
+    for (const auto& each : lines)
     {
-        const float fromMiddle = (static_cast<float>(row) - static_cast<float>(outputRow) / 2) * design::displayStateLinePitch;
-        const float y = display.getBounds().toFloat().getCentreY() + fromMiddle - design::sizeLightHeight / 2;
-        drawLight(g, {area.getX() + design::spaceTight, y}, lightOf(relay.portState(direction).status));
+        const auto row = areaOf(each);
+        drawLight(g, {row.getX() + design::spaceTight, row.getCentreY() - design::sizeLightHeight / 2}, lightOf(each.direction));
+        g.setColour(toJuce(design::textPrimary));
+        g.setFont(fonts->caption());
+        g.drawText(captionOf(each.direction), row.withLeft(design::layoutPortLabelInset).withRight(design::layoutPortNameInset),
+                   juce::Justification::centredLeft, false);
+        g.setFont(fonts->label());
+        g.drawText(shownName(each.direction), roomOf(each), juce::Justification::centredLeft, false);
+        g.drawText(each.end, row.withTrimmedRight(design::spaceTight), juce::Justification::centredRight, false);
+    }
+    if (isPointerOver)
+    {
+        g.setColour(toJuce(design::textPrimary));
+        constexpr float halfEdge = design::strokeBorder / 2;
+        g.drawRoundedRectangle(menuArea().toFloat().reduced(halfEdge), design::radiusControl, design::strokeBorder);
     }
     const auto keys = keyColumn().toFloat();
     look->drawCaption(g, transportCaption,
@@ -114,21 +180,72 @@ void ConnectionPanel::paint(juce::Graphics& g)
     look->drawKeyFrame(g, keys);
 }
 
-// RQ-GUI-014: this object listens to its display.
+// RQ-GUI-014, RQ-DSN-005
+void ConnectionPanel::mouseMove(const juce::MouseEvent& event)
+{
+    setPointerOver(menuArea().contains(event.getPosition()));
+}
+
+// RQ-GUI-014, RQ-DSN-005
+void ConnectionPanel::mouseExit(const juce::MouseEvent&)
+{
+    setPointerOver(false);
+}
+
+// RQ-GUI-014
 void ConnectionPanel::mouseUp(const juce::MouseEvent& event)
 {
-    if (event.eventComponent == &display && display.contains(event.position))
+    if (menuArea().contains(event.getPosition()) && menuArea().contains(event.getMouseDownPosition()))
         openMenu();
 }
 
-// RQ-GUI-014, DEC-GUI-005: nothing is applied if the window goes while the menu is open.
+// RQ-DSN-005
+void ConnectionPanel::setPointerOver(bool isOver)
+{
+    if (std::exchange(isPointerOver, isOver) != isOver)
+        repaint(menuArea());
+}
+
+// RQ-GUI-012
+const ConnectionPanel::Line* ConnectionPanel::find(PortDirection direction) const
+{
+    const auto found = std::ranges::find(lines, direction, &Line::direction);
+    return found == lines.end() ? nullptr : &*found;
+}
+
+// RQ-GUI-012, section 2.3 of FTR-DSN-001: up to the keys of the transport
+juce::Rectangle<float> ConnectionPanel::areaOf(const Line& line) const
+{
+    const auto row = static_cast<float>(&line - lines.data());
+    const float right = static_cast<float>(getWidth()) - design::sizeTransportWidth - design::spaceDefault;
+    return {0, design::layoutStateOffset + row * design::sizePortPitch, right, design::sizePortPitch};
+}
+
+// RQ-GUI-012: the end of the line is never covered
+juce::Rectangle<float> ConnectionPanel::roomOf(const Line& line) const
+{
+    auto room = areaOf(line).withLeft(design::layoutPortNameInset).withTrimmedRight(design::spaceTight);
+    if (line.end.isNotEmpty())
+        room = room.withTrimmedRight(juce::GlyphArrangement::getStringWidth(fonts->label(), line.end) + design::spaceDefault);
+    return room;
+}
+
+// RQ-GUI-014
 void ConnectionPanel::openMenu()
 {
-    connectionMenu(relay).showMenuAsync(juce::PopupMenu::Options{}
-                                            .withTargetComponent(display)
-                                            .withParentComponent(getParentComponent())
-                                            .withDeletionCheck(*this)
-                                            .withStandardItemHeight(units(design::sizeTargetMinimum)));
+    connectionMenu(relay).showMenuAsync(menuOptions());
+}
+
+// RQ-GUI-014, DEC-GUI-005: nothing is applied if the window goes while the menu is open. The component comes before the area, which it
+// also sets: without it, JUCE does not know which click closes the menu, nor, in a plugin run by another process, that it has the focus.
+juce::PopupMenu::Options ConnectionPanel::menuOptions()
+{
+    return juce::PopupMenu::Options{}
+        .withTargetComponent(*this)
+        .withTargetScreenArea(localAreaToGlobal(menuArea()))
+        .withParentComponent(getParentComponent())
+        .withDeletionCheck(*this)
+        .withStandardItemHeight(units(design::sizeTargetMinimum));
 }
 
 // RQ-GUI-018

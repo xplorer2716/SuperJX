@@ -17,6 +17,7 @@ Differences from Xplorer, each explained in the requirement named:
 | Channels | One | One by default; the playing channel can be separated from the control channel | The JX-10 can separate them (RQ-STA-005, RQ-STA-006) |
 | Start | Asks the synthesizer for its patch | Sends nothing | No document gives a request that the JX-10 answers (RQ-STA-003) |
 | Same port for both inputs | Not checked | Refused | It would send back what the JX-10 sends (RQ-STA-002) |
+| SysEx of the controller | Ignored | Parameter messages applied and sent | A controller that sends SysEx must change the sound (RQ-STA-020) |
 
 What only a real JX-10 can prove is marked **Hardware** in the rationale.
 
@@ -38,6 +39,8 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given three ports on different interfaces, When they are chosen and accepted, Then all three are open at the same time.
   - Given an open controller input, When "none" is accepted for it, Then it is closed and the ports of the synthesizer stay open.
   - Given a new choice, When the user cancels, Then the open ports do not change.
+  - Given another setting changed, When the settings are accepted, Then no port is closed nor opened again and the waiting changes still leave.
+  - Given a controller input that is missing, refused or lost, When the settings or the menu of the connection state are opened, Then its name and the failure are written there (RQ-MID-010).
 - **Dependencies**: RQ-BLD-002, RQ-MID-001, RQ-MID-010
 
 ### RQ-STA-002: Rejection of a shared input port
@@ -46,14 +49,17 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Statement**: IF the same port is chosen as synthesizer input and as controller input, THEN SuperJX SHALL refuse the settings, name the port and keep the ports in use.
 - **Rationale**: Everything that the JX-10 plays or sends would come back to it through the controller input (RQ-MID-008). Xplorer does not check it (FACT-XPC-997).
 - **Priority**: Must
-- **Acceptance Criteria**: Given "Port 1" in use as synthesizer input, When it is also chosen as controller input and accepted, Then the settings stay open with the name of the port, and the ports in use do not change.
+- **Acceptance Criteria**:
+  - Given "Port 1" in use as synthesizer input, When it is also chosen as controller input and accepted, Then the settings stay open with the name of the port, and the ports in use do not change.
+  - Given "Port 1" in use as controller input, When the menu of the synthesizer input is opened, Then this port is listed and cannot be chosen.
+  - Given saved settings whose two inputs lead to the same port, When the application starts, Then the synthesizer input is opened, and the controller input is reported as failed with its name.
 - **Dependencies**: RQ-STA-001, RQ-MID-008
 
 ### RQ-STA-003: Restoration of the MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings chosen last and open their ports, without sending a message to the synthesizer.
-- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments join them when their requirements are implemented. A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
+- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments are kept with them (DEC-STA-013). A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same.
@@ -62,18 +68,19 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a saved input that is missing, When the application starts, Then its name is shown as FAILED, the output is open and the saved choice is kept for the next start.
   - Given a saved port, When "None" is chosen for it and the application is started again, Then no port is open on this side.
   - Given a saved output, When the application starts, Then no message is sent.
-- **Dependencies**: RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
+  - Given a controller input, a playing channel, the option of RQ-STA-012 and assignments, When the application is closed then started, Then they are the same.
+- **Dependencies**: RQ-STA-001, RQ-STA-009, RQ-STA-012, RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
 
 ### RQ-STA-004: Start without readable settings
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
 - **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, control channel 1, SysEx and a delay of 20 ms, and report the reason if a settings file exists.
-- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. The initial values of the playing channel, which follows the control channel, and of the controller assignments, none, come with their requirements.
+- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. At first, there is no controller input nor assignment, the playing channel follows the control channel, and the option of RQ-STA-012 is off.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given no settings file, When the application starts, Then its window opens with these values and without a message.
   - Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported in English.
-  - Given a settings file with a channel of 17 or an unknown transport, When the application starts, Then it is refused as a whole, as a damaged one.
+  - Given a settings file with a channel of 17, an unknown transport, an assignment to an unknown parameter or to controller 120, When the application starts, Then it is refused as a whole, as a damaged one.
   - Given a file written by a later version of its format, When the application starts, Then it is refused and the file is not changed before the next choice of the user.
   - Given a folder that cannot be written, When a setting is chosen, Then it is applied, and the failure to save it is reported once.
 - **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005, RQ-GUI-015
@@ -81,7 +88,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-005: Transmission of played messages
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a channel message other than a program change or an assigned controller arrives on the controller input, SuperJX SHALL send it to the synthesizer output on the playing channel, which is the control channel until the user chooses another one from 1 to 16, without any other change.
+- **Statement**: WHEN a channel message other than a program change, an assigned controller or a controller used by RQ-STA-021 arrives on the controller input, SuperJX SHALL send it to the synthesizer output on the playing channel, which is the control channel until the user chooses another one from 1 to 16, without any other change.
 - **Rationale**: Same rule as Xplorer, which has one channel only (FACT-XPR-183, FACT-XPC-1767). The JX-10 receives notes on its Upper channel, or on its Lower channel in the Lower Whole mode, and not on its control channel (FACT-VEC-145, FACT-VEC-333): the playing channel can therefore differ. By decision of the owner, the usual case is a JX-10 whose Upper, Lower and control channels are the same: one channel is then enough, as in Xplorer. In the Split mode, it plays both sections, as described for the MKS-70 (FACT-MKE-025, OCR text); with different Upper and Lower channels, only one section is played. **Hardware**: this Split on a JX-10. With the menu 17 "TONE CC" on, the JX-10 can also apply an unassigned controller to a Tone (FACT-VEC-336, FACT-VEC-341) without SuperJX knowing it: channel and effect to be checked.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -99,6 +106,8 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given control channel 5, When program change 12 arrives on channel 1, Then program change 12 leaves on channel 5 and the values are kept and reported as unconfirmed.
+  - Given a parameter change and a whole Tone that wait, When program change 12 arrives, Then it leaves and they never do.
+  - Given no open output, When a program change arrives, Then nothing is unconfirmed.
   - Given these unconfirmed values, When the three APR messages arrive, Then the values are those of the messages and are confirmed.
 - **Dependencies**: RQ-STA-001, RQ-MID-001, RQ-MID-007, RQ-MID-013
 
@@ -147,26 +156,60 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Acceptance Criteria**: Given controller 20 assigned to "LPF Cutoff" of Tone A, When it arrives while the user holds this slider, Then the value of the slider is kept; and when it arrives after the release, Then the parameter follows it.
 - **Dependencies**: RQ-STA-007, RQ-GUI-003
 
-### RQ-STA-011: Selection of system messages
+### RQ-STA-011: Transmission of system messages
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a system message arrives on the controller input, SuperJX SHALL send the timing clock, start, continue and stop messages to the synthesizer output, and ignore the others.
-- **Rationale**: The JX-10 uses them when its arpeggiator is in EXTERNAL mode (FACT-VEC-158, FACT-VEC-165). Xplorer does not send the SysEx messages of the controller to the synthesizer (FACT-XPC-1483): here too they would change its sound, or its memory with a bulk dump, without SuperJX knowing it.
+- **Statement**: WHEN a system message other than SysEx arrives on the controller input, SuperJX SHALL send it unchanged to the synthesizer output.
+- **Rationale**: Same rule as Xplorer (FACT-XPC-1769, FACT-XPC-1770), asked by the owner on 2026-12-26. The JX-10 uses the clock, start, continue and stop when its arpeggiator is in EXTERNAL mode (FACT-VEC-158, FACT-VEC-165). The SysEx messages follow RQ-STA-020.
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given an open output, When start, 24 clocks and stop arrive, Then the same 26 messages leave in the same order.
-  - Given a Tone APR message, When it arrives on the controller input, Then nothing leaves and no value changes.
-- **Dependencies**: RQ-STA-001
+  - Given an open output, When a song position message arrives, Then the same message leaves.
+- **Dependencies**: RQ-STA-001, RQ-STA-020
+
+### RQ-STA-020: Parameter changes by controller SysEx
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a SysEx message arrives on the controller input, SuperJX SHALL apply the values of a valid IPR or APR message of the control channel as if the user had changed them, and take no other SysEx message from the controller.
+- **Rationale**: Asked by the owner on 2026-12-26, for a controller that sends notes and SysEx on the controller input, such as a Novation Remote (example of the owner): its controls must change the sound of the JX-10 and the window. Xplorer ignores these messages on its controller input (FACT-XPC-1483) and, on its synthesizer input, applies them without sending them (FACT-XPC-1488): the sound would not change. As a change of the user, they follow the delay, the replacement of waiting values and the transport already required. A bulk dump, which can erase the memory of the JX-10, is never sent. The A+B link does not apply, since the message names its Tone. An APR message of the controller does not confirm the values: only the JX-10 does.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an open output and SysEx chosen, When an IPR message sets "LPF Cutoff" of Tone A to 64, Then this parameter becomes 64, the window shows it and one IPR message leaves.
+  - Given the A+B link on, When this message arrives, Then Tone B is unchanged and nothing is sent for it.
+  - Given NRPN chosen, When this message arrives, Then the change leaves as NRPN and no SysEx message leaves.
+  - Given NRPN chosen, When a message of a Patch parameter arrives, Then the window shows its value, nothing leaves and the user is warned (RQ-GUI-021).
+  - Given an APR message of Tone A, When it arrives, Then Tone A has its values and is sent once as an APR message.
+  - Given a Patch APR message of 51 data bytes, When it arrives, Then `33H` and `34H` keep their values, or become 0 if they are unknown, and the Patch is sent whole.
+  - Given a note, then an IPR message, When both arrive on the controller input, Then the note leaves on the playing channel and the parameter changes.
+  - Given a bulk dump, or an IPR message of another control channel, When it arrives, Then nothing leaves and no value changes.
+- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004, RQ-GUI-021
+
+### RQ-STA-021: Parameter changes by controller NRPN
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN an NRPN message that names a Tone parameter arrives on the controller input, on any channel, SuperJX SHALL apply its value to Tone A, Tone B or both, as its number says, as if the user had changed it, and not send its controllers one by one.
+- **Rationale**: Asked by the owner on 2026-12-26: a controller can send the parameters as NRPN, and they must reach the JX-10. The numbers are those of RQ-MID-003 (FACT-NRS-002 to FACT-NRS-045). Sent as ordinary controllers by RQ-STA-005, they would leave on the playing channel, whereas the JX-10 reads them on the control channel (FACT-HWT-003), and the window would not follow. As a change of the user, the value leaves with the chosen transport: as NRPN when NRPN is chosen. A controller can send the number once, then only values: the last number stays valid until another NRPN or RPN number arrives, or the input is opened again. A number that is not that of a Tone parameter leaves with each of its values: alone, a value would act on the last number that the JX-10 received, which can be one of SuperJX. The A+B link does not apply, since the number names its target.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given NRPN chosen, control channel 5 and an open output, When controllers 99, 98 and 6 with the values 0, 23 and 64 arrive on channel 1, Then "LPF Cutoff" of Tone A becomes 64, the window shows it and one NRPN message leaves on channel 5.
+  - Given controller 99 with the value 1, then 2, When the same message arrives, Then Tone B changes, then both Tones.
+  - Given SysEx chosen, When this message arrives, Then the change leaves as an IPR message and no NRPN message leaves.
+  - Given a number already received, When controller 6 arrives alone with the values 65 and 66, Then the same parameter takes them.
+  - Given an RPN number (controllers 101 and 100) or an NRPN number that names no Tone parameter, or half a number, When controller 6 arrives, Then no value changes, and the number and controller 6 leave together, in this order, on the playing channel; and the same for each following controller 6.
+  - Given no number received since the input was opened, When controller 6 arrives, Then nothing leaves.
+- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-003, RQ-MID-005, RQ-MID-006, RQ-PRM-002
 
 ### RQ-STA-012: Release of held notes
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the controller input is closed or disappears, a program change is sent, or the application ends, SuperJX SHALL first send "all notes off" on the playing channel, if the user has turned this option on.
-- **Rationale**: The end of a note that is still held would never reach the JX-10. Xplorer has this option, "Smart all notes off", for the change of patch (FACT-XPA-122) and its end (FACT-XPC-1421); the loss of the controller input is added. **Hardware**: the message is recognized by the MKS-70 (FACT-MKE-077, OCR text), but the sign in the table of the JX-10 is unreadable (FACT-VEC-165).
+- **Statement**: WHEN the controller input is closed or disappears, the output or the playing channel changes, a program change is sent, or the application ends, SuperJX SHALL first send "all notes off" on the playing channel, if the user has turned this option on.
+- **Rationale**: The end of a note that is still held would never reach the JX-10. Xplorer has this option, "Smart all notes off", for the change of patch (FACT-XPA-122) and its end (FACT-XPC-1421); the loss of the controller input is added, and the changes after which the end of a note would go elsewhere. **Hardware**: the message is recognized by the MKS-70 (FACT-MKE-077, OCR text), but the sign in the table of the JX-10 is unreadable (FACT-VEC-165).
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given the option on and an open controller input, When it disappears, Then "all notes off" leaves on the playing channel.
   - Given the option on, When a program change arrives, Then "all notes off" leaves before it.
+  - Given the option on and playing channel 5, When channel 6 is chosen for it, Then "all notes off" leaves on channel 5.
+  - Given the option on and an open controller input, When the application ends or another output is chosen, Then "all notes off" leaves by the earlier output before it is closed.
   - Given the option off, When the application ends, Then no message leaves.
 - **Dependencies**: RQ-STA-005, RQ-STA-006, RQ-MID-010
 
@@ -174,7 +217,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user asks for the MIDI settings of the standalone application, SuperJX SHALL open a window that holds the three ports, both channels, the transport, the delay, the option of RQ-STA-012 and the controller table, and apply them only when they are accepted.
-- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). The menu of RQ-GUI-014 has no room for a table of 117 rows; in the standalone application it opens this window. Colours, texts and sizes come from the design system: `surface.panel`, `text.primary`, `light.failure` and the control states. A table needs a component that the design system does not have yet.
+- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). A menu has no room for a table of 117 rows: the menu MIDI of RQ-STA-016 opens this window. The menus apply a choice at once, and this window all its choices together. Colours, texts and sizes come from the component "Settings window" of the design system.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the standalone application, When the settings are opened, Then the ports of the system and the choices in use are shown.
@@ -185,13 +228,15 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-014: Display of the port activity
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a message passes through one of its three ports, the standalone application SHALL brighten for a moment the light of this port in the connection state.
-- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. The connection state of RQ-GUI-012 gets a third line, for the controller input: its display holds two lines today, and the variant of three lines, like the brighter light, is to be added to the design system before this requirement is planned.
+- **Statement**: WHEN a message other than an active sensing passes through one of its ports, SuperJX SHALL brighten the light of this port in the connection state for 120 ms.
+- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. Many keyboards send an active sensing message several times per second: it would keep the light on without anything being played. The plugin has the same connection state, so it shows its two ports too. 120 ms is chosen by eye; the light is read 25 times per second, so that it can last up to 40 ms more. The brighter light was chosen by the owner on mockups on 2026-12-26.
 - **Priority**: Could
 - **Acceptance Criteria**:
-  - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output brighten, and that of the synthesizer input does not.
+  - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output use `light.active`, and that of the synthesizer input stays `light.open`.
+  - Given a light that is bright, When 120 ms pass without a message, Then it uses `light.open` again at the next reading.
+  - Given active sensing messages alone, When they arrive, Then no light brightens.
   - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
-- **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-DSN-001
+- **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-STA-002, ADR-DSN-001
 
 ### RQ-STA-016: Menu bar of the application
 - **Category**: Functional
@@ -205,9 +250,10 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Control channel | 1 to 16 |
 | MIDI | Transport | SysEx, NRPN |
 | MIDI | Delay between messages | 20, 30, 50 or 100 ms |
+| MIDI | Settings... | Opens the window of RQ-STA-013 |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
 
-- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.

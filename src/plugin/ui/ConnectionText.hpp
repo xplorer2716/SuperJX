@@ -3,15 +3,18 @@
 
 #include "plugin/SessionRelay.hpp"
 
-#include <string>
+#include <juce_graphics/juce_graphics.h>
 
 namespace superjx::plugin::ui
 {
 
-/// Line of the connection state for the input: its port or its failure, and the control channel. It fills the display.
-[[nodiscard]] std::string inputLine(const PortState& state, int channel);
+/// Caption of the line of a port.
+[[nodiscard]] juce::String captionOf(editor::PortDirection direction);
 
-/// Line of the connection state for the output: its port or its failure. It fills the display.
-[[nodiscard]] std::string outputLine(const PortState& state);
+/// Whole name of the port of a side, or words that say that there is none.
+[[nodiscard]] juce::String portText(editor::PortDirection direction, const PortState& state);
+
+/// Text, or its longest beginning followed by "…" that is not wider than a room; empty if the room is too small for one.
+[[nodiscard]] juce::String cutToWidth(const juce::String& text, const juce::Font& font, float room);
 
 } // namespace superjx::plugin::ui

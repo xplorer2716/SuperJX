@@ -5,6 +5,7 @@
 #include "midi/Ports.hpp"
 #include "midi/SendingThread.hpp"
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -19,8 +20,9 @@ namespace superjx::editor
 /// Side of a port.
 enum class PortDirection
 {
-    input,
-    output
+    input,     ///< From the synthesizer.
+    output,    ///< To the synthesizer.
+    controller ///< From a keyboard, a controller or a DAW, whose messages play the synthesizer.
 };
 
 /// Told of what happens in a session, on the message thread and without any lock. It can call the session, to change a value
@@ -106,8 +108,8 @@ public:
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
 
-    /// Sends the whole sound by SysEx, whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
-    /// unknown values become 0, which is told. False without an open output.
+    /// Sends the whole sound in place of all that waits: the Patch, Tone A, then Tone B. Its unknown values become 0, which is
+    /// told. False if the transport or the lack of an output prevents it.
     [[nodiscard]] bool sendSound();
 
     /// Current value, or nothing if it is unknown.
@@ -130,8 +132,8 @@ public:
     void setDelay(midi::Duration delay);
     [[nodiscard]] midi::Duration delay() const;
 
-    /// Applies to the changes that wait too, except those that only SysEx can carry.
-    void chooseTransport(Transport newTransport);
+    /// Applies to the changes that wait too. Those that it cannot carry are kept but no longer sent: true if there are some.
+    bool chooseTransport(Transport newTransport);
     [[nodiscard]] Transport transport() const;
 
     /// Channel from 1 to 16; another one is refused, with false. Applies to the changes that wait too.
@@ -143,12 +145,36 @@ public:
     void chooseInput(const std::string& identifier);
     void chooseOutput(const std::string& identifier);
 
+    /// Opens the input of a controller in the same way. What it plays is sent without the message thread.
+    void chooseController(const std::string& identifier);
+
     void closeInput();
     void closeOutput();
+    void closeController();
+
+    /// Channel from 1 to 16 of what the controller plays, or nothing to follow the control channel; another one is refused, with
+    /// false.
+    [[nodiscard]] bool choosePlayingChannel(std::optional<int> number);
+    [[nodiscard]] std::optional<int> playingChannel() const;
+
+    /// Chooses whether "all notes off" is sent before what would lose the end of a held note.
+    void setNoteRelease(bool isOn);
+    [[nodiscard]] bool releasesNotes() const;
+
+    /// Replaces the controllers that change the sound, each one from 0 to 119, instead of being played.
+    void assignControllers(std::vector<ControllerAssignment> assignments);
+
+    /// Keeps the controllers away from a parameter that the user is moving, until nothing is given.
+    void holdParameter(std::optional<ParameterId> parameter);
 
     /// Open port, or nothing.
     [[nodiscard]] std::optional<midi::PortInfo> input() const;
     [[nodiscard]] std::optional<midi::PortInfo> output() const;
+    [[nodiscard]] std::optional<midi::PortInfo> controller() const;
+
+    /// Messages that passed through a side since the start, without the active sensing ones; it starts again at 0 after a very
+    /// long time.
+    [[nodiscard]] std::uint32_t messageCount(PortDirection direction) const noexcept;
 
 private:
     bool sendAndTell(const std::vector<SoundChange>& changes);
@@ -159,11 +185,14 @@ private:
     midi::Ports& ports;
     SessionObserver& observer;
     bool isListening = false;
+    std::atomic<std::uint32_t> inputMessages{0};
+    std::atomic<std::uint32_t> controllerMessages{0};
     // The order of the members closes the input, the sending thread with its output, then the state
     SessionCore core;
     std::optional<midi::PortInfo> outputInfo;
     std::optional<midi::SendingThread> sending;
     std::unique_ptr<midi::InputPort> openedInput;
+    std::unique_ptr<midi::InputPort> openedController;
 };
 
 } // namespace superjx::editor

@@ -12,6 +12,7 @@ enum class LightState
     off,
     on,     ///< chosen step, or function in use
     open,   ///< port open
+    active, ///< port through which a message passes
     failure ///< port that failed
 };
 

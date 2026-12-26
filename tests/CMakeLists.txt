@@ -8,7 +8,8 @@ add_executable(superjx_tests_structure
     structure/DependenciesTests.cpp
     structure/IntegrationWorkflowTests.cpp
     structure/LayerIncludes.cpp
-    structure/LayerIncludesTests.cpp)
+    structure/LayerIncludesTests.cpp
+    structure/StandaloneSourcesTests.cpp)
 target_compile_definitions(superjx_tests_structure PRIVATE
     SUPERJX_ROOT_DIR="${PROJECT_SOURCE_DIR}"
     SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src")
@@ -66,11 +67,18 @@ catch_discover_tests(superjx_tests_midi PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOU
 
 add_executable(superjx_tests_editor
     editor/ChangeTests.cpp
+    editor/ControllerAssignmentTests.cpp
+    editor/ControllerChangesTests.cpp
+    editor/ControllerPortTests.cpp
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
     editor/HostChangesTests.cpp
+    editor/NrpnReaderTests.cpp
+    editor/NrpnReceptionTests.cpp
     editor/PatchEditingTests.cpp
+    editor/PlayedMessagesTests.cpp
     editor/SessionCoreTests.cpp
+    editor/SoundChoicesTests.cpp
     editor/SoundMessages.cpp
     editor/ToneEditingTests.cpp
     editor/WholeSoundTests.cpp)
@@ -112,6 +120,7 @@ if(SUPERJX_BUILD_PLUGIN)
     add_executable(superjx_tests_plugin
         PendingMessages.cpp
         editor/SoundMessages.cpp
+        plugin/ControllerSettingsTests.cpp
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
@@ -145,11 +154,13 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/PatchAreaTests.cpp
         ui/SegmentDisplayTests.cpp
         ui/SettingsTests.cpp
+        ui/SettingsViewTests.cpp
         ui/ToneColumnTests.cpp
         ui/WindowBench.cpp
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
-        "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp")
+        "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp"
+        "${PROJECT_SOURCE_DIR}/src/plugin/ui/SettingsView.cpp")
     target_include_directories(superjx_tests_ui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_ui SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_ui PRIVATE

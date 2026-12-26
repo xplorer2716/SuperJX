@@ -190,3 +190,46 @@ SCENARIO("The line of any value holds in the main display", "[RQ-GUI-009]")
         }
     }
 }
+
+SCENARIO("What NRPN prevents from being sent is written on the main display", "[RQ-GUI-021][RQ-GUI-009][DEC-GUI-007]")
+{
+    constexpr auto warning = "NOT SENT: NEEDS SYSEX";
+    GIVEN("a window with an edited value, then NRPN")
+    {
+        const WindowBench bench;
+        moveTo(bench.control(Target::toneA, cutoff), 64);
+        const auto edited = editedLineOf(bench);
+        bench.relay->chooseTransport(editor::Transport::nrpn);
+        CHECK(editedLineOf(bench) == edited);
+
+        WHEN("a Patch parameter is changed by the host")
+        {
+            REQUIRE(bench.relay->session().change({Target::patch, 0x16}, 1, editor::Origin::host));
+            const auto blocked = editedLineOf(bench);
+            THEN("the warning takes the place of the value, whose control shows it")
+            {
+                CHECK(blocked.trimEnd() == warning);
+                CHECK(shownBy(bench.control(Target::patch, "patch.common.portamentoTime")) == 1);
+            }
+            AND_WHEN("SysEx is chosen")
+            {
+                bench.relay->chooseTransport(editor::Transport::sysEx);
+                THEN("the last edited value is shown again")
+                {
+                    CHECK(editedLineOf(bench).startsWith("P "));
+                }
+            }
+        }
+        WHEN("a project is loaded, then a new window opened")
+        {
+            REQUIRE(bench.relay->loadProject(bench.relay->projectText()));
+            const auto shown = editedLineOf(bench);
+            Canvas later(*bench.relay);
+            THEN("both windows show the warning")
+            {
+                CHECK(shown.trimEnd() == warning);
+                CHECK(later.mainDisplay().line(editedValueLine).trimEnd() == warning);
+            }
+        }
+    }
+}

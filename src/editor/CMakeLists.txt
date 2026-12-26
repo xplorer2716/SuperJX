@@ -3,7 +3,9 @@ add_library(superjx_editor STATIC
     Change.cpp
     EditorSession.cpp
     Encoder.cpp
-    SessionCore.cpp)
+    NrpnReader.cpp
+    SessionCore.cpp
+    SoundChoices.cpp)
 target_include_directories(superjx_editor PUBLIC "${PROJECT_SOURCE_DIR}/src")
 target_link_libraries(superjx_editor
     PUBLIC superjx_jx10 superjx_midi

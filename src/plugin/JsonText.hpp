@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #pragma once
 
+#include "midi/Ports.hpp"
+
 #include <juce_core/juce_core.h>
 
 #include <optional>
@@ -25,6 +27,12 @@ struct JsonRefusal
 
 /// Whole number of a property, if it is one and is in a range.
 [[nodiscard]] std::optional<int> numberOf(const juce::var& root, const char* key, int lowest, int highest);
+
+/// Port as a JSON value; null for none.
+[[nodiscard]] juce::var portToJson(const std::optional<midi::PortInfo>& port);
+
+/// Reads the port of a property, null for none; false if it is neither a port nor null.
+[[nodiscard]] bool portFromJson(const juce::var& root, const char* key, std::optional<midi::PortInfo>& port);
 
 /// Reason that names a missing or wrong value.
 [[nodiscard]] std::string wrongValue(const char* key);

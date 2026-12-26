@@ -219,7 +219,7 @@ SCENARIO("The dial does nothing when it cannot", "[RQ-GUI-017][RQ-GUI-013][RQ-DS
         const WindowBench bench;
         pressKey(bench.control(Target::patch, keyMode), 1);
         CHECK(bench.canvas().alphaDial().isEnabled());
-        bench.relay->session().chooseTransport(editor::Transport::nrpn);
+        (void)bench.relay->session().chooseTransport(editor::Transport::nrpn);
         bench.canvas().connectionChanged();
         const auto earlier = bench.values();
         WHEN("the dial is turned")

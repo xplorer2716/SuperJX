@@ -4,12 +4,16 @@
 #include "editor/Change.hpp"
 #include "editor/Encoder.hpp"
 #include "editor/HostChanges.hpp"
+#include "editor/NrpnReader.hpp"
+#include "editor/SoundChoices.hpp"
 #include "jx10/ParameterSet.hpp"
 #include "midi/Ports.hpp"
 #include "midi/SendQueue.hpp"
 #include "midi/SendingThread.hpp"
 
 #include <array>
+#include <atomic>
+#include <condition_variable>
 #include <cstddef>
 #include <cstdint>
 #include <deque>
@@ -32,6 +36,10 @@ inline constexpr int highestChannel = 16;
 /// at 31250 baud): this is more than 13 seconds without the message thread, for less than 1 MB. Beyond, the oldest message is
 /// lost, since the last value of a parameter is the one that counts, and the whole sound becomes unconfirmed.
 inline constexpr std::size_t maximumInboxSize = 4096;
+
+/// Entries of played messages that can wait for the sending thread. Beyond, the output blocks: they are all lost, and "all
+/// notes off" replaces them.
+inline constexpr std::size_t maximumPlayedCount = 4096;
 
 /// Values of the sound being edited, with what waits to be sent and to be applied, under one lock. It has no port, no thread
 /// and no clock: the time is an argument. The state changes on the message thread only; what the other threads bring waits
@@ -90,8 +98,8 @@ public:
     /// all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendPatch();
 
-    /// Queues the whole sound, by SysEx whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
-    /// unknown values become 0: gives what to tell. Nothing at all without an open output.
+    /// Queues the whole sound in place of all that waits: the Patch, Tone A, then Tone B. Its unknown values become 0: gives
+    /// what to tell. Nothing at all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendSound();
 
     /// Current value, or nothing if it is unknown.
@@ -112,18 +120,48 @@ public:
 
     void setDelay(midi::Duration delay);
     [[nodiscard]] midi::Duration currentDelay() const;
-    void chooseTransport(Transport transport);
+    /// Drops what waits and cannot leave with this transport; true if there was something.
+    bool chooseTransport(Transport transport);
     [[nodiscard]] Transport currentTransport() const;
 
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int number);
     [[nodiscard]] int currentChannel() const;
 
-    /// Accepts the changes to send from now on. The sending thread of the previous output must have ended.
-    void startOutput();
+    /// Channel from 1 to 16 of what the controller plays, or nothing to follow the control channel; another one is refused, with
+    /// false. The held notes are released on the earlier one.
+    [[nodiscard]] bool choosePlayingChannel(std::optional<int> number);
+    [[nodiscard]] std::optional<int> playingChannel() const;
+
+    /// Chooses whether "all notes off" is sent before what would lose the end of a held note.
+    void setNoteRelease(bool isOn);
+    [[nodiscard]] bool releasesNotes() const;
+
+    /// Replaces the controllers that change the sound, each one from 0 to 119, instead of being played.
+    void assignControllers(std::vector<ControllerAssignment> newAssignments);
+
+    /// Keeps the controllers away from a parameter that the user is moving, until nothing is given.
+    void holdParameter(std::optional<ParameterId> parameter);
+
+    /// Accepts the messages to send from now on. The sending thread of the previous output must have ended. The function given
+    /// wakes the new one: it is called by any thread, with the lock held, until stopOutput() returns.
+    void startOutput(std::function<void()> wakeSending = {});
+
+    /// Drops the changes that wait, releases the held notes, then waits until what was played has left, for this time at most.
+    /// Nothing more is accepted.
+    void finishOutput(midi::Duration limit);
 
     /// Drops what waits to be sent, and accepts nothing more until the next start.
     void stopOutput();
+
+    /// Accepts the messages of a controller, and gives the number of this opening.
+    std::uint64_t startController();
+
+    /// Releases the held notes, and makes the messages received until now ignored.
+    void stopController();
+
+    /// Ends an opening that has failed: no note can be held.
+    void abandonController();
 
     /// Makes the messages received until now ignored, and gives the number of the next opening of an input.
     std::uint64_t changeInput();
@@ -143,6 +181,14 @@ public:
 
     /// Keeps a message received by the input with this opening number, until it is applied.
     void receive(std::uint64_t opening, std::span<const std::uint8_t> bytes);
+
+    // Called by the thread of the controller input
+
+    /// Messages that have left since the start, without the active sensing ones. Any thread can ask for it.
+    [[nodiscard]] std::uint32_t sentCount() const noexcept;
+
+    /// Queues a played message, before every change of the sound, or keeps what a message changes until it is applied.
+    void receiveController(std::uint64_t opening, std::span<const std::uint8_t> bytes);
 
     // Called by the sending thread
 
@@ -167,14 +213,31 @@ private:
         bool isUnconfirmed = true;
     };
 
+    /// Change received by NRPN, on a channel from 0 to 15.
+    struct NrpnMessage
+    {
+        int channel = 0;
+        NrpnChange change;
+    };
+
+    /// Choice of a Patch by the controller, whose number was sent.
+    struct PatchSelection
+    {
+    };
+
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
-    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage>;
+    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
+
+    /// Messages of the controller that wait for the message thread.
+    using ControllerEdit =
+        std::variant<jx10::ParameterMessage, jx10::SoundMessage, NrpnMessage, PatchSelection, ControllerValue>;
+
 
     struct ReceivedMessage
     {
-        std::uint64_t opening = 0;
+        std::uint64_t opening = 0; ///< Of the input that received it.
         Moment receivedAt = 0;
-        SoundEdit content;
+        std::variant<SoundEdit, ControllerEdit> content;
     };
 
     struct OutputFailure
@@ -184,11 +247,20 @@ private:
     };
 
     void keepReceived(std::uint64_t opening, SoundEdit message);
+    void receiveNumber(std::uint64_t opening, int channelReceived, ControllerValue controller);
 
     /// Asks for a dispatch, after the release of the lock, unless one is already on its way.
     void askDispatch(std::unique_lock<std::mutex> lock);
 
     // Called with the lock held
+    void keep(std::uint64_t opening, std::variant<SoundEdit, ControllerEdit> content);
+    [[nodiscard]] int usedPlayingChannel() const noexcept;
+    void play(std::vector<midi::Bytes> together);
+    void releaseNotes();
+    void selectPatch(int number);
+    [[nodiscard]] bool isAssigned(int controller) const noexcept;
+    [[nodiscard]] bool isHeld(const SoundChoice& choice) const noexcept;
+    [[nodiscard]] std::vector<SoundChange> write(ParameterId parameter, int value, Origin origin);
     void applyHost();
     [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
@@ -214,12 +286,21 @@ private:
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ParameterMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::SoundMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ProgramMessage& message, Moment receivedAt);
+    [[nodiscard]] std::vector<SoundChange> apply(const NrpnMessage& message, Moment receivedAt);
+    // Changes of the controller, which are sent
+    [[nodiscard]] std::vector<SoundChange> take(const jx10::ParameterMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const jx10::SoundMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const NrpnMessage& message);
+    [[nodiscard]] std::vector<SoundChange> take(const PatchSelection& selection);
+    [[nodiscard]] std::vector<SoundChange> take(const ControllerValue& assigned);
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
     HostChanges* const host;
     const SysExEncoder sysExEncoder;
     const NrpnEncoder nrpnEncoder;
+
+    std::atomic<std::uint32_t> sentMessages{0};
 
     mutable std::mutex mutex; // Protects all that follows
     std::array<Sound, targetCount> sounds;
@@ -228,9 +309,24 @@ private:
     Transport chosenTransport = Transport::sysEx;
     bool isLinkOn = false;
     int channel = 0; // From 0 to 15, as in the messages
+    std::optional<int> chosenPlayingChannel; // From 0 to 15
+    bool isReleaseOn = false;
     bool isOutputOpen = false;
+    std::function<void()> wake;
+    std::deque<std::vector<midi::Bytes>> played; // Messages that leave together, before the queue
+    bool isPlayedLeaving = false;
+    bool isLeavingCounted = false; ///< What is being sent is not an active sensing message.
+    bool acceptsPlayed = false;
+    std::condition_variable playedHasLeft;
     std::uint64_t outputOpening = 0;
     std::uint64_t inputOpening = 0;
+    NrpnReader inputNumbers;
+    bool isControllerOpen = false;
+    std::uint64_t controllerOpening = 0;
+    NrpnReader controllerNumbers;
+    std::vector<ControllerAssignment> assignments;
+    std::optional<ParameterId> heldParameter;
+    Moment patchSelectedAt = 0; ///< Reception of the last program change of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
     bool isMessageLost = false;
@@ -238,5 +334,8 @@ private:
     bool isDispatchRequested = false;
     std::vector<SoundChange> untoldHostChanges; // One for each target at most
 };
+
+/// Tells whether a message only says that the port is alive, which many keyboards send several times per second.
+[[nodiscard]] bool isActiveSensing(std::span<const std::uint8_t> message) noexcept;
 
 } // namespace superjx::editor

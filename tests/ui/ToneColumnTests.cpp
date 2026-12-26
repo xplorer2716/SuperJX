@@ -7,6 +7,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <algorithm>
 #include <tuple>
 #include <vector>
 
@@ -209,6 +210,39 @@ SCENARIO("The envelopes are the only drawings of a column", "[RQ-GUI-004][RQ-GUI
         {
             CHECK(bench.control(tone, "tone.lfo.rate").component().getY() ==
                   bench.control(tone, "tone.env1.attack").component().getY());
+        }
+    }
+}
+
+SCENARIO("A slider that the user holds does not follow its controller", "[RQ-STA-010]")
+{
+    GIVEN("controller 20 assigned to \"LPF Cutoff\" of Tone A, whose slider is held")
+    {
+        WindowBench bench;
+        const midi::PortInfo keyboard{"in-2", "Keyboard"};
+        bench.ports.addInput(keyboard);
+        auto& session = bench.relay->session();
+        session.chooseController(keyboard.identifier);
+        const auto all = editor::soundChoices(bench.relay->descriptions());
+        session.assignControllers({{*std::ranges::find(all, "a.tone.vcf.cutoff", &editor::SoundChoice::identifier), 20}});
+        const auto& control = bench.control(Target::toneA, "tone.vcf.cutoff");
+        auto& slider = dynamic_cast<ValueSlider&>(control.component());
+        moveTo(control, 30);
+        slider.onDragStart();
+        REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xB0, 20, 64}));
+        SECTION("it arrives during the move")
+        {
+            WindowBench::runPending();
+            CHECK(shownBy(control) == 30);
+        }
+        SECTION("the slider is released, or its window gone, before it is applied")
+        {
+            if (GENERATE(true, false))
+                slider.onDragEnd();
+            else
+                bench.window.reset();
+            WindowBench::runPending();
+            CHECK(session.value({Target::toneA, 0x22}) == 64);
         }
     }
 }

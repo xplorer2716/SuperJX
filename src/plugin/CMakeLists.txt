@@ -18,6 +18,7 @@ juce_add_plugin(SuperJX
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
 set(SUPERJX_PLUGIN_SOURCES
+    ControllerSettings.cpp
     HostMailbox.cpp
     HostParameters.cpp
     JsonText.cpp
@@ -76,7 +77,8 @@ set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE
 set(SUPERJX_STANDALONE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/SettingsFile.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/StandaloneApp.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/ui/ApplicationContent.cpp")
+    "${CMAKE_CURRENT_SOURCE_DIR}/ui/ApplicationContent.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/ui/SettingsView.cpp")
 target_sources(SuperJX_Standalone PRIVATE ${SUPERJX_STANDALONE_SOURCES})
 target_compile_definitions(SuperJX_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
 

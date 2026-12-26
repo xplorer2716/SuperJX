@@ -8,8 +8,7 @@ namespace superjx::plugin::ui
 enum class DisplayKind
 {
     main,
-    toneName,
-    connectionState
+    toneName
 };
 
 /// Measures of a display, in units of the logical canvas.

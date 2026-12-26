@@ -445,4 +445,11 @@ const Parameter* ParameterSet::findBySysex(Level level, int number) const noexce
     return found == all.end() ? nullptr : &*found;
 }
 
+// RQ-PRM-002, RQ-MID-015, RQ-STA-021
+const Parameter* ParameterSet::findByControl(int number) const noexcept
+{
+    const auto found = std::ranges::find(all, std::optional(number), &Parameter::controlNumber);
+    return found == all.end() ? nullptr : &*found;
+}
+
 } // namespace superjx::jx10

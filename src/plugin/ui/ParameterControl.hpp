@@ -22,7 +22,7 @@ public:
                      design::Colour accent);
     ParameterControl(const ParameterControl&) = delete;
     ParameterControl& operator=(const ParameterControl&) = delete;
-    ~ParameterControl() = default;
+    ~ParameterControl();
 
     /// What the window shows, placed on the canvas at first.
     [[nodiscard]] juce::Component& component() const noexcept;
@@ -54,12 +54,14 @@ private:
     [[nodiscard]] int shownStep() const;
     [[nodiscard]] int positionOf(int value) const;
     [[nodiscard]] int valueAt(int position) const;
+    void hold(bool isHeldNow);
     void move(int position);
     void choose(int step);
 
     editor::EditorSession& session;
     const ControlPlace place;
     const editor::ParameterId identifier;
+    bool isHeld = false; ///< The pointer moves the slider.
     // One of them only
     std::unique_ptr<ValueSlider> slider;
     std::unique_ptr<StepSelector> selector;

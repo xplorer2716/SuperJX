@@ -24,6 +24,7 @@ constexpr auto unreadable = "the file cannot be read";
 constexpr auto refusedStart = "The saved settings were not restored: ";
 constexpr auto savingFailed = "The settings cannot be saved in ";
 constexpr auto widthKey = "windowWidth";
+constexpr auto controllerKey = "controller";
 constexpr auto wrongWidth = "the value of \"windowWidth\" is wrong";
 /// Time without a change after which the size of the window is saved (DEC-STA-006).
 constexpr int settledMilliseconds = 500;
@@ -52,7 +53,7 @@ juce::File SettingsFile::ofUser()
     return folder.getChildFile(folderName).getChildFile(fileName);
 }
 
-// RQ-STA-003, RQ-STA-004, RQ-STA-019, DEC-STA-006
+// RQ-STA-003, RQ-STA-004, RQ-STA-019, DEC-STA-006, DEC-STA-013
 LoadedSettings SettingsFile::load() const
 {
     if (!target.exists())
@@ -66,26 +67,38 @@ LoadedSettings SettingsFile::load() const
     const auto result = midiSettingsFromJson(text);
     if (const auto* refusal = std::get_if<SettingsRefusal>(&result))
         return {{}, {}, refusal->reason};
+    const auto root = juce::JSON::parse(content.toString());
     std::optional<int> width;
-    if (const auto root = juce::JSON::parse(content.toString()); root.hasProperty(widthKey))
+    if (root.hasProperty(widthKey))
     {
         if (!isCanvasWidth(root[widthKey]))
             return {{}, {}, wrongWidth};
         width = static_cast<int>(root[widthKey]);
     }
-    return {std::get<MidiSettings>(result), width, {}};
+    ControllerSettings controller;
+    if (root.hasProperty(controllerKey))
+    {
+        auto read = controllerSettingsFrom(root[controllerKey], jx10::ParameterSet::vecoven3());
+        if (const auto* refusal = std::get_if<SettingsRefusal>(&read))
+            return {{}, {}, refusal->reason};
+        controller = std::get<ControllerSettings>(std::move(read));
+    }
+    return {std::get<MidiSettings>(result), width, {}, controller};
 }
 
-// RQ-STA-003, RQ-STA-019, DEC-STA-004, DEC-STA-006: written beside, then renamed, so that an abrupt end leaves one whole file.
-bool SettingsFile::save(const MidiSettings& settings, std::optional<int> windowWidth) const
+// RQ-STA-003, RQ-STA-019, DEC-STA-004, DEC-STA-006, DEC-STA-013: written beside, then renamed, so that an abrupt end leaves one whole file.
+bool SettingsFile::save(const MidiSettings& settings, std::optional<int> windowWidth, const ControllerSettings& controller) const
 {
     if (target.getParentDirectory().createDirectory().failed())
         return false;
     auto text = toJson(settings);
-    if (windowWidth)
+    if (const bool isControllerSet = controller != ControllerSettings{}; windowWidth || isControllerSet)
     {
         const auto root = juce::JSON::fromString(juce::String::fromUTF8(text.c_str()));
-        root.getDynamicObject()->setProperty(widthKey, *windowWidth);
+        if (windowWidth)
+            root.getDynamicObject()->setProperty(widthKey, *windowWidth);
+        if (isControllerSet)
+            root.getDynamicObject()->setProperty(controllerKey, toVar(controller));
         text = juce::JSON::toString(root).toStdString();
     }
     const juce::TemporaryFile temporary(target);
@@ -112,6 +125,7 @@ SettingsKeeper::SettingsKeeper(SessionRelay& sessionRelay, juce::File settingsFi
 {
     const auto loaded = file.load();
     relay.applySettings(loaded.settings);
+    relay.applyController(loaded.controller);
     chosenWidth = loaded.windowWidth;
     if (!loaded.refusal.empty())
         report(refusedStart + juce::String::fromUTF8(loaded.refusal.c_str()) + ".");
@@ -151,7 +165,7 @@ void SettingsKeeper::timerCallback()
 // RQ-STA-003, RQ-STA-004, RQ-STA-019: the failure is told once for the whole run.
 void SettingsKeeper::save()
 {
-    if (file.save(relay.settings(), chosenWidth) || isSavingFailureReported)
+    if (file.save(relay.settings(), chosenWidth, relay.controllerSettings()) || isSavingFailureReported)
         return;
     isSavingFailureReported = true;
     report(savingFailed + file.file().getFullPathName() + ".");

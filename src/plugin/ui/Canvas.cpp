@@ -13,6 +13,7 @@ namespace
 
 constexpr int nameLine = 0;
 constexpr int editedValueLine = 1;
+constexpr auto blockedSending = "NOT SENT: NEEDS SYSEX";
 
 } // namespace
 
@@ -25,6 +26,7 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     setLookAndFeel(&look.get()); // for the menus, which are its children (DEC-GUI-005)
     display.setTopLeftPosition(static_cast<int>(design::layoutDisplayInset), static_cast<int>(design::layoutDisplayOffset));
     showPatchName();
+    showEditedLine();
     refreshPatchNameEntry();
     addAndMakeVisible(panel);
     addAndMakeVisible(display);
@@ -52,7 +54,8 @@ void Canvas::soundChanged(const editor::SoundChange& change)
     patchArea.refresh(change);
     if (change.target == editor::Target::patch)
         showPatchName();
-    showEditedValue(change);
+    keepEditedValue(change);
+    showEditedLine();
 }
 
 // RQ-GUI-012, RQ-GUI-013, DEC-GUI-002
@@ -65,6 +68,7 @@ void Canvas::connectionChanged()
     commandStrip.refreshAvailability();
     refreshPatchNameEntry();
     refreshDial();
+    showEditedLine();
 }
 
 // RQ-GUI-012
@@ -137,7 +141,7 @@ void Canvas::refreshPatchNameEntry()
 }
 
 // RQ-GUI-009: a whole Tone or Patch concerns several controls, and a name none: the line then stays as it is.
-void Canvas::showEditedValue(const editor::SoundChange& change)
+void Canvas::keepEditedValue(const editor::SoundChange& change)
 {
     const ParameterControl* edited = nullptr;
     for (const auto& control : controls(change.target))
@@ -150,8 +154,13 @@ void Canvas::showEditedValue(const editor::SoundChange& change)
     if (edited == nullptr)
         return;
     const bool isForBoth = change.origin == editor::Origin::user && relay.session().isLinked();
-    display.setLine(editedValueLine,
-                    editedLine(labelOf(change.target, isForBoth), edited->parameter().name, edited->valueText()));
+    lastEditedLine = editedLine(labelOf(change.target, isForBoth), edited->parameter().name, edited->valueText());
+}
+
+// RQ-GUI-009, RQ-GUI-021, DEC-GUI-007: the same line again asks for no drawing.
+void Canvas::showEditedLine()
+{
+    display.setLine(editedValueLine, relay.isSendingBlocked() ? std::string{blockedSending} : lastEditedLine);
 }
 
 // RQ-GUI-017: only the controls of the window tell what the user edits; with the link on, it is the one that was moved.

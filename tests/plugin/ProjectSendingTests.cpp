@@ -43,7 +43,7 @@ SCENARIO("A reloaded project is sent to the JX-10", "[RQ-DAW-007][RQ-DAW-008][RQ
     GIVEN("a project set to an output, by its identifier or by its name only")
     {
         const auto saved = GENERATE(hostOutput, midi::PortInfo{"earlier-identifier", hostOutput.name});
-        const auto text = projectWith(saved, GENERATE(Transport::sysEx, Transport::nrpn));
+        const auto text = projectWith(saved);
         WHEN("a new plugin loads it")
         {
             HostBench bench;
@@ -51,7 +51,6 @@ SCENARIO("A reloaded project is sent to the JX-10", "[RQ-DAW-007][RQ-DAW-008][RQ
             THEN("the three messages of the sound leave, then a change made afterwards")
             {
                 REQUIRE(bench.ports.waitUntilSent(hostOutput.identifier, messageCount, timeLimit));
-                bench.relay.chooseTransport(Transport::sysEx);
                 REQUIRE(bench.relay.session().change(resonanceB, 1, Origin::user));
                 REQUIRE(bench.ports.waitUntilSent(hostOutput.identifier, messageCount + 1, timeLimit));
                 auto expected = projectMessages();
@@ -59,6 +58,50 @@ SCENARIO("A reloaded project is sent to the JX-10", "[RQ-DAW-007][RQ-DAW-008][RQ
                 CHECK(bench.ports.sent(hostOutput.identifier) == expected);
                 CHECK_FALSE(bench.relay.unsentSound());
             }
+        }
+    }
+}
+
+SCENARIO("A project with NRPN is loaded without being sent", "[RQ-DAW-008][RQ-DAW-017][RQ-GUI-021][RQ-MID-004][DEC-GUI-007]")
+{
+    GIVEN("a project with NRPN whose output opens")
+    {
+        const auto text = projectWith(hostOutput, Transport::nrpn);
+        HostBench bench;
+        REQUIRE(bench.relay.loadProject(text));
+        THEN("the sound is complete, and the user is told that it needs SysEx")
+        {
+            CHECK(bench.relay.session().value(resonanceB) == soundByte);
+            CHECK(bench.relay.unsentSound() == UnsentSound{});
+            CHECK(bench.relay.isSendingBlocked());
+            CHECK_FALSE(bench.relay.sendSound());
+        }
+        WHEN("SysEx is chosen, a value is changed, then the sound is asked for")
+        {
+            bench.relay.chooseTransport(Transport::sysEx);
+            const bool isStillBlocked = bench.relay.isSendingBlocked();
+            const bool isStillUnsent = bench.relay.unsentSound().has_value();
+            REQUIRE(bench.relay.session().change(resonanceB, 1, Origin::user));
+            REQUIRE(bench.ports.waitUntilSent(hostOutput.identifier, 1, timeLimit));
+            REQUIRE(bench.relay.sendSound());
+            REQUIRE(bench.ports.waitUntilSent(hostOutput.identifier, 1 + messageCount, timeLimit));
+            THEN("the sound left at the request only")
+            {
+                CHECK_FALSE(isStillBlocked);
+                CHECK(isStillUnsent);
+                CHECK(bench.ports.sent(hostOutput.identifier).front() == ipr(resonanceB, 1));
+                CHECK_FALSE(bench.relay.unsentSound());
+            }
+        }
+    }
+    GIVEN("a project with NRPN whose output is missing")
+    {
+        HostBench bench;
+        REQUIRE(bench.relay.loadProject(projectWith({"gone", "Gone"}, Transport::nrpn)));
+        THEN("the port is the reason, and NRPN blocks nothing")
+        {
+            CHECK(bench.relay.unsentSound() == UnsentSound{midi::PortFailure{{"gone", "Gone"}, midi::FailureReason::notFound}});
+            CHECK_FALSE(bench.relay.isSendingBlocked());
         }
     }
 }
@@ -77,7 +120,7 @@ SCENARIO("A project whose output cannot be opened keeps its sound", "[RQ-DAW-011
             THEN("the sound is complete, and the port and the reason are kept")
             {
                 CHECK(bench.relay.session().value(resonanceB) == soundByte);
-                CHECK(bench.relay.unsentSound() == midi::PortFailure{hostOutput, midi::FailureReason::refused});
+                CHECK(bench.relay.unsentSound() == UnsentSound{midi::PortFailure{hostOutput, midi::FailureReason::refused}});
                 CHECK_FALSE(bench.relay.sendSound());
                 CHECK(bench.relay.unsentSound());
             }
@@ -112,7 +155,7 @@ SCENARIO("A project whose output cannot be opened keeps its sound", "[RQ-DAW-011
         REQUIRE(bench.relay.loadProject(text));
         THEN("the missing port is named")
         {
-            CHECK(bench.relay.unsentSound() == midi::PortFailure{{"gone", "Gone"}, midi::FailureReason::notFound});
+            CHECK(bench.relay.unsentSound() == UnsentSound{midi::PortFailure{{"gone", "Gone"}, midi::FailureReason::notFound}});
         }
     }
     GIVEN("a project without an output")
@@ -146,7 +189,7 @@ SCENARIO("Two plugins do not share an output", "[RQ-DAW-013][DEC-DAW-008]")
                 expected.push_back(ipr(resonanceB, 1));
                 CHECK(first.ports.sent(hostOutput.identifier) == expected);
                 CHECK(second.session().value(resonanceB) == soundByte);
-                CHECK(second.unsentSound() == midi::PortFailure{hostOutput, midi::FailureReason::alreadyUsed});
+                CHECK(second.unsentSound() == UnsentSound{midi::PortFailure{hostOutput, midi::FailureReason::alreadyUsed}});
             }
             THEN("the second one can open it once the first one has left it")
             {

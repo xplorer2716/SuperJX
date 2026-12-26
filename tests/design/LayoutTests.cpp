@@ -18,17 +18,14 @@ constexpr int displaySides = 2;
 constexpr int plainToneRows = 2;
 constexpr int mainDisplayCharacters = 32;
 constexpr int toneNameCharacters = 10;
-constexpr int stateCharacters = 20;
 constexpr float documentedMainDisplayWidth = 552.0f;
 constexpr float documentedToneNameWidth = 176.0f;
-constexpr float documentedStateWidth = 216.0f;
 /// Error of the sums of fractional widths.
 constexpr float rounding = 0.01f;
 
 constexpr float mainDisplayWidth = displaySides * (design::displayBevel + design::displayStrip + design::displayPadding)
                                    + mainDisplayCharacters * design::displayCellWidth;
 constexpr float toneNameWidth = displaySides * design::displayPadding + toneNameCharacters * design::displayCellWidth;
-constexpr float stateWidth = displaySides * design::displayStatePadding + stateCharacters * design::displayStateCellWidth;
 
 } // namespace
 
@@ -50,6 +47,11 @@ SCENARIO("The layout tokens fill the canvas", "[RQ-DSN-008][RQ-BLD-003][DEC-DSN-
                                      + design::layoutPatchHeight;
             CHECK(height == design::canvasHeight);
         }
+        THEN("the three lines of the ports are inside the header")
+        {
+            constexpr int portLines = 3;
+            CHECK(design::layoutStateOffset + portLines * design::sizePortPitch <= design::layoutHeaderHeight - design::strokeGrooveEdge);
+        }
     }
     GIVEN("the constants of section 2.7")
     {
@@ -57,7 +59,6 @@ SCENARIO("The layout tokens fill the canvas", "[RQ-DSN-008][RQ-BLD-003][DEC-DSN-
         {
             CHECK_THAT(mainDisplayWidth, Catch::Matchers::WithinAbs(documentedMainDisplayWidth, rounding));
             CHECK_THAT(toneNameWidth, Catch::Matchers::WithinAbs(documentedToneNameWidth, rounding));
-            CHECK_THAT(stateWidth, Catch::Matchers::WithinAbs(documentedStateWidth, rounding));
         }
     }
 }
@@ -78,9 +79,7 @@ SCENARIO("No token makes a pointer target too small", "[RQ-DSN-012][DEC-DSN-006]
             {"size.toggleHeight", design::sizeToggleHeight},
             {"size.dialDiameter", design::sizeDialDiameter},
             {"display.nameHeight", design::displayNameHeight},
-            {"display.stateHeight", design::displayStateHeight},
-            {"width of a Tone name display", toneNameWidth},
-            {"width of the connection state display", stateWidth}};
+            {"width of a Tone name display", toneNameWidth}};
 
         THEN("each one is at least size.targetMinimum")
         {

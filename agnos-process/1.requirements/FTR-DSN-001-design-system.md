@@ -128,7 +128,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Acceptance Criteria**:
   - Given the letter of a Tone, a light, a title or an envelope, When it is drawn, Then it has neither the edge, nor the gradient, nor the shadow of a key, and a click on it does nothing.
   - Given each element drawn with the relief of a key, a cap or a dial, When it is available and operated, Then it does the function that a requirement gives it.
-  - Given a display that reacts to the pointer (a name, the connection state), When the pointer is over it, Then its edge uses `text.primary`; and that of an envelope does not change.
+  - Given a display that reacts to the pointer (a name), or the lines of the connection state, When the pointer is over it, Then its edge uses `text.primary`; and that of an envelope does not change.
 - **Dependencies**: RQ-DSN-005, RQ-DSN-013, RQ-GUI-011, RQ-GUI-014
 
 ---
@@ -181,7 +181,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
   - Given a menu open at 100 %, When its fonts are read, Then those of the bar and of the entries have the size `type.menu`.
   - Given an entry of the lowest height, When its text is drawn, Then its font is not reduced.
   - Given the longest title of the bar, When the bar is drawn, Then the title is whole.
-- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-016
+- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-013, RQ-STA-016
 
 ---
 
@@ -370,6 +370,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `light.onCore` | `red.200` | Its bright centre |
 | `light.open` | `green.500` | Port open |
 | `light.openCore` | `green.200` | Its bright centre |
+| `light.active` | `green.200` | Port through which a message passes; its halo is wider, in `light.open` |
+| `light.activeCore` | `metal.100` | Its bright centre |
 | `light.failure` | `red.500` | Port that failed |
 | `slider.dot` | `vermilion.500` | Dot on the cap of a slider |
 | `display.phosphor` | `phosphor.400` | Glow, haze, unlit segments |
@@ -424,7 +426,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
 | `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
 | `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
-| `layout.stateOffset` | 38 | From the top of the window to the display of the connection state; value of the mockup |
+| `layout.stateOffset` | 38 | From the top of the window to the first line of the connection state; value of the mockup |
+| `layout.portLabelInset` | 20 | From the left of the connection state to the captions of its lines; mockup of 2026-12-26 |
+| `layout.portNameInset` | 58 | From the left of the connection state to the names of the ports; mockup of 2026-12-26 |
 | `layout.wordmarkInset` | 34 | From the left of the window to the wordmark; value of the mockup |
 | `layout.wordmarkOffset` | 32 | From the top of the window to the wordmark; value of the mockup |
 | `layout.wordmarkLineOffset` | 76 | From the top of the window to the base of the line below the wordmark; value of the mockup |
@@ -463,6 +467,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.waveHeight` | 6 | Height of this shape |
 | `size.waveTop` | 3.6 | From the top of the cap to this shape |
 | `size.waveName` | 17.4 | From the top of the cap to the baseline of the name, in `type.captionMinimum` |
+| `size.portPitch` | 22 | Line of the connection state; mockup of 2026-12-26 |
 | `size.lightWidth` | 8 | Light; value of the mockup |
 | `size.lightHeight` | 5 | Light; value of the mockup |
 | `size.sliderCap` | 17 | Side of the cap of a slider; value of the mockup |
@@ -549,10 +554,6 @@ place and this size are close to those measured on the larger photograph (FACT-P
 | `display.strip` | 16 | Width of each of its two strips |
 | `display.glassHeight` | 70 | Glass of the main display |
 | `display.nameHeight` | 28 | Display of a Tone name |
-| `display.stateCellWidth` | 9.8 | Cell width of the connection state; its height is 4/3 of it |
-| `display.stateLinePitch` | 23 | From one line to the next, connection state |
-| `display.statePadding` | 10 | Glass on the left and on the right, connection state |
-| `display.stateHeight` | 54 | Display of the connection state |
 | `display.segmentLeft` | 0.18 | Left segments |
 | `display.segmentRight` | 0.82 | Right segments |
 | `display.segmentTop` | 0.14 | Top segments |
@@ -573,7 +574,7 @@ place and this size are close to those measured on the larger photograph (FACT-P
 | `display.hazeLevel` | 0.42 | Strength of the haze |
 
 Lines are centred in the height of their glass. Widths follow: main display 2 x (7 + 16 + 13) + 32 x 15 = 552, Tone name
-2 x 13 + 10 x 15 = 176, connection state 2 x 10 + 20 x 9.8 = 216.
+2 x 13 + 10 x 15 = 176.
 
 Deviations from the JX-10, all intended:
 - **Unlit segments**: on a lit JX-10 display they reflect the light of the room, grey or reddish (FACT-PHO-012,
@@ -699,19 +700,28 @@ A component token refers to the semantic token shown.
 | Field | Value |
 |---|---|
 | Anatomy | glass, its texture (main display), unlit segments and points, haze, glow, lit segments, lit point of an edited cell; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
-| States implemented | idle, hover (names and connection state), focused (name entry), disabled |
+| States implemented | idle, hover (names), focused (name entry), disabled |
 | Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.unlitSegment`, `display.glass`, `material.dust`, `material.smear` |
-| Variants | main display, raised, of two lines of 32 characters; small flat displays: Tone name of one line of 10 characters, connection state of two lines of 20 |
+| Variants | main display, raised, of two lines of 32 characters; small flat display: Tone name of one line of 10 characters |
 | Behaviour owner | RQ-GUI-008 to RQ-GUI-012 |
 
 ### Connection state
 | Field | Value |
 |---|---|
-| Anatomy | small display with one line for the input and one for the output, a light on the left of each, two keys for the transport |
-| States implemented | idle, hover, focused, error |
-| Tokens used | `light.open`, `light.off`, `light.failure` |
-| Variants | input line: IN, port name, channel; output line: OUT, port name; FAILED at the end of the line, in place of the channel. The port name alone is cut, never below 9 characters; it is complete in the menu |
-| Behaviour owner | RQ-GUI-012, RQ-GUI-014, RQ-GUI-018 |
+| Anatomy | one line for each port, printed on the panel: light, caption, name of the port; control channel at the end of the first line; two keys for the transport |
+| States implemented | idle, hover (edge around the lines), error, active (light) |
+| Tokens used | `light.open`, `light.off`, `light.failure`, `light.active`, `light.activeCore`, `text.primary`, `type.caption` for IN, OUT and CTRL, `type.label` for the rest, `layout.portLabelInset`, `layout.portNameInset`, `size.portPitch` |
+| Variants | two lines in a host, three in the standalone application; FAILED at the end of the line, in place of the channel. The port name alone is cut, by its width, with "…"; it is complete in the menu |
+| Behaviour owner | RQ-GUI-012, RQ-GUI-014, RQ-GUI-018, RQ-STA-014 |
+
+### Settings window
+| Field | Value |
+|---|---|
+| Anatomy | rows of a label and a list; table of one row per parameter, with its name and its controller; line of the refusal; keys that clear the table, cancel and accept |
+| States implemented | idle, hover, pressed, focused, selected (row of the table), disabled, error (refusal) |
+| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.groove`, `border.control`, `text.primary`, `text.disabled`, `type.menu`, `size.targetMinimum`, `surface.keyEdge`, `space.tight`, `space.default`, `space.loose`, `size.controlHeight` for the width of a key, `layout.columnWidth` for the width and the height; a refusal has `text.primary` and the light `light.failure` |
+| Variants | none; standalone application only. Not scaled with the canvas, like the menu bar |
+| Behaviour owner | RQ-STA-009, RQ-STA-013 |
 
 ### Wordmark
 | Field | Value |
@@ -759,7 +769,7 @@ A component token refers to the semantic token shown.
 - **Minimum hit target size**: `size.targetMinimum` (RQ-DSN-012).
 - **Resizability**: RQ-DSN-008.
 - **Never colour alone**: a Tone has its letter; a chosen step has its light, much lighter than the others; an unavailable
-  section has its reason in words; a port has a text (its name, NO INPUT or NO OUTPUT, FAILED) besides its light.
+  section has its reason in words; a port has a text (its name, No input, No output or No controller, FAILED) besides its light; its activity is only told by the light, much lighter then.
 
 ## 7. Framework Binding
 

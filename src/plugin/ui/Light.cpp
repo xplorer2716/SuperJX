@@ -22,12 +22,14 @@ LitColours coloursOf(LightState state)
 {
     if (state == LightState::open)
         return {design::lightOpen, design::lightOpenCore};
+    if (state == LightState::active)
+        return {design::lightActive, design::lightActiveCore};
     return {state == LightState::failure ? design::lightFailure : design::lightOn, design::lightOnCore};
 }
 
 } // namespace
 
-// RQ-DSN-005, RQ-DSN-013, FACT-PHO-019
+// RQ-DSN-005, RQ-DSN-013, RQ-STA-014, FACT-PHO-019: an active light has a second, wider halo
 void drawLight(juce::Graphics& g, juce::Point<float> corner, LightState state)
 {
     const juce::Rectangle<float> frame{corner.x, corner.y, design::sizeLightWidth, design::sizeLightHeight};
@@ -41,7 +43,10 @@ void drawLight(juce::Graphics& g, juce::Point<float> corner, LightState state)
         return;
     }
     const auto [body, core] = coloursOf(state);
-    g.setColour(toJuce(body).withAlpha(design::materialLightGlow));
+    // The bright centre of an active light is almost white: its halo stays green
+    g.setColour(toJuce(state == LightState::active ? design::lightOpen : body).withAlpha(design::materialLightGlow));
+    if (state == LightState::active)
+        g.fillRoundedRectangle(frame.expanded(design::spaceTight), design::spaceTight);
     g.fillRoundedRectangle(frame.expanded(design::strokeScaleCentre), design::strokeScaleCentre);
     g.setColour(toJuce(design::surfaceGroove));
     g.fillRoundedRectangle(frame, design::radiusControl);

@@ -585,3 +585,100 @@ SCENARIO("A hosted plugin restores no settings", "[RQ-STA-018][DEC-STA-005]")
         }
     }
 }
+
+SCENARIO("The settings of the controller are kept beside the others", "[RQ-STA-003][RQ-STA-004][RQ-STA-018][DEC-STA-013]")
+{
+    const midi::PortInfo keyboard{"in-2", "Keyboard"};
+    const ControllerSettings controller{keyboard, 3, true, {{"a.tone.vcf.cutoff", 20}, {"patch.common.keyMode", 0}}};
+    GIVEN("settings accepted in a first run")
+    {
+        const Folder folder;
+        Run first({input, keyboard});
+        first.start(folder.file);
+        REQUIRE(first.relay->accept(chosen, controller));
+        WHEN("the application starts again")
+        {
+            Run second({input, keyboard});
+            second.start(folder.file);
+            THEN("they are the same, the port is open, and nothing was sent")
+            {
+                CHECK(second.reports.empty());
+                CHECK(second.relay->controllerSettings() == controller);
+                CHECK(second.relay->settings() == chosen);
+                CHECK(second.ports.isInputOpen(keyboard.identifier));
+                CHECK(second.ports.sent(output.identifier).empty());
+            }
+        }
+        WHEN("no controller setting is left")
+        {
+            REQUIRE(first.relay->accept(chosen, {}));
+            THEN("the file has no such part")
+            {
+                CHECK(folder.text().find("controller") == std::string::npos);
+            }
+        }
+    }
+    GIVEN("a file whose part of the controller has a fault")
+    {
+        const Folder folder;
+        {
+            Run first({input, keyboard});
+            first.start(folder.file);
+            REQUIRE(first.relay->accept(chosen, controller));
+        }
+        const auto [from, to] = GENERATE(table<std::string, std::string>({{"a.tone.vcf.cutoff", "a.tone.vcf.unknown"},
+                                                                          {"\"a.tone.vcf.cutoff\": 20", "\"a.tone.vcf.cutoff\": 120"},
+                                                                          {"\"playingChannel\": 3", "\"playingChannel\": 17"},
+                                                                          {"\"releasesNotes\": true", "\"releasesNotes\": 4"},
+                                                                          {"\"in-2\"", "7"}}));
+        auto text = folder.text();
+        const auto place = text.find(from);
+        REQUIRE(place != std::string::npos);
+        folder.write(text.replace(place, from.size(), to));
+        Run second({input, keyboard});
+        second.start(folder.file);
+        THEN("it is refused as a whole, with the reason")
+        {
+            CHECK(second.reports.size() == 1);
+            CHECK(second.relay->settings() == MidiSettings{});
+            CHECK(second.relay->controllerSettings() == ControllerSettings{});
+        }
+    }
+}
+
+SCENARIO("The menus tell what the controller input prevents", "[RQ-STA-001][RQ-STA-002][RQ-MID-010]")
+{
+    const midi::PortInfo keyboard{"in-2", "Keyboard"};
+    GIVEN("a controller input in use")
+    {
+        Run run({input, keyboard});
+        REQUIRE(run.relay->accept({}, {keyboard, {}, false, {}}));
+        THEN("its port is listed for the synthesizer input, and cannot be chosen")
+        {
+            juce::PopupMenu ports;
+            addPortChoices(ports, *run.relay, PortDirection::input);
+            juce::PopupMenu::MenuItemIterator iterator(ports);
+            int found = 0;
+            while (iterator.next())
+                if (iterator.getItem().text == "Keyboard - used by the controller")
+                {
+                    ++found;
+                    CHECK_FALSE(iterator.getItem().isEnabled);
+                }
+            CHECK(found == 1);
+        }
+        WHEN("it disappears")
+        {
+            run.ports.removeInput(keyboard.identifier);
+            THEN("the menu of the connection state tells it")
+            {
+                const auto menu = connectionMenu(*run.relay);
+                juce::PopupMenu::MenuItemIterator iterator(menu);
+                int found = 0;
+                while (iterator.next())
+                    found += iterator.getItem().text == "Controller input: Keyboard was disconnected" ? 1 : 0;
+                CHECK(found == 1);
+            }
+        }
+    }
+}

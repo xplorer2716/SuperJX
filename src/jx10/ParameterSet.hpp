@@ -109,6 +109,9 @@ public:
     /// Parameter with this SysEx number, or null.
     [[nodiscard]] const Parameter* findBySysex(Level level, int number) const noexcept;
 
+    /// Tone parameter with this control number, or null.
+    [[nodiscard]] const Parameter* findByControl(int number) const noexcept;
+
 private:
     std::string romFamily;
     std::vector<Parameter> all;

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "editor/Encoder.hpp"
 
-#include <cstdint>
+#include "editor/Nrpn.hpp"
+
 #include <utility>
 
 namespace superjx::editor
@@ -10,33 +11,11 @@ namespace superjx::editor
 namespace
 {
 
-constexpr int controlChange = 0xB0;
-
-// Controllers that hold the two halves of an NRPN number: Tone, then control number (foot of the table of FACT-CCT-001)
-constexpr int nrpnToneController = 99;
-constexpr int nrpnNumberController = 98;
-
-// ASSUMPTION, to be validated on the hardware (RQ-MID-003): no document says that the value is in controller 6 rather than
-// 38, nor that the JX-10 receives the NRPN messages on its control channel, which the encoder is given
-constexpr int nrpnValueController = 6;
-
-// Values of controller 99 (RQ-MID-003, FACT-NRS-002)
-constexpr int nrpnToneA = 0;
-constexpr int nrpnToneB = 1;
-constexpr int nrpnBothTones = 2;
-
-/// Control change message (RQ-MID-003).
-midi::Bytes controller(int channel, int number, int value)
-{
-    return {static_cast<std::uint8_t>(controlChange | channel), static_cast<std::uint8_t>(number),
-            static_cast<std::uint8_t>(value)};
-}
-
 /// NRPN change, made of three controllers (RQ-MID-003).
 std::vector<midi::Bytes> nrpnChange(int channel, int tone, int number, int value)
 {
-    return {controller(channel, nrpnToneController, tone), controller(channel, nrpnNumberController, number),
-            controller(channel, nrpnValueController, value)};
+    return {controllerMessage(channel, {nrpnToneController, tone}), controllerMessage(channel, {nrpnNumberController, number}),
+            controllerMessage(channel, {nrpnValueController, value})};
 }
 
 } // namespace

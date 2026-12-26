@@ -76,10 +76,7 @@ struct Bench
     }
 
     /// Line of the connection state of the window (RQ-GUI-012).
-    [[nodiscard]] std::string line(int row) const
-    {
-        return window->content().connection().stateDisplay().line(row).toStdString();
-    }
+    [[nodiscard]] juce::String line(PortDirection direction) const { return window->content().connection().line(direction); }
 };
 
 /// Submenu with a title, in a menu of the bar (RQ-STA-016).
@@ -169,7 +166,7 @@ int entryTextWidth(ControlLookAndFeel& look, const juce::String& text, juce::Rec
 
 } // namespace
 
-SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-016][RQ-STA-017][DEC-STA-002]")
+SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-016][RQ-STA-017][RQ-STA-013][DEC-STA-002]")
 {
     GIVEN("the menus")
     {
@@ -178,7 +175,7 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
         {
             CHECK(bench.menu->getMenuBarNames() == juce::StringArray{"MIDI", "Options"});
             CHECK(textsOf(bench.menu->getMenuForIndex(midiIndex, "MIDI")) ==
-                  Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages"});
+                  Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages", "Settings..."});
             CHECK(textsOf(bench.menu->getMenuForIndex(optionsIndex, "Options")) == Texts{"Window size"});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Input")) == Texts{"None", input.name});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Output")) == Texts{"None", output.name, otherOutput.name});
@@ -209,6 +206,16 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Input")) == Texts{input.name});
             }
         }
+        WHEN("the settings are asked for")
+        {
+            int openings = 0;
+            bench.menu->onSettings = [&openings] { ++openings; };
+            choose(bench.menu->getMenuForIndex(midiIndex, "MIDI"), "Settings...");
+            THEN("the application is told")
+            {
+                CHECK(openings == 1);
+            }
+        }
         WHEN("a port is connected after the start")
         {
             bench.ports.addInput({"in-2", "Later"});
@@ -235,8 +242,8 @@ SCENARIO("A choice in the menu MIDI applies at once", "[RQ-STA-016][RQ-STA-017][
                 CHECK(bench.relay->session().output() == otherOutput);
                 CHECK(bench.relay->session().channel() == 12);
                 CHECK(bench.relay->session().transport() == Transport::nrpn);
-                CHECK(bench.line(0) == "IN  NO INPUT    CH12");
-                CHECK(bench.line(1) == "OUT Second          ");
+                CHECK(bench.line(PortDirection::input) == "IN No input CH 12");
+                CHECK(bench.line(PortDirection::output) == "OUT Second");
                 CHECK(bench.window->content().connection().transportKey(Transport::nrpn).isLit());
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Output")) == Texts{otherOutput.name});
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Control channel")) == Texts{"12"});

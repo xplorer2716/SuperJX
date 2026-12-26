@@ -96,16 +96,17 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 
 ### RQ-DAW-008: Sound sent on project reload
 - **Category**: Functional
-- **EARS Type**: Event-driven
-- **Statement**: WHEN the host gives back a saved state and its output is open, SuperJX SHALL send by SysEx the whole Patch (RQ-PAT-004), the APR message of Tone A, then that of Tone B.
-- **Rationale**: Specification D3. The Patch leaves first, as when the JX-10 sends its own sound (FACT-VEC-158, FACT-VEC-203): it holds the Tone numbers, which could make the JX-10 reload its own Tones. SysEx is used even if NRPN is chosen, since NRPN has neither names nor Patch parameters (RQ-MID-004). A host can give several states in a row. **Hardware**: the order, and menus 21, 22 and "SYSEX IPR" set to receive (FACT-VEC-157, FACT-VEC-336). **Real host**: the moment at which each host gives the state.
+- **EARS Type**: Complex
+- **Statement**: WHILE SysEx is chosen and the output is open, WHEN the host gives back a saved state, SuperJX SHALL send the whole Patch (RQ-PAT-004), the APR message of Tone A, then that of Tone B.
+- **Rationale**: Specification D3. The Patch leaves first, as when the JX-10 sends its own sound (FACT-VEC-158, FACT-VEC-203): it holds the Tone numbers, which could make the JX-10 reload its own Tones. With NRPN chosen, nothing is sent and the user is warned (RQ-GUI-021), as decided by the owner on 2026-12-26: NRPN has neither names nor Patch parameters, and the way to the JX-10 may not carry SysEx (RQ-MID-002, RQ-MID-004). A host can give several states in a row. **Hardware**: the order, and menus 21, 22 and "SYSEX IPR" set to receive (FACT-VEC-157, FACT-VEC-336). **Real host**: the moment at which each host gives the state.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a saved state with `33H` and `34H` known, When it is loaded, Then three messages leave in the stated order.
-  - Given NRPN chosen, When a state is loaded, Then the same three SysEx messages leave.
+  - Given NRPN saved with the state, When it is loaded, Then the sound is complete, no message leaves, and the reason is reported.
+  - Given this sound not sent, When SysEx is then chosen, Then nothing leaves before the user asks for it (RQ-DAW-017).
   - Given two states loaded before the first message leaves, When the queue is emptied, Then only the second sound is sent.
   - Given parameter changes that wait, When a state is loaded, Then they are not sent.
-- **Dependencies**: RQ-DAW-006, RQ-DAW-007, RQ-PAT-004, RQ-SYX-003, RQ-MID-005
+- **Dependencies**: RQ-DAW-006, RQ-DAW-007, RQ-PAT-004, RQ-SYX-003, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-GUI-021
 
 ### RQ-DAW-009: Preservation of the synthesizer memory
 - **Category**: Functional
@@ -168,8 +169,9 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 - **Acceptance Criteria**:
   - Given an open output, When "Send sound" is chosen, Then the messages of RQ-DAW-008 leave in the same order.
   - Given no open output, When the menu opens, Then "Send sound" is unavailable.
-  - Given a project whose sound was not sent, When the menu opens, Then a line gives the name of the port and the reason, until the sound is sent.
-- **Dependencies**: RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
+  - Given NRPN chosen, When the menu opens, Then "Send sound" is unavailable and a line says that it needs SysEx.
+  - Given a project whose sound was not sent, When the menu opens, Then a line gives the reason, with the name of the port if it is the cause, until the sound is sent.
+- **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
 
 ---
 

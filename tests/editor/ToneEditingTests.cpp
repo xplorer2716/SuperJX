@@ -158,13 +158,15 @@ SCENARIO("The last value sent after a copy is the current one", "[RQ-TON-002][RQ
                 CHECK(bench.core.value(resonanceB) == 93);
             }
         }
-        WHEN("NRPN and another channel are chosen while the copy waits")
+        WHEN("NRPN and another channel are chosen while the copy waits") // RQ-MID-004
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            const bool isDropped = bench.core.chooseTransport(Transport::nrpn);
             REQUIRE(bench.core.chooseChannel(3));
-            THEN("it still leaves by SysEx, on the new channel")
+            THEN("it does not leave, which is told, and is kept")
             {
-                CHECK(bench.sendAll() == Messages{apr(Target::toneB, 1, 2)});
+                CHECK(isDropped);
+                CHECK(bench.sendAll().empty());
+                CHECK(bench.isFilledWith(Target::toneB, 1));
             }
         }
         WHEN("the output stops, then starts again")
@@ -185,7 +187,7 @@ SCENARIO("A copy is kept when it cannot be sent", "[RQ-TON-002][RQ-MID-004][RQ-M
     GIVEN("NRPN chosen, and a change of Tone B that waits")
     {
         TwoTones bench;
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
         bench.userSets(cutoffB, 50);
 
         WHEN("Tone A is copied to Tone B")
@@ -249,7 +251,7 @@ SCENARIO("The link gives the same value to both Tones", "[RQ-TON-003][RQ-MID-003
         }
         WHEN("the Resonance of one Tone changes twice with NRPN")
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            (void)bench.core.chooseTransport(Transport::nrpn);
             const auto changed = GENERATE(resonanceA, resonanceB);
             bench.userSets(changed, 70);
             bench.userSets(changed, 80);
@@ -277,7 +279,7 @@ SCENARIO("The link gives the same value to both Tones", "[RQ-TON-003][RQ-MID-003
         }
         WHEN("the values that wait for both Tones become different with NRPN")
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            (void)bench.core.chooseTransport(Transport::nrpn);
             bench.userSets(resonanceA, 80);
             REQUIRE(bench.changes(resonanceB, 81, Origin::host));
             THEN("each one leaves for its own Tone")
@@ -346,7 +348,7 @@ SCENARIO("The link gives the same value to both Tones", "[RQ-TON-003][RQ-MID-003
     GIVEN("the link off and the same value waiting for both Tones with NRPN")
     {
         TwoTones bench;
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
         bench.userSets(resonanceA, 80);
         bench.userSets(resonanceB, 80);
         THEN("two changes leave")
@@ -389,7 +391,7 @@ SCENARIO("A Tone is named", "[RQ-TON-004][RQ-MID-004][RQ-SYX-001]")
         }
         WHEN("Tone A is named while NRPN is chosen")
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            (void)bench.core.chooseTransport(Transport::nrpn);
             REQUIRE_FALSE(bench.core.setName(Target::toneA, "PAD").empty());
             THEN("the name is kept and not sent")
             {

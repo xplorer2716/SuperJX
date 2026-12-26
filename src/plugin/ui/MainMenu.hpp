@@ -5,8 +5,19 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <array>
+#include <chrono>
+#include <functional>
+
 namespace superjx::plugin::ui
 {
+
+/// Pauses between two messages that the user can choose. The shortest one is enough for a JX-10.
+inline constexpr std::array<std::chrono::milliseconds, 4> offeredDelays{
+    std::chrono::milliseconds(20), std::chrono::milliseconds(30), std::chrono::milliseconds(50), std::chrono::milliseconds(100)};
+
+/// Text of a pause.
+[[nodiscard]] juce::String textOf(midi::Duration delay);
 
 /// Size of the window of the application, as a percentage of the logical canvas.
 class WindowSize
@@ -37,6 +48,9 @@ public:
     juce::StringArray getMenuBarNames() override;
     juce::PopupMenu getMenuForIndex(int index, const juce::String& name) override;
     void menuItemSelected(int itemId, int index) override;
+
+    /// Called when the user asks for the window of the MIDI settings.
+    std::function<void()> onSettings;
 
 private:
     [[nodiscard]] juce::PopupMenu midiMenu() const;

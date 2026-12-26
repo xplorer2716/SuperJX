@@ -147,7 +147,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the 69 characters other than the lower case letters, When their shapes are compared, Then the space alone is empty, no two shapes are the same except those of `.` and `,`, and none lights the point.
-  - Given a name received or a port name with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
+  - Given a name received with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
 - **Dependencies**: RQ-DSN-007, ADR-DSN-001
 
 ### RQ-GUI-011: Name entry on the display
@@ -165,14 +165,16 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-012: Connection state
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE the window is open, SuperJX SHALL show for the MIDI input and for the MIDI output whether a port is open, not chosen or failed, with the first characters of the name of the port, the control channel and the transport.
-- **Rationale**: Specification M2 and N2. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". A line of 20 characters cannot hold every port name: at least 9 characters of it are shown, and the menu of RQ-GUI-014 gives it whole.
+- **Statement**: WHILE the window is open, SuperJX SHALL show, printed on the panel beside a light, for the MIDI input, for the MIDI output and, in the standalone application, for the controller input, whether a port is open, not chosen or failed, with the name of the port cut to the room it has, and the control channel.
+- **Rationale**: Specification M2 and N2. The owner chose this layout on mockups on 2026-12-26: a third line does not fit on a fluorescent display, which the ports do not need. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". The width of a letter varies, so that a name is measured, not counted; the menu of RQ-GUI-014 gives it whole. A letter that the typeface does not have, such as a Japanese one, is an empty box: accepted, since the system gives the name.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given an open output, When the window is read, Then its line holds at least the first 9 characters of the port name, and its light uses `light.open`.
-  - Given a port that disappears, When the failure is reported, Then its line holds at least the first 9 characters of the port name, then "FAILED" in place of the channel, and its light uses `light.failure`.
-  - Given no output, When a slider is moved, Then it works as usual and the line reads "NO OUTPUT" and its light uses `light.off`.
-- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
+  - Given an open port, When the window is read, Then its line holds its name, and its light uses `light.open`.
+  - Given a port name wider than its room, When it is shown, Then it ends with "…", and neither the control channel, the word FAILED nor the transport keys are covered, at every scale.
+  - Given a port that disappears, When the failure is reported, Then its line holds the beginning of its name, then "FAILED" whole, and its light uses `light.failure`.
+  - Given no output, When a slider is moved, Then it works as usual, the line reads "No output" and its light uses `light.off`.
+  - Given SuperJX in a host, When its window is shown, Then the controller input has no line.
+- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-STA-001, RQ-STA-018, RQ-DSN-005, RQ-DSN-009, RQ-DSN-011, ADR-DSN-001
 
 ### RQ-GUI-013: Unavailable functions greyed
 - **Category**: Functional
@@ -190,7 +192,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the display of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output and the control channel.
+- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and, in the standalone application, the controller input.
 - **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
 - **Priority**: Must
 - **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
@@ -228,6 +230,23 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**: Given SysEx chosen, When the key NRPN is pressed, Then its light uses `light.on`, that of SYSEX `light.off`, and RQ-MID-004 is applied.
 - **Dependencies**: RQ-MID-004, RQ-GUI-012, RQ-GUI-013, RQ-DSN-005, ADR-DSN-001
+
+### RQ-GUI-021: Warning of a blocked sending
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a change or a whole sound is not sent to an open output because NRPN is chosen, SuperJX SHALL show "NOT SENT: NEEDS SYSEX" on the second line of the main display, for at least 2 seconds, until SysEx is chosen or a change is sent.
+- **Rationale**: Asked by the owner on 2026-12-26. The greyed controls of RQ-GUI-013 warn the user who touches them, not the one whose change comes from elsewhere: project reloaded, automation of the host, controller. The main display is always visible, and a window that must be closed can freeze a host (DEC-GUI-005). The menu of the connection state keeps the reason for a sound that was not sent (RQ-DAW-017). The text has 21 characters, for a line of 32 (RQ-GUI-008).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a project with NRPN and an output that opens, When it is loaded, Then the display shows the warning and the menu of the connection state gives the reason.
+  - Given NRPN chosen, When the host or the controller changes a Patch parameter, Then its control shows the new value and the display shows the warning.
+  - Given NRPN chosen, When an APR message of Tone A arrives on the controller input, Then its values are shown, nothing leaves and the display shows the warning.
+  - Given a Patch and a Tone parameter automated together 50 times per second, When the display is read, Then the warning stays without flashing.
+  - Given the warning shown, When SYSEX is pressed, or a Tone parameter is changed and sent after 2 seconds, Then the second line follows RQ-GUI-009 again.
+  - Given a change received from the synthesizer, When it is applied, Then a warning is neither shown nor removed.
+  - Given no open output, When a Patch parameter changes, Then no warning is shown.
+  - Given a window opened after a project whose sound was not sent for this reason, When it is shown, Then the warning is on the display.
+- **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-017, RQ-GUI-008, RQ-GUI-009, RQ-GUI-013, RQ-GUI-015, RQ-GUI-018, RQ-DSN-003, ADR-DSN-001
 
 ---
 
