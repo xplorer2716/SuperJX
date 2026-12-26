@@ -169,10 +169,11 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given an open output and SysEx chosen, When an IPR message sets "LPF Cutoff" of Tone A to 64, Then this parameter becomes 64, the window shows it and one IPR message leaves.
   - Given the A+B link on, When this message arrives, Then Tone B is unchanged and nothing is sent for it.
   - Given NRPN chosen, When this message arrives, Then the change leaves as NRPN and no SysEx message leaves.
+  - Given NRPN chosen, When a message of a Patch parameter arrives, Then the window shows its value, nothing leaves and the user is warned (RQ-GUI-021).
   - Given an APR message of Tone A, When it arrives, Then Tone A has its values and is sent once as an APR message.
   - Given a note, then an IPR message, When both arrive on the controller input, Then the note leaves on the playing channel and the parameter changes.
   - Given a bulk dump, or an IPR message of another control channel, When it arrives, Then nothing leaves and no value changes.
-- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004
+- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004, RQ-GUI-021
 
 ### RQ-STA-021: Parameter changes by controller NRPN
 - **Category**: Functional

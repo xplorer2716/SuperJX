@@ -27,7 +27,7 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user chooses SysEx or NRPN, SuperJX SHALL send the next Tone parameter changes with this transport, SysEx being the initial choice.
-- **Rationale**: Specification M1. SysEx reaches every parameter; the control of Tones by MIDI controllers needs firmware 3.02, and the editing of both Tones at once 3.03 (FACT-VEC-336); the JX-10 of the owner has 3.14 or 3.15.
+- **Rationale**: Specification M1. The choice says what the way to the JX-10 lets through, not what the JX-10 can do: it accepts SysEx, NRPN or both, as its menus are set (FACT-VEC-157, FACT-VEC-336), and SuperJX cannot read them. SysEx is the choice for a JX-10 that accepts both; NRPN is for a way without SysEx, such as a DAW that filters it. The choice does not limit what is received (RQ-MID-007, RQ-MID-015, RQ-STA-020, RQ-STA-021). SysEx reaches every parameter; the control of Tones by MIDI controllers needs firmware 3.02, and the editing of both Tones at once 3.03 (FACT-VEC-336); the JX-10 of the owner has 3.14 or 3.15.
 - **Priority**: Must
 - **Acceptance Criteria**: Given NRPN chosen, When "LPF Cutoff" of Tone A changes, Then an NRPN message is sent and no SysEx message.
 - **Dependencies**: RQ-SYX-001, RQ-MID-003
@@ -44,8 +44,8 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 ### RQ-MID-004: Report of functions without transport
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE NRPN is chosen, SuperJX SHALL report as unavailable the sending of names, Patch parameters, whole Tones and whole Patches, and keep their changes without sending them.
-- **Rationale**: Specification M6; the NRPN table holds no name and no Patch parameter (FACT-NRS-002 to FACT-NRS-045).
+- **Statement**: WHILE NRPN is chosen, SuperJX SHALL report as unavailable the sending of names, Patch parameters, whole Tones and whole Patches, and keep their changes without sending them, whatever made them.
+- **Rationale**: Specification M6; a way that needs NRPN does not carry SysEx (RQ-MID-002), and a message sent for nothing would let the user believe that the JX-10 has the value. The user is warned by RQ-GUI-021. A SysEx message that already waits when NRPN is chosen still leaves (DEC-MID-005). Moreover, the NRPN table holds no name and no Patch parameter (FACT-NRS-002 to FACT-NRS-045).
 - **Priority**: Must
 - **Acceptance Criteria**: Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason, and a new value is kept but not sent.
 - **Dependencies**: RQ-MID-002
@@ -139,6 +139,19 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
   - Given a new session, When an output is chosen, Then no message is sent; and when "LPF Cutoff" of Tone A then changes, Then one IPR message leaves.
   - Given a new session, When the APR message of Tone A arrives, Then only Tone A has the received values and is confirmed.
 - **Dependencies**: RQ-PRM-001, RQ-MID-009, RQ-MID-013, RQ-SYX-007
+
+### RQ-MID-015: Following of NRPN changes from the synthesizer
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN an NRPN change of a Tone parameter is received on the synthesizer input and the control channel, SuperJX SHALL treat it as the IPR message of the same parameter and value (RQ-MID-007), a value already held giving no notification.
+- **Rationale**: On the panel of the JX-10, each step of a Tone parameter is sent as IPR, then as NRPN (FACT-HWT-008). If its menus or the way let only NRPN through, the window would not follow the panel. When both arrive, the second one repeats the first. **Hardware**: a JX-10 with its menu 21 on OFF still sends NRPN.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given controllers 99, 98 and 6 with the values 1, 23 and 64 on the control channel, When they are received, Then "LPF Cutoff" of Tone B is 64, one notification is given and nothing is sent.
+  - Given an IPR message, When the NRPN change of the same value follows, Then one notification is given in all.
+  - Given an IPR message of 10 then one of 11, each followed by its NRPN change, When they are received, Then the values 10 and 11 are each notified once, in this order.
+  - Given a value of the user that waits, When an NRPN change of the same parameter is received, Then the value of the user is kept and sent.
+- **Dependencies**: RQ-MID-003, RQ-MID-007, RQ-MID-008
 
 ---
 

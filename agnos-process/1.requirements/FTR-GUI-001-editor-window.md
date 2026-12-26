@@ -229,6 +229,22 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Acceptance Criteria**: Given SysEx chosen, When the key NRPN is pressed, Then its light uses `light.on`, that of SYSEX `light.off`, and RQ-MID-004 is applied.
 - **Dependencies**: RQ-MID-004, RQ-GUI-012, RQ-GUI-013, RQ-DSN-005, ADR-DSN-001
 
+### RQ-GUI-021: Warning of a blocked sending
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a change or a whole sound is not sent because NRPN is chosen, SuperJX SHALL show "NOT SENT: NEEDS SYSEX" on the second line of the main display, until SysEx is chosen or a value that can be sent changes.
+- **Rationale**: Asked by the owner on 2026-12-26. The greyed controls of RQ-GUI-013 warn the user who touches them, not the one whose change comes from elsewhere: project reloaded, automation of the host, controller. The main display is always visible, and a window that must be closed can freeze a host (DEC-GUI-005). The menu of the connection state keeps the reason for a sound that was not sent (RQ-DAW-017). The text has 21 characters, for a line of 32 (RQ-GUI-008).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given NRPN chosen, When a project is loaded, Then the display shows the warning and the menu of the connection state gives the reason.
+  - Given NRPN chosen, When the host or the controller changes a Patch parameter, Then its control shows the new value and the display shows the warning.
+  - Given NRPN chosen, When an APR message of Tone A arrives on the controller input, Then its values are shown, nothing leaves and the display shows the warning.
+  - Given 50 blocked changes per second, When the display is read, Then the warning stays without flashing.
+  - Given the warning shown, When SYSEX is pressed, or a Tone parameter changes, Then the second line follows RQ-GUI-009 again.
+  - Given a change received from the synthesizer, When it is applied, Then no warning is shown.
+  - Given a window opened after a project whose sound was not sent for this reason, When it is shown, Then the warning is on the display.
+- **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-017, RQ-GUI-008, RQ-GUI-009, RQ-GUI-013, RQ-GUI-015, RQ-GUI-018, RQ-DSN-003, ADR-DSN-001
+
 ---
 
 ## Non-Functional Requirements
