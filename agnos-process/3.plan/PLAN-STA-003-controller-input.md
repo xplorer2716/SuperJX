@@ -6,7 +6,7 @@ settings kept and their window. Everything is tested with simulated ports, witho
 FTR-STA-001 stay open at its end. The owner asked on 2026-12-26 for the decisions, the plan and the implementation without
 intermediate approval, checked by a verification agent.
 
-RQ-STA-014 is not planned: its third line and its brighter light must first be designed with the owner.
+RQ-STA-014 is planned in PLAN-STA-004, since its look was chosen later by the owner.
 
 ## References
 - **Requirements**: RQ-STA-001 to RQ-STA-013, RQ-STA-015, RQ-STA-016, RQ-STA-018, RQ-STA-020, RQ-STA-021, RQ-GUI-021

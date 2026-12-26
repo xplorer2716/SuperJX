@@ -147,7 +147,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the 69 characters other than the lower case letters, When their shapes are compared, Then the space alone is empty, no two shapes are the same except those of `.` and `,`, and none lights the point.
-  - Given a name received or a port name with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
+  - Given a name received with lower case letters, When it is shown, Then it shows their capitals, and the data does not change.
 - **Dependencies**: RQ-DSN-007, ADR-DSN-001
 
 ### RQ-GUI-011: Name entry on the display
@@ -165,14 +165,16 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-012: Connection state
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE the window is open, SuperJX SHALL show for the MIDI input and for the MIDI output whether a port is open, not chosen or failed, with the first characters of the name of the port, the control channel and the transport.
-- **Rationale**: Specification M2 and N2. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". A line of 20 characters cannot hold every port name: at least 9 characters of it are shown, and the menu of RQ-GUI-014 gives it whole.
+- **Statement**: WHILE the window is open, SuperJX SHALL show, printed on the panel beside a light, for the MIDI input, for the MIDI output and, in the standalone application, for the controller input, whether a port is open, not chosen or failed, with the name of the port cut to the room it has, and the control channel.
+- **Rationale**: Specification M2 and N2. The owner chose this layout on mockups on 2026-12-26: a third line does not fit on a fluorescent display, which the ports do not need. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". The width of a letter varies, so that a name is measured, not counted; the menu of RQ-GUI-014 gives it whole.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given an open output, When the window is read, Then its line holds at least the first 9 characters of the port name, and its light uses `light.open`.
-  - Given a port that disappears, When the failure is reported, Then its line holds at least the first 9 characters of the port name, then "FAILED" in place of the channel, and its light uses `light.failure`.
-  - Given no output, When a slider is moved, Then it works as usual and the line reads "NO OUTPUT" and its light uses `light.off`.
-- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-DSN-005, RQ-DSN-011, ADR-DSN-001
+  - Given an open port, When the window is read, Then its line holds its name, and its light uses `light.open`.
+  - Given a port name wider than its room, When it is shown, Then it ends with "…", and neither the control channel, the word FAILED nor the transport keys are covered, at every scale.
+  - Given a port that disappears, When the failure is reported, Then its line holds the beginning of its name, then "FAILED" whole, and its light uses `light.failure`.
+  - Given no output, When a slider is moved, Then it works as usual, the line reads "No output" and its light uses `light.off`.
+  - Given SuperJX in a host, When its window is shown, Then the controller input has no line.
+- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-009, RQ-MID-010, RQ-STA-001, RQ-STA-018, RQ-DSN-005, RQ-DSN-009, RQ-DSN-011, ADR-DSN-001
 
 ### RQ-GUI-013: Unavailable functions greyed
 - **Category**: Functional
@@ -190,7 +192,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the display of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output and the control channel.
+- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and, in the standalone application, the controller input.
 - **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
 - **Priority**: Must
 - **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.

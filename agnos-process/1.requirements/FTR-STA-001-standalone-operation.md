@@ -228,13 +228,15 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-014: Display of the port activity
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a message passes through one of its three ports, the standalone application SHALL brighten for a moment the light of this port in the connection state.
-- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. The connection state of RQ-GUI-012 gets a third line, for the controller input: its display holds two lines today, and the variant of three lines, like the brighter light, is to be added to the design system before this requirement is planned.
+- **Statement**: WHEN a message other than an active sensing passes through one of its ports, SuperJX SHALL brighten the light of this port in the connection state for 120 ms.
+- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. Many keyboards send an active sensing message several times per second: it would keep the light on without anything being played. The plugin has the same connection state, so it shows its two ports too. 120 ms is chosen by eye. The brighter light was chosen by the owner on mockups on 2026-12-26.
 - **Priority**: Could
 - **Acceptance Criteria**:
-  - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output brighten, and that of the synthesizer input does not.
+  - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output use `light.active`, and that of the synthesizer input stays `light.open`.
+  - Given a light that is bright, When 120 ms pass without a message, Then it uses `light.open` again.
+  - Given active sensing messages alone, When they arrive, Then no light brightens.
   - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
-- **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-DSN-001
+- **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-STA-002, ADR-DSN-001
 
 ### RQ-STA-016: Menu bar of the application
 - **Category**: Functional

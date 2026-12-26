@@ -48,11 +48,14 @@ change would ever leave. The plugin in a host must not get this port (RQ-STA-018
 - **Statement**: The session SHALL use a wait of at most 100 ms for the end of the played messages when it closes the output, for sending "all notes off" (RQ-STA-012).
 - **Rationale**: The sending thread ends after the current message, and this message would be lost. In this order: nothing more is accepted from the controller, the queue is emptied, "all notes off" is added, its sending is waited for, which a failure also ends, then the output is closed. A whole Tone lasts 21 ms on the cable. A blocked driver must not hold the end of the program.
 
+### DEC-STA-016: Message counts read by the window
+- **Statement**: The session SHALL use one atomic count of messages for each port, raised by the thread that has the message, that a timer of the connection state reads 25 times per second, for the lights of the activity.
+- **Rationale**: A notification for each message would fill the message thread at the rate of a clock, whereas the window only needs to know that something has passed. The timer lives with the window, and asks for a drawing only when a light changes. An active sensing message is not counted (RQ-STA-014).
+
 ## Consequences
 - **Easier**: the controller input is tested with simulated ports, without the application; the plugin compiles the same session and offers no way to open this port.
 - **Harder**: the core has one more line and one more input, thus more cases under its lock.
 - **Constrained**: a Tone APR message holds the notes for 21 ms at most (RQ-STA-015). A controller that fills the cable with played messages leaves no room for the parameter changes. An NRPN or RPN number without a value never reaches the JX-10. The assignment table takes a controller before its NRPN meaning: a user who assigns controller 6, 98 or 99 gives up the NRPN changes.
-- **Not decided**: the display of the port activity (RQ-STA-014) needs a third line and a brighter light in the design system, whose look belongs to the owner.
 
 ## Alternatives Considered
 - **Played messages through the message thread**: simple, but a menu or a slow drawing would delay the notes.
