@@ -24,8 +24,10 @@ and you can move anything in it.
 - Copy of a Tone to the other one, and link to edit both together.
 - Envelopes drawn as curves, wave shapes on their keys, fluorescent displays, alpha dial for fine steps.
 - Window from 75 % to 200 %.
+- In a VST3 host: automation of the parameters, sound saved in the project.
+- In the standalone program: controller input that plays the JX-10 and moves its parameters.
 
-**Not there yet**: loading, saving and backup of sounds; saving in the project of the host; automation. The stock ROM, the 4.x
+**Not there yet**: loading, saving and backup of sounds. The stock ROM, the 4.x
 ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
 ## State of the project
@@ -75,8 +77,12 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
    `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.
 2. Start SuperJX. Choose the input, the output and the control channel, which must be the one of the JX-10. They are in the
    MIDI display at the top right, and in the menu "MIDI" of the standalone program.
-3. Choose the transport, SysEx or NRPN.
+3. Choose the transport: SysEx carries everything. NRPN is for a connection that lets no SysEx through, and carries the Tones only;
+   what is then not sent is written on the main display.
 4. Move a control. The main display shows the parameter and its value.
+
+In the standalone program, "MIDI > Settings..." chooses the port of a keyboard or of a controller, and the controllers that move the
+parameters. This port must be another one than the input from the JX-10.
 
 To rename the Patch or a Tone, double-click on its name. The standalone program remembers its MIDI settings.
 

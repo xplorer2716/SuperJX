@@ -101,7 +101,8 @@ public:
     void resized() override
     {
         auto area = getLocalBounds();
-        list.setBounds(area.removeFromRight(area.getWidth() / columnCount));
+        const int listWidth = area.getWidth() / columnCount;
+        list.setBounds(area.removeFromRight(listWidth));
         name.setBounds(area);
     }
 
@@ -150,7 +151,8 @@ SettingsView::SettingsView(SessionRelay& sessionRelay, std::function<void()> clo
     addAndMakeVisible(table);
     messageLine.setComponentID("message");
     messageLine.setFont(look->getPopupMenuFont());
-    messageLine.setMinimumHorizontalScale(1.0F);
+    constexpr float neverReduced = 1.0F;
+    messageLine.setMinimumHorizontalScale(neverReduced);
     addAndMakeVisible(messageLine);
     addButton(clearButton, "clear",
               [this]
@@ -224,10 +226,11 @@ void SettingsView::resized()
 {
     constexpr int gap = units(design::spaceTight);
     auto area = getLocalBounds().reduced(units(design::spaceLoose));
+    const int listWidth = area.getWidth() / 2;
     for (const auto& field : fields)
     {
         auto line = area.removeFromTop(rowHeight);
-        field.list->setBounds(line.removeFromRight(line.getWidth() / 2));
+        field.list->setBounds(line.removeFromRight(listWidth));
         field.name->setBounds(line);
         area.removeFromTop(gap);
     }

@@ -74,5 +74,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-STA-013 and RQ-STA-009, and those of RQ-STA-001 and RQ-STA-002 on the acceptance
 - **Dependencies**: TASK-STA-011
 - **Assignee**: AI
-- **Verification**: 2026-12-26, Linux: 1 tests failed out of 351 in `plugin`, 1 tests failed out of 201 in the clean copy of `core`, none skipped. The new tests did not compile before the code. `SettingsViewTests.cpp` checks each criterion, `MainMenuTests.cpp` the entry of the menu. Real program: the menu opens the window, whose capture was read. Not tried: Windows, macOS, real ports.
+- **Verification**: 2026-12-26, Linux: `plugin` 351 of 351, clean copy of `core` 201 of 201, none skipped; the first commit of this task had left one failure, a raw visual value refused by RQ-DSN-010, corrected by the next one. The new tests did not compile before the code. `SettingsViewTests.cpp` checks each criterion, `MainMenuTests.cpp` the entry of the menu. Real program: the menu opens the window, whose capture was read. Not tried: Windows, macOS, real ports.
 - **Assumptions**: The option of the held notes is a list Yes or No, as the other settings. The window has a fixed size. After a failure of the controller input, it stays open.
