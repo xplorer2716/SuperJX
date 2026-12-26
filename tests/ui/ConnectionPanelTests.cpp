@@ -85,6 +85,13 @@ struct Bench
     }
 };
 
+/// Event of the mouse on the panel, pressed at a place (RQ-GUI-014).
+juce::MouseEvent mouseAt(ConnectionPanel& panel, juce::Point<int> place, juce::Point<int> pressedAt)
+{
+    return {juce::Desktop::getInstance().getMainMouseSource(), place.toFloat(), juce::ModifierKeys(), 0, 0, 0, 0, 0,
+            &panel, &panel, {}, pressedAt.toFloat(), {}, 1, false};
+}
+
 /// Items of a menu and of its submenus that can be chosen (RQ-GUI-014).
 std::vector<juce::PopupMenu::Item> itemsOf(const juce::PopupMenu& menu)
 {
@@ -491,18 +498,81 @@ SCENARIO("A light brightens when a message passes", "[RQ-STA-014][DEC-STA-016]")
     }
 }
 
+SCENARIO("The lights follow the messages by themselves", "[RQ-STA-014][DEC-STA-016]")
+{
+    GIVEN("a window with an open input")
+    {
+        Bench bench;
+        bench.relay->choosePort(PortDirection::input, input.identifier);
+        /// Lets the timers run until the light has a state; false after the time limit (RQ-STA-014).
+        const auto waitFor = [&bench](LightState wanted)
+        {
+            const auto limit = midi::Clock::now() + std::chrono::seconds(5);
+            while (bench.panel().lightOf(PortDirection::input) != wanted && midi::Clock::now() < limit)
+            {
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                juce::Timer::callPendingTimersSynchronously();
+            }
+            return bench.panel().lightOf(PortDirection::input) == wanted;
+        };
+        WHEN("a message arrives")
+        {
+            REQUIRE(bench.ports.receive(input.identifier, midi::Bytes{0x90, 60, 100}));
+            THEN("the light brightens, then is as before")
+            {
+                CHECK(waitFor(LightState::active));
+                CHECK(waitFor(LightState::open));
+            }
+        }
+    }
+}
+
 SCENARIO("The lines of the ports answer to the pointer", "[RQ-GUI-014][RQ-DSN-005][RQ-DSN-012]")
 {
     GIVEN("a window")
     {
         Bench bench;
         auto& panel = bench.panel();
+        const auto inside = panel.menuArea().getCentre();
+        const auto outside = juce::Point<int>{inside.x, 1};
         THEN("the area of the menu is large enough, and apart from the keys")
         {
             const auto area = panel.menuArea();
             CHECK(static_cast<float>(area.getHeight()) >= design::sizeTargetMinimum);
             CHECK_FALSE(area.intersects(panel.transportKey(Transport::sysEx).getBounds()));
             CHECK(panel.getLocalBounds().contains(area));
+        }
+        THEN("the edge of this area is lit while the pointer is on it")
+        {
+            const auto edge = [&panel]
+            {
+                const auto image = panel.createComponentSnapshot(panel.getLocalBounds());
+                return image.getPixelAt(panel.menuArea().getCentreX(), panel.menuArea().getY()) == toJuce(design::textPrimary);
+            };
+            CHECK_FALSE(edge());
+            panel.mouseMove(mouseAt(panel, inside, inside));
+            CHECK(edge());
+            panel.mouseMove(mouseAt(panel, outside, outside));
+            CHECK_FALSE(edge());
+            panel.mouseMove(mouseAt(panel, inside, inside));
+            panel.mouseExit(mouseAt(panel, outside, outside));
+            CHECK_FALSE(edge());
+        }
+        THEN("a click on it opens the menu in the window, and any other one does not")
+        {
+            auto& canvas = bench.window->content();
+            const int children = canvas.getNumChildComponents();
+            panel.mouseUp(mouseAt(panel, outside, outside));
+            panel.mouseUp(mouseAt(panel, inside, outside));
+            CHECK(canvas.getNumChildComponents() == children);
+            panel.mouseUp(mouseAt(panel, inside, inside));
+            CHECK(canvas.getNumChildComponents() == children + 1);
+        }
+        THEN("the menu belongs to the panel, so that a second click closes it and an isolated plugin keeps it open")
+        {
+            const auto options = panel.menuOptions();
+            CHECK(options.getTargetComponent() == &panel);
+            CHECK(options.getTargetScreenArea() == panel.localAreaToGlobal(panel.menuArea()));
         }
     }
 }

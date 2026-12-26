@@ -166,7 +166,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Category**: Functional
 - **EARS Type**: State-driven
 - **Statement**: WHILE the window is open, SuperJX SHALL show, printed on the panel beside a light, for the MIDI input, for the MIDI output and, in the standalone application, for the controller input, whether a port is open, not chosen or failed, with the name of the port cut to the room it has, and the control channel.
-- **Rationale**: Specification M2 and N2. The owner chose this layout on mockups on 2026-12-26: a third line does not fit on a fluorescent display, which the ports do not need. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". The width of a letter varies, so that a name is measured, not counted; the menu of RQ-GUI-014 gives it whole.
+- **Rationale**: Specification M2 and N2. The owner chose this layout on mockups on 2026-12-26: a third line does not fit on a fluorescent display, which the ports do not need. SuperJX knows the state of its ports, not whether a JX-10 is at the other end: no document gives a message that it would answer, so the window does not say "synthesizer connected". The width of a letter varies, so that a name is measured, not counted; the menu of RQ-GUI-014 gives it whole. A letter that the typeface does not have, such as a Japanese one, is an empty box: accepted, since the system gives the name.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an open port, When the window is read, Then its line holds its name, and its light uses `light.open`.

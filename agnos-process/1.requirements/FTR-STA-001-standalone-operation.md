@@ -229,11 +229,11 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a message other than an active sensing passes through one of its ports, SuperJX SHALL brighten the light of this port in the connection state for 120 ms.
-- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. Many keyboards send an active sensing message several times per second: it would keep the light on without anything being played. The plugin has the same connection state, so it shows its two ports too. 120 ms is chosen by eye. The brighter light was chosen by the owner on mockups on 2026-12-26.
+- **Rationale**: Xplorer has one light for each port (FACT-XPR-218). It tells whether a silent controller or a silent synthesizer is the cause. Many keyboards send an active sensing message several times per second: it would keep the light on without anything being played. The plugin has the same connection state, so it shows its two ports too. 120 ms is chosen by eye; the light is read 25 times per second, so that it can last up to 40 ms more. The brighter light was chosen by the owner on mockups on 2026-12-26.
 - **Priority**: Could
 - **Acceptance Criteria**:
   - Given three open ports, When a note arrives on the controller input and is sent, Then the lights of the controller input and of the output use `light.active`, and that of the synthesizer input stays `light.open`.
-  - Given a light that is bright, When 120 ms pass without a message, Then it uses `light.open` again.
+  - Given a light that is bright, When 120 ms pass without a message, Then it uses `light.open` again at the next reading.
   - Given active sensing messages alone, When they arrive, Then no light brightens.
   - Given a controller input that disappears, When the window is read, Then its line holds the beginning of the port name and "FAILED", and its light uses `light.failure`.
 - **Dependencies**: RQ-STA-001, RQ-GUI-012, RQ-DSN-004, RQ-DSN-011, ADR-STA-002, ADR-DSN-001
