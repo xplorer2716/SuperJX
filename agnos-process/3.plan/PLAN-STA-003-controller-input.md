@@ -9,7 +9,7 @@ intermediate approval, checked by a verification agent.
 RQ-STA-014 is not planned: its third line and its brighter light must first be designed with the owner.
 
 ## References
-- **Requirements**: RQ-STA-001, RQ-STA-002, RQ-STA-005 to RQ-STA-013, RQ-STA-015, RQ-STA-020, RQ-STA-021
+- **Requirements**: RQ-STA-001 to RQ-STA-013, RQ-STA-015, RQ-STA-016, RQ-STA-018, RQ-STA-020, RQ-STA-021, RQ-GUI-021
 - **ADRs**: ADR-STA-002, ADR-STA-001, ADR-MID-001, ADR-DAW-001, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
@@ -33,9 +33,9 @@ This plan implements the tasks in the format specified below.
 - **Tier**: L
 - **Status**: Not Started
 - **Description**: IPR, APR and NRPN messages of the controller input applied as changes and sent with the chosen transport, with the reader of TASK-MID-013.
-- **Requirement refs**: RQ-STA-020, RQ-STA-021
+- **Requirement refs**: RQ-STA-020, RQ-STA-021, RQ-GUI-021
 - **ADR refs**: ADR-STA-002 (DEC-STA-009, DEC-STA-010)
-- **Acceptance Criteria**: those of RQ-STA-020 and RQ-STA-021
+- **Acceptance Criteria**: those of RQ-STA-020 and RQ-STA-021, and those of RQ-GUI-021 for the controller
 - **Dependencies**: TASK-STA-008, TASK-MID-012, TASK-MID-013
 - **Assignee**: AI
 - **Verification**: To be filled
@@ -56,7 +56,7 @@ This plan implements the tasks in the format specified below.
 ### TASK-STA-011: Keep the controller settings
 - **Tier**: L
 - **Status**: Not Started
-- **Description**: Controller settings in the relay, with the refusal of a port already used by the other input, and their optional part in the settings file.
+- **Description**: Controller settings in the relay, with the refusal of a port already used by the other input, the report of a failure, and their optional part in the settings file.
 - **Requirement refs**: RQ-STA-001, RQ-STA-002, RQ-STA-003, RQ-STA-004, RQ-STA-009, RQ-STA-018
 - **ADR refs**: ADR-STA-002 (DEC-STA-013), ADR-STA-001 (DEC-STA-004, DEC-STA-005)
 - **Acceptance Criteria**: those of RQ-STA-002, and those of RQ-STA-003, RQ-STA-004 and RQ-STA-018 for these settings

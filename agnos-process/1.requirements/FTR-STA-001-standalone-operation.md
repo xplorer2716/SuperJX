@@ -39,6 +39,8 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given three ports on different interfaces, When they are chosen and accepted, Then all three are open at the same time.
   - Given an open controller input, When "none" is accepted for it, Then it is closed and the ports of the synthesizer stay open.
   - Given a new choice, When the user cancels, Then the open ports do not change.
+  - Given another setting changed, When the settings are accepted, Then no port is closed nor opened again and the waiting changes still leave.
+  - Given a controller input that is missing, refused or lost, When the settings or the menu of the connection state are opened, Then its name and the failure are written there (RQ-MID-010).
 - **Dependencies**: RQ-BLD-002, RQ-MID-001, RQ-MID-010
 
 ### RQ-STA-002: Rejection of a shared input port
@@ -47,7 +49,10 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Statement**: IF the same port is chosen as synthesizer input and as controller input, THEN SuperJX SHALL refuse the settings, name the port and keep the ports in use.
 - **Rationale**: Everything that the JX-10 plays or sends would come back to it through the controller input (RQ-MID-008). Xplorer does not check it (FACT-XPC-997).
 - **Priority**: Must
-- **Acceptance Criteria**: Given "Port 1" in use as synthesizer input, When it is also chosen as controller input and accepted, Then the settings stay open with the name of the port, and the ports in use do not change.
+- **Acceptance Criteria**:
+  - Given "Port 1" in use as synthesizer input, When it is also chosen as controller input and accepted, Then the settings stay open with the name of the port, and the ports in use do not change.
+  - Given "Port 1" in use as controller input, When the menu of the synthesizer input is opened, Then this port is listed and cannot be chosen.
+  - Given saved settings whose two inputs lead to the same port, When the application starts, Then the synthesizer input is opened, and the controller input is reported as failed with its name.
 - **Dependencies**: RQ-STA-001, RQ-MID-008
 
 ### RQ-STA-003: Restoration of the MIDI settings
@@ -101,6 +106,8 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given control channel 5, When program change 12 arrives on channel 1, Then program change 12 leaves on channel 5 and the values are kept and reported as unconfirmed.
+  - Given a parameter change and a whole Tone that wait, When program change 12 arrives, Then it leaves and they never do.
+  - Given no open output, When a program change arrives, Then nothing is unconfirmed.
   - Given these unconfirmed values, When the three APR messages arrive, Then the values are those of the messages and are confirmed.
 - **Dependencies**: RQ-STA-001, RQ-MID-001, RQ-MID-007, RQ-MID-013
 
@@ -164,7 +171,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a SysEx message arrives on the controller input, SuperJX SHALL apply the values of a valid IPR or APR message of the control channel as if the user had changed them, and take no other SysEx message from the controller.
-- **Rationale**: Asked by the owner on 2026-12-26, for a controller that sends notes and SysEx on the controller input, such as a Novation Remote (example of the owner): its controls must change the sound of the JX-10 and the window. Xplorer ignores these messages on its controller input (FACT-XPC-1483) and, on its synthesizer input, applies them without sending them (FACT-XPC-1488): the sound would not change. As a change of the user, they follow the delay, the replacement of waiting values and the transport already required. A bulk dump, which can erase the memory of the JX-10, is never sent. The A+B link does not apply, since the message names its Tone.
+- **Rationale**: Asked by the owner on 2026-12-26, for a controller that sends notes and SysEx on the controller input, such as a Novation Remote (example of the owner): its controls must change the sound of the JX-10 and the window. Xplorer ignores these messages on its controller input (FACT-XPC-1483) and, on its synthesizer input, applies them without sending them (FACT-XPC-1488): the sound would not change. As a change of the user, they follow the delay, the replacement of waiting values and the transport already required. A bulk dump, which can erase the memory of the JX-10, is never sent. The A+B link does not apply, since the message names its Tone. An APR message of the controller does not confirm the values: only the JX-10 does.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an open output and SysEx chosen, When an IPR message sets "LPF Cutoff" of Tone A to 64, Then this parameter becomes 64, the window shows it and one IPR message leaves.
@@ -172,6 +179,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given NRPN chosen, When this message arrives, Then the change leaves as NRPN and no SysEx message leaves.
   - Given NRPN chosen, When a message of a Patch parameter arrives, Then the window shows its value, nothing leaves and the user is warned (RQ-GUI-021).
   - Given an APR message of Tone A, When it arrives, Then Tone A has its values and is sent once as an APR message.
+  - Given a Patch APR message of 51 data bytes, When it arrives, Then `33H` and `34H` keep their values, or become 0 if they are unknown, and the Patch is sent whole.
   - Given a note, then an IPR message, When both arrive on the controller input, Then the note leaves on the playing channel and the parameter changes.
   - Given a bulk dump, or an IPR message of another control channel, When it arrives, Then nothing leaves and no value changes.
 - **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004, RQ-GUI-021
@@ -180,25 +188,28 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN an NRPN message that names a Tone parameter arrives on the controller input, on any channel, SuperJX SHALL apply its value to Tone A, Tone B or both, as its number says, as if the user had changed it, and not send its controllers one by one.
-- **Rationale**: Asked by the owner on 2026-12-26: a controller can send the parameters as NRPN, and they must reach the JX-10. The numbers are those of RQ-MID-003 (FACT-NRS-002 to FACT-NRS-045). Sent as ordinary controllers by RQ-STA-005, they would leave on the playing channel, whereas the JX-10 reads them on the control channel (FACT-HWT-003), and the window would not follow. As a change of the user, the value leaves with the chosen transport: as NRPN when NRPN is chosen. A controller can send the number once, then only values: the last number stays valid until another NRPN or RPN number arrives. The A+B link does not apply, since the number names its target.
+- **Rationale**: Asked by the owner on 2026-12-26: a controller can send the parameters as NRPN, and they must reach the JX-10. The numbers are those of RQ-MID-003 (FACT-NRS-002 to FACT-NRS-045). Sent as ordinary controllers by RQ-STA-005, they would leave on the playing channel, whereas the JX-10 reads them on the control channel (FACT-HWT-003), and the window would not follow. As a change of the user, the value leaves with the chosen transport: as NRPN when NRPN is chosen. A controller can send the number once, then only values: the last number stays valid until another NRPN or RPN number arrives, or the input is opened again. A number that is not that of a Tone parameter leaves with each of its values: alone, a value would act on the last number that the JX-10 received, which can be one of SuperJX. The A+B link does not apply, since the number names its target.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given NRPN chosen, control channel 5 and an open output, When controllers 99, 98 and 6 with the values 0, 23 and 64 arrive on channel 1, Then "LPF Cutoff" of Tone A becomes 64, the window shows it and one NRPN message leaves on channel 5.
   - Given controller 99 with the value 1, then 2, When the same message arrives, Then Tone B changes, then both Tones.
   - Given SysEx chosen, When this message arrives, Then the change leaves as an IPR message and no NRPN message leaves.
   - Given a number already received, When controller 6 arrives alone with the values 65 and 66, Then the same parameter takes them.
-  - Given an RPN number (controllers 101 and 100) or an NRPN number that names no Tone parameter, When controller 6 arrives, Then no value changes and these controllers leave in their order, as in RQ-STA-005.
+  - Given an RPN number (controllers 101 and 100) or an NRPN number that names no Tone parameter, or half a number, When controller 6 arrives, Then no value changes, and the number and controller 6 leave together, in this order, on the playing channel; and the same for each following controller 6.
+  - Given no number received since the input was opened, When controller 6 arrives, Then nothing leaves.
 - **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-003, RQ-MID-005, RQ-MID-006, RQ-PRM-002
 
 ### RQ-STA-012: Release of held notes
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the controller input is closed or disappears, a program change is sent, or the application ends, SuperJX SHALL first send "all notes off" on the playing channel, if the user has turned this option on.
-- **Rationale**: The end of a note that is still held would never reach the JX-10. Xplorer has this option, "Smart all notes off", for the change of patch (FACT-XPA-122) and its end (FACT-XPC-1421); the loss of the controller input is added. **Hardware**: the message is recognized by the MKS-70 (FACT-MKE-077, OCR text), but the sign in the table of the JX-10 is unreadable (FACT-VEC-165).
+- **Statement**: WHEN the controller input is closed or disappears, the output or the playing channel changes, a program change is sent, or the application ends, SuperJX SHALL first send "all notes off" on the playing channel, if the user has turned this option on.
+- **Rationale**: The end of a note that is still held would never reach the JX-10. Xplorer has this option, "Smart all notes off", for the change of patch (FACT-XPA-122) and its end (FACT-XPC-1421); the loss of the controller input is added, and the changes after which the end of a note would go elsewhere. **Hardware**: the message is recognized by the MKS-70 (FACT-MKE-077, OCR text), but the sign in the table of the JX-10 is unreadable (FACT-VEC-165).
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given the option on and an open controller input, When it disappears, Then "all notes off" leaves on the playing channel.
   - Given the option on, When a program change arrives, Then "all notes off" leaves before it.
+  - Given the option on and playing channel 5, When channel 6 is chosen for it, Then "all notes off" leaves on channel 5.
+  - Given the option on and an open controller input, When the application ends or another output is chosen, Then "all notes off" leaves by the earlier output before it is closed.
   - Given the option off, When the application ends, Then no message leaves.
 - **Dependencies**: RQ-STA-005, RQ-STA-006, RQ-MID-010
 

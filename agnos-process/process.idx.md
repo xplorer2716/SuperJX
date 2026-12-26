@@ -61,7 +61,7 @@ RQ-DSN-011|149-159||Contrast ratio of the texts
 RQ-DSN-012|160-170||Pointer target size
 RQ-DSN-015|171-187||Menu text size
 @agnos-process/1.requirements/FTR-GUI-001-editor-window.md
-FTR-GUI-001|1-261||Editor window
+FTR-GUI-001|1-262||Editor window
 RQ-GUI-001|17-27||Display of both Tones side by side
 RQ-GUI-002|28-38||Sections of a Tone
 RQ-GUI-003|39-50||Control type from the parameter description
@@ -81,8 +81,8 @@ RQ-GUI-014|190-198||Choice of MIDI settings
 RQ-GUI-015|199-207||Language of the interface
 RQ-GUI-017|208-222||Value change with the alpha dial
 RQ-GUI-018|223-231||Choice of the transport
-RQ-GUI-021|232-249||Warning of a blocked sending
-RQ-GUI-016|252-261||Update time of the window
+RQ-GUI-021|232-250||Warning of a blocked sending
+RQ-GUI-016|253-262||Update time of the window
 @agnos-process/1.requirements/FTR-IDX-001-fact-index.md
 FTR-IDX-001|1-172||Source fact index
 RQ-IDX-001|15-25||Fact extraction from source documents
@@ -101,22 +101,22 @@ RQ-IDX-015|137-149||Separation of reference projects
 RQ-IDX-010|152-162||Index generation reproducibility
 RQ-IDX-011|163-172||Fact search response time
 @agnos-process/1.requirements/FTR-MID-001-midi-communication.md
-FTR-MID-001|1-180||MIDI communication
+FTR-MID-001|1-182||MIDI communication
 RQ-MID-001|15-25||Choice of ports and channel
 RQ-MID-002|26-34||Choice of editing transport
 RQ-MID-003|35-43||NRPN number for each target
-RQ-MID-004|44-52||Report of functions without transport
-RQ-MID-005|53-61||Delay between outgoing messages
-RQ-MID-006|62-72||Replacement of outdated waiting values
-RQ-MID-007|73-85||Following of changes made on the synthesizer
-RQ-MID-008|86-94||Loop prevention
-RQ-MID-009|95-103||Operation without a synthesizer
-RQ-MID-010|104-112||Report of a port failure
-RQ-MID-013|113-123||Report of an unconfirmed program change
-RQ-MID-014|124-142||Neutral starting sound
-RQ-MID-015|143-157||Following of NRPN changes from the synthesizer
-RQ-MID-011|160-170||Duration of a change request
-RQ-MID-012|171-180||Test coverage without hardware
+RQ-MID-004|44-54||Report of functions without transport
+RQ-MID-005|55-63||Delay between outgoing messages
+RQ-MID-006|64-74||Replacement of outdated waiting values
+RQ-MID-007|75-87||Following of changes made on the synthesizer
+RQ-MID-008|88-96||Loop prevention
+RQ-MID-009|97-105||Operation without a synthesizer
+RQ-MID-010|106-114||Report of a port failure
+RQ-MID-013|115-125||Report of an unconfirmed program change
+RQ-MID-014|126-144||Neutral starting sound
+RQ-MID-015|145-159||Following of NRPN changes from the synthesizer
+RQ-MID-011|162-172||Duration of a change request
+RQ-MID-012|173-182||Test coverage without hardware
 @agnos-process/1.requirements/FTR-PAT-001-patch-editing.md
 FTR-PAT-001|1-61||Patch editing
 RQ-PAT-001|15-23||Patch parameter editing
@@ -133,28 +133,28 @@ RQ-PRM-004|47-57||Position of stepped values
 RQ-PRM-006|58-71||Displayed scale of continuous values
 RQ-PRM-005|72-79||Rejection of an invalid description
 @agnos-process/1.requirements/FTR-STA-001-standalone-operation.md
-FTR-STA-001|1-312||Standalone operation
-RQ-STA-001|32-43||Choice of the application ports
-RQ-STA-002|44-52||Rejection of a shared input port
-RQ-STA-003|53-68||Restoration of the MIDI settings
-RQ-STA-004|69-82||Start without readable settings
-RQ-STA-005|83-95||Transmission of played messages
-RQ-STA-006|96-106||Patch selection from the controller
-RQ-STA-007|107-118||Parameter changes by assigned controllers
-RQ-STA-008|119-130||Conversion of controller values
-RQ-STA-009|131-142||Assignment of controllers to parameters
-RQ-STA-010|143-151||Priority of the pointer over a controller
-RQ-STA-011|152-162||Transmission of system messages
-RQ-STA-020|163-178||Parameter changes by controller SysEx
-RQ-STA-021|179-192||Parameter changes by controller NRPN
-RQ-STA-012|193-204||Release of held notes
-RQ-STA-013|205-216||MIDI settings window
-RQ-STA-014|217-227||Display of the port activity
-RQ-STA-016|228-255||Menu bar of the application
-RQ-STA-017|256-268||Absence of audio
-RQ-STA-018|269-280||Separation from the hosted plugin
-RQ-STA-019|281-297||Restoration of the window size
-RQ-STA-015|300-312||Transmission time of played messages
+FTR-STA-001|1-323||Standalone operation
+RQ-STA-001|32-45||Choice of the application ports
+RQ-STA-002|46-57||Rejection of a shared input port
+RQ-STA-003|58-73||Restoration of the MIDI settings
+RQ-STA-004|74-87||Start without readable settings
+RQ-STA-005|88-100||Transmission of played messages
+RQ-STA-006|101-113||Patch selection from the controller
+RQ-STA-007|114-125||Parameter changes by assigned controllers
+RQ-STA-008|126-137||Conversion of controller values
+RQ-STA-009|138-149||Assignment of controllers to parameters
+RQ-STA-010|150-158||Priority of the pointer over a controller
+RQ-STA-011|159-169||Transmission of system messages
+RQ-STA-020|170-186||Parameter changes by controller SysEx
+RQ-STA-021|187-201||Parameter changes by controller NRPN
+RQ-STA-012|202-215||Release of held notes
+RQ-STA-013|216-227||MIDI settings window
+RQ-STA-014|228-238||Display of the port activity
+RQ-STA-016|239-266||Menu bar of the application
+RQ-STA-017|267-279||Absence of audio
+RQ-STA-018|280-291||Separation from the hosted plugin
+RQ-STA-019|292-308||Restoration of the window size
+RQ-STA-015|311-323||Transmission time of played messages
 @agnos-process/1.requirements/FTR-SYX-001-sysex-messages.md
 FTR-SYX-001|1-124||JX-10 SysEx messages
 RQ-SYX-001|18-28||Encoding of one parameter
@@ -267,7 +267,7 @@ DEC-STA-004|27-30||JSON file for the settings of the application
 DEC-STA-005|31-34||Application code in the standalone target only
 DEC-STA-006|35-38||Canvas width beside the MIDI settings
 @agnos-process/2.architecture/ADR-STA-002-controller-input.md
-ADR-STA-002|1-147|Accepted|Controller input
+ADR-STA-002|1-145|Accepted|Controller input
 DEC-STA-007|15-18||Separate line for played messages
 DEC-STA-008|19-22||Routing on the input thread
 DEC-STA-009|23-26||One reader of NRPN changes for both inputs

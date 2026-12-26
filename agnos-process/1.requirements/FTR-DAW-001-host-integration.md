@@ -171,7 +171,7 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
   - Given no open output, When the menu opens, Then "Send sound" is unavailable.
   - Given NRPN chosen, When the menu opens, Then "Send sound" is unavailable and a line says that it needs SysEx.
   - Given a project whose sound was not sent, When the menu opens, Then a line gives the reason, with the name of the port if it is the cause, until the sound is sent.
-- **Dependencies**: RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
+- **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
 
 ---
 

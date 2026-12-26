@@ -45,10 +45,12 @@ synthesizer and without loops. Source: `spec_jx10_editor_vst3.md` section 4.3, N
 - **Category**: Functional
 - **EARS Type**: State-driven
 - **Statement**: WHILE NRPN is chosen, SuperJX SHALL report as unavailable the sending of names, Patch parameters, whole Tones and whole Patches, and keep their changes without sending them, whatever made them.
-- **Rationale**: Specification M6; a way that needs NRPN does not carry SysEx (RQ-MID-002), and a message sent for nothing would let the user believe that the JX-10 has the value. The user is warned by RQ-GUI-021. A SysEx message that already waits when NRPN is chosen still leaves (DEC-MID-005). Moreover, the NRPN table holds no name and no Patch parameter (FACT-NRS-002 to FACT-NRS-045).
+- **Rationale**: Specification M6; a way that needs NRPN does not carry SysEx (RQ-MID-002), and a message sent for nothing would let the user believe that the JX-10 has the value. The user is warned by RQ-GUI-021. What NRPN cannot carry and still waits when NRPN is chosen is no longer sent (DEC-MID-005). Moreover, the NRPN table holds no name and no Patch parameter (FACT-NRS-002 to FACT-NRS-045).
 - **Priority**: Must
-- **Acceptance Criteria**: Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason, and a new value is kept but not sent.
-- **Dependencies**: RQ-MID-002
+- **Acceptance Criteria**:
+  - Given NRPN chosen, When the availability of "Portamento time" is asked, Then the answer is "unavailable" with the reason, and a new value is kept but not sent.
+  - Given a Patch change and a Tone change that wait, When NRPN is chosen, Then the Tone change alone leaves, as NRPN, and the user is warned (RQ-GUI-021).
+- **Dependencies**: RQ-MID-002, RQ-GUI-021
 
 ### RQ-MID-005: Delay between outgoing messages
 - **Category**: Functional

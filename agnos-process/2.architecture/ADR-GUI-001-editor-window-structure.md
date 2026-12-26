@@ -45,7 +45,7 @@ update by event and no permanent timer (FACT-XPR-684). Its window is the whole a
 - **Rationale**: The characters keep their place and their segments while they are typed. A `juce::TextEditor` above the display would need another typeface, and would hide what it replaces. Some hosts keep keys such as the space bar for themselves: to be checked in the prototype of ADR-DAW-001.
 
 ### DEC-GUI-007: Blocked sending remembered by the relay
-- **Statement**: The relay SHALL use one mark, set when a change or a sound stays unsent because of NRPN and removed when SysEx is chosen or a value that can be sent changes, for the warning of RQ-GUI-021.
+- **Statement**: The relay SHALL use one mark, set when a change or a sound stays unsent because of NRPN and removed when SysEx is chosen or, after 2 seconds, when a change is sent, for the warning of RQ-GUI-021.
 - **Rationale**: The project is often loaded before the window exists: the mark must live as long as the session (DEC-GUI-001). The canvas reads it with each change and each window that opens, and writes its warning over the edited value, which it keeps to show it again. Without an open output, NRPN is not the cause: the connection state tells it.
 
 ## Consequences

@@ -14,23 +14,23 @@ change would ever leave. The plugin in a host must not get this port (RQ-STA-018
 
 ### DEC-STA-007: Separate line for played messages
 - **Statement**: The session core SHALL use a second line, first in, first out, for the played messages, which the sending thread takes before the queue, without any pause before or after them.
-- **Rationale**: One thread still owns the output (DEC-MID-003), so a message is never cut, and the three controllers of an NRPN change stay together. A played message does not restart the pause of RQ-MID-005, which counts from the last parameter change. The line holds 4096 messages: beyond, with a driver that blocks, the oldest is lost.
+- **Rationale**: One thread still owns the output (DEC-MID-003), so a message is never cut, and the three controllers of an NRPN change stay together. A played message does not restart the pause of RQ-MID-005, which counts from the last parameter change. The line holds 4096 entries: beyond, with a driver that blocks, it is emptied and "all notes off" takes its place, since a lost end of note would never be repaired. The core checks that an entry is a complete message, because an output takes a wrong one for a failure.
 
 ### DEC-STA-008: Routing on the input thread
 - **Statement**: The session core SHALL use the thread of the controller input for sorting its messages, under its own lock, played messages going to the line of DEC-STA-007 and changes of the sound to the inbox of the message thread.
 - **Rationale**: A played message does not wait for the message thread. A change keeps the rule of DEC-MID-006, and its order with the messages of the synthesizer. The core wakes the sending thread by a function that it holds between the opening and the closing of the output, called with its lock, so that it never calls an ended thread. A controller is first looked for in the assignments, then as a part of an NRPN change, else it is played.
 
 ### DEC-STA-009: One reader of NRPN changes for both inputs
-- **Statement**: The `editor` layer SHALL use one class that reads the controllers 98, 99, 6 and 100, 101 one by one, with one state per input and per channel, for the synthesizer input (RQ-MID-015) and the controller input (RQ-STA-021).
-- **Rationale**: Both have the same numbers (RQ-MID-003). On the controller input, the two controllers of the number wait until controller 6 tells whether they name a Tone parameter: if not, they leave before it, in their order. A number replaced before any value is never sent. For a described number, the controllers 38, 96 and 97 are ignored: the JX-10 takes the value of controller 6 alone (FACT-HWT-003).
+- **Statement**: The `editor` layer SHALL use one class that reads the controllers 98, 99, 100, 101, 6, 38, 96 and 97 one by one, with one state per input and per channel, for the synthesizer input (RQ-MID-015) and the controller input (RQ-STA-021).
+- **Rationale**: Both have the same numbers (RQ-MID-003). A number is only kept: it leaves with each of its values, as one entry of the played line, and only if it is not that of a Tone parameter. Nothing of SuperJX can then come between a number and its value, although both use one channel most of the time. Each half replaces its like and stays until a number of the other kind (RPN or NRPN); half a number names no parameter. For a described number, the controllers 38, 96 and 97 are ignored: that the JX-10 takes the value of controller 6 alone is an assumption, since controller 38 was not needed in the trial (FACT-HWT-003). The state starts again with each opening of a port.
 
 ### DEC-STA-010: New origin for controller changes
 - **Statement**: The session SHALL use the origin `controller` for the changes of RQ-STA-020 and RQ-STA-021, sent like those of the user but alone, whatever the A+B link; an assigned controller SHALL keep the origin `user`.
 - **Rationale**: These messages name their Tone; an assigned controller stands for the control of the window (RQ-STA-007). Completes DEC-MID-004.
 
 ### DEC-STA-011: End of the waiting changes at a program change
-- **Statement**: The session core SHALL drop the parameter changes that wait, sent or received before it, when a program change of the controller leaves.
-- **Rationale**: They belong to the earlier Patch, as in DEC-DAW-009: sent afterwards, they would change the new one, whose values are then unconfirmed (RQ-STA-006).
+- **Statement**: The session core SHALL empty the queue, whole sounds included, and mark as outdated the changes of the controller that wait in the inbox, when a program change arrives on the controller input with an open output.
+- **Rationale**: The played line leaves before the queue, so that what is changed after the arrival leaves after the program change. They belong to the earlier Patch, as in DEC-DAW-009: sent afterwards, they would change the new one, whose values are then unconfirmed (RQ-STA-006).
 
 ### DEC-STA-012: Choices shared with the host parameters
 - **Statement**: The `editor` layer SHALL use one list of the 117 choices of the sound, with their identifiers, positions and changes, for the parameters of the host and for the controller table.
@@ -42,16 +42,16 @@ change would ever leave. The plugin in a host must not get this port (RQ-STA-018
 
 ### DEC-STA-014: Settings window with a copy
 - **Statement**: The application SHALL use a system window that is not modal, compiled in the standalone target only, holding a copy of the settings that is applied as a whole when it is accepted, for the MIDI settings.
-- **Rationale**: Cancelling is then to forget the copy (RQ-STA-001). A table of 117 rows has no room on the canvas. DEC-GUI-005 excludes such a window for a host, not for the application. A refusal is written in the window, which stays open (RQ-STA-002). The menus go on applying their choices at once (RQ-STA-016): the window reads the settings when it opens, and what it applies is what it shows. Only one is open at a time.
+- **Rationale**: Cancelling is then to forget the copy (RQ-STA-001). A table of 117 rows has no room on the canvas. DEC-GUI-005 excludes such a window for a host, not for the application. A refusal is written in the window, which stays open (RQ-STA-002). The relay checks it before anything changes, for the menus and the start too; it closes and opens a port only if it is another one, and tells one choice, so that the file is written once. The menus go on applying their choices at once (RQ-STA-016): the window reads the settings when it opens, and what it applies is what it shows. Only one is open at a time.
 
 ### DEC-STA-015: Bounded wait for the last messages
 - **Statement**: The session SHALL use a wait of at most 100 ms for the end of the played messages when it closes the output, for sending "all notes off" (RQ-STA-012).
-- **Rationale**: The sending thread ends after the current message, and this message would be lost. A whole Tone lasts 21 ms on the cable. A blocked driver must not hold the end of the program.
+- **Rationale**: The sending thread ends after the current message, and this message would be lost. In this order: nothing more is accepted from the controller, the queue is emptied, "all notes off" is added, its sending is waited for, which a failure also ends, then the output is closed. A whole Tone lasts 21 ms on the cable. A blocked driver must not hold the end of the program.
 
 ## Consequences
 - **Easier**: the controller input is tested with simulated ports, without the application; the plugin compiles the same session and offers no way to open this port.
 - **Harder**: the core has one more line and one more input, thus more cases under its lock.
-- **Constrained**: a Tone APR message holds the notes for 21 ms at most (RQ-STA-015). A controller that sends an NRPN number without ever sending a value is not heard by the JX-10. The assignment table takes a controller before its NRPN meaning: a user who assigns controller 6, 98 or 99 gives up the NRPN changes.
+- **Constrained**: a Tone APR message holds the notes for 21 ms at most (RQ-STA-015). A controller that fills the cable with played messages leaves no room for the parameter changes. An NRPN or RPN number without a value never reaches the JX-10. The assignment table takes a controller before its NRPN meaning: a user who assigns controller 6, 98 or 99 gives up the NRPN changes.
 - **Not decided**: the display of the port activity (RQ-STA-014) needs a third line and a brighter light in the design system, whose look belongs to the owner.
 
 ## Alternatives Considered
@@ -134,14 +134,12 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
     [*] --> NoNumber
-    NoNumber --> Waiting : 98 or 99
-    Waiting --> Waiting : 98 or 99, replaces its like
-    Waiting --> Described : 6, number of a Tone parameter / change
-    Waiting --> Other : 6, other number / 99, 98, 6 played
+    NoNumber --> NoNumber : 6, 38, 96, 97 / ignored
+    NoNumber --> Described : 98, 99 make the number of a Tone parameter
+    NoNumber --> Other : 98 to 101, half or other number
     Described --> Described : 6 / change
-    Described --> Waiting : 98 or 99
-    Other --> Other : 6 / played
-    Other --> Waiting : 98 or 99
-    Described --> Other : 100 or 101 / played
-    Waiting --> Other : 100 or 101 / played
+    Described --> Described : 38, 96, 97 / ignored
+    Described --> Other : 98 to 101, other number
+    Other --> Other : 6, 38, 96, 97 / number and value played together
+    Other --> Described : 98, 99 make the number of a Tone parameter
 ```
