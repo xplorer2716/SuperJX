@@ -82,7 +82,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-005: Transmission of played messages
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN a channel message other than a program change or an assigned controller arrives on the controller input, SuperJX SHALL send it to the synthesizer output on the playing channel, which is the control channel until the user chooses another one from 1 to 16, without any other change.
+- **Statement**: WHEN a channel message other than a program change, an assigned controller or a controller used by RQ-STA-021 arrives on the controller input, SuperJX SHALL send it to the synthesizer output on the playing channel, which is the control channel until the user chooses another one from 1 to 16, without any other change.
 - **Rationale**: Same rule as Xplorer, which has one channel only (FACT-XPR-183, FACT-XPC-1767). The JX-10 receives notes on its Upper channel, or on its Lower channel in the Lower Whole mode, and not on its control channel (FACT-VEC-145, FACT-VEC-333): the playing channel can therefore differ. By decision of the owner, the usual case is a JX-10 whose Upper, Lower and control channels are the same: one channel is then enough, as in Xplorer. In the Split mode, it plays both sections, as described for the MKS-70 (FACT-MKE-025, OCR text); with different Upper and Lower channels, only one section is played. **Hardware**: this Split on a JX-10. With the menu 17 "TONE CC" on, the JX-10 can also apply an unassigned controller to a Tone (FACT-VEC-336, FACT-VEC-341) without SuperJX knowing it: channel and effect to be checked.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -173,6 +173,20 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a note, then an IPR message, When both arrive on the controller input, Then the note leaves on the playing channel and the parameter changes.
   - Given a bulk dump, or an IPR message of another control channel, When it arrives, Then nothing leaves and no value changes.
 - **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004
+
+### RQ-STA-021: Parameter changes by controller NRPN
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN an NRPN message that names a Tone parameter arrives on the controller input, on any channel, SuperJX SHALL apply its value to Tone A, Tone B or both, as its number says, as if the user had changed it, and not send its controllers one by one.
+- **Rationale**: Asked by the owner on 2026-12-26: a controller can send the parameters as NRPN, and they must reach the JX-10. The numbers are those of RQ-MID-003 (FACT-NRS-002 to FACT-NRS-045). Sent as ordinary controllers by RQ-STA-005, they would leave on the playing channel, whereas the JX-10 reads them on the control channel (FACT-HWT-003), and the window would not follow. As a change of the user, the value leaves with the chosen transport: as NRPN when NRPN is chosen. A controller can send the number once, then only values: the last number stays valid until another NRPN or RPN number arrives. The A+B link does not apply, since the number names its target.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given NRPN chosen, control channel 5 and an open output, When controllers 99, 98 and 6 with the values 0, 23 and 64 arrive on channel 1, Then "LPF Cutoff" of Tone A becomes 64, the window shows it and one NRPN message leaves on channel 5.
+  - Given controller 99 with the value 1, then 2, When the same message arrives, Then Tone B changes, then both Tones.
+  - Given SysEx chosen, When this message arrives, Then the change leaves as an IPR message and no NRPN message leaves.
+  - Given a number already received, When controller 6 arrives alone with the values 65 and 66, Then the same parameter takes them.
+  - Given an RPN number (controllers 101 and 100) or an NRPN number that names no Tone parameter, When controller 6 arrives, Then no value changes and these controllers leave in their order, as in RQ-STA-005.
+- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-003, RQ-MID-005, RQ-MID-006, RQ-PRM-002
 
 ### RQ-STA-012: Release of held notes
 - **Category**: Functional

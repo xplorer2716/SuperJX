@@ -5,7 +5,7 @@ Writing of the requirements for the use of SuperJX without a host, from the beha
 of the owner, the implementation is not planned yet: it needs an ADR and tasks of its own.
 
 ## References
-- **Requirements**: RQ-STA-001 to RQ-STA-015, RQ-STA-020
+- **Requirements**: RQ-STA-001 to RQ-STA-015, RQ-STA-020, RQ-STA-021
 - **ADRs**: None
 
 This plan implements the tasks in the format specified below.
@@ -54,3 +54,17 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `git diff f1dc729`: no difference in FTR-MID-001 nor in RQ-STA-002. RQ-STA-020 has a criterion for a note followed by an IPR message.
 - **Assumptions**: RQ-STA-011 keeps the text of TASK-STA-005: the owner asked for the behaviour of Xplorer.
+
+### TASK-STA-007: Add the NRPN messages of the controller
+- **Tier**: M
+- **Status**: Done
+- **Description**: The parameters that a controller sends as NRPN are applied and sent to the JX-10, instead of being treated as ordinary controllers. No code.
+- **Requirement refs**: RQ-STA-005, RQ-STA-021
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given RQ-STA-005 and RQ-STA-021, When they are read together, Then each controller follows one of them only.
+  - Given the facts cited, When they are searched, Then all of them exist.
+- **Dependencies**: TASK-STA-006
+- **Assignee**: AI
+- **Verification**: The numbers and the channel agree with RQ-MID-003. The facts cited were found in the index, which gives no duplicate identifier.
+- **Assumptions**: The messages are also accepted when SysEx is chosen, then sent as SysEx, like RQ-STA-020 the other way round. Any channel is accepted, as for the notes and the assigned controllers.
