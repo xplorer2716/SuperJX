@@ -9,6 +9,8 @@
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/ConnectionText.hpp"
 #include "plugin/ui/EditorWindow.hpp"
+#include "plugin/ui/Fonts.hpp"
+#include "plugin/ui/Light.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -31,8 +33,9 @@ namespace
 const midi::PortInfo input{"in-1", "JX-10 IN"};
 const midi::PortInfo output{"out-1", "JX-10 OUT"};
 const midi::PortInfo otherOutput{"out-2", "Second"};
-constexpr std::size_t displayColumns = 20;
-constexpr std::size_t shortestName = 9;
+const midi::PortInfo keyboard{"in-2", "Keyboard"};
+const juce::String longName = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+constexpr std::chrono::milliseconds activityTime{120};
 
 /// Window on a relay with simulated ports (RQ-GUI-012).
 struct Bench
@@ -63,16 +66,16 @@ struct Bench
     /// Part of the window under test (RQ-GUI-012).
     [[nodiscard]] ConnectionPanel& panel() const { return window->content().connection(); }
 
-    /// Line of the display (RQ-GUI-012).
-    [[nodiscard]] std::string line(int row) const { return panel().stateDisplay().line(row).toStdString(); }
+    /// Line of a port (RQ-GUI-012).
+    [[nodiscard]] juce::String line(PortDirection direction) const { return panel().line(direction); }
 
-    /// Number of pixels of a colour on the lights, left of the display (RQ-DSN-005).
+    /// Number of pixels of a colour on the lights, left of the captions (RQ-DSN-005).
     [[nodiscard]] int lightPixels(design::Colour colour) const
     {
         constexpr float scale = 4;
         auto& component = panel();
         const auto image = component.createComponentSnapshot(
-            component.getLocalBounds().withRight(component.stateDisplay().getX()), true, scale);
+            component.getLocalBounds().withRight(static_cast<int>(design::layoutPortLabelInset)), true, scale);
         int found = 0;
         for (int y = 0; y < image.getHeight(); ++y)
             for (int x = 0; x < image.getWidth(); ++x)
@@ -117,46 +120,67 @@ std::vector<juce::String> tickedItems(SessionRelay& relay)
 
 } // namespace
 
-SCENARIO("Each state of a port has its own text", "[RQ-GUI-012][RQ-GUI-015]")
+SCENARIO("A port name is cut to the room it has", "[RQ-GUI-012][RQ-DSN-009]")
 {
-    GIVEN("a port not chosen, open and failed")
+    const juce::ScopedJuceInitialiser_GUI gui;
+    GIVEN("names of any length, printed in the typeface of the window")
     {
-        const PortState none;
-        const PortState open{PortStatus::open, input};
-        const PortState failed{PortStatus::failed, input};
-        THEN("the line of the input tells it, with the channel unless the port failed")
+        const Fonts fonts;
+        const auto widthOf = [&fonts](const juce::String& text) { return juce::GlyphArrangement::getStringWidth(fonts.label(), text); };
+        THEN("a name that fits is whole")
         {
-            CHECK(inputLine(none, 1) == "IN  NO INPUT    CH 1");
-            CHECK(inputLine(open, 1) == "IN  JX-10 IN    CH 1");
-            CHECK(inputLine(open, 16) == "IN  JX-10 IN    CH16");
-            CHECK(inputLine(failed, 1) == "IN  JX-10 IN  FAILED");
+            CHECK(cutToWidth("JX-10 IN", fonts.label(), widthOf("JX-10 IN")) == "JX-10 IN");
         }
-        THEN("the line of the output tells it")
+        THEN("another one keeps the longest beginning that fits, with its ending")
         {
-            CHECK(outputLine(none) == "OUT NO OUTPUT       ");
-            CHECK(outputLine({PortStatus::open, output}) == "OUT JX-10 OUT       ");
-            CHECK(outputLine({PortStatus::failed, output}) == "OUT JX-10 OUT FAILED");
+            const juce::String ending = juce::String::fromUTF8("\xE2\x80\xA6");
+            for (float room = widthOf(ending); room < widthOf(longName); room += 1)
+            {
+                const auto cut = cutToWidth(longName, fonts.label(), room);
+                INFO("room " << room << ": " << cut);
+                CHECK(cut.endsWith(ending));
+                CHECK(widthOf(cut) <= room);
+                const int kept = cut.length() - 1;
+                CHECK(longName.startsWith(cut.dropLastCharacters(1)));
+                CHECK(widthOf(longName.substring(0, kept + 1) + ending) > room);
+            }
         }
-    }
-    GIVEN("a port name of 40 characters")
-    {
-        const std::string name = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmn";
-        THEN("every line keeps at least its first 9 characters, and is as long as the display")
+        THEN("no space is left before the ending, and a room too small gives nothing")
         {
-            for (const auto status : {PortStatus::open, PortStatus::failed})
-                for (const auto& line : {inputLine({status, {"id", name}}, 1), outputLine({status, {"id", name}})})
-                {
-                    CHECK(line.size() == displayColumns);
-                    CHECK(line.substr(4, shortestName) == name.substr(0, shortestName));
-                }
-            CHECK(outputLine({PortStatus::failed, {"id", name}}) == "OUT ABCDEFGHI FAILED");
+            CHECK_FALSE(cutToWidth("ABC DEF", fonts.label(), widthOf("ABC ") + widthOf(juce::String::fromUTF8("\xE2\x80\xA6"))).contains(" "));
+            CHECK(cutToWidth(longName, fonts.label(), 1).isEmpty());
         }
     }
-    GIVEN("a port name with letters that the display does not have")
+}
+
+SCENARIO("A long port name covers nothing", "[RQ-GUI-012]")
+{
+    GIVEN("ports with long names, open and failed, in the application")
     {
-        THEN("each of them takes one place")
+        Bench bench;
+        const auto name = longName.toStdString();
+        bench.ports.addInput({"long-in", name});
+        bench.ports.addInput({"long-controller", name});
+        bench.ports.addOutput({"long-out", name});
+        bench.relay->offerController();
+        REQUIRE(bench.relay->accept({midi::PortInfo{"long-in", name}, midi::PortInfo{"long-out", name}, 16, Transport::sysEx, midi::defaultDelay},
+                                    {midi::PortInfo{"long-controller", name}, {}, false, {}}));
+        bench.ports.removeInput("long-controller");
+        bench.open();
+        THEN("each one ends before the channel, the word FAILED or the keys")
         {
-            CHECK(outputLine({PortStatus::open, {"id", "Cl\xC3\xA9 USB"}}) == "OUT Cl? USB         ");
+            const Fonts fonts;
+            for (const auto direction : {PortDirection::input, PortDirection::output, PortDirection::controller})
+            {
+                const auto room = bench.panel().nameRoom(direction);
+                CHECK(room.getX() >= design::layoutPortNameInset);
+                CHECK(room.getRight() <= static_cast<float>(bench.panel().transportKey(Transport::sysEx).getX()));
+                const auto shown = bench.panel().shownName(direction);
+                CHECK(juce::GlyphArrangement::getStringWidth(fonts.label(), shown) <= room.getWidth());
+                CHECK(shown.length() >= 9);
+            }
+            CHECK(bench.line(PortDirection::input).endsWith("CH 16"));
+            CHECK(bench.line(PortDirection::controller).endsWith("FAILED"));
         }
     }
 }
@@ -166,10 +190,11 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
     GIVEN("a window without a chosen port")
     {
         Bench bench;
-        THEN("both lines say so, and no light is on")
+        THEN("both lines say so, no light is on, and there is no line for a controller")
         {
-            CHECK(bench.line(0) == "IN  NO INPUT    CH 1");
-            CHECK(bench.line(1) == "OUT NO OUTPUT       ");
+            CHECK(bench.line(PortDirection::input) == "IN No input CH 1");
+            CHECK(bench.line(PortDirection::output) == "OUT No output");
+            CHECK(bench.line(PortDirection::controller).isEmpty());
             CHECK(bench.lightPixels(design::lightOff) > 0);
             CHECK(bench.lightPixels(design::lightOpen) == 0);
             CHECK(bench.lightPixels(design::lightFailure) == 0);
@@ -177,9 +202,9 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
         WHEN("an output is chosen in the menu")
         {
             choose(*bench.relay, output.name);
-            THEN("the display shows it, its light is on, and the menu ticks it")
+            THEN("the line shows it, its light is on, and the menu ticks it")
             {
-                CHECK(bench.line(1) == "OUT JX-10 OUT       ");
+                CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT");
                 CHECK(bench.lightPixels(design::lightOpen) > 0);
                 CHECK(tickedItems(*bench.relay) == std::vector<juce::String>{"None", output.name, "1"});
             }
@@ -188,7 +213,7 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
                 bench.open();
                 THEN("it shows the same state")
                 {
-                    CHECK(bench.line(1) == "OUT JX-10 OUT       ");
+                    CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT");
                 }
             }
             AND_WHEN("another output is chosen")
@@ -197,7 +222,7 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
                 THEN("the session uses it")
                 {
                     CHECK(bench.relay->session().output() == otherOutput);
-                    CHECK(bench.line(1) == "OUT Second          ");
+                    CHECK(bench.line(PortDirection::output) == "OUT Second");
                 }
             }
             AND_WHEN("no output is chosen")
@@ -206,7 +231,7 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
                 THEN("the port is closed")
                 {
                     CHECK_FALSE(bench.relay->session().output().has_value());
-                    CHECK(bench.line(1) == "OUT NO OUTPUT       ");
+                    CHECK(bench.line(PortDirection::output) == "OUT No output");
                 }
             }
         }
@@ -214,19 +239,19 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
         {
             bench.relay->choosePort(PortDirection::output, output.identifier);
             bench.ports.removeOutput(output.identifier);
-            THEN("the display gives its name and the failure, with the light of a failure")
+            THEN("the line gives its name and the failure, with the light of a failure")
             {
-                CHECK(bench.line(1) == "OUT JX-10 OUT FAILED");
+                CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT FAILED");
                 CHECK(bench.lightPixels(design::lightFailure) > 0);
             }
         }
         WHEN("another channel is chosen in the menu")
         {
             choose(*bench.relay, "12");
-            THEN("the session uses it, and the display shows it")
+            THEN("the session uses it, and the line shows it")
             {
                 CHECK(bench.relay->session().channel() == 12);
-                CHECK(bench.line(0) == "IN  NO INPUT    CH12");
+                CHECK(bench.line(PortDirection::input) == "IN No input CH 12");
             }
         }
     }
@@ -266,7 +291,7 @@ SCENARIO("A closed window is told nothing", "[RQ-GUI-012][DEC-GUI-002]")
             THEN("the next window shows it")
             {
                 bench.open();
-                CHECK(bench.line(1) == "OUT JX-10 OUT       ");
+                CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT");
             }
         }
     }
@@ -345,6 +370,138 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
             {
                 CHECK(std::ranges::count(textsOf(*bench.relay), juce::String("Project not loaded: the text is not valid JSON")) == 1);
             }
+        }
+    }
+}
+
+SCENARIO("The application has a line for its controller input", "[RQ-GUI-012][RQ-GUI-014][RQ-STA-014]")
+{
+    GIVEN("the window of the application")
+    {
+        Bench bench;
+        bench.ports.addInput(keyboard);
+        bench.relay->offerController();
+        bench.open();
+        CHECK(bench.line(PortDirection::controller) == "CTRL No controller");
+        WHEN("a controller input is chosen in the menu")
+        {
+            choose(*bench.relay, keyboard.name);
+            THEN("its line shows it")
+            {
+                CHECK(bench.line(PortDirection::controller) == "CTRL Keyboard");
+                CHECK(bench.panel().lightOf(PortDirection::controller) == LightState::open);
+                CHECK(bench.relay->portState(PortDirection::controller) == PortState{PortStatus::open, keyboard});
+            }
+            AND_WHEN("it disappears")
+            {
+                bench.ports.removeInput(keyboard.identifier);
+                THEN("the line keeps its name, with the failure")
+                {
+                    CHECK(bench.line(PortDirection::controller) == "CTRL Keyboard FAILED");
+                    CHECK(bench.panel().lightOf(PortDirection::controller) == LightState::failure);
+                }
+            }
+        }
+    }
+    GIVEN("the window of the plugin")
+    {
+        Bench bench;
+        bench.ports.addInput(keyboard);
+        THEN("its menu offers no controller input")
+        {
+            const auto items = itemsOf(connectionMenu(*bench.relay));
+            CHECK(std::ranges::count(items, juce::String(keyboard.name), &juce::PopupMenu::Item::text) == 1);
+        }
+    }
+}
+
+SCENARIO("A light brightens when a message passes", "[RQ-STA-014][DEC-STA-016]")
+{
+    GIVEN("the three ports open")
+    {
+        Bench bench;
+        bench.ports.addInput(keyboard);
+        bench.relay->offerController();
+        REQUIRE(bench.relay->accept({input, output, 1, Transport::sysEx, midi::defaultDelay}, {keyboard, {}, false, {}}));
+        bench.open();
+        midi::TimePoint now{std::chrono::hours(1)};
+        bench.panel().updateActivity(now);
+        const auto lights = [&bench]
+        {
+            std::vector<LightState> states;
+            for (const auto direction : {PortDirection::input, PortDirection::output, PortDirection::controller})
+                states.push_back(bench.panel().lightOf(direction));
+            return states;
+        };
+        using States = std::vector<LightState>;
+        CHECK(lights() == States{LightState::open, LightState::open, LightState::open});
+
+        WHEN("a note arrives on the controller input and is sent")
+        {
+            REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0x90, 60, 100}));
+            REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, std::chrono::seconds(5)));
+            bench.relay->closePort(PortDirection::controller); // the sending is then over, and counted
+            REQUIRE(bench.relay->choosePort(PortDirection::controller, keyboard.identifier));
+            bench.panel().updateActivity(now);
+            const auto during = lights();
+            const int bright = bench.lightPixels(design::lightActive);
+            bench.panel().updateActivity(now + activityTime - std::chrono::milliseconds(1));
+            const auto before = lights();
+            bench.panel().updateActivity(now + activityTime);
+            THEN("both lights brighten for 120 ms, and that of the other input does not")
+            {
+                CHECK(during == States{LightState::open, LightState::active, LightState::active});
+                CHECK(bright > 0);
+                CHECK(before == during);
+                CHECK(lights() == States{LightState::open, LightState::open, LightState::open});
+            }
+        }
+        WHEN("a message arrives from the synthesizer")
+        {
+            REQUIRE(bench.ports.receive(input.identifier, midi::Bytes{0x90, 60, 100}));
+            bench.panel().updateActivity(now);
+            THEN("the light of its input alone brightens")
+            {
+                CHECK(lights() == States{LightState::active, LightState::open, LightState::open});
+            }
+        }
+        WHEN("an active sensing message arrives on each input")
+        {
+            REQUIRE(bench.ports.receive(input.identifier, midi::Bytes{0xFE}));
+            REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xFE}));
+            REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, std::chrono::seconds(5)));
+            REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xFE}));
+            bench.panel().updateActivity(now);
+            THEN("no light brightens")
+            {
+                CHECK(lights() == States{LightState::open, LightState::open, LightState::open});
+            }
+        }
+        WHEN("a message passes before the window opens")
+        {
+            REQUIRE(bench.ports.receive(input.identifier, midi::Bytes{0x90, 60, 100}));
+            bench.open();
+            bench.panel().updateActivity(now);
+            THEN("the new window does not show it")
+            {
+                CHECK(lights().front() == LightState::open);
+            }
+        }
+    }
+}
+
+SCENARIO("The lines of the ports answer to the pointer", "[RQ-GUI-014][RQ-DSN-005][RQ-DSN-012]")
+{
+    GIVEN("a window")
+    {
+        Bench bench;
+        auto& panel = bench.panel();
+        THEN("the area of the menu is large enough, and apart from the keys")
+        {
+            const auto area = panel.menuArea();
+            CHECK(static_cast<float>(area.getHeight()) >= design::sizeTargetMinimum);
+            CHECK_FALSE(area.intersects(panel.transportKey(Transport::sysEx).getBounds()));
+            CHECK(panel.getLocalBounds().contains(area));
         }
     }
 }

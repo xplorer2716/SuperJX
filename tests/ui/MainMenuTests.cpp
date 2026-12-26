@@ -76,10 +76,7 @@ struct Bench
     }
 
     /// Line of the connection state of the window (RQ-GUI-012).
-    [[nodiscard]] std::string line(int row) const
-    {
-        return window->content().connection().stateDisplay().line(row).toStdString();
-    }
+    [[nodiscard]] juce::String line(PortDirection direction) const { return window->content().connection().line(direction); }
 };
 
 /// Submenu with a title, in a menu of the bar (RQ-STA-016).
@@ -245,8 +242,8 @@ SCENARIO("A choice in the menu MIDI applies at once", "[RQ-STA-016][RQ-STA-017][
                 CHECK(bench.relay->session().output() == otherOutput);
                 CHECK(bench.relay->session().channel() == 12);
                 CHECK(bench.relay->session().transport() == Transport::nrpn);
-                CHECK(bench.line(0) == "IN  NO INPUT    CH12");
-                CHECK(bench.line(1) == "OUT Second          ");
+                CHECK(bench.line(PortDirection::input) == "IN No input CH 12");
+                CHECK(bench.line(PortDirection::output) == "OUT Second");
                 CHECK(bench.window->content().connection().transportKey(Transport::nrpn).isLit());
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Output")) == Texts{otherOutput.name});
                 CHECK(ticked(submenu(*bench.menu, midiIndex, "Control channel")) == Texts{"12"});
