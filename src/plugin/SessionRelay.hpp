@@ -33,6 +33,14 @@ struct PortState
     bool operator==(const PortState&) const = default;
 };
 
+/// Why the sound of a project was not sent: the failure of its output, or, without any, the lack of SysEx.
+struct UnsentSound
+{
+    std::optional<midi::PortFailure> failure;
+
+    bool operator==(const UnsentSound&) const = default;
+};
+
 /// Told by a relay, on the message thread. It can call the relay and remove itself, but not destroy the relay.
 class RelayListener
 {
@@ -56,7 +64,8 @@ class SessionRelay final : private editor::SessionObserver
 public:
     /// The descriptions, the ports and the host, if there is one, must live longer. No port is used before the first choice of
     /// one of them.
-    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr);
+    SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr,
+                 std::function<midi::TimePoint()> clock = midi::Clock::now);
 
     /// Replaces the listener; null for none.
     void setListener(RelayListener* newListener);
@@ -95,11 +104,14 @@ public:
     /// of the project is open. False if the text has a fault: nothing changes then.
     bool loadProject(std::string_view text);
 
-    /// Sends the whole sound. False without an open output.
+    /// Sends the whole sound. False without an open output, or with a transport that cannot carry it.
     bool sendSound();
 
-    /// Output that prevented the sending of the sound of a project, and why, until this sound is sent.
-    [[nodiscard]] const std::optional<midi::PortFailure>& unsentSound() const noexcept;
+    /// What prevented the sending of the sound of a project, until a whole sound is sent.
+    [[nodiscard]] const std::optional<UnsentSound>& unsentSound() const noexcept;
+
+    /// Tells whether a change or a sound was not sent because of NRPN, until SysEx is chosen or, after a while, a change is sent.
+    [[nodiscard]] bool isSendingBlocked() const noexcept;
 
     /// Why the last project was refused; empty if it was not.
     [[nodiscard]] const std::string& projectFault() const noexcept;
@@ -142,6 +154,7 @@ private:
     void portFailed(editor::PortDirection direction, const midi::PortFailure& failure) override;
 
     [[nodiscard]] std::optional<midi::PortInfo>& failedPort(editor::PortDirection direction) noexcept;
+    void noteSending(const editor::SoundChange& change);
     void tellConnection();
     void tellChoice();
     void open(editor::PortDirection direction, const std::string& identifier);
@@ -160,7 +173,9 @@ private:
     std::optional<midi::PortInfo> chosenInput;
     std::optional<midi::PortInfo> chosenOutput;
     std::string refusedProject;
-    std::optional<midi::PortFailure> unsent;
+    std::optional<UnsentSound> unsent;
+    const std::function<midi::TimePoint()> now;
+    std::optional<midi::TimePoint> blockedAt; ///< Last time that NRPN prevented a sending.
     midi::FailureReason outputReason = midi::FailureReason::notFound; ///< Of the last failure of an output.
     std::function<void()> choiceMade;
     std::function<void(const editor::SoundChange&)> soundHasChanged;

@@ -7,6 +7,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <chrono>
 #include <memory>
 #include <vector>
 
@@ -237,5 +238,96 @@ SCENARIO("The window is told of the channel and of the transport", "[RQ-MID-001]
                 CHECK(bench.recorder.connectionCalls == 0);
             }
         }
+    }
+}
+
+SCENARIO("What NRPN prevents from being sent is remembered", "[RQ-GUI-021][RQ-MID-004][DEC-GUI-007]")
+{
+    GIVEN("a relay with NRPN, an open output and a clock")
+    {
+        Bench bench;
+        midi::TimePoint now{std::chrono::hours(1)};
+        SessionRelay relay{jx10::ParameterSet::vecoven3(), bench.ports, nullptr, [&now] { return now; }};
+        relay.choosePort(PortDirection::input, input.identifier);
+        relay.choosePort(PortDirection::output, output.identifier);
+        relay.chooseTransport(Transport::nrpn);
+        CHECK_FALSE(relay.isSendingBlocked());
+
+        WHEN("a Tone parameter changes")
+        {
+            REQUIRE(relay.session().change(cutoffA, newValue, Origin::user));
+            THEN("nothing is blocked")
+            {
+                CHECK_FALSE(relay.isSendingBlocked());
+            }
+        }
+        WHEN("a Patch parameter is changed by the user or by the host")
+        {
+            REQUIRE(relay.session().change(portamentoTime, newValue, GENERATE(Origin::user, Origin::host)));
+            const bool isBlocked = relay.isSendingBlocked();
+            now += std::chrono::milliseconds(1999);
+            REQUIRE(relay.session().change(cutoffA, newValue, Origin::user));
+            const bool isKeptEarly = relay.isSendingBlocked();
+            THEN("it is remembered for 2 seconds at least")
+            {
+                CHECK(isBlocked);
+                CHECK(isKeptEarly);
+            }
+            AND_WHEN("a Tone parameter changes after 2 seconds")
+            {
+                now += std::chrono::milliseconds(1);
+                REQUIRE(relay.session().change(cutoffA, newValue, Origin::user));
+                THEN("it is forgotten")
+                {
+                    CHECK_FALSE(relay.isSendingBlocked());
+                }
+            }
+            AND_WHEN("a value of the synthesizer arrives after 2 seconds")
+            {
+                now += std::chrono::seconds(3);
+                REQUIRE(bench.ports.receive(input.identifier, ipr(resonanceB, newValue)));
+                runPendingMessages();
+                THEN("it is still remembered")
+                {
+                    CHECK(relay.session().value(resonanceB) == newValue);
+                    CHECK(relay.isSendingBlocked());
+                }
+            }
+            AND_WHEN("SysEx is chosen")
+            {
+                relay.chooseTransport(Transport::sysEx);
+                THEN("it is forgotten at once")
+                {
+                    CHECK_FALSE(relay.isSendingBlocked());
+                }
+            }
+        }
+        WHEN("the output is closed, then a Patch parameter changes")
+        {
+            relay.closePort(PortDirection::output);
+            REQUIRE(relay.session().change(portamentoTime, newValue, Origin::user));
+            THEN("NRPN is not the cause")
+            {
+                CHECK_FALSE(relay.isSendingBlocked());
+            }
+        }
+    }
+    GIVEN("a Patch change that waits behind a blocked sending")
+    {
+        Bench bench;
+        bench.relay->choosePort(PortDirection::output, output.identifier);
+        bench.ports.blockSending(output.identifier);
+        REQUIRE(bench.relay->session().change(cutoffA, newValue, Origin::user));
+        REQUIRE(bench.ports.waitUntilSendBlocked(output.identifier, std::chrono::seconds(5)));
+        REQUIRE(bench.relay->session().change(portamentoTime, newValue, Origin::user));
+        WHEN("NRPN is chosen")
+        {
+            bench.relay->chooseTransport(Transport::nrpn);
+            THEN("the change that will not leave is told")
+            {
+                CHECK(bench.relay->isSendingBlocked());
+            }
+        }
+        bench.ports.releaseSending(output.identifier);
     }
 }

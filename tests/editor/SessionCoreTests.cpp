@@ -192,7 +192,7 @@ SCENARIO("The control channel goes from 1 to 16", "[RQ-MID-001]")
     }
 }
 
-SCENARIO("A waiting Tone change leaves with the new settings", "[RQ-MID-001][RQ-MID-002][RQ-MID-006][DEC-MID-003]")
+SCENARIO("A waiting Tone change leaves with the new settings", "[RQ-MID-001][RQ-MID-002][RQ-MID-004][RQ-MID-006][DEC-MID-003]")
 {
     GIVEN("changes of Tone A that wait, one of which NRPN cannot carry")
     {
@@ -202,10 +202,12 @@ SCENARIO("A waiting Tone change leaves with the new settings", "[RQ-MID-001][RQ-
 
         WHEN("NRPN is chosen")
         {
-            bench.core.chooseTransport(Transport::nrpn);
-            THEN("each one leaves once, by NRPN if it can and by SysEx otherwise")
+            const bool isDropped = bench.core.chooseTransport(Transport::nrpn);
+            THEN("the one that NRPN can carry leaves alone, and the loss of the other is told")
             {
-                CHECK(bench.sendAll() == Messages{{0xB0, 99, 0}, {0xB0, 98, 23}, {0xB0, 6, 64}, ipr(nameA, 'P')});
+                CHECK(isDropped);
+                CHECK(bench.sendAll() == Messages{{0xB0, 99, 0}, {0xB0, 98, 23}, {0xB0, 6, 64}});
+                CHECK_FALSE(bench.core.chooseTransport(Transport::nrpn));
             }
         }
         WHEN("another channel is chosen")
@@ -218,12 +220,12 @@ SCENARIO("A waiting Tone change leaves with the new settings", "[RQ-MID-001][RQ-
         }
         WHEN("NRPN, another channel, then SysEx again are chosen")
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            (void)bench.core.chooseTransport(Transport::nrpn);
             REQUIRE(bench.core.chooseChannel(5));
-            bench.core.chooseTransport(Transport::sysEx);
-            THEN("each one leaves once, by SysEx on the new channel")
+            (void)bench.core.chooseTransport(Transport::sysEx);
+            THEN("what NRPN could carry leaves once, by SysEx on the new channel")
             {
-                CHECK(bench.sendAll() == Messages{ipr(cutoffA, 64, 4), ipr(nameA, 'P', 4)});
+                CHECK(bench.sendAll() == Messages{ipr(cutoffA, 64, 4)});
             }
         }
     }
@@ -234,7 +236,7 @@ SCENARIO("NRPN carries the changes of the Tones", "[RQ-MID-002][RQ-MID-003][RQ-T
     GIVEN("NRPN chosen")
     {
         OpenBench bench;
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
 
         WHEN("\"LPF Cutoff\" becomes 64 in Tone A, then in Tone B")
         {
@@ -257,7 +259,7 @@ SCENARIO("What NRPN cannot carry is reported, kept and not sent", "[RQ-MID-004][
     GIVEN("NRPN chosen")
     {
         OpenBench bench;
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
 
         WHEN("the availability of the parameters is asked")
         {
@@ -273,7 +275,7 @@ SCENARIO("What NRPN cannot carry is reported, kept and not sent", "[RQ-MID-004][
             bench.userSets(portamentoTime, 64);
             bench.userSets(nameA, 'P');
             const auto withNrpn = bench.sendAll();
-            bench.core.chooseTransport(Transport::sysEx);
+            (void)bench.core.chooseTransport(Transport::sysEx);
             THEN("the values are kept, nothing is sent and both are available again")
             {
                 CHECK(withNrpn.empty());
@@ -289,21 +291,22 @@ SCENARIO("What NRPN cannot carry is reported, kept and not sent", "[RQ-MID-004][
     {
         OpenBench bench;
         bench.userSets(portamentoTime, 64);
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
 
         WHEN("the queue is sent")
         {
-            THEN("it leaves as SysEx")
+            THEN("nothing leaves, and the value is kept")
             {
-                CHECK(bench.sendAll() == Messages{ipr(portamentoTime, 64)});
+                CHECK(bench.sendAll().empty());
+                CHECK(bench.core.value(portamentoTime) == 64);
             }
         }
         WHEN("the parameter changes again before")
         {
             bench.userSets(portamentoTime, 65);
-            THEN("it leaves once with the value it has then")
+            THEN("the new value does not leave either")
             {
-                CHECK(bench.sendAll() == Messages{ipr(portamentoTime, 65)});
+                CHECK(bench.sendAll().empty());
             }
         }
     }
@@ -313,7 +316,7 @@ SCENARIO("What NRPN cannot carry is reported, kept and not sent", "[RQ-MID-004][
         {
             Bench bench;
             const auto transport = GENERATE(Transport::sysEx, Transport::nrpn);
-            bench.core.chooseTransport(transport);
+            (void)bench.core.chooseTransport(transport);
             CHECK(bench.core.unavailability(outsideTone) == Unavailability::unknownNumber);
         }
     }
@@ -700,10 +703,12 @@ SCENARIO("A received value does not replace the value to send", "[RQ-MID-006][RQ
     GIVEN("a parameter of a Tone or of the Patch set to 60 by the user, that leaves by SysEx or by NRPN")
     {
         OpenBench bench;
-        const auto parameter = GENERATE(resonanceA, resonanceB, portamentoTime);
-        const auto transport = GENERATE(Transport::sysEx, Transport::nrpn);
+        // NRPN does not carry the Patch (RQ-MID-004)
+        const auto [parameter, transport] =
+            GENERATE(std::pair{resonanceA, Transport::sysEx}, std::pair{resonanceA, Transport::nrpn}, std::pair{resonanceB, Transport::sysEx},
+                     std::pair{resonanceB, Transport::nrpn}, std::pair{portamentoTime, Transport::sysEx});
         bench.userSets(parameter, 60);
-        bench.core.chooseTransport(transport);
+        (void)bench.core.chooseTransport(transport);
         const auto valueSent = [](const Messages& messages) {
             // The value is the last byte of a controller, and the one before the end of a SysEx message
             return messages.size() == 1 ? messages.back()[messages.back().size() - 2] : messages.back().back();
@@ -834,7 +839,7 @@ SCENARIO("An older received value does not replace a change that is not sent", "
     GIVEN("a Patch parameter received, then set to 60 while NRPN is chosen")
     {
         OpenBench bench;
-        bench.core.chooseTransport(Transport::nrpn);
+        (void)bench.core.chooseTransport(Transport::nrpn);
         bench.receive(ipr(portamentoTime, 90));
         bench.userSets(portamentoTime, 60);
 

@@ -30,15 +30,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-012: Block SysEx sending with NRPN
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: A reloaded project and "Send sound" send nothing with NRPN, and the warning is shown on the main display and in the menu. The test that expects the three SysEx messages with NRPN changes with its requirement.
 - **Requirement refs**: RQ-MID-004, RQ-DAW-008, RQ-DAW-017, RQ-GUI-021
 - **ADR refs**: ADR-MID-001 (DEC-MID-005), ADR-DAW-001 (DEC-DAW-009), ADR-GUI-001 (DEC-GUI-007), ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-DAW-008, RQ-DAW-017 and RQ-GUI-021, except those of the controller input, which does not exist yet
 - **Dependencies**: TASK-MID-011
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: all the tests of the `plugin` preset pass, clean copy of `core` 181 of 181, none skipped. The new tests did not compile before the code. Core: `WholeSoundTests.cpp`, `SessionCoreTests.cpp`; relay with a clock: `SessionRelayTests.cpp`; menu and display: `ConnectionPanelTests.cpp`, `DisplaysTests.cpp`. Six older scenarios expected SysEx to leave with NRPN: changed with RQ-MID-004 and RQ-DAW-008. Not seen in a real host.
+- **Assumptions**: The mark is also set when the choice of NRPN removes what waited. A whole Tone that waited is not turned into NRPN changes.
 
 ### TASK-MID-013: Follow the NRPN changes of the JX-10
 - **Tier**: M

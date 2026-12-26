@@ -71,13 +71,6 @@ constexpr ParameterId parameterOf(midi::Key key) noexcept
     return {static_cast<Target>(key.target), key.item};
 }
 
-/// Tells whether each change with this origin is sent. A value of the synthesizer never is (RQ-MID-008), and a project is
-/// sent as a whole sound (DEC-MID-004).
-constexpr bool isSent(Origin origin) noexcept
-{
-    return origin == Origin::user || origin == Origin::host;
-}
-
 } // namespace
 
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
@@ -242,12 +235,11 @@ std::optional<std::vector<SoundChange>> SessionCore::sendPatch()
     return changes;
 }
 
-// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-PAT-004, DEC-DAW-009: a whole sound always leaves by SysEx. The Patch is the
-// first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
+// RQ-DAW-008, RQ-DAW-009, RQ-DAW-011, RQ-DAW-017, RQ-MID-004, RQ-PAT-004, DEC-DAW-009: the Patch is the first one, since its Tone numbers could make the JX-10 load its own Tones (FACT-VEC-158, FACT-VEC-203).
 std::optional<std::vector<SoundChange>> SessionCore::sendSound()
 {
     const std::lock_guard lock(mutex);
-    if (!isOutputOpen)
+    if (!isOutputOpen || chosenEncoder().wholeUnavailability())
         return std::nullopt;
     auto changes = completePatch(Origin::project);
     queue.removeIf([](const midi::Key&) { return true; });
@@ -307,11 +299,21 @@ midi::Duration SessionCore::currentDelay() const
     return queue.delay();
 }
 
-// RQ-MID-002: the messages are made when they leave, so that what waits needs no change
-void SessionCore::chooseTransport(Transport transport)
+// RQ-MID-002, RQ-MID-004, DEC-MID-005: the messages are made when they leave, so that what stays needs no change
+bool SessionCore::chooseTransport(Transport transport)
 {
     const std::lock_guard lock(mutex);
     chosenTransport = transport;
+    bool isDropped = false;
+    queue.removeIf(
+        [&](const midi::Key& key)
+        {
+            const auto reason = key.item == wholeSound ? chosenEncoder().wholeUnavailability()
+                                                       : chosenEncoder().unavailability(parameterOf(key));
+            isDropped = isDropped || reason.has_value();
+            return reason.has_value();
+        });
+    return isDropped;
 }
 
 // RQ-MID-002, RQ-GUI-012
@@ -429,8 +431,8 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
     return answer;
 }
 
-// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: a waiting change that the transport cannot carry leaves by
-// SysEx. Only known values with valid numbers are queued, so that the encoders cannot throw.
+// RQ-MID-002, RQ-MID-004 to RQ-MID-006, RQ-TON-002, RQ-TON-003, DEC-MID-003, DEC-MID-005: only known values with valid numbers, that
+// the transport can carry, are queued, so that the encoders cannot throw.
 midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
 {
     const auto key = queue.take(now);
@@ -442,9 +444,7 @@ midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
     beingSent = {parameter};
     if (auto messages = takeForBothTones(parameter); !messages.empty())
         return {std::move(messages), std::nullopt};
-    const auto& chosen = chosenEncoder();
-    const Encoder& encoder = chosen.unavailability(parameter) ? sysExEncoder : chosen;
-    return {encoder.encode(parameter, *cellOf(parameter).value, channel), std::nullopt};
+    return {chosenEncoder().encode(parameter, *cellOf(parameter).value, channel), std::nullopt};
 }
 
 // RQ-MID-005, DEC-MID-007: called after each answer of next()

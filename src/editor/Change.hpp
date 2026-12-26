@@ -42,6 +42,10 @@ enum class Origin
     project
 };
 
+/// Tells whether each change with this origin is sent. A value of the synthesizer never is, and a project is sent as a whole
+/// sound.
+[[nodiscard]] bool isSent(Origin origin) noexcept;
+
 /// How the two Tones share the keyboard.
 enum class KeyMode
 {

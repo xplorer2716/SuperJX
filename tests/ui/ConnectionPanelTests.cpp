@@ -272,7 +272,7 @@ SCENARIO("A closed window is told nothing", "[RQ-GUI-012][DEC-GUI-002]")
     }
 }
 
-SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DAW-012][RQ-DAW-017][RQ-GUI-015]")
+SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DAW-012][RQ-DAW-017][RQ-GUI-015][RQ-MID-004]")
 {
     /// All the texts of a menu that are not the name of a section (RQ-DAW-017).
     const auto textsOf = [](SessionRelay& relay)
@@ -323,6 +323,19 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
                 CHECK(std::ranges::count(stillUnsent, line) == 1);
                 CHECK(std::ranges::count(textsOf(*bench.relay), line) == 0);
                 CHECK(bench.ports.waitUntilSent("out-3", 3, std::chrono::seconds(5)));
+            }
+        }
+        WHEN("a project with NRPN is loaded")
+        {
+            bench.relay->choosePort(PortDirection::output, output.identifier);
+            bench.relay->chooseTransport(Transport::nrpn);
+            const auto withNrpn = textsOf(*bench.relay);
+            REQUIRE(bench.relay->loadProject(bench.relay->projectText()));
+            THEN("the command is unavailable, and lines say that it needs SysEx")
+            {
+                CHECK(std::ranges::count(withNrpn, juce::String("Sending the sound needs SysEx")) == 1);
+                CHECK(std::ranges::count(textsOf(*bench.relay), juce::String("Project sound not sent: it needs SysEx")) == 1);
+                CHECK_FALSE(isSendingEnabled(*bench.relay));
             }
         }
         WHEN("a project that cannot be read is loaded")

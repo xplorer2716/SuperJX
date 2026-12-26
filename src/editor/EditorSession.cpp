@@ -181,10 +181,10 @@ midi::Duration EditorSession::delay() const
     return core.currentDelay();
 }
 
-// RQ-MID-002
-void EditorSession::chooseTransport(Transport newTransport)
+// RQ-MID-002, RQ-MID-004
+bool EditorSession::chooseTransport(Transport newTransport)
 {
-    core.chooseTransport(newTransport);
+    return core.chooseTransport(newTransport);
 }
 
 // RQ-MID-002, RQ-GUI-012

@@ -19,6 +19,8 @@ constexpr auto sysExName = "SysEx";
 constexpr auto nrpnName = "NRPN";
 constexpr auto sendSoundCommand = "Send sound";
 constexpr auto unsentStart = "Project sound not sent: ";
+constexpr auto needsSysEx = "it needs SysEx";
+constexpr auto sendingNeedsSysEx = "Sending the sound needs SysEx";
 constexpr auto refusedStart = "Project not loaded: ";
 
 /// End of the line of a sound that was not sent, after the name of its port (RQ-DAW-011, RQ-DAW-013, RQ-GUI-015).
@@ -39,17 +41,22 @@ juce::String textOf(midi::FailureReason reason)
 }
 
 /// Adds the command that sends the whole sound, below the reason why a project was not sent or not loaded (RQ-DAW-011,
-/// RQ-DAW-012, RQ-DAW-017).
+/// RQ-DAW-012, RQ-DAW-017, RQ-MID-004).
 void addSending(juce::PopupMenu& menu, SessionRelay& relay)
 {
     constexpr bool isLineEnabled = false;
     if (const auto& unsent = relay.unsentSound())
-        menu.addItem(unsentStart + juce::String::fromUTF8(unsent->port.name.c_str()) + textOf(unsent->reason), isLineEnabled, false,
-                     {});
+        menu.addItem(unsentStart
+                         + (unsent->failure ? juce::String::fromUTF8(unsent->failure->port.name.c_str()) + textOf(unsent->failure->reason)
+                                            : juce::String(needsSysEx)),
+                     isLineEnabled, false, {});
     if (const auto& fault = relay.projectFault(); !fault.empty())
         menu.addItem(refusedStart + juce::String::fromUTF8(fault.c_str()), isLineEnabled, false, {});
     const bool isOpen = relay.portState(PortDirection::output).status == PortStatus::open;
-    menu.addItem(sendSoundCommand, isOpen, false, [&relay] { relay.sendSound(); });
+    const bool isCarried = !relay.session().wholeUnavailability();
+    if (!isCarried)
+        menu.addItem(sendingNeedsSysEx, isLineEnabled, false, {});
+    menu.addItem(sendSoundCommand, isOpen && isCarried, false, [&relay] { relay.sendSound(); });
 }
 
 } // namespace

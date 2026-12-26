@@ -90,8 +90,8 @@ public:
     /// all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendPatch();
 
-    /// Queues the whole sound, by SysEx whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
-    /// unknown values become 0: gives what to tell. Nothing at all without an open output.
+    /// Queues the whole sound in place of all that waits: the Patch, Tone A, then Tone B. Its unknown values become 0: gives
+    /// what to tell. Nothing at all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendSound();
 
     /// Current value, or nothing if it is unknown.
@@ -112,7 +112,8 @@ public:
 
     void setDelay(midi::Duration delay);
     [[nodiscard]] midi::Duration currentDelay() const;
-    void chooseTransport(Transport transport);
+    /// Drops what waits and cannot leave with this transport; true if there was something.
+    bool chooseTransport(Transport transport);
     [[nodiscard]] Transport currentTransport() const;
 
     /// Channel from 1 to 16; another one is refused, with false.

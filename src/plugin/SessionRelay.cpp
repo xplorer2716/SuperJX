@@ -19,6 +19,8 @@ namespace
 /// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the shortest pause between two
 /// messages, as when an output is open.
 constexpr auto hostReadingPeriod = std::chrono::duration_cast<std::chrono::milliseconds>(midi::defaultDelay);
+/// Shortest time during which a blocked sending is remembered (RQ-GUI-021).
+constexpr std::chrono::seconds shortestBlock{2};
 
 } // namespace
 
@@ -56,8 +58,9 @@ void SessionRelay::HostReader::timerCallback()
 }
 
 // RQ-DAW-004, DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
-SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host)
-    : parameters(parameterSet), ports(systemPorts), dispatcher([this] { editingSession.dispatch(); }),
+SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host,
+                           std::function<midi::TimePoint()> clock)
+    : parameters(parameterSet), ports(systemPorts), now(std::move(clock)), dispatcher([this] { editingSession.dispatch(); }),
       editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host)
 {
     if (host != nullptr)
@@ -127,10 +130,13 @@ void SessionRelay::closePort(PortDirection direction)
     tellChoice();
 }
 
-// RQ-MID-002, RQ-GUI-018, RQ-STA-003
+// RQ-MID-002, RQ-MID-004, RQ-GUI-018, RQ-GUI-021, RQ-STA-003, DEC-GUI-007
 void SessionRelay::chooseTransport(editor::Transport transport)
 {
-    editingSession.chooseTransport(transport);
+    if (editingSession.chooseTransport(transport))
+        blockedAt = now();
+    else if (transport == editor::Transport::sysEx)
+        blockedAt.reset();
     tellConnection();
     tellChoice();
 }
@@ -179,7 +185,7 @@ std::string SessionRelay::projectText()
     return toJson(ProjectState{editingSession.sound(), settings()}, parameters);
 }
 
-// RQ-DAW-006 to RQ-DAW-008, RQ-DAW-010 to RQ-DAW-013, DEC-DAW-006, DEC-DAW-009: the sound comes first, so that nothing of the previous
+// RQ-DAW-006 to RQ-DAW-008, RQ-DAW-010 to RQ-DAW-013, RQ-GUI-021, DEC-GUI-007, DEC-DAW-006, DEC-DAW-009: the sound comes first, so that nothing of the previous
 // one can leave by the output of the project
 bool SessionRelay::loadProject(std::string_view text)
 {
@@ -194,8 +200,16 @@ bool SessionRelay::loadProject(std::string_view text)
     editingSession.replaceSound(project.sound);
     applySettings(project.settings);
     unsent.reset();
+    blockedAt.reset();
     if (!sendSound() && chosenOutput)
-        unsent = midi::PortFailure{*chosenOutput, outputReason};
+    {
+        unsent.emplace();
+        if (editingSession.output())
+            blockedAt = now();
+        else
+            unsent->failure = midi::PortFailure{*chosenOutput, outputReason};
+    }
+    tellConnection();
     return true;
 }
 
@@ -208,10 +222,16 @@ bool SessionRelay::sendSound()
     return true;
 }
 
-// RQ-DAW-011
-const std::optional<midi::PortFailure>& SessionRelay::unsentSound() const noexcept
+// RQ-DAW-011, RQ-DAW-017
+const std::optional<UnsentSound>& SessionRelay::unsentSound() const noexcept
 {
     return unsent;
+}
+
+// RQ-GUI-021, DEC-GUI-007
+bool SessionRelay::isSendingBlocked() const noexcept
+{
+    return blockedAt.has_value();
 }
 
 // RQ-DAW-012
@@ -280,9 +300,22 @@ void SessionRelay::restore(PortDirection direction, const std::optional<midi::Po
     open(direction, found->identifier);
 }
 
-// RQ-MID-007, RQ-DAW-005, DEC-GUI-002
+// RQ-GUI-021, RQ-MID-004, DEC-GUI-007: a value received, a project, and a change without an open output are not sendings
+void SessionRelay::noteSending(const editor::SoundChange& change)
+{
+    if (!editor::isSent(change.origin) || !editingSession.output())
+        return;
+    const auto isUnavailable = [&](int number) { return editingSession.unavailability({change.target, number}).has_value(); };
+    if (std::ranges::any_of(change.numbers, isUnavailable))
+        blockedAt = now();
+    else if (blockedAt && now() - *blockedAt >= shortestBlock)
+        blockedAt.reset();
+}
+
+// RQ-MID-007, RQ-DAW-005, RQ-GUI-021, DEC-GUI-002, DEC-GUI-007
 void SessionRelay::soundChanged(const editor::SoundChange& change)
 {
+    noteSending(change);
     if (soundHasChanged)
         soundHasChanged(change);
     if (listener != nullptr)

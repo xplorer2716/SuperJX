@@ -30,4 +30,10 @@ Target targetOf(const jx10::Address& address) noexcept
     return address.group == jx10::Group::lower ? Target::toneB : Target::toneA;
 }
 
+// RQ-MID-008, DEC-MID-004
+bool isSent(Origin origin) noexcept
+{
+    return origin == Origin::user || origin == Origin::host;
+}
+
 } // namespace superjx::editor

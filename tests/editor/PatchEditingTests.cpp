@@ -58,10 +58,11 @@ SCENARIO("A Patch parameter is sent as an IPR message of level 30", "[RQ-PAT-001
             }
             AND_WHEN("NRPN is chosen while it waits")
             {
-                bench.core.chooseTransport(Transport::nrpn);
-                THEN("it still leaves as SysEx")
+                (void)bench.core.chooseTransport(Transport::nrpn);
+                THEN("it does not leave, and is kept")
                 {
-                    CHECK(bench.sendAll() == Messages{ipr(portamentoTime, 64)});
+                    CHECK(bench.sendAll().empty());
+                    CHECK(bench.core.value(portamentoTime) == 64);
                 }
             }
         }
@@ -192,7 +193,7 @@ SCENARIO("A whole Patch is sent", "[RQ-PAT-004][RQ-MID-004][RQ-MID-006][DEC-MID-
         {
             const bool isNrpn = GENERATE(true, false);
             if (isNrpn)
-                bench.core.chooseTransport(Transport::nrpn);
+                (void)bench.core.chooseTransport(Transport::nrpn);
             else
                 bench.core.stopOutput();
             const bool isSent = bench.core.sendPatch().has_value();
@@ -272,7 +273,7 @@ SCENARIO("A Patch received without 33H and 34H is completed when it is sent", "[
         }
         WHEN("NRPN is chosen, so that the sending is refused")
         {
-            bench.core.chooseTransport(Transport::nrpn);
+            (void)bench.core.chooseTransport(Transport::nrpn);
             THEN("33H and 34H stay unknown")
             {
                 CHECK_FALSE(bench.core.sendPatch());

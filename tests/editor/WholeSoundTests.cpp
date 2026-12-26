@@ -2,7 +2,6 @@
 #include "CoreBench.hpp"
 
 #include <catch2/catch_test_macros.hpp>
-#include <catch2/generators/catch_generators.hpp>
 
 #include <vector>
 
@@ -30,12 +29,11 @@ std::vector<midi::Bytes> messagesOf(int value)
 
 } // namespace
 
-SCENARIO("The whole sound leaves in three messages", "[RQ-DAW-008][RQ-DAW-009][RQ-DAW-017][DEC-DAW-009]")
+SCENARIO("The whole sound leaves in three messages", "[RQ-DAW-008][RQ-DAW-009][RQ-DAW-017][RQ-MID-004][DEC-DAW-009]")
 {
-    GIVEN("an open output, with SysEx or NRPN chosen, and changes that wait")
+    GIVEN("an open output, and changes that wait")
     {
         OpenBench bench;
-        bench.core.chooseTransport(GENERATE(Transport::sysEx, Transport::nrpn));
         bench.userSets(cutoffA, 1);
         bench.userSets(resonanceB, 2);
 
@@ -87,6 +85,32 @@ SCENARIO("The whole sound leaves in three messages", "[RQ-DAW-008][RQ-DAW-009][R
                 CHECK(*changes == std::vector<SoundChange>{{Target::patch, Origin::project, {static_cast<int>(keyModeExtension)}}});
                 CHECK(bench.core.value({Target::patch, static_cast<int>(keyModeExtension)}) == 0);
                 CHECK(bench.sendAll().size() == targetCount);
+            }
+        }
+    }
+    GIVEN("an open output and NRPN chosen, or chosen while the sound waits")
+    {
+        OpenBench bench;
+        (void)bench.core.replaceSound(soundOf(3));
+        WHEN("the sound is asked for with NRPN")
+        {
+            (void)bench.core.chooseTransport(Transport::nrpn);
+            THEN("it is refused, and nothing leaves")
+            {
+                CHECK_FALSE(bench.core.sendSound());
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("NRPN is chosen after the first message")
+        {
+            REQUIRE(bench.core.sendSound());
+            (void)bench.startSending();
+            bench.endSending();
+            const bool isDropped = bench.core.chooseTransport(Transport::nrpn);
+            THEN("the two others do not leave, which is told")
+            {
+                CHECK(isDropped);
+                CHECK(bench.sendAll().empty());
             }
         }
     }

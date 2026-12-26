@@ -106,8 +106,8 @@ public:
     /// transport or the lack of an output prevents it.
     [[nodiscard]] bool sendPatch();
 
-    /// Sends the whole sound by SysEx, whatever the transport, in place of all that waits: the Patch, Tone A, then Tone B. Its
-    /// unknown values become 0, which is told. False without an open output.
+    /// Sends the whole sound in place of all that waits: the Patch, Tone A, then Tone B. Its unknown values become 0, which is
+    /// told. False if the transport or the lack of an output prevents it.
     [[nodiscard]] bool sendSound();
 
     /// Current value, or nothing if it is unknown.
@@ -130,8 +130,8 @@ public:
     void setDelay(midi::Duration delay);
     [[nodiscard]] midi::Duration delay() const;
 
-    /// Applies to the changes that wait too, except those that only SysEx can carry.
-    void chooseTransport(Transport newTransport);
+    /// Applies to the changes that wait too. Those that it cannot carry are kept but no longer sent: true if there are some.
+    bool chooseTransport(Transport newTransport);
     [[nodiscard]] Transport transport() const;
 
     /// Channel from 1 to 16; another one is refused, with false. Applies to the changes that wait too.

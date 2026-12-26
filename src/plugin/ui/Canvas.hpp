@@ -8,6 +8,8 @@
 #include "plugin/ui/PatchArea.hpp"
 #include "plugin/ui/ToneColumn.hpp"
 
+#include <string>
+
 namespace superjx::plugin::ui
 {
 
@@ -43,7 +45,8 @@ private:
     void drawMarks(juce::Graphics& g) const;
     void showPatchName();
     void refreshPatchNameEntry();
-    void showEditedValue(const editor::SoundChange& change);
+    void keepEditedValue(const editor::SoundChange& change);
+    void showEditedLine();
     void connectDial();
     void refreshDial();
 
@@ -57,6 +60,7 @@ private:
     CommandStrip commandStrip;
     PatchArea patchArea;
     AlphaDial dial;
+    std::string lastEditedLine; ///< Shown again after the warning of a blocked sending.
     ParameterControl* lastEdited = nullptr; ///< One of the controls, which live as long as the canvas.
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Canvas)
