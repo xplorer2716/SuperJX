@@ -405,4 +405,4 @@ TASK-STA-012|68-79|Done|Build the MIDI settings window
 TASK-STA-013|80-94|Done|Correct the defects found by the verification
 @agnos-process/3.plan/PLAN-STA-004-port-lights.md
 PLAN-STA-004|1-26||Port lines with activity lights
-TASK-STA-014|16-26|Not Started|Replace the port display by lights
+TASK-STA-014|16-26|Done|Replace the port display by lights

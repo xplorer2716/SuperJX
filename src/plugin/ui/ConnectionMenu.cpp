@@ -11,6 +11,7 @@ using editor::PortDirection;
 
 constexpr auto inputTitle = "MIDI INPUT";
 constexpr auto outputTitle = "MIDI OUTPUT";
+constexpr auto controllerTitle = "CONTROLLER INPUT";
 constexpr auto channelTitle = "CONTROL CHANNEL";
 constexpr auto noPort = "None";
 constexpr int firstChannel = 1;
@@ -118,6 +119,11 @@ juce::PopupMenu connectionMenu(SessionRelay& relay)
     addPortChoices(menu, relay, PortDirection::input);
     menu.addSectionHeader(outputTitle);
     addPortChoices(menu, relay, PortDirection::output);
+    if (relay.offersController())
+    {
+        menu.addSectionHeader(controllerTitle);
+        addPortChoices(menu, relay, PortDirection::controller);
+    }
     if (const auto failure = relay.failure(PortDirection::controller))
         menu.addItem(controllerStart + textOf(*failure), false, false, {});
     menu.addSeparator();

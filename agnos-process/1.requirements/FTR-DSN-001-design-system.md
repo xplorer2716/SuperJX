@@ -370,7 +370,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `light.onCore` | `red.200` | Its bright centre |
 | `light.open` | `green.500` | Port open |
 | `light.openCore` | `green.200` | Its bright centre |
-| `light.active` | `green.200` | Port through which a message passes |
+| `light.active` | `green.200` | Port through which a message passes; its halo is wider, in `light.open` |
 | `light.activeCore` | `metal.100` | Its bright centre |
 | `light.failure` | `red.500` | Port that failed |
 | `slider.dot` | `vermilion.500` | Dot on the cap of a slider |

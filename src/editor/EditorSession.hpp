@@ -5,6 +5,7 @@
 #include "midi/Ports.hpp"
 #include "midi/SendingThread.hpp"
 
+#include <atomic>
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -171,6 +172,10 @@ public:
     [[nodiscard]] std::optional<midi::PortInfo> output() const;
     [[nodiscard]] std::optional<midi::PortInfo> controller() const;
 
+    /// Messages that passed through a side since the start, without the active sensing ones; it starts again at 0 after a very
+    /// long time.
+    [[nodiscard]] std::uint32_t messageCount(PortDirection direction) const noexcept;
+
 private:
     bool sendAndTell(const std::vector<SoundChange>& changes);
     void listenToPorts();
@@ -180,6 +185,8 @@ private:
     midi::Ports& ports;
     SessionObserver& observer;
     bool isListening = false;
+    std::atomic<std::uint32_t> inputMessages{0};
+    std::atomic<std::uint32_t> controllerMessages{0};
     // The order of the members closes the input, the sending thread with its output, then the state
     SessionCore core;
     std::optional<midi::PortInfo> outputInfo;

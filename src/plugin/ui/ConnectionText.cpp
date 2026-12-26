@@ -1,76 +1,40 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/ui/ConnectionText.hpp"
 
-#include "plugin/ui/DisplayLayout.hpp"
-
-#include <string_view>
-
 namespace superjx::plugin::ui
 {
 
-namespace
-{
-
-constexpr std::string_view inputLabel = "IN  ";
-constexpr std::string_view outputLabel = "OUT ";
-constexpr std::string_view noInput = "NO INPUT";
-constexpr std::string_view noOutput = "NO OUTPUT";
-constexpr std::string_view failedEnd = " FAILED";
-constexpr std::string_view channelStart = " CH";
-constexpr int twoDigits = 10;
-
-/// Characters that the display has (RQ-GUI-010); any other one of a port name is replaced.
-constexpr unsigned char firstCharacter = 0x20;
-constexpr unsigned char lastCharacter = 0x7E;
-constexpr char replacement = '?';
-/// Bytes of UTF-8 that go on with a character start with these two bits.
-constexpr unsigned char continuationMask = 0xC0;
-constexpr unsigned char continuationMark = 0x80;
-
-/// Port name with one character of the display for each of its own (RQ-GUI-012).
-std::string displayable(std::string_view name)
-{
-    std::string text;
-    for (const char character : name)
-    {
-        const auto byte = static_cast<unsigned char>(character);
-        if ((byte & continuationMask) == continuationMark)
-            continue;
-        text += byte >= firstCharacter && byte <= lastCharacter ? character : replacement;
-    }
-    return text;
-}
-
-/// Line with a start and an end that are always whole, and a middle cut or completed with spaces (RQ-GUI-012).
-std::string lineOf(std::string_view start, std::string middle, std::string_view end)
-{
-    const auto columns = static_cast<std::size_t>(measuresOf(DisplayKind::connectionState).columns);
-    middle.resize(columns - start.size() - end.size(), ' ');
-    return std::string{start} + middle + std::string{end};
-}
-
-/// Line of a side; the end is that of a port that did not fail (RQ-GUI-012).
-std::string lineOf(std::string_view label, const PortState& state, std::string_view nothing, std::string_view end)
-{
-    if (state.status == PortStatus::notChosen)
-        return lineOf(label, std::string{nothing}, end);
-    return lineOf(label, displayable(state.port.name), state.status == PortStatus::failed ? failedEnd : end);
-}
-
-} // namespace
+using editor::PortDirection;
 
 // RQ-GUI-012, RQ-GUI-015
-std::string inputLine(const PortState& state, int channel)
+juce::String captionOf(PortDirection direction)
 {
-    const auto number = std::to_string(channel);
-    return lineOf(inputLabel, state, noInput,
-                  std::string{channelStart} + (channel < twoDigits ? " " + number : number));
+    if (direction == PortDirection::controller)
+        return "CTRL";
+    return direction == PortDirection::input ? "IN" : "OUT";
 }
 
 // RQ-GUI-012, RQ-GUI-015
-std::string outputLine(const PortState& state)
+juce::String portText(PortDirection direction, const PortState& state)
 {
-    return lineOf(outputLabel, state, noOutput, {});
+    if (state.status != PortStatus::notChosen)
+        return juce::String::fromUTF8(state.port.name.c_str());
+    if (direction == PortDirection::controller)
+        return "No controller";
+    return direction == PortDirection::input ? "No input" : "No output";
+}
+
+// RQ-GUI-012: measured in the typeface, since the letters have different widths
+juce::String cutToWidth(const juce::String& text, const juce::Font& font, float room)
+{
+    const auto isWithin = [&](const juce::String& shown) { return juce::GlyphArrangement::getStringWidth(font, shown) <= room; };
+    if (isWithin(text))
+        return text;
+    const auto ending = juce::String::fromUTF8("\xE2\x80\xA6");
+    for (int length = text.length() - 1; length > 0; --length)
+        if (const auto cut = text.substring(0, length).trimEnd() + ending; isWithin(cut))
+            return cut;
+    return isWithin(ending) ? ending : juce::String();
 }
 
 } // namespace superjx::plugin::ui

@@ -584,6 +584,12 @@ void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> b
         std::move(*message));
 }
 
+// RQ-STA-014, DEC-STA-016
+std::uint32_t SessionCore::sentCount() const noexcept
+{
+    return sentMessages;
+}
+
 // RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-020, RQ-STA-021, DEC-STA-008, DEC-STA-009: nothing here waits for the message thread. Of the
 // SysEx messages, only those that change the sound being edited are taken.
 void SessionCore::receiveController(std::uint64_t opening, std::span<const std::uint8_t> bytes)
@@ -665,6 +671,7 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
         played.pop_front();
         isPlayedLeaving = true;
     }
+    isLeavingCounted = !answer.messages.empty() && !isActiveSensing(answer.messages.front());
     if (host != nullptr)
         answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), now + queue.delay());
     if (!untoldHostChanges.empty())
@@ -693,6 +700,8 @@ midi::NextMessages SessionCore::nextQueued(midi::TimePoint now)
 void SessionCore::sent(midi::TimePoint start, midi::TimePoint returned, std::size_t byteCount)
 {
     const std::lock_guard lock(mutex);
+    if (isLeavingCounted)
+        ++sentMessages;
     if (std::exchange(isPlayedLeaving, false))
     {
         playedHasLeft.notify_all();
@@ -1149,6 +1158,13 @@ std::vector<SoundChange> SessionCore::take(const ControllerValue& assigned)
             changes.push_back(writeAndQueue(Target::patch, valuesOf(std::get<BendRange>(change)), Origin::user));
     }
     return changes;
+}
+
+// RQ-STA-014
+bool isActiveSensing(std::span<const std::uint8_t> message) noexcept
+{
+    constexpr std::uint8_t activeSensing = 0xFE;
+    return !message.empty() && message.front() == activeSensing;
 }
 
 } // namespace superjx::editor

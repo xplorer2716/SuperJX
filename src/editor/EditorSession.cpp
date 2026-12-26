@@ -224,7 +224,11 @@ void EditorSession::chooseInput(const std::string& identifier)
     listenToPorts();
     closeInput();
     const auto receiver = [this, opening = core.changeInput()](std::span<const std::uint8_t> message)
-    { core.receive(opening, message); };
+    {
+        if (!isActiveSensing(message))
+            ++inputMessages;
+        core.receive(opening, message);
+    };
     auto result = ports.openInput(identifier, receiver);
     if (const auto* failure = std::get_if<midi::PortFailure>(&result))
         observer.portFailed(PortDirection::input, *failure);
@@ -258,7 +262,11 @@ void EditorSession::chooseController(const std::string& identifier)
     listenToPorts();
     closeController();
     const auto receiver = [this, opening = core.startController()](std::span<const std::uint8_t> message)
-    { core.receiveController(opening, message); };
+    {
+        if (!isActiveSensing(message))
+            ++controllerMessages;
+        core.receiveController(opening, message);
+    };
     auto result = ports.openInput(identifier, receiver);
     if (const auto* failure = std::get_if<midi::PortFailure>(&result))
     {
@@ -347,6 +355,14 @@ std::optional<midi::PortInfo> EditorSession::output() const
 std::optional<midi::PortInfo> EditorSession::controller() const
 {
     return openedController ? std::optional(openedController->info()) : std::nullopt;
+}
+
+// RQ-STA-014, DEC-STA-016
+std::uint32_t EditorSession::messageCount(PortDirection direction) const noexcept
+{
+    if (direction == PortDirection::output)
+        return core.sentCount();
+    return direction == PortDirection::input ? inputMessages : controllerMessages;
 }
 
 // RQ-MID-006, RQ-MID-011: the thread is woken before the observer, which may close it. False if there is nothing to tell, since

@@ -42,6 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Window "MIDI > Settings..." in the standalone program: the three ports, the channels, the transport, the delay, "all notes off"
   before what would leave a note held, and a controller for each of the 117 parameters.
 - The changes made on the JX-10 are followed by NRPN too.
+- State of the MIDI ports printed beside their lights, with names cut to their width, in place of a fluorescent display. The light
+  of a port brightens when a message passes. A click on these lines opens the menu of the ports, that of the controller included
+  in the standalone program.
 
 ### Fixed
 

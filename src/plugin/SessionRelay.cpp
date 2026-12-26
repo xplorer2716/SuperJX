@@ -202,6 +202,18 @@ void SessionRelay::applySettings(const MidiSettings& saved)
     tellConnection();
 }
 
+// RQ-GUI-012, RQ-STA-018
+void SessionRelay::offerController() noexcept
+{
+    isControllerOffered = true;
+}
+
+// RQ-GUI-012, RQ-STA-018
+bool SessionRelay::offersController() const noexcept
+{
+    return isControllerOffered;
+}
+
 // RQ-STA-003, DEC-STA-013: the port may have been found by its name, with another identifier
 ControllerSettings SessionRelay::controllerSettings() const
 {

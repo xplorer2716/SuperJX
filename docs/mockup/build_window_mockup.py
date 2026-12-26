@@ -33,8 +33,7 @@ SLIDER, WIDE, NARROW, KEYMODE, SWITCH = (
 LED_SPACE, PITCH, CONTROL = (TOKENS["size." + n] for n in ("lightSpace", "keyPitch", "controlHeight"))
 BEVEL, STRIP, PADDING, GLASS_HEIGHT = (TOKENS["display." + n] for n in ("bevel", "strip", "padding", "glassHeight"))
 CELL, LINE_PITCH, NAME_HEIGHT = (TOKENS["display." + n] for n in ("cellWidth", "linePitch", "nameHeight"))
-STATE_CELL, STATE_PITCH, STATE_PADDING, STATE_HEIGHT = (
-    TOKENS["display.state" + n] for n in ("CellWidth", "LinePitch", "Padding", "Height"))
+PORT_LABEL, PORT_NAME, PORT_TOP = (TOKENS["layout." + n] for n in ("portLabelInset", "portNameInset", "stateOffset"))
 GROOVE, EDGE_LIGHT, EDGE_SHADOW = TOKENS["stroke.groove"], TOKENS["material.edgeLight"], TOKENS["material.edgeShadow"]
 GROOVE_EDGE, COLUMN = TOKENS["stroke.grooveEdge"], TOKENS["layout.columnWidth"]
 ROW, ENVELOPE_LINE = TOKENS["layout.rowHeight"], TOKENS["stroke.envelope"]
@@ -479,11 +478,13 @@ def header():
         f'<circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="url(#dimple)"/><circle cx="{cx + 14}" cy="{cy + 17}" r="9.5" fill="none" stroke="$border.highlight$" stroke-width=".5" opacity=".7"/>')
     text(1056, 21, "α-DIAL", 10, INK, "start", 400, .4)
     title(1112, 312, 18, "MIDI")
-    window(1132, 38, round(2 * STATE_PADDING + 20 * STATE_CELL), STATE_HEIGHT)
-    vfd(1132 + STATE_PADDING, 47, "IN  JX-10 IN    CH 1", 20, STATE_CELL)
-    vfd(1132 + STATE_PADDING, 47 + STATE_PITCH, "OUT JX-10 OUT", 20, STATE_CELL)
-    led(1116, 51, True, "green")
-    led(1116, 74, True, "green")
+    for row, (caption, name, end) in enumerate((("IN", "JX-10 IN", "CH 1"), ("OUT", "JX-10 OUT", ""))):
+        middle = PORT_TOP + (row + .5) * TOKENS["size.portPitch"]
+        led(1116, middle - TOKENS["size.lightHeight"] / 2, True, "green")
+        text(1112 + PORT_LABEL, middle + 3, caption, 8, INK, "start", 700, 0)
+        text(1112 + PORT_NAME, middle + 3.5, name, 10, INK, "start", 400, 0)
+        if end:
+            text(1346, middle + 3.5, end, 10, INK, "end", 400, 0)
     text(1396.5, 36, "TRANSPORT", 8, weight=700, spacing=0)
     buttons(1358, 42, 66, ["SysEx", "NRPN"], 0, FUNCTION)
     add("</g>")

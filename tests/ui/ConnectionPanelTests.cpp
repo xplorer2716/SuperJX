@@ -18,6 +18,7 @@
 #include <chrono>
 #include <memory>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace design = superjx::design;
@@ -439,9 +440,9 @@ SCENARIO("A light brightens when a message passes", "[RQ-STA-014][DEC-STA-016]")
         WHEN("a note arrives on the controller input and is sent")
         {
             REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0x90, 60, 100}));
-            REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, std::chrono::seconds(5)));
-            bench.relay->closePort(PortDirection::controller); // the sending is then over, and counted
-            REQUIRE(bench.relay->choosePort(PortDirection::controller, keyboard.identifier));
+            const auto limit = midi::Clock::now() + std::chrono::seconds(5);
+            while (bench.relay->session().messageCount(PortDirection::output) == 0 && midi::Clock::now() < limit)
+                std::this_thread::sleep_for(std::chrono::milliseconds(1));
             bench.panel().updateActivity(now);
             const auto during = lights();
             const int bright = bench.lightPixels(design::lightActive);
@@ -470,7 +471,7 @@ SCENARIO("A light brightens when a message passes", "[RQ-STA-014][DEC-STA-016]")
             REQUIRE(bench.ports.receive(input.identifier, midi::Bytes{0xFE}));
             REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xFE}));
             REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, std::chrono::seconds(5)));
-            REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xFE}));
+            std::this_thread::sleep_for(std::chrono::milliseconds(50)); // its sending would be counted by then
             bench.panel().updateActivity(now);
             THEN("no light brightens")
             {

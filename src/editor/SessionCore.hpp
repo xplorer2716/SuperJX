@@ -12,6 +12,7 @@
 #include "midi/SendingThread.hpp"
 
 #include <array>
+#include <atomic>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -183,6 +184,9 @@ public:
 
     // Called by the thread of the controller input
 
+    /// Messages that have left since the start, without the active sensing ones. Any thread can ask for it.
+    [[nodiscard]] std::uint32_t sentCount() const noexcept;
+
     /// Queues a played message, before every change of the sound, or keeps what a message changes until it is applied.
     void receiveController(std::uint64_t opening, std::span<const std::uint8_t> bytes);
 
@@ -296,6 +300,8 @@ private:
     const SysExEncoder sysExEncoder;
     const NrpnEncoder nrpnEncoder;
 
+    std::atomic<std::uint32_t> sentMessages{0};
+
     mutable std::mutex mutex; // Protects all that follows
     std::array<Sound, targetCount> sounds;
     midi::SendQueue queue;
@@ -309,6 +315,7 @@ private:
     std::function<void()> wake;
     std::deque<std::vector<midi::Bytes>> played; // Messages that leave together, before the queue
     bool isPlayedLeaving = false;
+    bool isLeavingCounted = false; ///< What is being sent is not an active sensing message.
     bool acceptsPlayed = false;
     std::condition_variable playedHasLeft;
     std::uint64_t outputOpening = 0;
@@ -327,5 +334,8 @@ private:
     bool isDispatchRequested = false;
     std::vector<SoundChange> untoldHostChanges; // One for each target at most
 };
+
+/// Tells whether a message only says that the port is alive, which many keyboards send several times per second.
+[[nodiscard]] bool isActiveSensing(std::span<const std::uint8_t> message) noexcept;
 
 } // namespace superjx::editor

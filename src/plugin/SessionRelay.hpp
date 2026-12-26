@@ -106,6 +106,10 @@ public:
     /// its identifier, else by its name if one port only has it; else its side has failed, under the saved name.
     void applySettings(const MidiSettings& saved);
 
+    /// Lets the windows offer a controller input: the application calls it before its window opens, and a plugin never does.
+    void offerController() noexcept;
+    [[nodiscard]] bool offersController() const noexcept;
+
     /// Settings of the controller input that the user has chosen; those of the application only.
     [[nodiscard]] ControllerSettings controllerSettings() const;
 
@@ -199,6 +203,7 @@ private:
     // The chosen ports are written by the message thread only, which needs the lock for this alone
     mutable std::mutex chosenMutex;
     std::array<Side, 3> sides;
+    bool isControllerOffered = false;
     ControllerSettings controllerChoices; ///< Without the port, which is that of its side.
     std::string refusedProject;
     std::optional<UnsentSound> unsent;

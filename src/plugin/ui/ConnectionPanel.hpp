@@ -3,36 +3,72 @@
 
 #include "plugin/SessionRelay.hpp"
 #include "plugin/ui/Controls.hpp"
-#include "plugin/ui/SegmentDisplay.hpp"
+#include "plugin/ui/Fonts.hpp"
+#include "plugin/ui/Light.hpp"
+
+#include <cstdint>
+#include <optional>
+#include <vector>
 
 namespace superjx::plugin::ui
 {
 
-/// State of the MIDI connection: a display with a light for each port, which opens the menu of the settings, and the two
-/// keys of the transport.
-class ConnectionPanel final : public juce::Component
+/// State of the MIDI connection: a line with a light for each port, which open the menu of the settings, and the two keys of the
+/// transport. The lights brighten when messages pass.
+class ConnectionPanel final : public juce::Component, private juce::Timer
 {
 public:
-    /// Takes its place on the canvas. The relay must live longer.
+    /// Takes its place on the canvas. The relay must live longer. The lines of the ports do not change afterwards.
     explicit ConnectionPanel(SessionRelay& sessionRelay);
 
     /// Shows the ports, the channel and the transport of the relay.
     void refresh();
 
-    [[nodiscard]] const SegmentDisplay& stateDisplay() const noexcept;
+    /// Brightens the lights of the ports that have had a message since the last call, for a moment.
+    void updateActivity(midi::TimePoint now);
+
+    /// Texts of the line of a port as they are shown; empty if there is no such line.
+    [[nodiscard]] juce::String line(editor::PortDirection direction) const;
+
+    /// Name of the port of a line, cut to its room.
+    [[nodiscard]] juce::String shownName(editor::PortDirection direction) const;
+    [[nodiscard]] juce::Rectangle<float> nameRoom(editor::PortDirection direction) const;
+    [[nodiscard]] LightState lightOf(editor::PortDirection direction) const;
+
+    /// Area that opens the menu.
+    [[nodiscard]] juce::Rectangle<int> menuArea() const;
     [[nodiscard]] KeyButton& transportKey(editor::Transport transport) noexcept;
 
     void paint(juce::Graphics& g) override;
+    void mouseMove(const juce::MouseEvent& event) override;
+    void mouseExit(const juce::MouseEvent& event) override;
     void mouseUp(const juce::MouseEvent& event) override;
 
 private:
+    /// What is shown of a port.
+    struct Line
+    {
+        editor::PortDirection direction = editor::PortDirection::input;
+        PortState state{};
+        juce::String end{}; ///< Channel or failure, never cut.
+        std::uint32_t messages = 0;
+        std::optional<midi::TimePoint> brightAt{}; ///< Last message, while the light is bright.
+    };
+
+    void timerCallback() override;
     void openMenu();
     void addKey(KeyButton& key, editor::Transport transport, juce::Rectangle<int> area);
+    void setPointerOver(bool isOver);
+    [[nodiscard]] const Line* find(editor::PortDirection direction) const;
+    [[nodiscard]] juce::Rectangle<float> areaOf(const Line& line) const;
+    [[nodiscard]] juce::Rectangle<float> roomOf(const Line& line) const;
     [[nodiscard]] juce::Rectangle<int> keyColumn() const;
 
     SessionRelay& relay;
     juce::SharedResourcePointer<ControlLookAndFeel> look;
-    SegmentDisplay display{DisplayKind::connectionState};
+    juce::SharedResourcePointer<Fonts> fonts;
+    std::vector<Line> lines;
+    bool isPointerOver = false;
     KeyButton sysExKey;
     KeyButton nrpnKey;
 
