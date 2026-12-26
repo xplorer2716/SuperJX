@@ -16,6 +16,7 @@ Differences from Xplorer, each explained in the requirement named:
 |---|---|---|---|
 | Channels | One | One by default; the playing channel can be separated from the control channel | The JX-10 can separate them (RQ-STA-005, RQ-STA-006) |
 | Start | Asks the synthesizer for its patch | Sends nothing | No document gives a request that the JX-10 answers (RQ-STA-003) |
+| Same port for both inputs | Not checked | Refused | It would send back what the JX-10 sends (RQ-STA-002) |
 | SysEx of the controller | Ignored | Parameter messages applied and sent | A controller that sends SysEx must change the sound (RQ-STA-020) |
 
 What only a real JX-10 can prove is marked **Hardware** in the rationale.
@@ -40,18 +41,14 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a new choice, When the user cancels, Then the open ports do not change.
 - **Dependencies**: RQ-BLD-002, RQ-MID-001, RQ-MID-010
 
-### RQ-STA-002: Sharing of one input port
+### RQ-STA-002: Rejection of a shared input port
 - **Category**: Functional
-- **EARS Type**: State-driven
-- **Statement**: WHILE the same port is chosen as synthesizer input and as controller input, SuperJX SHALL give each message of this port to both, except the IPR and APR messages, which it SHALL treat once, as those of the controller (RQ-STA-020).
-- **Rationale**: Asked by the owner on 2026-12-26: one controller, such as a Novation Remote (example of the owner), can send notes and SysEx on one port. Xplorer does not refuse this choice (FACT-XPC-997) and gives each input all the messages (FACT-XPC-1762). Nothing tells whether a message of this port comes from the controller or from the JX-10: if the JX-10 is also connected to it, its notes and its edits are sent back to it, and RQ-MID-008 does not hold. **Hardware**: whether a JX-10 sends again the parameters that it receives, which would make a loop.
+- **EARS Type**: Unwanted-behavior
+- **Statement**: IF the same port is chosen as synthesizer input and as controller input, THEN SuperJX SHALL refuse the settings, name the port and keep the ports in use.
+- **Rationale**: Everything that the JX-10 plays or sends would come back to it through the controller input (RQ-MID-008). Xplorer does not check it (FACT-XPC-997).
 - **Priority**: Must
-- **Acceptance Criteria**:
-  - Given "Port 1" in use as synthesizer input, When it is also accepted as controller input, Then both use it and no failure is reported.
-  - Given this shared port, When a note arrives, Then it leaves once on the playing channel.
-  - Given this shared port, When an IPR message for Tone A arrives, Then the window shows its value and one message leaves.
-  - Given this shared port, When "None" is accepted for the controller input, Then the synthesizer input stays open and an IPR message is applied without being sent.
-- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-STA-020, RQ-MID-007, RQ-MID-008
+- **Acceptance Criteria**: Given "Port 1" in use as synthesizer input, When it is also chosen as controller input and accepted, Then the settings stay open with the name of the port, and the ports in use do not change.
+- **Dependencies**: RQ-STA-001, RQ-MID-008
 
 ### RQ-STA-003: Restoration of the MIDI settings
 - **Category**: Functional
@@ -166,15 +163,16 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a SysEx message arrives on the controller input, SuperJX SHALL apply the values of a valid IPR or APR message of the control channel as if the user had changed them, and take no other SysEx message from the controller.
-- **Rationale**: Asked by the owner on 2026-12-26, for a controller that sends SysEx, such as a Novation Remote (example of the owner): its controls must change the sound of the JX-10 and the window. Xplorer ignores these messages on its controller input (FACT-XPC-1483) and, on its synthesizer input, applies them without sending them (FACT-XPC-1488): the sound would not change. As a change of the user, they follow the delay, the replacement of waiting values and the transport already required. A bulk dump, which can erase the memory of the JX-10, is never sent. The A+B link does not apply, since the message names its Tone.
+- **Rationale**: Asked by the owner on 2026-12-26, for a controller that sends notes and SysEx on the controller input, such as a Novation Remote (example of the owner): its controls must change the sound of the JX-10 and the window. Xplorer ignores these messages on its controller input (FACT-XPC-1483) and, on its synthesizer input, applies them without sending them (FACT-XPC-1488): the sound would not change. As a change of the user, they follow the delay, the replacement of waiting values and the transport already required. A bulk dump, which can erase the memory of the JX-10, is never sent. The A+B link does not apply, since the message names its Tone.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an open output and SysEx chosen, When an IPR message sets "LPF Cutoff" of Tone A to 64, Then this parameter becomes 64, the window shows it and one IPR message leaves.
   - Given the A+B link on, When this message arrives, Then Tone B is unchanged and nothing is sent for it.
   - Given NRPN chosen, When this message arrives, Then the change leaves as NRPN and no SysEx message leaves.
   - Given an APR message of Tone A, When it arrives, Then Tone A has its values and is sent once as an APR message.
+  - Given a note, then an IPR message, When both arrive on the controller input, Then the note leaves on the playing channel and the parameter changes.
   - Given a bulk dump, or an IPR message of another control channel, When it arrives, Then nothing leaves and no value changes.
-- **Dependencies**: RQ-STA-001, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004
+- **Dependencies**: RQ-STA-001, RQ-STA-005, RQ-MID-002, RQ-MID-004, RQ-MID-005, RQ-MID-006, RQ-SYX-002, RQ-SYX-003, RQ-SYX-004
 
 ### RQ-STA-012: Release of held notes
 - **Category**: Functional

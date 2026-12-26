@@ -5,7 +5,7 @@ Writing of the requirements for the use of SuperJX without a host, from the beha
 of the owner, the implementation is not planned yet: it needs an ADR and tasks of its own.
 
 ## References
-- **Requirements**: RQ-STA-001 to RQ-STA-015, RQ-STA-020, RQ-MID-008
+- **Requirements**: RQ-STA-001 to RQ-STA-015, RQ-STA-020
 - **ADRs**: None
 
 This plan implements the tasks in the format specified below.
@@ -39,4 +39,18 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-STA-001
 - **Assignee**: AI
 - **Verification**: Xplorer code read with tree-sitter: the handlers of both inputs and the opening of the ports. The facts cited were all found in the index. JUCE, read only: on Windows, its classic MIDI layer shares one open device between two inputs (`juce_Midi_windows.cpp`, `InputDevice::open`); not tried. The index gives no duplicate identifier.
-- **Assumptions**: On a shared port, an IPR or APR message is treated as one of the controller, since its origin is unknown. Only the control channel is accepted, as in RQ-MID-007. The A+B link does not apply. That a Novation Remote sends notes and SysEx is said by the owner, not checked.
+- **Assumptions**: The shared port was a wrong reading of the request, corrected by TASK-STA-006. On a shared port, an IPR or APR message is treated as one of the controller, since its origin is unknown. Only the control channel is accepted, as in RQ-MID-007. The A+B link does not apply. That a Novation Remote sends notes and SysEx is said by the owner, not checked.
+
+### TASK-STA-006: Restore the rejection of a shared port
+- **Tier**: M
+- **Status**: Done
+- **Description**: The owner asked for notes and SysEx on the controller input, not for one port used by both inputs: RQ-STA-002 and RQ-MID-008 get back their text of before TASK-STA-005, and RQ-STA-020 names both kinds of messages. No code.
+- **Requirement refs**: RQ-STA-002, RQ-STA-020, RQ-MID-008
+- **ADR refs**: None
+- **Acceptance Criteria**:
+  - Given RQ-STA-002 and RQ-MID-008, When they are compared with commit `f1dc729`, Then their text is the same.
+  - Given RQ-STA-020, When it is read, Then a note and an IPR message of the same controller are both handled.
+- **Dependencies**: TASK-STA-005
+- **Assignee**: AI
+- **Verification**: `git diff f1dc729`: no difference in FTR-MID-001 nor in RQ-STA-002. RQ-STA-020 has a criterion for a note followed by an IPR message.
+- **Assumptions**: RQ-STA-011 keeps the text of TASK-STA-005: the owner asked for the behaviour of Xplorer.
