@@ -78,5 +78,5 @@ This plan implements the tasks in the format specified below.
   - Given the earlier rules, When the new text is compared with them, Then each one is still there.
 - **Dependencies**: TASK-PRC-004
 - **Assignee**: AI
-- **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=56 left=44`. Compared rule by rule with the earlier text.
+- **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=59 left=41`. Compared rule by rule with the earlier text by another agent, whose seven findings, none blocking, are corrected.
 - **Assumptions**: The verification also covers the specification, as in the session CTR.

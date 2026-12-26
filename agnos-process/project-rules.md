@@ -5,7 +5,7 @@ Added to the AGNOS process.
 ## Source facts (FTR-IDX-001, ADR-IDX-001)
 
 - `agnos-process/0.facts/` holds the source documents, cited by permanent identifiers `FACT-<TRI>-<NNN>`: `<TRI>` is the source.
-  They are not in `process.idx.md`.
+  These identifiers are not in `process.idx.md`.
 - Search with the `facts-search` skill before opening a file of `0.facts/`.
 - Cite the facts used, in `Rationale`, `Dependencies` or a code comment, beside the requirement identifier, never instead of it.
 - Check an OCR fact on its source page. Settle a contradiction by a requirement or a decision that cites all its facts.
@@ -19,15 +19,16 @@ Added to the AGNOS process.
 
 ## Before a task is done (RQ-BLD-001, RQ-SYX-010, TASK-PRC-001)
 
-- **Clean copy**, if code, tests or build files change: stage, `git checkout-index -a --prefix=<empty folder>/`, then configure,
+- **Clean copy**, before the commit, if code, tests or build files change: stage, `git checkout-index -a --prefix=<empty folder>/`, then configure,
   build and test `core` there. It shows the files missing from Git. `-DFETCHCONTENT_SOURCE_DIR_JUCE=<path>` and
   `-DFETCHCONTENT_SOURCE_DIR_CATCH2=<path>` reuse the downloaded sources.
-- **Real files**: compare a requirement on a message, file or value with all those of `0.facts/` that hold it, before presenting
-  it. Write a gap with a manual in the `Rationale`; without a real file, write "to be validated on the hardware".
+- **Real files**: compare a requirement on a message, file or value with all the files of `0.facts/` that hold it,
+  before presenting it. Write a gap with a manual in the `Rationale`; without a real file, write "to be validated on the hardware".
 
 ## Work given to an agent (TASK-PRC-003)
 
-- One stage for each request: specification (FTR, RQ, ADR, plan) or implementation, never both.
+- One stage for each request: specification (FTR, RQ, ADR, plan with its tasks) or implementation, never both. The agent stops at
+  its end.
 - An implementation request holds the commit hash of a specification accepted by the owner.
 - Tests first: the agent reports their failures seen before the code.
 - Before a merge, check in the history: specification, tests, then code. If not, do not merge, and tell the owner.
@@ -35,22 +36,24 @@ Added to the AGNOS process.
 
 ## Before a merge (TASK-PRC-005)
 
-- An agent that wrote none of the change verifies it, read only: the specification before the code, then the code against its
-  requirements. It confirms each defect by following the code to its end or by running something.
+- An agent that wrote none of the change verifies it: the specification before its code is written, then the code against its
+  requirements before the merge. Such a request may cover both stages.
+- It changes no file of the project, but may build and run in another folder. It confirms each defect by following the code to its
+  end or by running something.
 - Correct blocking defects before the merge. Tell the owner of the others, and of any correction not verified again.
 
 ## Windows (RQ-BLD-001, TASK-PRC-001)
 
-- Git Bash turns an argument that starts with `/` into a path: write `-MP4`, not `/MP4`.
+- Git Bash turns an argument or a variable that starts with `/` into a path: write `-MP4`, not `/MP4`.
 - Never name a source or test folder `build`: `.gitignore` excludes it.
 - A `cd` stays in effect: use `( cd <folder> && ... )`.
 
 ## C++ and JUCE traps (RQ-BLD-005, TASK-PRC-002, TASK-PRC-004)
 
-- `std::back_inserter` needs `<iterator>`. Deprecated functions are errors: `AffineTransform::getScaleFactor()`.
+- `std::back_inserter` needs `<iterator>`. Deprecated functions are errors, such as `AffineTransform::getScaleFactor()`.
 - Write `juce::Slider::SliderLayout` in full in a `LookAndFeel`.
 - Cast the difference of two colour channels, an `int`, before it becomes a `float`.
 - RQ-DSN-010 refuses `x / 2` inside a drawing call: name the result first.
 - "File not found" in the editor on a new C++ file is a wrong error: only the build counts.
-- GCC refuses what MSVC accepts: a new aggregate member without an explicit default (`wave{}`); a loop on pairs without `&`
-  (`const auto& [a, b]`); a reference kept from a function that was given a temporary.
+- GCC refuses what MSVC accepts: give a new aggregate member an explicit default, such as `wave{}`; write a loop on pairs
+  `for (const auto& [a, b] : ...)`, with the `&`; never keep a reference returned by a function that was given a temporary.
