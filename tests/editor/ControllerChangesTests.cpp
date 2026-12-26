@@ -128,6 +128,21 @@ SCENARIO("The SysEx parameter messages of a controller change the sound", "[RQ-S
                 CHECK(bench.core.program(Target::toneA) == std::nullopt);
             }
         }
+        WHEN("an IPR message has a number that the sound does not have, alone or before another one")
+        {
+            const auto target = GENERATE(Target::toneA, Target::patch);
+            const int number = GENERATE(0x60, 0x7F);
+            const ParameterId known{target, 0x16};
+            const auto mixed = jx10::encode(jx10::ParameterMessage{addressOf(target, 0), {{number, 5}, {known.number, 6}}});
+            const auto alone = bench.control({ipr({target, number}, 5)});
+            const auto together = bench.control({mixed});
+            THEN("this number is ignored, and the other one is taken")
+            {
+                CHECK(alone.empty());
+                CHECK(together == std::vector<SoundChange>{{target, Origin::controller, {known.number}}});
+                CHECK(bench.sendAll() == Messages{ipr(known, 6)});
+            }
+        }
         WHEN("a change waits for the message thread when a program change arrives, and another one follows")
         {
             (void)bench.control({ipr(cutoffA, 64), {0xC0, 12}, ipr(resonanceB, 9)});

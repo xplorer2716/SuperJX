@@ -4,6 +4,7 @@
 #include "midi/SimulatedPorts.hpp"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <chrono>
@@ -120,6 +121,48 @@ SCENARIO("Three ports are open at the same time", "[RQ-STA-001][RQ-STA-005][RQ-M
                 CHECK(bench.session->controller() == std::nullopt);
                 CHECK(bench.ports.isInputOpen(synthInput.identifier));
             }
+        }
+    }
+}
+
+SCENARIO("A change of the controller leaves as soon as it is applied", "[RQ-STA-007][RQ-STA-020][RQ-STA-021][DEC-STA-008]")
+{
+    GIVEN("a session whose sending thread sleeps, and controller 20 assigned to \"LPF Cutoff\" of Tone A")
+    {
+        Bench bench;
+        const auto all = soundChoices(jx10::ParameterSet::vecoven3());
+        bench.session->assignControllers({{*std::ranges::find(all, "a.tone.vcf.cutoff", &SoundChoice::identifier), 20}});
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        WHEN("the change arrives by SysEx, by NRPN or by the assigned controller, then is applied")
+        {
+            const auto messages = GENERATE(Messages{ipr(cutoffA, 64)}, Messages{{0xB0, 99, 0}, {0xB0, 98, 23}, {0xB0, 6, 64}},
+                                           Messages{{0xB0, 20, 64}});
+            for (const auto& message : messages)
+                bench.play(message);
+            bench.session->dispatch();
+            THEN("it leaves without anything else")
+            {
+                REQUIRE(bench.ports.waitUntilSent(synthOutput.identifier, 1, std::chrono::seconds(2)));
+                CHECK(bench.ports.sent(synthOutput.identifier) == Messages{ipr(cutoffA, 64)});
+            }
+        }
+    }
+}
+
+SCENARIO("A controller input that does not open holds no note", "[RQ-STA-003][RQ-STA-012]")
+{
+    GIVEN("a session whose notes are to be released, and a controller that refuses to open")
+    {
+        Bench bench;
+        bench.session->closeController();
+        bench.session->setNoteRelease(true);
+        bench.ports.refuseInput(keyboard.identifier, midi::FailureReason::refused);
+        bench.session->chooseController(keyboard.identifier);
+        REQUIRE(bench.session->change(cutoffA, 1, Origin::user));
+        THEN("nothing leaves for it")
+        {
+            REQUIRE(bench.ports.waitUntilSent(synthOutput.identifier, 1, timeLimit));
+            CHECK(bench.ports.sent(synthOutput.identifier) == Messages{ipr(cutoffA, 1)});
         }
     }
 }

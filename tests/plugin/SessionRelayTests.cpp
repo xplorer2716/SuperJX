@@ -302,6 +302,22 @@ SCENARIO("What NRPN prevents from being sent is remembered", "[RQ-GUI-021][RQ-MI
                 }
             }
         }
+        WHEN("a Patch and a Tone parameter are automated together, 50 times per second")
+        {
+            int absences = 0;
+            for (int count = 0; count < 500; ++count)
+            {
+                now += std::chrono::milliseconds(20);
+                REQUIRE(relay.session().change(portamentoTime, count % 128, Origin::host));
+                absences += relay.isSendingBlocked() ? 0 : 1;
+                REQUIRE(relay.session().change(cutoffA, count % 128, Origin::host));
+                absences += relay.isSendingBlocked() ? 0 : 1;
+            }
+            THEN("it is remembered without a break")
+            {
+                CHECK(absences == 0);
+            }
+        }
         WHEN("the output is closed, then a Patch parameter changes")
         {
             relay.closePort(PortDirection::output);

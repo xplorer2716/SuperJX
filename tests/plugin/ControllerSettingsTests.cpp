@@ -206,3 +206,66 @@ SCENARIO("The failure of the controller input is known", "[RQ-STA-001][RQ-MID-01
         }
     }
 }
+
+SCENARIO("A controller input found by its name is the one that is chosen", "[RQ-STA-003][RQ-STA-001][DEC-STA-013]")
+{
+    GIVEN("saved settings whose controller has another identifier now")
+    {
+        Bench bench;
+        auto saved = Bench::controllerSettings();
+        saved.port = midi::PortInfo{"earlier", keyboard.name};
+        bench.relay->applySettings(Bench::midiSettings());
+        bench.relay->applyController(saved);
+        THEN("its port is open and chosen, and nothing was sent")
+        {
+            CHECK(bench.relay->portState(PortDirection::controller) == PortState{PortStatus::open, keyboard});
+            CHECK(bench.relay->controllerSettings() == Bench::controllerSettings());
+            CHECK(bench.ports.sent(output.identifier).empty());
+        }
+        WHEN("the settings are accepted as they are")
+        {
+            REQUIRE(bench.relay->accept(bench.relay->settings(), bench.relay->controllerSettings()));
+            THEN("it stays open, and no note was released")
+            {
+                CHECK(bench.relay->portState(PortDirection::controller).status == PortStatus::open);
+                CHECK(bench.ports.sent(output.identifier).empty());
+            }
+        }
+    }
+    GIVEN("saved settings whose controller refuses to open")
+    {
+        Bench bench;
+        bench.ports.refuseInput(keyboard.identifier, midi::FailureReason::refused);
+        bench.relay->applySettings(Bench::midiSettings());
+        bench.relay->applyController(Bench::controllerSettings());
+        REQUIRE(bench.relay->session().change(cutoffA, 1, Origin::user));
+        THEN("nothing was sent at the start")
+        {
+            REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, timeLimit));
+            CHECK(bench.ports.sent(output.identifier).front() == ipr(cutoffA, 1, 4));
+        }
+    }
+}
+
+SCENARIO("The user is warned of what a controller cannot send by NRPN", "[RQ-GUI-021][RQ-STA-020]")
+{
+    GIVEN("NRPN chosen, and a controller input")
+    {
+        Bench bench;
+        auto settings = Bench::midiSettings();
+        settings.transport = Transport::nrpn;
+        REQUIRE(bench.relay->accept(settings, Bench::controllerSettings()));
+        WHEN("a whole Tone or a Patch parameter arrives on it")
+        {
+            const bool isWhole = GENERATE(true, false);
+            REQUIRE(bench.ports.receive(keyboard.identifier, isWhole ? apr(Target::toneA, 7, 4) : ipr(portamentoTime, 7, 4)));
+            runPendingMessages();
+            THEN("its values are shown, the warning is given and nothing leaves")
+            {
+                CHECK(bench.relay->session().value(isWhole ? cutoffA : portamentoTime) == 7);
+                CHECK(bench.relay->isSendingBlocked());
+                CHECK(bench.ports.sent(output.identifier).empty());
+            }
+        }
+    }
+}

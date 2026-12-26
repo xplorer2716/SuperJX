@@ -76,3 +76,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 2026-12-26, Linux: `plugin` 351 of 351, clean copy of `core` 201 of 201, none skipped; the first commit of this task had left one failure, a raw visual value refused by RQ-DSN-010, corrected by the next one. The new tests did not compile before the code. `SettingsViewTests.cpp` checks each criterion, `MainMenuTests.cpp` the entry of the menu. Real program: the menu opens the window, whose capture was read. Not tried: Windows, macOS, real ports.
 - **Assumptions**: The option of the held notes is a list Yes or No, as the other settings. The window has a fixed size. After a failure of the controller input, it stays open.
+
+### TASK-STA-013: Correct the defects found by the verification
+- **Tier**: L
+- **Status**: In Progress
+- **Description**: Defects of the controller input found by the verification agent on 2026-12-26: number of an IPR message that the sound does not have, port found by its name and then forgotten, change that waits for another one to leave, "all notes off" for an input that never opened. Tests of the criteria that had none.
+- **Requirement refs**: RQ-STA-001, RQ-STA-003, RQ-STA-007, RQ-STA-012, RQ-STA-013, RQ-STA-018, RQ-STA-020, RQ-STA-021, RQ-GUI-021
+- **ADR refs**: ADR-STA-002 (DEC-STA-008, DEC-STA-013), ADR-STA-001 (DEC-STA-005)
+- **Acceptance Criteria**:
+  - Given an IPR message of the controller whose number the sound does not have, When it arrives, Then nothing changes and nothing leaves for it.
+  - Given a controller port found by its name, When the settings are accepted as they are, Then it stays open.
+  - Given a sending thread that sleeps, When a change of the controller is applied, Then it leaves without waiting for anything else.
+  - Given a controller port that refuses to open, When it is chosen, Then nothing is sent.
+- **Dependencies**: TASK-STA-012
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None

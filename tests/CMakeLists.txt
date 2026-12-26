@@ -8,7 +8,8 @@ add_executable(superjx_tests_structure
     structure/DependenciesTests.cpp
     structure/IntegrationWorkflowTests.cpp
     structure/LayerIncludes.cpp
-    structure/LayerIncludesTests.cpp)
+    structure/LayerIncludesTests.cpp
+    structure/StandaloneSourcesTests.cpp)
 target_compile_definitions(superjx_tests_structure PRIVATE
     SUPERJX_ROOT_DIR="${PROJECT_SOURCE_DIR}"
     SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src")
