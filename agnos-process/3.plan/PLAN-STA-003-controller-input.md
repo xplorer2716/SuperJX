@@ -43,15 +43,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-STA-010: Assign controllers to parameters
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: List of choices shared with the host parameters, table of assignments in the session, conversion of the values, and controllers ignored while the pointer holds their parameter.
 - **Requirement refs**: RQ-STA-007, RQ-STA-008, RQ-STA-009, RQ-STA-010
 - **ADR refs**: ADR-STA-002 (DEC-STA-010, DEC-STA-012)
 - **Acceptance Criteria**: those of RQ-STA-007, RQ-STA-008 and RQ-STA-010; those of RQ-STA-009 without the window
 - **Dependencies**: TASK-STA-008
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: `plugin` 342 of 342, clean copy of `core` 201 of 201, none skipped. The new tests did not compile before the code. `SoundChoicesTests.cpp`, `ControllerAssignmentTests.cpp`; slider held by the pointer: `ToneColumnTests.cpp`. The recorded list of the host parameters did not change. ThreadSanitizer: no data race in the tests of `editor` and `midi`, built apart.
+- **Assumptions**: A held parameter is that of a slider: a key acts at once. The alpha dial holds nothing. A slider that is greyed or whose window goes is released.
 
 ### TASK-STA-011: Keep the controller settings
 - **Tier**: L

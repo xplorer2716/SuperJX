@@ -38,6 +38,8 @@ ParameterControl::ParameterControl(editor::EditorSession& editingSession, const 
     {
         slider = std::make_unique<ValueSlider>(place, lowestOf(place), highestOf(place));
         slider->onValueChange = [this] { move(juce::roundToInt(slider->getValue())); };
+        slider->onDragStart = [this] { hold(true); };
+        slider->onDragEnd = [this] { hold(false); };
     }
     else
     {
@@ -45,6 +47,12 @@ ParameterControl::ParameterControl(editor::EditorSession& editingSession, const 
         selector->onChoice = [this](int step) { choose(step); };
     }
     refresh();
+}
+
+// RQ-STA-010: the window can go while a slider is held.
+ParameterControl::~ParameterControl()
+{
+    hold(false);
 }
 
 // DEC-GUI-003
@@ -117,10 +125,12 @@ void ParameterControl::refresh()
     slider->setValue(value ? positionOf(*value) : lowestOf(place), juce::dontSendNotification);
 }
 
-// RQ-GUI-013, RQ-MID-004
+// RQ-GUI-013, RQ-MID-004, RQ-STA-010
 void ParameterControl::refreshAvailability()
 {
     component().setEnabled(isAvailable());
+    if (!isAvailable())
+        hold(false); // a slider that is greyed does not tell its release
 }
 
 // RQ-GUI-013, RQ-MID-004
@@ -156,6 +166,15 @@ int ParameterControl::positionOf(int value) const
 int ParameterControl::valueAt(int position) const
 {
     return place.values.empty() ? position : place.values[static_cast<std::size_t>(position)];
+}
+
+// RQ-STA-010
+void ParameterControl::hold(bool isHeldNow)
+{
+    if (isHeld == isHeldNow)
+        return;
+    isHeld = isHeldNow;
+    session.holdParameter(isHeldNow ? std::optional(identifier) : std::nullopt);
 }
 
 // RQ-TON-001, RQ-PAT-001, DEC-GUI-004: the session tells the change, which refreshes this control; a refused one gives the

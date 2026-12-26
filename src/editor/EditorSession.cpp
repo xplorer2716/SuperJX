@@ -296,6 +296,18 @@ bool EditorSession::releasesNotes() const
     return core.releasesNotes();
 }
 
+// RQ-STA-007, RQ-STA-009
+void EditorSession::assignControllers(std::vector<ControllerAssignment> assignments)
+{
+    core.assignControllers(std::move(assignments));
+}
+
+// RQ-STA-010
+void EditorSession::holdParameter(std::optional<ParameterId> parameter)
+{
+    core.holdParameter(parameter);
+}
+
 // RQ-MID-001, DEC-MID-006: waits for the end of a reception, which takes the lock of the core
 void EditorSession::closeInput()
 {

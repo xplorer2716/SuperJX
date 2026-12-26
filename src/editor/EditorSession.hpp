@@ -160,6 +160,12 @@ public:
     void setNoteRelease(bool isOn);
     [[nodiscard]] bool releasesNotes() const;
 
+    /// Replaces the controllers that change the sound, each one from 0 to 119, instead of being played.
+    void assignControllers(std::vector<ControllerAssignment> assignments);
+
+    /// Keeps the controllers away from a parameter that the user is moving, until nothing is given.
+    void holdParameter(std::optional<ParameterId> parameter);
+
     /// Open port, or nothing.
     [[nodiscard]] std::optional<midi::PortInfo> input() const;
     [[nodiscard]] std::optional<midi::PortInfo> output() const;

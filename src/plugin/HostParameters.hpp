@@ -4,6 +4,7 @@
 #include "editor/Change.hpp"
 #include "editor/EditorSession.hpp"
 #include "editor/HostChanges.hpp"
+#include "editor/SoundChoices.hpp"
 #include "jx10/ParameterSet.hpp"
 #include "midi/SendQueue.hpp"
 #include "plugin/HostMailbox.hpp"
@@ -19,14 +20,9 @@
 namespace superjx::plugin
 {
 
-/// One parameter of the host, with what it changes in the sound. Its position counts from 0: a value of a continuous
-/// parameter from its lowest one, or a step in the order of what is shown.
-struct HostParameter
+/// One parameter of the host, with what it changes in the sound.
+struct HostParameter : editor::SoundChoice
 {
-    editor::Target target = editor::Target::toneA;
-    const jx10::Parameter* described = nullptr;
-    /// Second parameter that holds the last steps of the same choice, or null.
-    const jx10::Parameter* extension = nullptr;
     /// Owned by the processor.
     juce::RangedAudioParameter* hosted = nullptr;
 };

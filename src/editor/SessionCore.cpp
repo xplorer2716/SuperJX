@@ -142,12 +142,18 @@ SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<v
     }
 }
 
-// RQ-TON-001, RQ-TON-003, RQ-MID-004, RQ-MID-006, RQ-MID-008, RQ-MID-009, DEC-MID-004
+// RQ-TON-001, RQ-MID-008
 std::vector<SoundChange> SessionCore::change(ParameterId parameter, int value, Origin origin)
 {
     const std::lock_guard lock(mutex);
     if (origin == Origin::synth || !holds(parameter) || !jx10::isDataValue(value))
         return {};
+    return write(parameter, value, origin);
+}
+
+// RQ-TON-001, RQ-TON-003, RQ-MID-004, RQ-MID-006, RQ-MID-009, RQ-STA-007, DEC-MID-004
+std::vector<SoundChange> SessionCore::write(ParameterId parameter, int value, Origin origin)
+{
     std::vector changed{parameter};
     if (isShared(parameter, origin))
         changed.push_back({otherTone(parameter.target), parameter.number});
@@ -432,6 +438,20 @@ int SessionCore::currentChannel() const
     return channel + lowestChannel;
 }
 
+// RQ-STA-007, RQ-STA-009
+void SessionCore::assignControllers(std::vector<ControllerAssignment> newAssignments)
+{
+    const std::lock_guard lock(mutex);
+    assignments = std::move(newAssignments);
+}
+
+// RQ-STA-010
+void SessionCore::holdParameter(std::optional<ParameterId> parameter)
+{
+    const std::lock_guard lock(mutex);
+    heldParameter = parameter;
+}
+
 // RQ-MID-001, RQ-MID-009, RQ-STA-005, DEC-STA-008
 void SessionCore::startOutput(std::function<void()> wakeSending)
 {
@@ -580,8 +600,11 @@ void SessionCore::receiveController(std::uint64_t opening, std::span<const std::
     std::unique_lock lock(mutex);
     if (opening != controllerOpening)
         return;
-    if (!edit)
-        if (const auto controller = controllerOf(bytes); controller && NrpnReader::reads(controller->number))
+    if (const auto controller = controllerOf(bytes))
+    {
+        if (isAssigned(controller->number))
+            edit = *controller;
+        else if (NrpnReader::reads(controller->number))
         {
             const int channelReceived = bytes.front() & channelMask;
             const auto reading = controllerNumbers.read(channelReceived, *controller);
@@ -597,6 +620,7 @@ void SessionCore::receiveController(std::uint64_t opening, std::span<const std::
                 return;
             edit = NrpnMessage{channelReceived, *change};
         }
+    }
     if (edit)
     {
         keep(opening, std::move(*edit));
@@ -733,6 +757,21 @@ void SessionCore::releaseNotes()
 {
     if (isReleaseOn && isControllerOpen)
         play({controllerMessage(usedPlayingChannel(), {allNotesOffController, 0})});
+}
+
+// RQ-STA-007
+bool SessionCore::isAssigned(int controller) const noexcept
+{
+    return std::ranges::find(assignments, controller, &ControllerAssignment::controller) != assignments.end();
+}
+
+// RQ-STA-010, RQ-TON-003: with the link on, the pointer moves both Tones
+bool SessionCore::isHeld(const SoundChoice& choice) const noexcept
+{
+    if (!heldParameter || !choice.holds(heldParameter->number))
+        return false;
+    const bool isForBoth = isLinkOn && levelOf(choice.target) == jx10::Level::tone && levelOf(heldParameter->target) == jx10::Level::tone;
+    return choice.target == heldParameter->target || isForBoth;
 }
 
 // RQ-STA-006, RQ-STA-012, DEC-STA-011: what waits belongs to the earlier Patch
@@ -1075,6 +1114,28 @@ std::vector<SoundChange> SessionCore::take(const NrpnMessage& message)
 std::vector<SoundChange> SessionCore::take(const PatchSelection&)
 {
     return doubtWholeSound();
+}
+
+// RQ-STA-007, RQ-STA-008, RQ-STA-010, DEC-STA-010
+std::vector<SoundChange> SessionCore::take(const ControllerValue& assigned)
+{
+    std::vector<SoundChange> changes;
+    for (const auto& [choice, controller] : assignments)
+    {
+        if (controller != assigned.number || isHeld(choice))
+            continue;
+        const auto change = choice.changeFor(assigned.value);
+        if (const auto* const single = std::get_if<HostValue>(&change))
+        {
+            const auto written = write(single->parameter, single->value, Origin::user);
+            changes.insert(changes.end(), written.begin(), written.end());
+        }
+        else if (const auto* const mode = std::get_if<KeyMode>(&change))
+            changes.push_back(writeAndQueue(Target::patch, valuesOf(*mode), Origin::user));
+        else
+            changes.push_back(writeAndQueue(Target::patch, valuesOf(std::get<BendRange>(change)), Origin::user));
+    }
+    return changes;
 }
 
 } // namespace superjx::editor

@@ -5,6 +5,7 @@
 #include "editor/Encoder.hpp"
 #include "editor/HostChanges.hpp"
 #include "editor/NrpnReader.hpp"
+#include "editor/SoundChoices.hpp"
 #include "jx10/ParameterSet.hpp"
 #include "midi/Ports.hpp"
 #include "midi/SendQueue.hpp"
@@ -135,6 +136,12 @@ public:
     void setNoteRelease(bool isOn);
     [[nodiscard]] bool releasesNotes() const;
 
+    /// Replaces the controllers that change the sound, each one from 0 to 119, instead of being played.
+    void assignControllers(std::vector<ControllerAssignment> newAssignments);
+
+    /// Keeps the controllers away from a parameter that the user is moving, until nothing is given.
+    void holdParameter(std::optional<ParameterId> parameter);
+
     /// Accepts the messages to send from now on. The sending thread of the previous output must have ended. The function given
     /// wakes the new one: it is called by any thread, with the lock held, until stopOutput() returns.
     void startOutput(std::function<void()> wakeSending = {});
@@ -215,7 +222,8 @@ private:
     using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
 
     /// Messages of the controller that wait for the message thread.
-    using ControllerEdit = std::variant<jx10::ParameterMessage, jx10::SoundMessage, NrpnMessage, PatchSelection>;
+    using ControllerEdit =
+        std::variant<jx10::ParameterMessage, jx10::SoundMessage, NrpnMessage, PatchSelection, ControllerValue>;
 
 
     struct ReceivedMessage
@@ -243,6 +251,9 @@ private:
     void play(std::vector<midi::Bytes> together);
     void releaseNotes();
     void selectPatch(int number);
+    [[nodiscard]] bool isAssigned(int controller) const noexcept;
+    [[nodiscard]] bool isHeld(const SoundChoice& choice) const noexcept;
+    [[nodiscard]] std::vector<SoundChange> write(ParameterId parameter, int value, Origin origin);
     void applyHost();
     [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
@@ -274,6 +285,7 @@ private:
     [[nodiscard]] std::vector<SoundChange> take(const jx10::SoundMessage& message);
     [[nodiscard]] std::vector<SoundChange> take(const NrpnMessage& message);
     [[nodiscard]] std::vector<SoundChange> take(const PatchSelection& selection);
+    [[nodiscard]] std::vector<SoundChange> take(const ControllerValue& assigned);
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
@@ -302,6 +314,8 @@ private:
     bool isControllerOpen = false;
     std::uint64_t controllerOpening = 0;
     NrpnReader controllerNumbers;
+    std::vector<ControllerAssignment> assignments;
+    std::optional<ParameterId> heldParameter;
     Moment patchSelectedAt = 0; ///< Reception of the last program change of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;

@@ -14,16 +14,10 @@ namespace superjx::plugin
 namespace
 {
 
-using editor::Target;
-using jx10::Level;
 using jx10::Parameter;
 
 /// Version of the plugin in which these parameters came, for the Audio Unit format (DEC-DAW-004). Later ones get a higher number.
 constexpr int firstVersion = 1;
-/// End of the identifiers of the parameters that select another Tone of the memory (RQ-DAW-002).
-constexpr std::string_view toneNumberSuffix = "toneNumber";
-/// Choice whose steps are the key modes, in their order (RQ-DAW-002).
-constexpr std::string_view keyModeId = "patch.common.keyMode";
 /// Time during which the host can give back a value that it was given (RQ-DAW-005, DEC-DAW-010).
 constexpr std::chrono::seconds echoTime{1};
 
@@ -102,19 +96,6 @@ private:
     const Moved moved;
 };
 
-/// Names of the steps in the order of what they show, then those of the extension: its first step means that the other
-/// parameter decides (RQ-DAW-002, DEC-PRM-003).
-juce::StringArray stepNames(const Parameter& parameter, const Parameter* extension)
-{
-    juce::StringArray names;
-    for (const int value : parameter.stepValuesInOrder())
-        names.add(toJuce(parameter.displayText(value)));
-    if (extension != nullptr)
-        for (std::size_t step = 1; step < extension->steps.size(); ++step)
-            names.add(toJuce(extension->steps[step].label));
-    return names;
-}
-
 /// Position of the step that a raw value belongs to (RQ-DAW-005, RQ-PRM-004).
 int stepPosition(const Parameter& parameter, int raw)
 {
@@ -122,52 +103,27 @@ int stepPosition(const Parameter& parameter, int raw)
     return static_cast<int>(std::ranges::find(values, parameter.steps[parameter.stepAt(raw)].value) - values.begin());
 }
 
-/// Parameter of the host for one of a target (RQ-DAW-001, RQ-DAW-002, DEC-DAW-003, DEC-DAW-004).
-std::unique_ptr<juce::RangedAudioParameter> hostedParameter(Target target, const Parameter& parameter, const Parameter* extension,
-                                                            Moved moved)
+/// Parameter of the host for a choice of the sound (RQ-DAW-001, RQ-DAW-002, DEC-DAW-003, DEC-DAW-004, DEC-STA-012).
+std::unique_ptr<juce::RangedAudioParameter> hostedParameter(const editor::SoundChoice& choice, Moved moved)
 {
-    juce::String identifierStart;
-    juce::String nameStart;
-    if (target != Target::patch)
-    {
-        identifierStart = target == Target::toneA ? "a." : "b.";
-        nameStart = target == Target::toneA ? "A " : "B ";
-    }
-    const juce::ParameterID identifier{identifierStart + toJuce(parameter.id), firstVersion};
-    const auto name = nameStart + toJuce(parameter.name);
+    const juce::ParameterID identifier{toJuce(choice.identifier()), firstVersion};
+    const auto name = toJuce(choice.name());
+    const auto& parameter = *choice.described;
     if (parameter.steps.empty())
         return std::make_unique<ContinuousParameter>(identifier, name, parameter, std::move(moved));
-    return std::make_unique<SteppedParameter>(identifier, name, stepNames(parameter, extension),
-                                              stepPosition(parameter, parameter.initial), std::move(moved));
+    juce::StringArray steps;
+    for (const auto& step : choice.stepNames())
+        steps.add(toJuce(step));
+    return std::make_unique<SteppedParameter>(identifier, name, steps, stepPosition(parameter, parameter.initial), std::move(moved));
 }
 
-/// Parameters of the descriptions that the host gets, in their order (RQ-DAW-001, RQ-DAW-002).
+/// Parameters that the host gets, in their order (RQ-DAW-001, RQ-DAW-002).
 std::vector<HostParameter> describedParameters(const jx10::ParameterSet& descriptions)
 {
     std::vector<HostParameter> found;
-    for (const auto target : {Target::toneA, Target::toneB, Target::patch})
-        for (const auto& parameter : descriptions.parameters())
-            if (parameter.level == editor::levelOf(target) && !parameter.isExtension()
-                && !parameter.id.ends_with(toneNumberSuffix))
-                found.push_back({target, &parameter, descriptions.extensionOf(parameter), nullptr});
+    for (const auto& choice : editor::soundChoices(descriptions))
+        found.push_back({choice, nullptr});
     return found;
-}
-
-/// Change of the sound for a position of a parameter (RQ-DAW-002, RQ-DAW-004). A choice spread over two parameters is a key
-/// mode, or a bend range whose steps show the semitones.
-editor::HostChange changeOf(const HostParameter& parameter, int position)
-{
-    const auto& described = *parameter.described;
-    if (parameter.extension != nullptr)
-    {
-        if (described.id == keyModeId)
-            return static_cast<editor::KeyMode>(position);
-        return editor::BendRange{stepNames(described, parameter.extension)[position].getIntValue()};
-    }
-    const editor::ParameterId identifier{parameter.target, described.sysexNumber};
-    if (described.steps.empty())
-        return editor::HostValue{identifier, described.minimum + position};
-    return editor::HostValue{identifier, described.stepValuesInOrder()[static_cast<std::size_t>(position)]};
 }
 
 /// Position of the present value of the sound (RQ-DAW-005, RQ-DAW-002). An extension that is unknown decides nothing.
@@ -191,13 +147,6 @@ int shownPosition(const juce::RangedAudioParameter& hosted)
     return juce::roundToInt(hosted.getValue() * static_cast<float>(hosted.getNumSteps() - 1));
 }
 
-/// Tells whether a parameter holds this number of its target (RQ-DAW-005, RQ-DAW-002).
-bool holds(const HostParameter& parameter, int number)
-{
-    return parameter.described->sysexNumber == number
-           || (parameter.extension != nullptr && parameter.extension->sysexNumber == number);
-}
-
 } // namespace
 
 // RQ-DAW-001, RQ-DAW-002, RQ-DAW-004, RQ-DAW-005, DEC-DAW-003, DEC-DAW-005
@@ -208,7 +157,7 @@ HostParameters::HostParameters(const jx10::ParameterSet& descriptions, juce::Aud
     for (std::size_t index = 0; index < parameters.size(); ++index)
     {
         auto& parameter = parameters[index];
-        auto hosted = hostedParameter(parameter.target, *parameter.described, parameter.extension,
+        auto hosted = hostedParameter(parameter,
                                       [this, index](int position)
                                       {
                                           if (!isGiving)
@@ -239,7 +188,7 @@ std::vector<editor::HostChange> HostParameters::take()
         if (const auto position = mailbox.take(index); position && !takeEcho(exchange, *position))
         {
             exchange.position = *position;
-            changes.push_back(changeOf(parameters[index], *position));
+            changes.push_back(parameters[index].changeAt(*position));
         }
         std::erase_if(exchange.given, [oldest](const Given& given) { return given.at < oldest; });
     }
@@ -255,7 +204,7 @@ bool HostParameters::report(const editor::SoundChange& change, const editor::Edi
     for (std::size_t index = 0; index < parameters.size(); ++index)
     {
         const auto& parameter = parameters[index];
-        const auto isHeld = [&parameter](int number) { return holds(parameter, number); };
+        const auto isHeld = [&parameter](int number) { return parameter.holds(number); };
         if (parameter.target == change.target && std::ranges::any_of(change.numbers, isHeld)
             && give(index, positionOf(parameter, session), change.origin))
             std::erase_if(untold, isHeld);
