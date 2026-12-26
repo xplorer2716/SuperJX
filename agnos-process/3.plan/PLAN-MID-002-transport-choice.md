@@ -42,12 +42,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-MID-013: Follow the NRPN changes of the JX-10
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Reading of the NRPN changes of the Tone parameters on the synthesizer input, with their repetition ignored.
 - **Requirement refs**: RQ-MID-015
 - **ADR refs**: ADR-MID-001 (DEC-MID-006, DEC-MID-007), ADR-STA-002 (DEC-STA-009)
 - **Acceptance Criteria**: those of RQ-MID-015
 - **Dependencies**: TASK-MID-011
 - **Assignee**: AI
-- **Verification**: To be filled
-- **Assumptions**: None
+- **Verification**: 2026-12-26, Linux: `plugin` 326 of 326, clean copy of `core` 186 of 186, none skipped. The new tests did not compile before the code. Reader: `NrpnReaderTests.cpp`; reception, with a step sent by IPR then NRPN as in FACT-HWT-008: `NrpnReceptionTests.cpp`.
+- **Assumptions**: A number for both Tones, never seen from a JX-10, changes both. The repetition is recognised by the value alone.

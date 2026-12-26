@@ -69,6 +69,8 @@ add_executable(superjx_tests_editor
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
     editor/HostChangesTests.cpp
+    editor/NrpnReaderTests.cpp
+    editor/NrpnReceptionTests.cpp
     editor/PatchEditingTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundMessages.cpp

@@ -4,6 +4,7 @@
 #include "editor/Change.hpp"
 #include "editor/Encoder.hpp"
 #include "editor/HostChanges.hpp"
+#include "editor/NrpnReader.hpp"
 #include "jx10/ParameterSet.hpp"
 #include "midi/Ports.hpp"
 #include "midi/SendQueue.hpp"
@@ -168,8 +169,15 @@ private:
         bool isUnconfirmed = true;
     };
 
+    /// Change received by NRPN, on a channel from 0 to 15.
+    struct NrpnMessage
+    {
+        int channel = 0;
+        NrpnChange change;
+    };
+
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
-    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage>;
+    using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
 
     struct ReceivedMessage
     {
@@ -185,6 +193,7 @@ private:
     };
 
     void keepReceived(std::uint64_t opening, SoundEdit message);
+    void receiveController(std::uint64_t opening, int channelReceived, ControllerValue controller);
 
     /// Asks for a dispatch, after the release of the lock, unless one is already on its way.
     void askDispatch(std::unique_lock<std::mutex> lock);
@@ -215,6 +224,7 @@ private:
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ParameterMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::SoundMessage& message, Moment receivedAt);
     [[nodiscard]] std::vector<SoundChange> apply(const jx10::ProgramMessage& message, Moment receivedAt);
+    [[nodiscard]] std::vector<SoundChange> apply(const NrpnMessage& message, Moment receivedAt);
 
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
@@ -232,6 +242,7 @@ private:
     bool isOutputOpen = false;
     std::uint64_t outputOpening = 0;
     std::uint64_t inputOpening = 0;
+    NrpnReader inputNumbers;
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
     bool isMessageLost = false;

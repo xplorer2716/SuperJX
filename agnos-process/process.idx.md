@@ -376,7 +376,7 @@ TASK-MID-010|217-230|Done|Complete old Patches when sent
 PLAN-MID-002|1-53||Transport choice with its warning
 TASK-MID-011|17-30|Done|Write the rules of the transport choice
 TASK-MID-012|31-42|Done|Block SysEx sending with NRPN
-TASK-MID-013|43-53|Not Started|Follow the NRPN changes of the JX-10
+TASK-MID-013|43-53|Done|Follow the NRPN changes of the JX-10
 @agnos-process/3.plan/PLAN-PRC-001-process-rules.md
 PLAN-PRC-001|1-68||Project process rules
 TASK-PRC-001|16-29|Done|Add verification and environment rules

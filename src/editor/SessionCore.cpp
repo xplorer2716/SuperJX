@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "editor/SessionCore.hpp"
 
+#include "editor/Nrpn.hpp"
 #include "jx10/Protocol.hpp"
 
 #include <algorithm>
@@ -71,12 +72,25 @@ constexpr ParameterId parameterOf(midi::Key key) noexcept
     return {static_cast<Target>(key.target), key.item};
 }
 
+constexpr int channelMask = 0x0F;
+constexpr std::size_t controllerSize = 3;
+
+/// Controller of a message; nothing for another message (RQ-MID-015).
+std::optional<ControllerValue> controllerOf(std::span<const std::uint8_t> bytes)
+{
+    if (bytes.size() != controllerSize || (bytes[0] & ~channelMask) != controlChange || !jx10::isDataValue(bytes[1])
+        || !jx10::isDataValue(bytes[2]))
+        return std::nullopt;
+    return ControllerValue{bytes[1], bytes[2]};
+}
+
 } // namespace
 
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
 // hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
 SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges)
-    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions)
+    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions),
+      inputNumbers(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
     {
@@ -361,6 +375,7 @@ std::uint64_t SessionCore::changeInput()
 {
     const std::lock_guard lock(mutex);
     isMessageLost = false;
+    inputNumbers.restart();
     return ++inputOpening;
 }
 
@@ -400,10 +415,15 @@ std::vector<SoundChange> SessionCore::applyNext()
     return changes;
 }
 
-// RQ-MID-007, DEC-MID-006: what is not a message of the JX-10, such as an active sensing, is refused at its first bytes. It
-// takes neither the lock nor the message thread, like a bulk dump.
+// RQ-MID-007, RQ-MID-015, DEC-MID-006: what is not a message of the JX-10, such as an active sensing, is refused at its first
+// bytes. It takes neither the lock nor the message thread, like a bulk dump.
 void SessionCore::receive(std::uint64_t opening, std::span<const std::uint8_t> bytes)
 {
+    if (const auto controller = controllerOf(bytes); controller && NrpnReader::reads(controller->number))
+    {
+        receiveController(opening, bytes[0] & channelMask, *controller);
+        return;
+    }
     auto decoded = jx10::decode(bytes);
     auto* message = std::get_if<jx10::Message>(&decoded);
     if (message == nullptr)
@@ -478,6 +498,20 @@ void SessionCore::keepReceived(std::uint64_t opening, SoundEdit message)
     }
     inbox.push_back({opening, ++lastMoment, std::move(message)});
     askDispatch(std::move(lock));
+}
+
+// RQ-MID-015, DEC-STA-009
+void SessionCore::receiveController(std::uint64_t opening, int channelReceived, ControllerValue controller)
+{
+    NrpnReading reading;
+    {
+        const std::lock_guard lock(mutex);
+        if (opening != inputOpening)
+            return;
+        reading = inputNumbers.read(channelReceived, controller);
+    }
+    if (const auto* const change = std::get_if<NrpnChange>(&reading))
+        keepReceived(opening, NrpnMessage{channelReceived, *change});
 }
 
 // RQ-MID-007, RQ-MID-010, DEC-MID-006
@@ -734,6 +768,22 @@ std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message,
         return doubtWholeSound();
     soundOf(target).isUnconfirmed = true;
     return {{target, Origin::synth, {}}};
+}
+
+// RQ-MID-015, RQ-MID-008: the JX-10 sends most of these values by IPR just before, which is then not told again
+std::vector<SoundChange> SessionCore::apply(const NrpnMessage& message, Moment receivedAt)
+{
+    if (message.channel != channel)
+        return {};
+    std::vector<SoundChange> changes;
+    for (const auto tone : {Target::toneA, Target::toneB})
+    {
+        const ParameterId parameter{tone, message.change.number};
+        if (message.change.tone.value_or(tone) == tone && cellOf(parameter).value != message.change.value
+            && assignReceived(parameter, message.change.value, receivedAt))
+            changes.push_back({tone, Origin::synth, {parameter.number}});
+    }
+    return changes;
 }
 
 } // namespace superjx::editor
