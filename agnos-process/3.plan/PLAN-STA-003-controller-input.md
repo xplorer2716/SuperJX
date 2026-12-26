@@ -1,0 +1,78 @@
+# PLAN-STA-003: Controller input
+
+## Overview
+Third port of the standalone application, for playing the JX-10 and changing its sound from a keyboard, a controller or a DAW, with its
+settings kept and their window. Everything is tested with simulated ports, without a JX-10: the points marked **Hardware** in
+FTR-STA-001 stay open at its end. The owner asked on 2026-12-26 for the decisions, the plan and the implementation without
+intermediate approval, checked by a verification agent.
+
+RQ-STA-014 is not planned: its third line and its brighter light must first be designed with the owner.
+
+## References
+- **Requirements**: RQ-STA-001, RQ-STA-002, RQ-STA-005 to RQ-STA-013, RQ-STA-015, RQ-STA-020, RQ-STA-021
+- **ADRs**: ADR-STA-002, ADR-STA-001, ADR-MID-001, ADR-DAW-001, ADR-DSN-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-STA-008: Send the played messages
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Controller input in the session, line of played messages sent before the queue, playing channel, program changes, system messages and release of the held notes.
+- **Requirement refs**: RQ-STA-001, RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-012, RQ-STA-015
+- **ADR refs**: ADR-STA-002 (DEC-STA-007, DEC-STA-008, DEC-STA-011, DEC-STA-015)
+- **Acceptance Criteria**: those of RQ-STA-005, RQ-STA-006, RQ-STA-011, RQ-STA-012 and RQ-STA-015; those of RQ-STA-001 on the ports
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None
+
+### TASK-STA-009: Apply the SysEx and NRPN of the controller
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: IPR, APR and NRPN messages of the controller input applied as changes and sent with the chosen transport, with the reader of TASK-MID-013.
+- **Requirement refs**: RQ-STA-020, RQ-STA-021
+- **ADR refs**: ADR-STA-002 (DEC-STA-009, DEC-STA-010)
+- **Acceptance Criteria**: those of RQ-STA-020 and RQ-STA-021
+- **Dependencies**: TASK-STA-008, TASK-MID-012, TASK-MID-013
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None
+
+### TASK-STA-010: Assign controllers to parameters
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: List of choices shared with the host parameters, table of assignments in the session, conversion of the values, and controllers ignored while the pointer holds their parameter.
+- **Requirement refs**: RQ-STA-007, RQ-STA-008, RQ-STA-009, RQ-STA-010
+- **ADR refs**: ADR-STA-002 (DEC-STA-010, DEC-STA-012)
+- **Acceptance Criteria**: those of RQ-STA-007, RQ-STA-008 and RQ-STA-010; those of RQ-STA-009 without the window
+- **Dependencies**: TASK-STA-008
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None
+
+### TASK-STA-011: Keep the controller settings
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Controller settings in the relay, with the refusal of a port already used by the other input, and their optional part in the settings file.
+- **Requirement refs**: RQ-STA-001, RQ-STA-002, RQ-STA-003, RQ-STA-004, RQ-STA-009, RQ-STA-018
+- **ADR refs**: ADR-STA-002 (DEC-STA-013), ADR-STA-001 (DEC-STA-004, DEC-STA-005)
+- **Acceptance Criteria**: those of RQ-STA-002, and those of RQ-STA-003, RQ-STA-004 and RQ-STA-018 for these settings
+- **Dependencies**: TASK-STA-010
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None
+
+### TASK-STA-012: Build the MIDI settings window
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Window with a copy of the settings and the controller table, opened by the menu MIDI, applied when it is accepted.
+- **Requirement refs**: RQ-STA-001, RQ-STA-002, RQ-STA-009, RQ-STA-013, RQ-STA-016
+- **ADR refs**: ADR-STA-002 (DEC-STA-014), ADR-STA-001 (DEC-STA-002, DEC-STA-005), ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-STA-013 and RQ-STA-009, and those of RQ-STA-001 and RQ-STA-002 on the acceptance
+- **Dependencies**: TASK-STA-011
+- **Assignee**: AI
+- **Verification**: To be filled
+- **Assumptions**: None

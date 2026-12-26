@@ -54,7 +54,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the standalone application starts, SuperJX SHALL restore the MIDI settings chosen last and open their ports, without sending a message to the synthesizer.
-- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments join them when their requirements are implemented. A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
+- **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay. The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments are kept with them (DEC-STA-013). A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same.
@@ -63,18 +63,19 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
   - Given a saved input that is missing, When the application starts, Then its name is shown as FAILED, the output is open and the saved choice is kept for the next start.
   - Given a saved port, When "None" is chosen for it and the application is started again, Then no port is open on this side.
   - Given a saved output, When the application starts, Then no message is sent.
-- **Dependencies**: RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
+  - Given a controller input, a playing channel, the option of RQ-STA-012 and assignments, When the application is closed then started, Then they are the same.
+- **Dependencies**: RQ-STA-001, RQ-STA-009, RQ-STA-012, RQ-STA-016, RQ-STA-018, RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-MID-010, RQ-GUI-012, RQ-DAW-007, RQ-DAW-010, ADR-STA-001
 
 ### RQ-STA-004: Start without readable settings
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
 - **Statement**: IF the saved settings are missing or cannot be read, THEN the standalone application SHALL start with no port, control channel 1, SysEx and a delay of 20 ms, and report the reason if a settings file exists.
-- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. The initial values of the playing channel, which follows the control channel, and of the controller assignments, none, come with their requirements.
+- **Rationale**: First start, or damaged file; same behaviour as Xplorer (FACT-XPR-454). SysEx and 20 ms are the initial values of RQ-MID-002 and RQ-MID-005. A first start is not a fault, so it reports nothing. At first, there is no controller input nor assignment, the playing channel follows the control channel, and the option of RQ-STA-012 is off.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given no settings file, When the application starts, Then its window opens with these values and without a message.
   - Given a settings file cut in its middle, When the application starts, Then its window opens with these values, no port is open and the reason is reported in English.
-  - Given a settings file with a channel of 17 or an unknown transport, When the application starts, Then it is refused as a whole, as a damaged one.
+  - Given a settings file with a channel of 17, an unknown transport, an assignment to an unknown parameter or to controller 120, When the application starts, Then it is refused as a whole, as a damaged one.
   - Given a file written by a later version of its format, When the application starts, Then it is refused and the file is not changed before the next choice of the user.
   - Given a folder that cannot be written, When a setting is chosen, Then it is applied, and the failure to save it is reported once.
 - **Dependencies**: RQ-STA-003, RQ-MID-002, RQ-MID-005, RQ-GUI-015
@@ -205,7 +206,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the user asks for the MIDI settings of the standalone application, SuperJX SHALL open a window that holds the three ports, both channels, the transport, the delay, the option of RQ-STA-012 and the controller table, and apply them only when they are accepted.
-- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). The menu of RQ-GUI-014 has no room for a table of 117 rows; in the standalone application it opens this window. Colours, texts and sizes come from the design system: `surface.panel`, `text.primary`, `light.failure` and the control states. A table needs a component that the design system does not have yet.
+- **Rationale**: MIDI page of Xplorer, which works on a copy of the settings until they are accepted (FACT-XPR-232, FACT-XPC-997). A menu has no room for a table of 117 rows: the menu MIDI of RQ-STA-016 opens this window. The menus apply a choice at once, and this window all its choices together. Colours, texts and sizes come from the component "Settings window" of the design system.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the standalone application, When the settings are opened, Then the ports of the system and the choices in use are shown.
@@ -236,9 +237,10 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Control channel | 1 to 16 |
 | MIDI | Transport | SysEx, NRPN |
 | MIDI | Delay between messages | 20, 30, 50 or 100 ms |
+| MIDI | Settings... | Opens the window of RQ-STA-013 |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
 
-- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input join this bar with RQ-STA-013. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.

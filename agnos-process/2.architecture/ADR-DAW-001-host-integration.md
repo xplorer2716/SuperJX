@@ -67,7 +67,7 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 
 ### DEC-DAW-009: Whole sound as one queue replacement
 - **Statement**: The `editor` layer SHALL use one operation that empties the waiting messages of its plugin and queues the whole sound, with a new origin `project`, for sending a reloaded state (RQ-DAW-008).
-- **Rationale**: A waiting change belongs to the previous sound. The origin `project` updates the values shown by the host without sending 117 separate messages, which would take 2.3 s. The three messages hold 195 bytes (61 for the Patch, 67 for each Tone), thus 62 ms of MIDI transmission.
+- **Rationale**: A waiting change belongs to the previous sound. The origin `project` updates the values shown by the host without sending 117 separate messages, which would take 2.3 s. With NRPN chosen, nothing is queued (RQ-DAW-008). The three messages hold 195 bytes (61 for the Patch, 67 for each Tone), thus 62 ms of MIDI transmission.
 
 ### DEC-DAW-010: Host notification from the message thread
 - **Statement**: The plugin SHALL use the message thread for giving the host the changes of the user and of the synthesizer, and keep the given values until they come back, for at most one second, for ignoring this echo (RQ-DAW-005).

@@ -7,7 +7,7 @@ SysEx, was rejected: a JX-10 that accepts both gets everything with SysEx.
 
 ## References
 - **Requirements**: RQ-MID-002, RQ-MID-004, RQ-MID-015, RQ-DAW-008, RQ-DAW-017, RQ-GUI-021, RQ-STA-020
-- **ADRs**: ADR-MID-001, ADR-DAW-001, ADR-GUI-001, ADR-DSN-001
+- **ADRs**: ADR-MID-001, ADR-DAW-001, ADR-GUI-001, ADR-STA-002, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
 ---
@@ -33,7 +33,7 @@ This plan implements the tasks in the format specified below.
 - **Status**: Not Started
 - **Description**: A reloaded project and "Send sound" send nothing with NRPN, and the warning is shown on the main display and in the menu. The test that expects the three SysEx messages with NRPN changes with its requirement.
 - **Requirement refs**: RQ-MID-004, RQ-DAW-008, RQ-DAW-017, RQ-GUI-021
-- **ADR refs**: ADR-MID-001 (DEC-MID-005), ADR-DAW-001 (DEC-DAW-009), ADR-GUI-001, ADR-DSN-001
+- **ADR refs**: ADR-MID-001 (DEC-MID-005), ADR-DAW-001 (DEC-DAW-009), ADR-GUI-001 (DEC-GUI-007), ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-DAW-008, RQ-DAW-017 and RQ-GUI-021, except those of the controller input, which does not exist yet
 - **Dependencies**: TASK-MID-011
 - **Assignee**: AI
@@ -45,7 +45,7 @@ This plan implements the tasks in the format specified below.
 - **Status**: Not Started
 - **Description**: Reading of the NRPN changes of the Tone parameters on the synthesizer input, with their repetition ignored.
 - **Requirement refs**: RQ-MID-015
-- **ADR refs**: ADR-MID-001
+- **ADR refs**: ADR-MID-001 (DEC-MID-006, DEC-MID-007), ADR-STA-002 (DEC-STA-009)
 - **Acceptance Criteria**: those of RQ-MID-015
 - **Dependencies**: TASK-MID-011
 - **Assignee**: AI

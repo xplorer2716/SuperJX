@@ -181,7 +181,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
   - Given a menu open at 100 %, When its fonts are read, Then those of the bar and of the entries have the size `type.menu`.
   - Given an entry of the lowest height, When its text is drawn, Then its font is not reduced.
   - Given the longest title of the bar, When the bar is drawn, Then the title is whole.
-- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-016
+- **Dependencies**: RQ-DSN-003, RQ-DSN-009, RQ-DSN-012, RQ-GUI-006, RQ-GUI-014, RQ-STA-013, RQ-STA-016
 
 ---
 
@@ -712,6 +712,15 @@ A component token refers to the semantic token shown.
 | Tokens used | `light.open`, `light.off`, `light.failure` |
 | Variants | input line: IN, port name, channel; output line: OUT, port name; FAILED at the end of the line, in place of the channel. The port name alone is cut, never below 9 characters; it is complete in the menu |
 | Behaviour owner | RQ-GUI-012, RQ-GUI-014, RQ-GUI-018 |
+
+### Settings window
+| Field | Value |
+|---|---|
+| Anatomy | rows of a label and a list, a check box or a field; table of one row per parameter, with its name and its controller; line of the refusal; keys that clear the table, cancel and accept |
+| States implemented | idle, hover, pressed, focused, selected (row of the table), disabled, error (refusal) |
+| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.groove`, `border.control`, `text.primary`, `text.disabled`, `type.menu`, `size.targetMinimum`, `space.tight`, `space.default`, `space.loose`, `layout.columnWidth`, `layout.columnWidth` for the height too; a refusal has `text.primary` and the light `light.failure` |
+| Variants | none; standalone application only. Not scaled with the canvas, like the menu bar |
+| Behaviour owner | RQ-STA-009, RQ-STA-013 |
 
 ### Wordmark
 | Field | Value |
