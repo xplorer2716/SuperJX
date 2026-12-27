@@ -123,7 +123,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-007: Fill the fluorescent displays
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Patch name and last edited value on the main display, name of each Tone in its column, and measure of the time between a change and the end of its drawing.
 - **Requirement refs**: RQ-GUI-008, RQ-GUI-009, RQ-GUI-016, RQ-PRM-006
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-008)
@@ -135,7 +135,7 @@ This plan implements the tasks in the format specified below.
   - Given 50 changes per second for 60 seconds from a simulated input in the standalone program, When the times are read, Then 95 % are at most 100 ms.
 - **Dependencies**: TASK-GUI-005, TASK-GUI-006
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 242 of 242 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports (`DisplaysTests.cpp`), the fourth with every value of the 77 parameters. **The last criterion is not verified**: `superjx_window_timing` (new, not distributed) answers that it cannot measure, since an empty window was drawn 3.9 times per second only on the unattended virtual machine (4 s try: 95 % at 690 ms). To run on a screen in use: `build/plugin/tools/window_timing/Release/superjx_window_timing.exe`. As an indication, JUCE by software needs 3 ms on average to draw one change, 17 ms at most.
+- **Verification**: `ctest`: `plugin` 242 of 242 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports (`DisplaysTests.cpp`), the fourth with every value of the 77 parameters. Last criterion, on 2026-12-28 with `superjx_window_timing`, 60 s on the screen in use of the virtual machine: 3000 changes of 3000 drawn, median 12.9 ms, 95 % at 19.3 ms, longest 34.2 ms, last value shown (55, hence 42); an empty window was drawn 61.6 times per second. The first try, on an unattended screen, could not measure. As an indication, JUCE by software needs 3 ms on average to draw one change, 17 ms at most.
 - **Assumptions**: New tokens with the values of the mockup: `size.372`, `layout.displayInset`, `layout.displayOffset`. The value is at the right end of the line. A key mode or a bend range is shown as one parameter. The time is counted from the reception, a little before the notification.
 
 ### TASK-GUI-008: Enter names on the displays

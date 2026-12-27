@@ -352,7 +352,7 @@ TASK-GUI-003|58-74|Done|Compute the control layout
 TASK-GUI-004|75-91|Done|Connect the connection state
 TASK-GUI-005|92-108|Done|Connect the Tone columns
 TASK-GUI-006|109-123|Done|Connect the Patch area
-TASK-GUI-007|124-140|In Progress|Fill the fluorescent displays
+TASK-GUI-007|124-140|Done|Fill the fluorescent displays
 TASK-GUI-008|141-156|Done|Enter names on the displays
 TASK-GUI-009|157-172|Done|Connect the command strip
 TASK-GUI-010|173-186|Done|Connect the envelopes
