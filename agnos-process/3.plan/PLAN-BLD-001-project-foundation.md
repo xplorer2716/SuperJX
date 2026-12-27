@@ -136,12 +136,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-006: Add the release build script
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: `build-superjx-release-no-tests.bat`, at the root, builds the VST3 plugin and the standalone program on Windows. Asked by the owner on 2026-12-27.
 - **Requirement refs**: RQ-BLD-002, RQ-BLD-008
 - **ADR refs**: ADR-BLD-001 (DEC-BLD-001, DEC-BLD-002)
 - **Acceptance Criteria**: those of RQ-BLD-008.
 - **Dependencies**: TASK-BLD-002
 - **Assignee**: AI
-- **Verification**: To be written
+- **Verification**: Script run from another folder, then again in its final text: VST3 bundle and `SuperJX.exe` produced, paths shown, exit code 0. PATH without CMake: message, exit code 1. `build/plugin` keeps `SUPERJX_BUILD_TESTS=ON` and its 280 tests. Clean copy: `core` 204 of 204 passed, 0 skipped. No automatic test: the script only calls CMake. The program and the plugin were not started.
 - **Assumptions**: The script waits for a key at its end, so that a double-click shows the result.

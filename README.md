@@ -59,6 +59,9 @@ cmake --preset plugin
 cmake --build --preset plugin
 ```
 
+On Windows, the script `build-superjx-release-no-tests.bat` can replace both commands of CMake: it leaves out the tests, and
+shows where the result is.
+
 The first command of CMake downloads the dependencies, at fixed versions. The result is in
 `build/plugin/src/plugin/SuperJX_artefacts/Release/`:
 

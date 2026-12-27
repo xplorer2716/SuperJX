@@ -302,7 +302,7 @@ TASK-SYX-002|87-98|Done|Convert whole Tones and Patches
 TASK-BLD-003|99-110|Done|Compile with GCC on Linux
 TASK-BLD-004|111-124|Done|Gather the Linux checks
 TASK-BLD-005|125-136|Done|Analyse the code with Cppcheck
-TASK-BLD-006|137-147|In Progress|Add the release build script
+TASK-BLD-006|137-147|Done|Add the release build script
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-77||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow
