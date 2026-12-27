@@ -41,6 +41,18 @@ tested without a screen, a DAW or a synthesizer. Source: `spec_jx10_editor_vst3.
 - **Acceptance Criteria**: Given the plugin target disabled, When the test command runs, Then all the tests of the lower layers run and none needs a MIDI device.
 - **Dependencies**: RQ-BLD-001
 
+### RQ-BLD-008: Deliverable build by one Windows script
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the build script at the root of the project is started on Windows, the script SHALL build the VST3 plugin and the standalone program in Release without the tests, and leave the folders of the presets unchanged.
+- **Rationale**: Asked by the owner on 2026-12-27, to try the program and the plugin without typing the commands of CMake. In the folder of a preset, the choice "without the tests" would stay and remove them from the next check.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given any current folder, When the script ends without error, Then the VST3 bundle and the standalone program exist, their paths are shown and the exit code is 0.
+  - Given a computer whose PATH has no CMake, When the script is started, Then it says so and its exit code is 1.
+  - Given the `plugin` preset already configured, When the script ends, Then its tests are still in it.
+- **Dependencies**: RQ-BLD-001, RQ-BLD-002
+
 ---
 
 ## Non-Functional Requirements

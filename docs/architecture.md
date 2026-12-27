@@ -757,13 +757,14 @@ A requirement without code or without test is not always a fault:
 | RQ-SYX-010 | No code | Property of the conversions, proved by the tests on real files |
 | RQ-CIN-005 | No code, no test | Answered by the presets of `CMakePresets.json`, a format without comments (DEC-CIN-001) |
 | RQ-BLD-001, RQ-BLD-005 | No test | Proved by the build itself |
+| RQ-BLD-008 | No code, no test | Answered by `build-superjx-release-no-tests.bat`, a kind of file that the table does not read; run by hand |
 
 The features about the project itself (FTR-DOC-001, FTR-IDX-001) are not in the table.
 
 <!-- traceability: written by the skill architecture-doc, never by hand -->
 
 <details>
-<summary><b>FTR-BLD-001</b> Project build (7 requirements)</summary>
+<summary><b>FTR-BLD-001</b> Project build (8 requirements)</summary>
 
 Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-001-project-build.md)
 
@@ -772,6 +773,7 @@ Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-0
 | **RQ-BLD-001** Dependency retrieval at fixed versions | DEC-BLD-001 | `.claude/skills/linux-checks/scripts/checks.sh`, `CMakeLists.txt` | — |
 | **RQ-BLD-002** Plugin and standalone deliverables | ADR-BLD-001 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/StandaloneApp.cpp` | `plugin/ProcessorTests.cpp` |
 | **RQ-BLD-003** Test execution without user interface | DEC-CIN-005, DEC-DSN-004, DEC-PRM-002 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `.github/workflows/ci.yml`, `CMakeLists.txt` | `CMakeLists.txt`, `design/DocumentText.hpp`, `design/LayoutTests.cpp` |
+| **RQ-BLD-008** Deliverable build by one Windows script | — | — | — |
 | **RQ-BLD-004** Dependency direction between layers | DEC-BLD-003, DEC-DSN-004 | `CMakeLists.txt`, `design/CMakeLists.txt`, `tools/hardware_check/CMakeLists.txt` | `design/TokensTests.cpp`, `structure/LayerIncludes.cpp`, `structure/LayerIncludesTests.cpp` |
 | **RQ-BLD-005** Compiler warning count | DEC-BLD-004, DEC-CIN-004 | `CMakeLists.txt` | — |
 | **RQ-BLD-006** Licence compatibility of dependencies | DEC-BLD-002, DEC-DSN-009 | `CMakeLists.txt`, `plugin/CMakeLists.txt`, `plugin/ui/SegmentShapes.cpp` | `structure/Dependencies.cpp`, `structure/DependenciesTests.cpp`, `ui/FontsTests.cpp` |
