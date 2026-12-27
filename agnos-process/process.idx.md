@@ -349,7 +349,7 @@ TASK-GUI-001|27-42|Done|Host the editing session
 TASK-GUI-002|43-57|Done|Open the scaled window
 TASK-GUI-003|58-74|Done|Compute the control layout
 TASK-GUI-004|75-91|Done|Connect the connection state
-TASK-GUI-005|92-108|In Progress|Connect the Tone columns
+TASK-GUI-005|92-108|Done|Connect the Tone columns
 TASK-GUI-006|109-123|Done|Connect the Patch area
 TASK-GUI-007|124-140|In Progress|Fill the fluorescent displays
 TASK-GUI-008|141-156|Done|Enter names on the displays

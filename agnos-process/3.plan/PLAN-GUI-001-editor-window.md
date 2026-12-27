@@ -91,7 +91,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-005: Connect the Tone columns
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Both columns with their letter, title, section titles and 44 controls each, which read and change the session. The place of the envelopes stays empty until TASK-GUI-010.
 - **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-DSN-006, RQ-DSN-014, RQ-TON-001
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
@@ -103,7 +103,7 @@ This plan implements the tasks in the format specified below.
   - Given the standalone program and the JX-10, When the owner moves controls on both sides, Then each side follows the other.
 - **Dependencies**: TASK-GUI-003, TASK-GUI-004
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. **The last criterion, the trial on the JX-10, is still to be done by the owner.**
+- **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. Last criterion, on the JX-10 of the owner on 2026-12-27 (standalone program, SysEx): a Patch chosen on the panel gives its three names, its lit keys and 70 of its 71 slider values; 5 Tone controls moved on the panel are followed; 4 moved in the window, of both Tones, are read on the JX-10. About 550 changes per second on 8 sliders for 28 s: the JX-10 has the last value of each (FACT-HWT-198); not tried while notes are played. Gaps, outside this task: split points shifted by 21 notes, and resonance 32 shown as 25 for 24 on the JX-10 (RQ-PRM-003, RQ-PRM-006).
 - **Assumptions**: New tokens with the values of the mockup: `layout.letterInset`, `layout.letterOffset`, `layout.titleGap`, `layout.nameInset`, `size.letterPlate`. The next tasks started before the trial, since the owner asked on 2026-12-24 to go on without them.
 
 ### TASK-GUI-006: Connect the Patch area
