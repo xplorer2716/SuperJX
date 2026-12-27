@@ -37,11 +37,12 @@ that knows parameter numbers, ranges and value names. Source: `spec_jx10_editor_
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: The data file SHALL describe the 33 Patch parameters of the Vecoven 3.x ROM and the Patch name of 18 characters.
-- **Rationale**: FACT-VEC-212 to FACT-VEC-245. They have no control number: only SysEx reaches them. The factors 61 to 68 of a Patch (MIDI send settings, FACT-VEC-341) have no documented SysEx number: they are not covered.
+- **Rationale**: FACT-VEC-212 to FACT-VEC-245. They have no control number: only SysEx reaches them. The factors 61 to 68 of a Patch (MIDI send settings, FACT-VEC-341) have no documented SysEx number: they are not covered. The JX-10 numbers the notes of its split points from 0 for A0, 21 less than MIDI: 7 is E1 and 38 is B3 (FACT-HWT-196). The table of the MKS-70, from 21 to 108 (FACT-MKE-081, OCR text), is therefore read as notes, A0 to C8, and not as the values sent.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the data file, When the Patch parameters are listed, Then there are 33, each with one SysEx number, all different.
   - Given "Upper chromatic shift", When the value `68H` is read, Then it means -24 semitones, and `18H` means +24.
+  - Given both split points, When their range is read, Then it goes from 0, the note A0, to 87, the note C8.
 - **Dependencies**: RQ-PRM-001
 
 ### RQ-PRM-004: Position of stepped values
@@ -64,7 +65,7 @@ that knows parameter numbers, ranges and value names. Source: `spec_jx10_editor_
 - **Acceptance Criteria**:
   - Given "LPF Cutoff", When its raw value is `00H`, `40H` or `7FH`, Then `00`, `50` or `99` is shown.
   - Given "DCO1 Tune", When its raw value is `00H`, `40H` or `7FH`, Then `-12`, `00` or `+12` is shown.
-  - Given "Upper Split Point", When its raw value is 60 or 61, Then `C4` or `C+4` is shown.
+  - Given "Upper Split Point", When its raw value is 7, 38, 39 or 40, Then `E1`, `B3`, `C4` or `C+4` is shown (FACT-HWT-196).
   - Given "Upper Tone Number", When its raw value is 0, Then `1` is shown.
   - Given "LPF Cutoff" received as `41H`, When it is shown then sent, Then `50` is shown and `41H` is sent.
 - **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-SYX-010

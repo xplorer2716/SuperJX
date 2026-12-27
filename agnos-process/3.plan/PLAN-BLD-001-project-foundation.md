@@ -145,3 +145,18 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Script run from another folder, then again in its final text: VST3 bundle and `SuperJX.exe` produced, paths shown, exit code 0. PATH without CMake: message, exit code 1. `build/plugin` keeps `SUPERJX_BUILD_TESTS=ON` and its 280 tests. Clean copy: `core` 204 of 204 passed, 0 skipped. No automatic test: the script only calls CMake. The program and the plugin were not started.
 - **Assumptions**: The script waits for a key at its end, so that a double-click shows the result.
+
+### TASK-PRM-002: Correct the split point numbering
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: The split points have the numbers of the JX-10, 21 less than those of MIDI, in the description, on the display and in the starting sound. Defect found by the trial of TASK-GUI-005; approved by the owner on 2026-12-27.
+- **Requirement refs**: RQ-PRM-003, RQ-PRM-006, RQ-MID-014, RQ-STA-008
+- **ADR refs**: ADR-PRM-001 (DEC-PRM-005, DEC-PRM-006)
+- **Acceptance Criteria**:
+  - Given the Patch I-H2 of the owner's JX-10, When its split points 7 and 38 are received, Then `E1` and `B3` are shown.
+  - Given the starting sound, When its split points are read, Then they are still C4 and B3, hence 39 and 38.
+  - Given a split point chosen in the window, When it is sent to the JX-10, Then its display gives the same note.
+- **Dependencies**: TASK-PRM-001, TASK-GUI-005
+- **Assignee**: AI, except the reading on the JX-10
+- **Verification**: To be written
+- **Assumptions**: The range keeps the notes of the MKS-70, A0 to C8, wider than the E1 to G7 of the keyboard of the JX-10 (FACT-VEC-067): what the JX-10 does with a note outside its keyboard is not known. A project saved by an earlier build keeps its numbers, now read as other notes: no version is published.

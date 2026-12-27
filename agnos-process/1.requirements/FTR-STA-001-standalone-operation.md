@@ -130,7 +130,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Rationale**: Principle of Xplorer, which spreads the values over the range and switches a parameter of two states above 63 (FACT-XPR-182, FACT-XPC-1759). Equal shares extend this rule to the JX-10 parameters of three steps or more.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a split point, whose range is from 21 to 108, When the values 0 and 127 arrive, Then it becomes 21 and 108.
+  - Given a split point, whose range is from 0 to 87, When the values 0 and 127 arrive, Then it becomes 0 and 87.
   - Given "DCO1 Range", which has four steps, When the values 0, 63, 64 and 127 arrive, Then the steps are 16', 8', 4' and 2'.
   - Given a parameter of two steps, When the values 63 and 64 arrive, Then it takes the first step, then the second.
 - **Dependencies**: RQ-STA-007, RQ-PRM-001
