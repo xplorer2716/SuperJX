@@ -56,7 +56,8 @@ const std::string wholeFile = "file"; // Not a literal: GCC warns of a dangling 
 constexpr std::string_view extensionSuffix = "Extension";
 
 constexpr int notesPerOctave = 12;
-constexpr int octaveOfNoteZero = -1; // The middle C, note 60, is C4 (FACT-VEC-067)
+constexpr int octaveOfNoteZero = -1; // The middle C, note 60 of MIDI, is C4 (FACT-VEC-067)
+constexpr int lowestNote = 21;       // A0, which the JX-10 numbers 0 in its split points (RQ-PRM-003, FACT-HWT-196)
 constexpr int highestTwoDigits = 99;
 
 // Characters of a name (RQ-TON-004, RQ-PAT-005, FACT-VEC-116)
@@ -266,7 +267,7 @@ private:
     std::map<int, std::string> controlNumbers;
 };
 
-/// Note name as on the JX-10, where + is a sharp (RQ-PRM-006, FACT-VEC-067).
+/// Name of a MIDI note as on the JX-10, where + is a sharp (RQ-PRM-006, FACT-VEC-067).
 std::string noteText(int note)
 {
     static constexpr std::array<const char*, notesPerOctave> names{"C", "C+", "D", "D+", "E", "F", "F+", "G", "G+", "A", "A+", "B"};
@@ -330,7 +331,7 @@ std::string Parameter::displayText(int rawValue) const
         return steps[stepAt(rawValue)].label;
     const int raw = std::clamp(rawValue, minimum, maximum);
     if (scale.isNote)
-        return noteText(raw);
+        return noteText(raw + lowestNote);
     const int shownCount = scale.to - scale.from + 1;
     const int rawCount = maximum - minimum + 1;
     return numberText(scale.from + (raw - minimum) * shownCount / rawCount, scale);

@@ -303,7 +303,7 @@ TASK-BLD-003|99-110|Done|Compile with GCC on Linux
 TASK-BLD-004|111-124|Done|Gather the Linux checks
 TASK-BLD-005|125-136|Done|Analyse the code with Cppcheck
 TASK-BLD-006|137-148|Done|Add the release build script
-TASK-PRM-002|149-162|In Progress|Correct the split point numbering
+TASK-PRM-002|149-162|Done|Correct the split point numbering
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-77||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow

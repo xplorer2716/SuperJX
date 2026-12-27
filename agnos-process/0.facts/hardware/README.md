@@ -73,6 +73,7 @@ The Patch I-H2, "SYNTH BASS / CLAV", is sent with `14H` = 7 and `15H` = 38. The 
 B3 for its parameter 14 (lower split point). E1 is the note 28 and B3 the note 59: the value sent is the number of the note less 21, and not
 the number of the note from 21 to 108 that the MKS-70 manual gives (FACT-MKE-081). The Patches of the reports of 2026-12-24 agree: they
 all have 39 and 38, hence C4 and B3.
+In the other direction, `14H` = 44 and `15H` = 31, sent by IPR, are shown as F4 and E3 on the JX-10.
 
 ## Displayed values of the Tone parameters
 Raw value, then value read on the JX-10: VCF cutoff 64, 50 and 127, 99; VCF resonance 32, 24 and 103, 80; DCO1 range 48, 8', 64, 4' and 127, 2';

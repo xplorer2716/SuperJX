@@ -91,8 +91,8 @@ b.tone.env2.keyFollow: Off | 1 | 2 | 3
 b.tone.vca.envMode: Gate | Env2+
 patch.common.balance: 0 to 127
 patch.common.dualDetune: 0 to 127
-patch.common.upperSplitPoint: 21 to 108
-patch.common.lowerSplitPoint: 21 to 108
+patch.common.upperSplitPoint: 0 to 87
+patch.common.lowerSplitPoint: 0 to 87
 patch.common.portamentoTime: 0 to 127
 patch.common.bendRange: 2 | 3 | 4 | 7 | 12
 patch.common.keyMode: Dual | Split | Whole Upper | Whole Lower | X-Fade | T-Voice

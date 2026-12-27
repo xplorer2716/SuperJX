@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The split points show and send the notes of the JX-10, instead of notes 21 semitones away.
 - The single program of the plugin has a name, which the VST3 validator asks for.
 
 <!--
