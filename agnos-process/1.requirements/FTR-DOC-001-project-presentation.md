@@ -3,6 +3,8 @@
 ## Overview
 What a person who discovers the repository reads first, before it becomes public. Asked by the owner on 2026-12-25.
 
+Since 2026-12-26, also the architecture of the program, for whoever changes its code. Asked by the owner.
+
 Out of scope: a user manual, a web site, and the removal of the material that cannot be published.
 
 ## Stakeholders
@@ -43,3 +45,60 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
 - **Priority**: Must
 - **Acceptance Criteria**: Given a contributor who does not know AGNOS, When `CONTRIBUTING.md` is read, Then the order of the work, the place of each document and the installation command of the plugin are known.
 - **Dependencies**: RQ-DOC-001
+
+### RQ-DOC-004: Static architecture in one document
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The file `docs/architecture.md` SHALL describe the context of the program, its layers with their allowed dependencies, the classes listed in the `views.json` of its tools with their relations, its threads, its stored data and its deliverables, with a diagram for each of these views.
+- **Rationale**: Asked by the owner. Each ADR shows one subject: nothing shows the whole.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a class, a function or a file named in the document, When it is searched in the source code, Then it exists.
+  - Given an arrow between two layers, When the `CMakeLists.txt` files and the includes are read, Then the dependency exists.
+  - Given a difference between an ADR and the code, When the document is read, Then it describes the code and tells the difference.
+- **Dependencies**: RQ-DOC-001, RQ-BLD-004, ADR-BLD-001
+
+### RQ-DOC-005: Main scenarios of the architecture
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The file `docs/architecture.md` SHALL describe the dynamic behaviour by eight scenarios (start of the standalone program, change by the user, change on the JX-10, automation by the host, reload of a project, notes and program change from the controller, function without a transport, loss of a port with the closing), each with a sequence diagram that tells the thread of each step and the objects of RQ-DOC-004 that take part.
+- **Rationale**: Asked by the owner. The program works with several threads: the classes alone do not show who calls whom, nor when.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a scenario, When its calls are followed in the source code, Then they occur in the order of the diagram, on the thread that it gives.
+  - Given a diagram of the document, When it is drawn by Mermaid, Then there is no error.
+- **Dependencies**: RQ-DOC-004, ADR-MID-001, ADR-DAW-001, ADR-STA-002
+
+### RQ-DOC-006: Traceability of the architecture document
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The file `docs/architecture.md` SHALL cite, in each view and scenario, the requirements and decisions that explain it, and hold a table that leads from each feature to its requirements, decisions, source files and tests.
+- **Rationale**: Asked by the owner. The identifiers already exist in the process and in the code: the document joins them, without a second copy of their text.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given an identifier cited in the document, When it is searched in `agnos-process/process.idx.md`, Then it exists there.
+  - Given a file in the table, When it is opened, Then it cites a requirement or a decision of its row.
+  - Given a requirement of the program that no source file cites, When the table is read, Then this gap is told.
+- **Dependencies**: RQ-DOC-004, RQ-DOC-005
+
+### RQ-DOC-007: Static diagrams drawn from the code
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The dense static diagrams of `docs/architecture.md` SHALL be drawn by a command of the project, which reads the classes, their relations and the includes in the source code.
+- **Rationale**: Asked by the owner (tree-sitter, ELK and matplotlib, 2026-12-26). A relation that is read cannot be invented, and the picture can be made again after a change.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given a class of a view that the code no longer has, When the command is run, Then it stops and names the class.
+  - Given an unchanged code, When the command is run twice, Then the pictures have the same bytes.
+- **Dependencies**: RQ-DOC-004, ADR-DOC-001
+
+### RQ-DOC-008: Check of the architecture document
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN its check is run, the project SHALL report each identifier, file, link or code name cited by the text or the diagrams of `docs/architecture.md` that does not exist, within the limits written in the `SKILL.md` of its tools, a traceability table that is not up to date, and each requirement that nothing cites.
+- **Rationale**: Asked by the owner. Without a check, the document would become wrong at the first change of a name.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given an unknown identifier, file or name written in the document, When the check is run, Then it names it and fails.
+  - Given a requirement without any citation in the code or in the tests, When the check is run, Then it is listed, without a failure.
+- **Dependencies**: RQ-DOC-006, ADR-DOC-001

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Libraries of the tools of the architecture document (DEC-DOC-001, DEC-DOC-003)",
+  "dependencies": {
+    "elkjs": "0.12.2",
+    "mermaid": "13.0.0"
+  }
+}

@@ -93,6 +93,8 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
 Bug reports, trials on a real JX-10, ideas and code are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
 [Code of Conduct](CODE_OF_CONDUCT.md) first.
 
+[docs/architecture.md](docs/architecture.md) shows how the program is built: layers, classes, threads and main scenarios.
+
 **The [AGNOS](https://github.com/spashx/agnos) process is mandatory for every change**, written by a person or with an AI
 assistant: requirement, decision and plan first, then tests, then code, each one naming the others.
 [CONTRIBUTING.md](CONTRIBUTING.md#the-agnos-process) explains it.
