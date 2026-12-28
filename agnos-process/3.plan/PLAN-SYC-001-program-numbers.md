@@ -77,12 +77,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-006: Correct the findings of the verification
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Verification of the branch by an agent that wrote none of it: no blocking defect, two to correct, five minor. Edits made before the answer of the JX-10, Tone chosen on the panel, host changes not read yet, whole sound sent within the limit, window closed before the question, and the text of the requirements.
 - **Requirement refs**: RQ-SYC-002, RQ-SYC-005, RQ-SYC-006, RQ-SYC-007, RQ-STA-003, RQ-DAW-007
 - **ADR refs**: ADR-SYC-001 (DEC-SYC-003, DEC-SYC-004, DEC-SYC-006)
 - **Acceptance Criteria**: those added to RQ-SYC-005 and RQ-SYC-007; and given a number picked, When the window closes before the question, Then nothing is shown nor sent.
 - **Dependencies**: TASK-SYC-003, TASK-SYC-005
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: 
+- **Verification**: Before the code, 5 scenarios of the session failed, and closing the window between the pick and the question stopped the test program (access violation). `ctest` core 216 of 216, also in a clean copy; plugin 383 of 383; none skipped. Cppcheck 2.23: 0 critical, 13 wrong major findings, all in earlier code. JX-10: 8 choices shown whole. These corrections were not verified by another agent.
+- **Assumptions**: The JX-10 sends the PGR message of a Tone chosen alone on the panel without its parent Patch; to be validated on the hardware. An action picked in a list while the host removes the whole plugin is not covered, as for the other menus.

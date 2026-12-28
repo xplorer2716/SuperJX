@@ -624,6 +624,7 @@ sequenceDiagram
   PGR messages of the answer (RQ-SYC-004). A Tone is chosen by a Patch parameter, through the queue (RQ-SYC-003, DEC-SYC-002).
 - The sending thread judges the answer to this choice 500 ms after the program change: begun but not whole, and without any edit, the Patch is
   asked once more by `judgeAnswer()` (RQ-SYC-007, DEC-SYC-006).
+- While this answer is expected, an edit is one if it is newer than the program change, not than the answer (DEC-SYC-003).
 - An edit mark for each of the three parts says what a choice would lose; it is computed again at each PGR and APR (RQ-SYC-005, DEC-SYC-003).
 - A controller is looked for in the assignments first, then as a part of an NRPN change, else it is played (RQ-STA-007, RQ-STA-009, RQ-STA-021).
 - A SysEx or NRPN change keeps its Tone, whatever the link: origin `controller` (RQ-STA-020, DEC-STA-010).
@@ -984,11 +985,11 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |
 |---|---|---|---|
 | **RQ-SYC-001** Display of the program numbers | — | `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-002** Patch selection from the window | DEC-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-002** Patch selection from the window | DEC-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-003** Tone selection from the window | DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-004** Following of a selection made elsewhere | DEC-SYC-001 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
 
 </details>

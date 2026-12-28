@@ -457,4 +457,4 @@ TASK-SYC-002|28-39|Done|Select programs from the session
 TASK-SYC-003|40-51|Done|Show the program numbers
 TASK-SYC-004|52-65|Done|Try the numbers on the JX-10
 TASK-SYC-005|66-77|Done|Ask again after a cut answer
-TASK-SYC-006|78-88|Not Started|Correct the findings of the verification
+TASK-SYC-006|78-88|Done|Correct the findings of the verification
