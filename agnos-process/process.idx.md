@@ -61,7 +61,7 @@ RQ-DOC-006|72-83||Traceability of the architecture document
 RQ-DOC-007|84-94||Static diagrams drawn from the code
 RQ-DOC-008|95-104||Check of the architecture document
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-847||SuperJX design system
+FTR-DSN-001|1-848||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
@@ -365,7 +365,7 @@ TASK-BLD-007|17-28|Done|Derive the product version
 TASK-BLD-008|29-40|Done|Link the static Windows runtime
 TASK-BLD-009|41-52|Done|Generate the component inventory
 TASK-BLD-010|53-64|Done|Draw the program icon
-TASK-DSN-017|65-76|Not Started|Refine the wordmark letters
+TASK-DSN-017|65-76|Done|Refine the wordmark letters
 TASK-GUI-016|77-88|Not Started|Add the About window
 TASK-CIN-004|89-100|Not Started|Write the delivery actions
 TASK-CIN-005|101-112|Not Started|Generate the delivery workflows

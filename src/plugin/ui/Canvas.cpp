@@ -127,7 +127,7 @@ void Canvas::drawMarks(juce::Graphics& g) const
 {
     display.paintSurroundings(g);
     dial.paintSurroundings(g);
-    drawWordmark(g);
+    drawWordmark(g, {design::layoutWordmarkInset, design::layoutWordmarkOffset});
 }
 
 // RQ-GUI-008, RQ-SYC-001: the same name and number again ask for no drawing.

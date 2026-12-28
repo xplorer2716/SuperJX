@@ -64,14 +64,14 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DSN-017: Refine the wordmark letters
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: New ends of the R and of the J in `Wordmark.cpp`, and `drawWordmark()` that receives its place, for the editor window and the About window. Defect seen by the owner on 2026-12-28.
 - **Requirement refs**: RQ-DSN-013, RQ-GUI-022
 - **ADR refs**: ADR-DSN-001, ADR-GUI-002 (DEC-GUI-011)
 - **Acceptance Criteria**: Given the wordmark at 100 % and at 200 %, When the owner looks at it, Then they accept the R and the J; and, Given the wordmark drawn at two places, When both drawings are compared, Then they are the same.
 - **Dependencies**: None
 - **Assignee**: AI, except the look of the owner
-- **Verification**: 
+- **Verification**: Shape test seen failing (8 checks), then passed; same pixels at two places. `plugin` 406/406, 0 skipped. The owner chose the letters (variant A) on 2026-12-28.
 - **Assumptions**: The mockup file is not changed. The picture of the README is made again on Linux, with TASK-DOC-007.
 
 ### TASK-GUI-016: Add the About window
