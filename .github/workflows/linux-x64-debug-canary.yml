@@ -1,0 +1,72 @@
+# Written by tools/workflows/generate_workflows.py (DEC-CIN-010). Change the script, then run it:
+# python tools/workflows/generate_workflows.py
+name: linux-x64-debug-canary
+
+on:
+  push:
+    branches-ignore: [dev, main]
+    paths-ignore:
+      - .claude/**
+      - .github/ISSUE_TEMPLATE/**
+      - .github/PULL_REQUEST_TEMPLATE.md
+      - agnos-process/2.architecture/**
+      - agnos-process/3.plan/**
+      - agnos-process/AGNOS-GETTING-STARTED.md
+      - agnos-process/_sessionstate/**
+      - agnos-process/process.idx.md
+      - agnos-process/project-rules.md
+      - docs/**
+      - AGENTS.md
+      - CHANGELOG.md
+      - CLAUDE.md
+      - CODE_OF_CONDUCT.md
+      - CONTRIBUTING.md
+      - README.md
+      - SECURITY.md
+      - SUPPORT.md
+
+permissions:
+  contents: read
+
+# A newer push replaces the check of the previous one (RQ-CIN-003)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux-x64-debug-canary:
+    name: linux x64 Debug (canary)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - id: version
+        uses: ./.github/actions/resolve-version
+
+      - id: build
+        uses: ./.github/actions/build-app
+        with:
+          configuration: Debug
+          version-numeric: ${{ steps.version.outputs.numeric }}
+          version-full: ${{ steps.version.outputs.full }}
+          version-timestamp: ${{ steps.version.outputs.timestamp }}
+
+      - id: package
+        uses: ./.github/actions/package-deployment
+        with:
+          artefacts: ${{ steps.build.outputs.artefacts }}
+          version: ${{ steps.version.outputs.display }}
+          system: linux
+          architecture: x64
+          configuration: debug
+
+      - name: Keep the archive with this run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ${{ steps.package.outputs.archive }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

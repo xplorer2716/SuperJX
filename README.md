@@ -1,88 +1,156 @@
-<!-- AI: Initialize this file by following .template/INIT.md. Replace every {{PLACEHOLDER}}, follow and delete every "AI:" comment, keep "OPTIONAL:" sections only if the user confirms they apply. -->
+# SuperJX
 
-# {{PROJECT_NAME}}
+![Tested with a Roland JX-10](https://img.shields.io/badge/tested%20with-Roland%20JX--10-brightgreen)
+![C++20 and JUCE](https://img.shields.io/badge/C%2B%2B20-JUCE-blue)
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 
-<!-- OPTIONAL: Badges. Ask the user which ones they want (CI status, license, latest release, package version). Only add badges for services that actually exist for this repository. -->
+**An editor for the Roland Super JX-10 with the Vecoven 3.x ROM, as a VST3 plugin and as a standalone program.**
 
-> {{PROJECT_TAGLINE}}
+![Window of SuperJX: both Tones side by side, the Patch below them](docs/images/superjx-window.jpg)
 
-{{PROJECT_DESCRIPTION}}
+A JX-10 plays two Tones at once, but its panel has one alpha dial, not one control for each parameter. SuperJX shows both
+Tones and the whole Patch in one window, with the sections in the order of the PG-800 programmer: you see the complete sound,
+and you can move anything in it.
 
-**Status:** {{PROJECT_STATUS}}
+> [!NOTE]
+> SuperJX does not save the memory of your JX-10: back it up with another tool first. See
+> [with what SuperJX was tested](#state-of-the-project).
 
-<!-- OPTIONAL: Features. Ask: "What are the 3–6 key features a new user should know about?" Remove the section if the project is too early to list any. -->
 ## Features
 
-- {{FEATURE_1}}
-- {{FEATURE_2}}
-- {{FEATURE_3}}
+- Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
+- Works in both directions: what you change on the synthesizer moves in the window too.
+- Patch and Tones chosen in the window or on the synthesizer: their numbers follow in both directions, and a question comes before
+  an edited sound is lost.
+- Names of the Patch and of the Tones typed on their displays.
+- Changes sent by SysEx, or by NRPN for the Tones only.
+- Copy of a Tone to the other one, and link to edit both together.
+- Envelopes drawn as curves, wave shapes on their keys, fluorescent displays, alpha dial for fine steps.
+- Window from 75 % to 200 %.
+- In a VST3 host: automation of all the parameters; sound and MIDI settings saved in the project, and the sound sent to the JX-10 when
+  the project is opened.
+- In the standalone program: controller input that plays the JX-10, with a controller of your choice for each of the 117 parameters.
 
-## Getting started
+**Not there yet**: loading, saving and backup of sounds. The stock ROM, the 4.x
+ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
-### Prerequisites
+## State of the project
 
-{{PREREQUISITES}}
+- **Windows**: main target, tested with a real JX-10: choice of the Patch and of the Tones, and changes in both directions.
+- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10. No other host was tried.
+- **macOS and Linux**: built and checked by the automatic tests at each change, but not tried with a MIDI device.
+- **Releases**: none yet, see [Installation](#installation).
 
-### Installation
+## Installation
+
+You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected in both directions.
+
+### Download
+
+The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
+standalone program. There is none yet: until the first one, [build SuperJX from its source code](#build).
+
+1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
+2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
+   your host:
+
+| System | VST3 folder |
+|---|---|
+| Windows | `C:\Program Files\Common Files\VST3` |
+| macOS | `~/Library/Audio/Plug-Ins/VST3` |
+| Linux | `~/.vst3` |
+
+SuperJX is not signed, so Windows and macOS ask you to confirm the first start: the text of each release says how.
+
+A release named "pre-release" is a build to be tried, made at each change of the development branch. The window "About SuperJX" shows
+your version, which is the date and the time of its source code in UTC, such as `2026.12.28-0930`.
+
+### Build
+
+You need:
+
+- [Git](https://git-scm.com/) and [CMake](https://cmake.org/) 3.25 or later, and [Python](https://www.python.org/) 3 for one of the tests.
+- A C++20 compiler:
+  - **Windows** 10 or later: Visual Studio 2022 or later, with the workload "Desktop development with C++";
+  - **macOS**: Xcode;
+  - **Linux**: GCC and the [packages that JUCE needs](CONTRIBUTING.md#linux-packages).
 
 ```bash
-{{INSTALL_COMMAND}}
+git clone https://github.com/xplorer2716/SuperJX.git
+cd SuperJX
+cmake --preset plugin
+cmake --build --preset plugin
 ```
 
-### Usage
+On Windows, the script `build-superjx-release-no-tests.bat` can replace both commands of CMake: it leaves out the tests, and
+shows where the result is.
 
-<!-- AI: Ask for the smallest example that shows the project working (command line, code snippet, or screenshot). Use the correct language for the code fence. -->
+The first command of CMake downloads the dependencies, at fixed versions. The result is in
+`build/plugin/src/plugin/SuperJX_artefacts/Release/`:
 
-```bash
-{{USAGE_EXAMPLE}}
-```
+- `Standalone/` holds the program. Run it from there, or copy it where you like.
+- `VST3/` holds `SuperJX.vst3`. Install it as [above](#download).
 
-<!-- OPTIONAL: Configuration. Ask: "Does the project read configuration (env variables, config file, CLI flags)?" If yes, document each option in a table (name, description, default). -->
-## Configuration
+## Use
 
-| Option | Description | Default |
-|---|---|---|
-| `{{OPTION_NAME}}` | {{OPTION_DESCRIPTION}} | `{{OPTION_DEFAULT}}` |
+1. Connect the MIDI IN and the MIDI OUT of the JX-10 to your interface. In its MIDI menus, our trials had `17 TONE CC`,
+   `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.
+2. Start SuperJX. Choose the input, the output and the control channel, which must be the one of the JX-10. They are in the
+   MIDI lines at the top right, and in the menu "MIDI" of the standalone program.
+3. Choose the transport: SysEx carries everything. NRPN is for a connection that lets no SysEx through, and carries the Tones only;
+   what is then not sent is written on the main display.
+4. Move a control. The main display shows the parameter and its value.
 
-## Development
+On Windows, a MIDI port may be used by one program at a time: if a port cannot be opened, close the others.
 
-```bash
-# Build
-{{BUILD_COMMAND}}
+### Edit the sound
 
-# Run the tests
-{{TEST_COMMAND}}
+- **Load another Patch or Tone**: click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX
+  asks before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of the answer of the
+  JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
+- **Rename the Patch or a Tone**: double-click on its name, type, then press Enter. Escape gives up, and so does loading another sound
+  before Enter. Names need SysEx.
+- **Change a value step by step**: turn the alpha dial, which acts on the last parameter that you moved in the window.
+- **Send the whole sound again**: "Send sound", in the menu of the MIDI lines. It needs SysEx.
 
-# Lint / format
-{{LINT_COMMAND}}
-```
+### In a VST3 host
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the full development workflow.
+SuperJX opens the MIDI ports of the JX-10 itself: its SysEx messages do not go through the host. The host sees the controls that you
+move in the window of SuperJX, and lists all the parameters, so that you can automate them.
 
-<!-- OPTIONAL: Roadmap. Ask if there is a public roadmap (milestones, project board, or a short list). Link to it rather than duplicating it. -->
-## Roadmap
+**FL Studio**: in its MIDI settings, turn off the ports that you choose in SuperJX. SuperJX then talks to the JX-10 directly, and FL Studio
+does not intercept the messages. This setup is for FL Studio only.
 
-{{ROADMAP}}
+Two SuperJX plugins cannot use the same MIDI output: the second one says that it is in use, and sends nothing.
+
+### In the standalone program
+
+- "MIDI > Settings..." chooses the port of a keyboard, of a controller or of a DAW, the channel that it plays, and the controller that moves
+  each parameter. This port must be another one than the input from the JX-10. "All notes off" can be sent before what would leave a note
+  held.
+- The menu "MIDI" also has the delay between messages, and the menu "Options" the size of the window and the confirmation.
+- The MIDI settings and the size of the window are kept for the next start.
 
 ## Contributing
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) and our
-[Code of Conduct](CODE_OF_CONDUCT.md) before opening an issue or a pull request.
+Bug reports, trials on a real JX-10, ideas and code are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md) first.
 
-## Support
+[docs/architecture.md](docs/architecture.md) shows how the program is built: layers, classes, threads and main scenarios.
 
-See [SUPPORT.md](SUPPORT.md) for how to get help.
+**The [AGNOS](https://github.com/spashx/agnos-marketplace) process is mandatory for every change**, written by a person or with an AI
+assistant: requirement, decision and plan first, then tests, then code, each one naming the others.
+[CONTRIBUTING.md](CONTRIBUTING.md#the-agnos-process) explains it.
 
-## Security
+## Help and security
 
-Please do **not** report security vulnerabilities in public issues.
-See [SECURITY.md](SECURITY.md).
+[SUPPORT.md](SUPPORT.md) says where to ask. Report a vulnerability in private, as [SECURITY.md](SECURITY.md) explains, never in
+a public issue.
 
 ## License
 
-Distributed under the {{LICENSE_NAME}} license. See [LICENSE](LICENSE) for details.
+SuperJX is free software under the [GNU AGPL v3](LICENSE). The software that it uses is listed in
+[DEPENDENCIES.md](DEPENDENCIES.md).
 
-<!-- OPTIONAL: Acknowledgements. Ask whether there are people, projects or funders to credit. -->
-## Acknowledgements
-
-{{ACKNOWLEDGEMENTS}}
+SuperJX is an independent project, not affiliated with Roland or Vecoven. Roland and JX-10 are names of their
+owners, used here only to say which synthesizer the program works with.

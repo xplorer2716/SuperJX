@@ -1,0 +1,9 @@
+# Description of the program for the desktops of Linux (RQ-CIN-010, DEC-CIN-016)
+[Desktop Entry]
+Type=Application
+Name=SuperJX
+Comment=Editor for the Roland JX-10
+Exec=SuperJX
+Icon=superjx
+Categories=AudioVideo;Audio;Midi;
+Terminal=false

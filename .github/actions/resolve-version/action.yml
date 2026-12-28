@@ -1,0 +1,25 @@
+# The one place that computes the version of SuperJX (RQ-BLD-009, DEC-BLD-007). The script is apart, so that it can be tested.
+name: Resolve the version
+description: Derives the version from the commit and from the branch
+outputs:
+  numeric:
+    description: Four numbers, for CMake and the version fields of the files
+    value: ${{ steps.resolve.outputs.numeric }}
+  display:
+    description: Release tag and title, archive names
+    value: ${{ steps.resolve.outputs.display }}
+  full:
+    description: Display form with its stage, for the About window
+    value: ${{ steps.resolve.outputs.full }}
+  stage:
+    description: Empty for a release, else preprod or canary
+    value: ${{ steps.resolve.outputs.stage }}
+  timestamp:
+    description: Date of the commit in UTC, for the component inventory
+    value: ${{ steps.resolve.outputs.timestamp }}
+runs:
+  using: composite
+  steps:
+    - id: resolve
+      shell: bash
+      run: bash "$GITHUB_ACTION_PATH/resolve-version.sh"

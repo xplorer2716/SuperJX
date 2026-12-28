@@ -43,6 +43,8 @@
 build/
 Build/
 build-*/
+# A local action, not a build directory (DEC-CIN-011)
+!.github/actions/build-app/
 
 # CMake generated files
 CMakeFiles/
@@ -67,3 +69,17 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+agnos-process/_sessionstate/session.yaml
+
+# Source fact index (ADR-IDX-001): local environment and rebuildable search cache
+__pycache__/
+.claude/skills/facts-index/.venv/
+agnos-process/0.facts/_index/cache/
+
+# Reports of the check on a real JX-10 (TASK-MID-007, RQ-MID-010)
+superjx-hardware-check-*.txt
+!/agnos-process/0.facts/hardware/superjx-hardware-check-*.txt
+
+# Libraries of the tools of the architecture document (DEC-DOC-004)
+.claude/skills/architecture-doc/.venv/
+.claude/skills/architecture-doc/node_modules/

@@ -1,0 +1,3625 @@
+{"sha256": "b2e078a91eac77226cad56816c5044ea616e2863ba6681917e31449898206d81", "tool": "tesseract v5.5.0.20241111, eng, 300 dpi", "ocr": true}
+=== page 1 ===
+=Roland
+
+Il POLYPHONIC SYNTHESIZER
+
+SUrPER JX
+
+MIKS=70
+
+Owner’s Manual
+
+0§
+
+=Roland SUPER JX
+
+MASTER = = o
+voLmE e | Paten | rose | weoe
+g
+
+worre | unan | wan
+
+gﬂ g0
+=== page 2 ===
+The lightning flash with a
+triangle,
+insulated “dangerous voltage” within the product's enclosure
+that may be of sufficient magnitude to constitute a risk of
+electric shock to persons.
+
+d symbol, withi i I
+
+is intended to alert the user to the presence of un-
+
+The exclamation point within an equilateral triangle is intended
+to alert the user to the presence of important operating and
+maintenance (servicing) instructions in the literature accom-
+
+panying the product.
+
+ADVARSEL!
+
+Lithiumbatteri. Eksplosionsfare.
+Udskiftning m8 kun foretages af en sagkyndig,
+og som beskrevet i servicemanual.
+
+|INSTHUCTIONS PERTAINING TO A RISK OF FIRE, ELECTRIC SHOCK OR INJURY TO PERSONS. ]
+
+tions should always be followed, including
+the following;
+
+. Read all the instructions before using the product.
+
+. To reduce the risk of injury, close supervision is
+necessary when a product is used near children.
+
+. Do not use this product near waler- for example,
+near a bathtub, washbowl, kitchen sink, in a wet
+basement, oF near a swimming pool, or the like.
+
+. This product should be used only with a cart or
+stand that is recommended by the manufacture.
+
+. This product, either alone or in combination with an
+
+amplifier and headphones or speakers, may be
+capable of producing sound levels that could cause
+permanent hearing loss.
+Do not operate for a long period of time at a high
+volume level or at level that is uncomfortable. If you
+axperience any hearing loss or ringing in the ears,
+you should consult an audiologist.
+
+. The product should be located so that its location or
+position does not interfere with its proper ventilation.
+
+. The product should be located away from heat
+sources such as radiators, heat registers or other
+products that produce heat.
+
+. The product should avoid using in where it may be
+effected by dust.
+
+. The product should be connected to a power supply
+only of the type described in the operating instruc-
+tions or as marked on the product.
+
+10.
+
+11.
+12,
+
+IMPORTANT SAFETY INSTRUCTIONS
+
+WARNING When using electric products, basic precau-
+
+The power-supply cord of the product should be
+unplugged from the outlet when left unused for a
+long period of time.
+
+Do not tread on the power-supply cord.
+
+Do not pull the cord but hold the plug when
+unplugging.
+
+. When setling up with any other instruments, the
+
+procedure should be followed in accordance with
+instruction manual.
+
+. Care should be taken so that objects do not fall and
+
+liquids are not spilled into the enclosure through
+openings.
+
+. The product should be serviced by qualified service
+
+personnel when:
+
+A: The power-supply cord or the plug has been
+damaged; or
+
+B: Objects have fallen, or liquid has been spilled
+into the product; or
+
+C: The product has been exposed 1o rain; or
+
+D: The product does not appear to operate
+normally or exhibits a marked change in perfor-
+mance: or
+
+E: The product has been dropped, or the enclosure
+damaged.
+
+. Do not attempt to service the product beyond that
+
+described in the user-maintenance instructions. All
+other servicing should be referred to qualified service
+personnel.
+
+SAVE THESE INSTRUCTIONS
+
+VARNING !
+
+Lithiumbatteri. Explosionsrisk.
+Far endast bytas av behtrig servicetekniker.
+Se instruktioner i servicemanualen.
+
+ADVARSEL!
+
+Lithiumbatteri. Fare for eksplotion.
+Ma bare skiftes av kvalifisert tekniker som
+beskrevet i servicemanualen.
+
+VAROITUS!
+
+Pariston saa vaqhtaa ainoastaan
+alan ammottimies.
+
+Hiermit wird bescheinigt, dalb der/die/das
+
+ROLAND PROGRAMMABLE POLYPHONIC SYNTHESIZER MKS-70
+
+IGevar, Typ. Beztschnung)
+
+in Ubereinsti g mit den B der
+
+The
+instalied and used pro
+
+‘Warning — This aquiprment has bean verified 1o comply with the limits for o Class B computing devics,
+15, of FCC_rules. Opecatian with non cartified or nor-variled Bquip-
+rlarance to radio and TV recep
+
+e b Subpart J. of l'urt
+
+in this manusl generates and uses radia Fraquancy angrgy. I i is not
+that s, i SUICE ACOOIdANCE with cur instructions, it may cause intarfer.
+enCe with radio and el sion receptio
+This equipment has been tested and found 1o Somply wih the i for @ Class B computing
+devicn in accordance will the
+
+it dscri
+
+spocifications in Subpan
+
+£ ~
+WARNING
+THIS APPARATUS MUST BE EARTH GROUNDED.
+The three conductors of the mains MAINS LEADS
+lead attached to this apparatus are - y
+identified with color as shown in the Conductor | Color | Mark on the matching terminal
+table below, together with the Live Brown | Red or letter L
+matching terminal on the UK type  [ngytral Blue |Black or latter N
+power plug. When connecting the -
+mains lead to a plug, be sure to Grounding | Green- | Green, Green-Yellow, letter E
+connect each conductor to the cor- Yellow | or symbol
+rect terminal, as indicated.
+“This instruction applies to the
+product for United Kingdom.”
+L vy
+e
+Bescheinigung des H llers /Importeurs RADIO AND TELEVISION INTERFERENCE
+
+. of Par 15, u! FCC Rudos. These rules are
+
+designed to provide
+Howo
+
+1he aguipment on A
+laligwng madiucs
+
+e, 1hare is no guarantee thal the interference wil
+equipment does cause imterfersnce 10 radic or tMavision reception, which can be determined by tus
+
+usor ks ncoursged to 1fy 1o comect he interforence by the
+
+Amtsbl. Vfg 1046 / 1984
+
+(Amribiativertugarg]
+
+funk-entstort ist.
+
+Thase davices ususl
+
+WMo the equipmen
+
+sconnect other devices. and thelr inpuioutput cables one at a time. B the inerference stops, it
+i causod by siher the other dovice or its 10 eabl
+lly require Aoland uusgnaleﬁ shinkded VO cobles, For Roland devices, you can
+obtaln the proper shislded cable from your dealar. For non Holand devicos, conact 1he marulscturer
+or dealer for assistance.
+W your squipment doss cause interference 19 radio o1 television reception, you can try 16 correst
+tha imorierance by ucing one or more of the fallowin
+n the TV of radia ansenna until the interferences sop:
+AL LG e 5608 ©F Ths Gthe,
+
+against such b
+‘not ooour In a particuler instaliation. H 1his
+ring
+
+9 madscas:
+
+7 of the TV o- radio.
+
+Der Deutschen Bundespost wurde das Inverkehrbringen dieses Gerates
+angezeigt und die Berechtigung zur Uberprufung der Serie auf Einhaltung
+der Bestimmungen eingeraumt.
+
+Roland Corporation Osaka / Japan
+
+Mame det Heestalbees Importear:
+
+Please read the separate volume
+
+“MIDI"",
+
+= Move the equlpment farthor swesy from the T of radio.
+®  Plug the squipment inio an cutlet that is ¢on & ditfersnt eircuit than the TV or radio. [That is, make
+cartslor by aquipment mnd
+breakers of fu
+* Canmider TAATAIIEng » c00Mtop tolevision antenna with coaxial cablo lead-in Detween the antenna and
+
+the radio or television set are Gn circuits controlled by diffarent circuit
+
+ecossary, you should consult your deater or &
+sddions] swggéations. You may find el o Tolowing, bookis prepared Dy i Fego Corn
+munications Cammision
+
+“Haow to iantify snd Resolye Radio-TV Intarerence Problems”
+
+This booklet s availsble from the US. Gavammont Frinting Office. Washington, D.C., 20402,
+Stock Mo DO0-D0345
+
+before reading this owner’s manual.
+
+Copyright © 1986 by ROLAND CORPORATION
+
+All rights reserved. No part of this publication may be reproduced in
+any form without the written permission of ROLAND CORPORATION.
+=== page 3 ===
+Panel Description
+
+e Front Panel
+
+—— @ Volume Knob
+
+—— @ Tune Button
+
+—— @ Edit Buttons
+
+— @ A/B Buttons
+
+—— @ Mono Mode Indicator
+Shift Button
+© : O Alpha Dial
+@ Display .
+O MIDI Message Indicator
+@ Patch Memory/Number .
+| Buttons (P Memory Cartridge Holder
+
+i@ﬂol&nd suPeR JIX L | NS e =)
+
+WENOIY CANTMDGE
+
+[ E r [ "
+- AHET
+
+[=]
+RATCH | TOME | e -
+
+[=] [=] [=]
+cuase | cant | ewrer
+
+| . |
+|
+
+|
+li D Enter Button D Protect Switch
+
+® Cartridge Button ® Programmer Connector
+® Write Button @ Chase Play Button ® Power Switch
+® Headphone Jack
+
+warrt | eamam | waur | s
+
+® Rear Panel
+
+Roland
+
+CAUTION
+ek OF FLECTRHC SraciCn.
+G HOT GRER
+s
+
+ATTENTION : macus oo coos aLIC TR HE RS SRR
+o E ” %)
+
+ToTAL LEVEL
+x
+
+STERED.
+
+@ MID! Connectors
+
+@ Output Level Switch
+@ Mix Output Jack
+@ Parallel Output Jack
+=== page 4 ===
+FEATURES
+
+The MKS-70 features the memory capacity that
+can store up to 64 different programs (Patches)
+which are the combinations of sounds and per-
+formance control functions. Any of these
+Patches can be called instantaneously by push-
+ing relevant buttons.
+
+Provided with six Key Modes, the MKS-70
+allows wide variety of performance effects.
+
+The Chase Playing function makes it possible to
+output two sounds in slightly shifted timing.
+
+The MIDI Mono Mode makes the MSK-70 useful
+for the Guitar Controller.
+
+Using the Memory Cariridge, the memory
+capacity can be easily expanded.
+
+The Alpha Dial serves to make the operation
+quicker.
+
+Using the Programmer PG-800, you can synthe-
+size sounds much easier and quicker.
+
+The 32 figure Fluolescent Indicater Panel Dis-
+play can be clearly seen even in dark place.
+
+The five output jacks serve to create a huge
+stereo space.
+
+IMPORTANT NOTES
+
+The appropriate power supply for this unit is
+shown on its name plate. Please make sure that
+the line voltage in your country meets the
+requirement.
+
+Please do not use the same socket used for
+any noise generating device (such as motor,
+variable lighting system).
+
+This unit might not work properly if turned on
+immediately after turned off. If this happens,
+simply turn it off and turn it on again a few
+seconds later.
+
+Before setting up this unit with other devices,
+turn this unit and all the other units off.
+
+This unit might be heated while operating, but
+there is no need to worry about it.
+
+Use a soft cloth and clean only with a mild
+detergent.
+
+Do not use solvents such as paint thinner.
+
+Avoid using this unit in excessive heat or
+humidity or where it may be affected by direct
+sunlight or dust.
+
+Operating this unit near a neon, fluorescent
+lamp, TV or CRT Display may cause noise inter-
+ference. If so, change the angle or the position
+of the unit.
+
+The MKS-70 features memory back-up system
+that retains the data even when switched off.
+The battery that supports the back-up circuit
+should be replaced every five years. Call for the
+Roland service station for the battery replace-
+ment. (The first replacement may be required
+before five years, depending on how long it had
+passed before you purchased the unit.)
+
+Please make a memo of the data or save it onto
+cartridge before having the MKS-70 repaired.
+There is no way for restoring the lost data.
+=== page 5 ===
+CONTENTS
+
+Panel Description ..........cccccoevniciniicnicnnne. 3
+
+Important Notes ... 4
+
+CONNECHION .....oooovvviiinninnnnnsisisiininess 6
+
+[1] Outline of the MKS-70 ..........ccoeoociiiiiiice. 8
+
+[Z] Operation .iaaiiiimaisniimnisea 1
+
+1.
+
+2.
+
+5.
+
+MKS-70's Three Operation Modes ............. 10
+
+Playing Mode ....cccovummesroceeseciciiicccccine 11
+Setting MIDI Channel .......ccccovenivennes 11
+Patch Selection .........ccccvnvicieinniiccnn 13
+Key Mode ............. e 14
+Function Display ...... B 1)
+
+o0 o
+
+Editing Mode: .....ccumimiemeesosimmemmsmmnnmmos 91
+a. Tone Editing i 21
+b. Patch Editing ....cccooovvvvereeeee e 29
+€. Naming ..cvinecn e 36
+d. Setting MIDI Functions ......cococeeeeivemeeceee. 37
+Writing Mode ...
+Wrinting @ Tone .....ccccvveeiciciesniiinnie
+Wrinting:a Patchessnsnasmsissamnn
+
+Writing MIDI Functions ...........
+: Saying and Loading ........ccccc.
+
+a0 ow
+
+System EXClUSIVe ....ccooevvivnviiceecieeececiceee 44
+
+[2] Error Messages .........c.cccoccevneverneneeescacicnenens. 46
+
+Specifications ... e 53
+=== page 6 ===
+CONNECTION
+
+Roland
+
+RALLEL OUTPUT
+A B
+
+L L
+IMONO}  [MONO)
+
+.
+
+STERED
+
+TOTAL
+MiX
+
+L’_k
+
+MIDI Connectors
+
+(1) Connect the MIDI OUT connector on the trans-
+
+mitter to the MIDI IN connector on the MKS-70
+using the supplied MIDI cable.
+
+(@ Connect the Output Jack on the MKS-70 to the
+
+input jack on the amplifier using the supplied
+audio cable.
+
+\_l_l
+
+Parallel Output Jacks
+
+Output Level Switch
+
+MIX Output Jack
+=== page 7 ===
+¢ MIDI Connectors
+
+IN Connect the MIDI device that controls the
+MKS-70, such as MIDI Keyboard, MIDI
+Guitar Controller, computer, etc.
+
+OUT | Through this connector, the Exclusive or
+Program Change message is sent out from
+the MKS-70.
+
+THRU | Through this connector, the exact copy of
+the message fed into the MIDI IN is sent out.
+
+e Output Jacks
+
+JSS;{;:' Output
+e Monaural Output of the mixture of Tone A and Tone B
+ad Stereo Output of the mixture of Tone A and Tone B
+bc b: Monaural Output of Tone A c¢: Monaural Output of Tone B
+ab Stereo Output of Tone A
+cd Stereo Output of Tone B
+2 3 ab: Stereo Outputof Tone A ¢ d: Stereo Output of Tone B
+
+* When the Key Mode is set to WHOLE (see page 14), connecting an amplifier to b
+and c will cause unequal distribution of the sounds, but this is not because of the
+trouble of the unit.
+
+e Output Level Switch
+
+This switch serves to select the output level depending on the type of the amplifier
+connected to the Mix Output Jack.
+
+* This switch has no effect on the Parallel Output Jack.
+=== page 8 ===
+[1] OUTLINE OF THE MKS-70
+
+To make the best use of the MKS-70's functions,
+please read the following explanation, before
+going to “OPERATION".
+
+The MKS-70 is a MIDI sound module which can be
+played by the MIDI messages sent from the exter-
+nal device on the set MIDI Channel.
+
+B MKS-70's Sound Structure
+
+The MKS-70 has two sections: Block A and Block
+B. Each Block consists of six Sound Modules, and
+each Sound Module containes two DCQO's, a VCF,
+a VCA and two Envelope Generators. So, you may
+consider each Block as a six voice polyphonic
+synthesizer.
+
+Two different MIDI receive channels {(Channel A
+and Channel B) are assigned to the corresponding
+Blocks.
+
+B MKS-70's Memory Structure
+® Tone
+
+The MKS-70 can retain 100 different sounds
+(Tones) from number 1 to 100 in each internal
+memory and memory cartridge. 50 Tones can be
+rewritten, other 50 Tones are non-volatile.
+
+A Tone is assigned to each Block, and a Tone con-
+sists of various Parameters. Using the optional
+programmer PG-800, the parameters can be more
+easily edited.
+
+e Patch
+
+The MKS-70 can retain up to 64 different combina-
+tions of a Tone or Tones and various performance
+controlling functions in each internal memory and
+memory cartridge. This combination is called a
+Patch. In other words, a Patch consists of a Tone
+or a pair of Tones and performance controlling
+functions which we call Factors in this manual.
+Normally, to change sounds during live perfor-
+mance, select a different Patch.
+
+e MIDI
+
+The MKS-70 features several MIDI Functions
+which determine how the unit is played by the
+external controller. The setting of MIDI Functions
+can be stored in the internal memory or the
+memory cartridge.
+=== page 9 ===
+MKS-70 Memory Structure
+
+Memory
+Patches A1—-H8 Tones 1-50 Tones 51-100 MIDI “ﬁfgr
+A A
+7 Y Y § ?
+|
+|
+
+7 & 87 N7 <
+Patch Tone A Tone B MIDI 'V'Tisntgf
+
+Temporary Memory
+
+Select INTERNAL or CARTRIDGE by using | i
+
+: Protect Switch OFF
+
+Editing
+
+iL Calling
+T Writing
+=== page 10 ===
+[2] OPERATION
+
+1. MKS-70’s Three Operation
+Modes
+
+The MKS-70 has three operation modes: Playing
+Mode, Editing Mode and Writing Mode.
+
+e Playing Mode
+
+In the Playing mode, you can call a Patch you like
+and play it. This mode also allows to perform
+Quick Editing. (e.g. Tone selection, Key Mode
+selection, etc.)
+
+e Editing Mode
+
+The Editing mode allows to edit Patch Factors,
+Tone Parameters and MIDI Functions. In the
+Editing mode, you can name the Patch and Tone.
+Editing does not automatically rewrite the previous
+data unless taking an appropriate writing proce-
+dure. That is, the edited data will be erased when
+
+~ the unit is turned off.
+
+e Writing Mode
+
+The Writing mode allows to write the edited data
+into the internal memory or onto the memory
+cartridge.
+=== page 11 ===
+2. Playing Mode
+
+» Turn on the MKS-70, then MIDI transmit unit,
+then finally the amplifier.
+
+When the MKS-70 is turned on, the Display
+responds with:
+
+IR X E RN ROLAND MKS-70 o A
+
+* While the above indication is shown, the muting
+circuit is working, therefore no sound is obtained.
+
+In several seconds later, the Display shows the basic
+Playing mode indication:
+
+1-Al1 ELECTRIC PIANO 1 39 83.—|
+
+@ ® © @ ®
+
+The indication represents:
+@ Voice Memory Area
+
+I: MKS-70's internal memory
+C: Memory Cartridge
+
+(& Patch Number
+
+A Patch is shown in the combination of an alphabet
+of Ato H and a number of 1 to 8 such as A3, H1, etc.
+
+© Patch Name
+@ Tone Number of Tone B
+
+© Tone Number of Tone A
+
+This is the indication of a usual playing mode.
+
+a. Setting MIDI Channel
+
+The MKS-70 requires to set different MIDI channels
+(Channel A and B) for Tone A and Tone B.
+
+How to set MIDI Channel
+
+How to set MIDI channels on the MKS-70 differs
+depending on the type of MIDI device connected.
+
+The following is an example for setting MIDI
+channel.
+
+@ Controller featuring single MIDI Transmit
+Channel
+
+(e.g. Alpha JUNO, JX-8P, Roland Piano)
+
+MKS-70 A = CH 1 MKS-70
+B=CH1
+
+MIDI IN
+
+KEYBOARD CH 1 MIDI QUT
+
+a JUNO etc.
+
+@ Controller featuring more than one MIDI
+Transmit Channel
+{e.g. MKB-1000-300-200, JX-10)
+
+MKS-70 A = CH 1
+
+MKS-T0
+B=CH?2
+MIDI IN
+KEYBOARD MIDI OUT
+UP =CH1
+LO=CH2 MKB-1000 etc.
+
+@ Controller featuring MIDI Mono Mode
+(GUITAR + GK-1 + GM-70)
+
+CH 1 [ MKS-70
+
+MKS-70 A=
+B=CH?7 MIDI IN
+MIDI OUT
+MIDI Converter
+A=CH1 GM-T0 etc.
+B=CH7
+GUITAR + GK-1
+G-Series Guitar
+=== page 12 ===
+12
+
+Setting MIDI Channel A
+(1) Push the MIDI Button.
+
+The indicator on the MIDI Button lights up and the
+unit is in the MIDI Function editing mode.
+
+@) Push 1 then 2 of the Patch Memory/Number
+Buttons @.
+
+“21" appears at the lined space of the Display.
+This is the MIDI Function number. The number
+shown at the far-right of Display is the MIDI Chan-
+nel number.
+
+I-A1 21 CHANNEL A 1 I
+
+@) Select the MIDI channel you want with the
+Alpha Dial.
+
+Setting MID!I Channel B:
+@ Push 3 then 1 of the Patch Memory/Number
+Buttons .
+
+| I-A1 31 CHANNEL B 2 1
+
+(5) Using the Alpha Dial, select the MID! channel
+you want.
+
+P The MIDI channel you set will be erased when
+the unit is turned off. If you wish to retain the
+channel setting, write it as explained on page 43
+“Writing MIDI Functions”.
+
+When the MIDI signal is sent on the set channel,
+the MIDI Message Indicator flashes.
+
+MIDI MESSAGE
+
+eSS T
+
+e
+
+Connection with MIDI Guitar
+Controller (Mono Mode)
+
+The MKS-70 features the Mono Mode that is exc-
+lusively useful when used with a guitar controller.
+In the Mono mode, the MKS-70 receives signal
+from each string separately to each module. This
+gives the effect of creating the realistic guitar
+sound,
+
+When the MKS-70 is set to the Mono mode, or the
+Mono mode command is received, the Mono
+Mode Indicator lights up.
+
+MONO
+
+=M
+
+i
+
+When the Mono mode is selected, the channels
+are assigned to the strings as shown below.
+
+1st string ch (n)
+
+2nd string chin+ 1)
+3rd string chi{n+2)
+4th string chin + 3)
+5th string ch(n + 4)
+6th string ch(n + 5)
+
+* n represents the MIDI channel number currently
+selected.
+
+When “A WHOLE"” Key Mode is selected, or "B
+WHOLE" Patch is in use, the channelsupton + 11
+are available.
+
+The strings of the channel number higher than
+17 ch will be ignored.
+
+» When the MKS-70 receives the command to
+select a certain channel number, it has the
+
+priority.
+
+The set of channel numbers assigned to the six
+strings in the Channel A is called Channel Group
+A, and that of the Channel B is Channel Group B.
+=== page 13 ===
+How to turn to the Mono Mode
+(© Push the MIDI Button.
+
+@ Push 1 of the Patch Memory/Number Buttons
+twice @.
+
+@ Rotate the Alpha Dial until the following indica-
+tion appears in the Display.
+
+| 1-a1 11 MODE : OMNI OFF MONO
+
+The MIDI Mono Mode Indicator lights up.
+
+* The MKS-70’s Mono mode does not allow to set
+a different sound for each note separately,
+because each channel is not perfectly in-
+dependent.
+
+» When you have selected the channel and the
+mode you want, push the MIDI Button to
+return to the playing mode.
+
+b. Patch Selection
+
+During live performance, you may usually set the
+MKS-70 to the Playing mode and select a patch in
+the internal memory or in the cartridge.
+
+How to change Patches
+() By pushing the CART Button, select whether to
+
+use the Patch in the internal memory or the
+memory cartridge.
+
+F'm | OFF
+
+o —* Memory Cartridge
+
+— Internal Memory
+
+Here, the previous Patch still remains.
+
+@ Assign the Patch you like by pushing the
+appropriate Patch Memory Buttons.
+
+Now, the new patch is called ready to be used.
+
+I-A1l
+
+:
+
+i
+g
+
+I-B2
+
+|
+
+1-B2
+
+;
+
+As the Display shows, the cartridge memory is not
+selected yet.
+
+i
+
+C-B1l
+
+13
+=== page 14 ===
+c. Key Mode
+1) MKS-70's Six Key Modes
+
+The Key Mode decides how to assign the two
+sound blocks.
+
+e Dual (DUAL)
+
+The Dual Mode turns the MKS-70 to the six voice
+polyphonic that allows both the Tone A and Tone
+B to sound simultaneously. Each Tone can be
+separately taken through the Parallel Outputs giv-
+ing the effect as if two sets of synthesizers are
+simultaneously played.
+
+¢ Touch Voice Select (T. VOICE)
+
+In this mode, either the Tone A or Tone B will
+sound depending how you play the keyboard.
+That is, when you play the keyboard harder than
+the set level (threshold level), the Tone A is
+selected and when you play softer than the set
+level, the Tone B sounds. In other words, when the
+level is set higher, stronger key pressure is needed
+to obtain Tone A. Naturally, within the set level,
+dynamics can be obtained.
+
+The threshold level is where the Upper Split Point
+{on page 30) is set. So, to change the threshold
+level, move the Upper Split Point.
+
+T. VOICE
+Touch Voice Select
+
+Threshold
+
+Level “\
+
+Tone A
+
+e ——
+
+Key Velocity
+
+e Corss Fade (X-FADE)
+
+This mode is a kind of Dual. As shown in the pic-
+ture, the volume of the Tone A decreases by
+stronger key touch, and the volume of the Tone B
+decreases by weaker key touch. This mode, there-
+fore, can be effectively used to change the volume
+balance of the Tones by changing the playing
+manners. You cannot obtaine this effect if using
+the Tones whose dynamics are all turned off.
+
+X-FADE
+Cross Fade
+
+Tone B Tone A
+
+—_—
+Key Velocity
+
+e A whole (A WHOLE)
+
+In the A Whole mode, both of the two sound
+blocks will have the Tone A in 12 voice polyphoic.
+
+¢ B Whole (B WHOLE)
+
+In the B Whole mode, both of the two sound
+blocks will have the Tone B in 12 voice polyphonic.
+=== page 15 ===
+e Split (SPLIT)
+
+There are two kinds of Split modes depending on
+whether the Channels A and B are set to the same
+MIDI channel number or to different numbers.
+
+SPLIT1: The Channels A and B are set to the
+same MIDI channel number.
+
+The MKS-70's Split system allows to set the lowest
+Key Number with “Upper Split Point” (see page
+30 “Split Point”), and the highest Key Number
+with “Lower Split Point”. The Tone A will sound
+when the signal higher than the lowerst Key
+Number you set is received, and the Tone B will
+sound when the signal lower than the highest Key
+Number set is received.
+
+Split | mode is effective when the MKS-70 is used
+with a MIDI controller that features a single MIDI
+channel. Here, set the MIDI channel of the MKS-
+70's Channels A and B to the same number as the
+controller.
+
+Example)
+LOWER SPLIT UPPWER SPLIT
+POINT (B2} POINT (C3)
+
+b4
+
+lsfalialilialil
+
+TONE B
+
+TONE A
+
+Example}
+
+UPPER SPLIT LOWER SPLIT
+POINT (C3} POINT (C4)
+hd ¥
+
+bl il
+
+TONE A
+
+TONE
+ONE B
+
+Mixture of Tone A and Tone B
+
+SPLIT li: The Channels A and B are set to different
+MIDI channel numbers.
+
+The key information sent on the channel A will
+sound the Tone A, and that sent on the channel B
+will sound the Tone B.
+
+The Split Il mode is effective when the MKS-70 is
+used with the MIDI controller that features more
+than one channel number.
+
+15
+=== page 16 ===
+16
+
+2) Key Mode and the Receive
+
+MIDI Channel
+Table-1
+RECEIVE CHANNEL
+KEEMODE TONE MIDI POLY MODE | MIDI MONO MODE
+U | tonea | CWWEA | oG
+X-FADE (CHANNEL B} (CHANNEL B)+
+AWHOLE | TONEA CHANNEL A CHANNEL GROUP A
+BWHOLE | TONEB CHANNEL B CHANNEL GROUP B
+| ToneA CHANNEL A CHANNEL GROUP A
+TONEB | cjANNEL GROUPB CHANNEL GROUP B
+SPLIT ]
+TONE A CHANNEL A CHANNEL GROUP A
+I
+| TONEB CHANNEL B CAHNNEL GROUP B
+
++*0On the Channel B, only Program Change messages are received.
+
+<DUAL> <T. VOICE> <X-FADE> <A WHOLE>
+POLY MODE POLY MODE
+BLOCK A BLOCK B BLOCK A BLOCK B
+TONE TONE TONE A TONE A
+000000 Q00000 000000 Q00000
++ A [} + Iy A
+| 1
+1 1
+| |
+! I
+1
+CHANNEL A CHANNEL B CHANNEL A CHANNEL B
+MONO MODE MONO MODE
+BLOCK A BLOCK B BLOCK A BLOCK B
+TONE TONE TONE A TONE A
+1999999 | 1999999 099999 | | 999999
+| ! ]
+I T
+| 1
+‘ i
+I T
+I T { s
+[ |
+| [
+BASIC ch A BASICch B
+CHANNEL GROUP A CHANNEL GROUP B CHANNEL GROUF A CHANNEL GROUFP B
+
+*The dotted lines represent Program Change Message
+=== page 17 ===
+<B WHOLE>
+POLY MODE
+BLOCK A BLOCK B
+TONE B TONE B
+000000 000000
+A [ |
+CHANNEL A CHANNEL B
+MONO MODE
+BLOCK A BLOCK B
+TONE A TONE B
+
+29399
+
+LYY
+
+mlﬁl
+
+CHANNEL GROUP A
+
+CHANNEL GROUP B
+
+<POLY MODE>
+
+POLY MODE
+BLOCK A BLOCK B
+TONE A TONE B
+000000 000000
+[ A
+CHANNEL A CHANNEL B
+MONO MODE
+BLOCK A BLOCK B
+TONE A TONE B
+Q99939 Q99997
+
+CHANNEL GROUP A
+
+CHANNEL GROUFP B
+
+17
+=== page 18 ===
+18
+
+d. Quick Edit
+
+The following three Factors can be edited even
+during live performance just by touching the
+relevant buttons without turning to the Edit mode.
+This is called Quick Edit mode.
+
+Key Mode Selection
+Tone Number Selection
+Chase Playing On/Off
+P> The edited data, however, does not remain in
+
+memory unless you take the appropriate writ-
+ing procedure explained on page 41.
+
+1) Key Mode Selection
+@ Push the SHIFT Button.
+The corresponding indicator lights up, and the
+
+Patch Memory Buttons A to F now work for select-
+ing a Key Mode.
+
+-
+(2) Push the relevant button to select the Key
+
+Mode you want.
+
+The buttons correspond to the Key Modes as
+follows:
+
+" | —= A WHOLE — = DUAL
+L) E
+
+—= B WHOLE — T. VOICE
+© | —=spuT " | — x-FADE
+
+The Display shows the selected Key Mode.
+
+/
+
+I-Al ELECTRIC PIANO 1 'lDU'A‘L‘f.--,J
+
+In about two seconds, the Display returns to the
+usual Playing mode indication.
+
+(@ Push the SHIFT Button.
+
+The indicator goes out.
+=== page 19 ===
+2) Tone Number Selection
+Make sure that the MKS-70 is in the Playing mode.
+(1) Push P or « button to select the Tone A or B.
+
+The digit moves to the lower left to the Tone
+Number which is to be changed.
+
+23 12, |
+
+{2) Push the SHIFT Button.
+
+The indicator on the Shift Button lights up and the
+Patch memory Buttons 0 to 9 now work for select-
+ing a Tone Number,
+
+(3) By pushing the relevant buttons, select the
+Tone Number you want. |
+
+@ Push the ENTER Button,
+
+4 i
+EWTER e
+
+(5 Push the SHIFT Button.
+
+The indicator goes out.
+
+3) Chase Playing
+
+The Chase Playing function makes it possible to
+play one of the two Tones slightly later than the
+other Tone or repeat playing.
+
+> Pushing the Chase Button turns the Chase
+Playing function on or off.
+
+When the Patch Factor “54 CHASE PLAY" (see
+page 54) of the selected Patch is set to OFF, push-
+ing the Chase Play Button will turn the Chase Play-
+ing function on (the indicator lights up). On the
+contrary, when it is set to ON, pushing the same
+button will turn the effect off {the indicator goes
+out).
+
+P How to set the sequence of the Tones or the
+delay time of the two Tones is explained on
+page 34 “Patch Editing”.
+
+19
+=== page 20 ===
+20
+
+e. Function Display
+
+In the Playing mode, the Display of the MKS-70
+can show the following three data.
+
+MIDI Channel
+
+The numbers of the MIDI Channels A and/or B and
+Control Channels are shown.
+
+MIDI CH B #% A %% CNT ## |
+
+Tone Name
+
+The Tone names used in the Patch currently
+selected are shown.
+
+Key Mode
+
+The Key Mode set in the Patch currently in use are
+shown. ’
+
+When the Split | mode (page 15) is selected, the
+set Split Point is shown.
+
+SPLIT LO=#%é% UP—ww%s
+
+» Pushing the PARAM Button will call the above
+indication sequencially.
+
+f. Tuning
+
+(1) Push the TUNE Button.
+
+I MASTER TUNE A= Hz
+
+(@ Rotating the Alpha Dial, tune the MKS-70 to the
+connected instrument.
+
+* The pitch is shown in the Display from A = 437to
+446Hz in 1Hz step, but actually changes much
+more finely.
+
+P You can change the pitch by using the Patch
+Memory/Number Button, setting only the
+lowest figure of the value.
+
+(@) Set the Protect Switch on the MKS-70 to the
+OFF position, then push the WRITE Button.
+
+| WRITE TUNE
+
+(@) Push the ENTER Button.
+
+The Display responds with as below, showing that
+the tuning is completed.
+
+| WRITTEN TUNE
+
+(5 Return the Protect Switch to the ON position.
+=== page 21 ===
+3. Editing Mode
+
+The Editing mode allows you to recall and edit the
+data written in the internal memory or on the
+memory cartridge.
+
+Pushing the EDIT Button (PATCH, TONE or MIDI)
+will light up the corresponding indicator, and the
+Display shows the name of the Patch Factor, Tone
+Parameter or MID! Function and the value. This is
+the Edit mode.
+
+wen | —= Patch Memory Editing Mode
+
+— Tone Editing Mode
+
+—= MIDI Editing Mode
+
+[ 1-Al 11 A B BALANCE S0
+
+1 - Value
+E — Factor Name
+Factor Number
+
+Pushing the same Edit Button will return the unit
+to the Playing mode.
+
+» Edited data does not remain in memory unless
+taking the appropriate Writing procedure
+explain on page 41. The edited Patch or Tone
+is erased when a different Patch or Tone, and
+the MIDI Factor is erased when the unit is
+switched off.
+
+a. Tone Editing
+
+A Tone consists of various Tone Parameters, so, a
+Tone can be edited by changing the values or set-
+tings of the parameters.
+
+There are two methods of Tone Editing:
+
+{1) Call the Patch to be edited and while actually
+listening to the sound, edit the Tone A and B
+of which the Patch consists.
+
+You can select the Tone A or B by using the » and
+<« buttons.
+
+{2) Call a Tone A or B and edit a single Tone while
+listening to the sound.
+
+Call the Tone to be edited in the Key Mode of
+either A Whole or B Whole. Even in other mode,
+you can edit a Tone by turning down the volume
+of the other Tone (See page 29).
+
+21
+=== page 22 ===
+PARAMETER TABLE
+DCO (Digitally Controlled Oscillator)
+
+DCO is the digitally controlled oscillator that con-
+trols the pitch and generates the waveforms that are
+the sound source of the synthesizers. Owing to its
+digital control system, this offers superior pitch
+stability compared to the VCO (Voltage Controlled
+
+Oscillator). the MKS-70 has 2 DCQO's.
+
+Parameter Data
+Numbafl Display Value
+
+Function
+
+a A T oA NI
+o NI ICrrrv ey
+
+This is to change the pitch range of the DCO in ex-
+act one octave steps from2'to 16’ (2, 4', 8",
+167).
+
+8’ is standard.
+
+b
+
+Ao 5
+
+L
+
+This is to choose the output waveform of the DCO.
+
+SAWT: A (Saw Tooth)
+PULS: Ln (Pulse Wave)
+SQUR: ru (Square Wave)
+NOIS: My (Noise)
+
+This changes the frequency (pitch) of the DCO, in
+semi-tone steps.
+*Variable Range: 12 (+1 Octave)
+
+DCO-2 LFO Depth
+
+a'!c"l T oa i,'_"n ’
+
+Ar Ly ot
+
+-
+
+[}
+V']
+
+~
+
+DCO-1 Envelope Depth
+
+| N | I YN
+1 A
+
+i1
+[N - iww
+
+DCO-2 Envelope Depth
+
+-
+o
+
+S
+
+1
+DCO-1 Range i
+oA R | l.']‘ﬁ_'jnn""i
+[ | A i\frr\H_J:
+DCO-2 Range i
+|
+|
+12 ICO01 WF 5T
+.
+DCO-1 Waveform i:""
+T AT e o
+[ A e (A" A
+' -
+DCO-2 Waveform ;,"J
+Al T oA Tl:nnj'_'i ]
+I Are. oLy ot [ A ! i
+DCO-1 Tune !
+:]I__: T THMEi
+B I o] O 2y B o L
+DCO-2 Tune
+] T 5
+M IC0 1 LFD
+DCO-1 LFO Depth
+i i B
+e SO0 LED
+
+When the LFO output is modulating the DCO, this
+parameter is used to adjust the depth of the modula-
+
+tion. For vibrato effect, select " 5INE " with the
+LFO Waveform.
+
+£33
+L4
+
+When the ENV output is modulating the DCO, this
+parameter is used to adjust the depth of the modula-
+tion.
+
+22
+
+Programmer
+
+B om e
+
+¥cbe
+
+[T
+
+;
+
+| Y L 9
+=== page 23 ===
+=
+
+UONRIBIE SO A0S
+
+st
+3
+
+oo
+
+OFF : All Keys have the same Envelope time.
+
+Parameter .
+— r{ Display \?a?ﬁz Function Programmer
+umbe
+o ] T v WA T i vt WA T T *X MOD:DCO-1 and DCO-2 affect each other,
+LJ A ALY 1FA U RS U pitch, harmonic contents and wave-
+1
+. O Y N form.
+Cross Modulation eyl
+4 ..._ * SNC 2: Both SYNC 1and X MOD work together.
+! nNE A
+R R e ;
+j « SNC 1: The pitch is determined by DCO-1, and
+% o B e the harmonic contents by DCO-2. The
+ELJ o waveform is determined by the DCO-2's
+: synchronization to DCO-1.
+I
+L}
+H * OFF: Each DCO-1 and DCO-2 can have different
+‘: pitch and waveform.
+i
+r',': [ Ti ;" 1 7 '{_" "!_ : i \ '1" IZ 11| The frequency (pitch) of the DCO-2 can be adjus- FINE TUNE
+1
+=l AL LD L i b _'Su ted with this parameter. '
+. ! | °®Variable range... + 50 cent
+DCO-2 Fine Tune L= i T
+o4 T T;f \if Jl'\'l I E 81 When the DCO’s pitch is controlled by the ENV, and
+-t . L ! ! the amount of the ENV- is controlled by Dynamics
+H - {Key Touch), this parameter adjusts the sensitivity ovAMCS
+A I -
+DCO Dynamics Range Ir r of Key Touch. (Note 1) o
+] i
+i A OFF/
+: '
+1
+! I 1
+i [
+1
+T T iy N T E 1 __ 4| This selects the polarity of the Envelope curve. Nor-
+L L Py o ! ! mally, M~ is used. In v mode, ADSR pattern
+. will be all inverted.
+DCO Envelope Mode Eop 4
+] CENV 1 A~
+P2 CIENV 1V
+E L2 DENV 2 AN
+o w2 tENV 2
+i
+Note 1 Note 2
+Depending on the position of the Dynamics Envelope Key Follow
+Range Selector, the tone color alteration o
+differs as shown below. | [ I |
+- @[V.i: i ..m
+m )
+
+@ :The highest Key A has the ENV time exactly half
+
+length of the lowest Key ©'s.
+(2):The Key B has the ENV time exactly ha
+the lowest Key D's.
+
+If length of
+
+(3): The Key ¢ has the ENV time exactly half length of
+
+the lowest Key D's.
+
+23
+=== page 24 ===
+MIXER
+
+This is where the volume balance of the DCO-1 and
+DCO-2 is controlled.
+
+Parameter Data
+= i Programmer
+Numbor Display Value Function 9
+i A RAT W T 1A This adjusts the level of DCO-1.
+[ [ A gt :
+|
+DCO-1 Level E £
+_: ‘-J _-I 10
+I__{ E.l :\? I ;: E 'l" llj = E This adjusts the level of DCO-2.
+— 1
+DCO-2 Level !
+: | i 2
+Lt hA T v 'I_" NI ! Lt I_t] When ENV controls the DCO-2's level, this sets the
+r tra n L 1vw ! amount of ENV signal.
+i
+DCO-2 Envelope Depth |
+1
+T
+l__if L_{ hat T v/ Tivw wi 3 i 3 When the DCO-2's level is controlled by ENV *
+rrion LN i & Depth and then by Dynamics, this sets the sen- >
+= 1 sitivity of the Key Touch. [NOTE 1] 1
+DCO-2 Dynamics Range ! Tl o
+| L
+LI O MT W Wi T "nF 1' 1 a| Normally, £~ isused, and in \~ mode, ADSR
+P LR I 4 prey e ! 1| pattern will be inverted.
+i MODE
+“ ! A
+DCO-2 Envelope Mode oL ooy ey T s e i |
+LN
+1 s uf
+T L AN S~k
+3 L] omiz tENV 2 A~
+! ~| w-2 tENV 2
+b T
+|
+VCF (Voltage Controlled Filter) The output signal goes to the Mixer then to the VCF
+to be filtered. Each VCF lets lower frequency har-
+monics pass and cuts off the higher ones. In other
+words, itis a usual low pass filter. By controlling
+the cutoff point and resonance, the waveform
+changes, thereby the tone color alters.
+Parameter D
+ata F i
+- unction Progr.
+umber Display Value o rogrammer
+SR R B I [ l.‘;ll: i A 3| The HPF (High-Pass Filter} is a filter that passes i
+U Free AR SR ! e higher frequency harmonics and cuts off the lower 3.
+T & 4 | ones. As you increase the value, cutoff point goes 4
+ngh pass Filter ,_" up, lower frequency harmonics being cut off. o+
+Cutoff Frequency i
+[ B VAN T 1| This is for changing the cutoff point of the VCF. A
+o 15 L..F .‘L, REN 95’] is Is for changing the cutoff point of the s roe
+
+Cutoff Frequency
+
+TEIPRSTTIEUDY RPN PR |
+
+i
+Ly
+
+you decrease the value, cutoff frequency will come
+down, and the waveform gradually becomes approx-
+imation of a sine wave, then the sound will fade out.
+
+24
+=== page 25 ===
+Parameter Data
+; Functi Programmer
+Number Display Value <tion g
+[ [V [ i This emphasizes the cutoff point. As you increase
+i g ¥ o : the value, the created sound will become more
+1 unusual, more electronic in nature.
+Resonance |
+]
+28 l__{ | F 1 ) E =i | This controls the cutoff point by the waveform
+- Vo Lo ] selected at the LFO section. Increasing the value
+1 deepens the modulation.
+LFO Depth : 107
+| S SR | 10
+1
+L e e YA, i This controls the cutoff point of the VCF in each note
+BOUNPUURE A | DN i with the ENV curve set in the ENV section. As you :
+i S increase the value, tone color within one note
+Envelope Depth ! changes more drastically.
+I o
+i
+Exg 15 [ Le 2w :I l'__: 1__t| This can shift the cutoff point by key position {pitch).
+e v L o ! At 100%, it prevents any inconsistency in the
+! harmonic contents caused by pitch alteration.
+Key Follow 5
+y : Parameter value 83 (=Programmer’'s Knob''8"")=
+: 100%
+i
+i
+]
+i
+1
+i
+[ B IV I Tive N T E o When the VCF is controlled by ENV and Key Touch
+v A brwrt - {Dynamics), this parameter determines the sensitivi-
+1 ty of the Key Touch. (Note 1) L
+Dynamics Range | o .
+]
+| 29
+| 4 orr
+|
+1
+I I N e
+o
+LI v B VA i ha T T ! I .. 4| Thisis to select the polarity of the Envelope curve
+0 oL L i | that controls VCF. Usually £~ may be used. In
+1 \~ mode, ADSR pattern will be inverted. e
+A
+Envelope Mode Y f ~ ]
+i T ENV1 A~ 51
+A | .\ A Vit
+' L
+i T2 ENV2 AN
+! hy }
+VCA (Voltage Controlled Amplitier)/ After filtered in the VCF, the signal is fed to the VCA
+Ch where the valume (amplitude) of the sound is
+orus controlled.
+Parameter .
+n \? alta Function Programmer
+Nurnbarl Display alue
+EVEL
+[ [ T o I e B 1 11| This is to adjust the volume level, and can be effec- -
+0o v oL v L ~! ! tively used in the writing mode. e
+i If it is set too high, sound may be distorted.
+VCA Level i S =
+: T .
+: [
+
+25
+=== page 26 ===
+Parameter Data
+. Functi Programmer
+Number Display Value wnction 9
+- |
+[ (A M T IIT Wi ks 7| Thisis to select whether to control the VCA by the wiide
+Lt v Ly e !“”" L signal from the ENV -2 ( A~ ) or by the Gate i
+) __ | signal { L ). E:_":g
+VCA Mode H I E o=
+V
+| [ Ty N f o This parameter determines the sensitivity of the Key
+£ v oL Ao : - Touch {Dynamics effect). (Note 1)
+- : b DYNAMICS
+VCA Dynamics Range o ¥
+i 2.
+1 .
+Il ’
+i
+[
+Lo
+[ [ N O O i b 2: Rich Chorus effect is obtained.
+L Lrurvey 2 ! c 1: Expansive Chorus effect is obtained.
+! OFF: Chorus is off Hooe
+Chorus Mode | 1 TZE
+: OFF
+e
+P
+LFO (Low Freq uency Oscillator) This oscillator generates extremely low frequency,
+s0 produces a vibrato or growl effect by controlling
+the DCO or VCF.
+Parameter
+] Data Function Programmer
+Numbeli Dlsp'av Value
+B (T il v (s : - T w1 7| This is for selecting the LFO output waveform.
+I
+[ g A" i LN
+i o
+T rTE 1 1) SINE: Sine W
+LFO Waveform I i ineWavel 20
+| SQUR: r_ (Square Wave) o
+I
+(3 N1 T1| RAND: Random
+AN AER BT]
+= I | T 0 03w i 1 1| This sets the time needed for the modulation by the
+i
+T GO USUN [ sy SO —ISJ LFO to start.
+. i Mo
+Delay Time ; o :
+; 5
+B o A N a SRR v Y o B Y i 7 1] This sets the rate (frequency) of the LFO.
+(s AR S S B £ B el - ¥
+- :
+1177
+Rate i L
+I
+
+26
+=== page 27 ===
+ENV (Envelope Generator)
+
+This generates the control voltage (Envelope) which
+controls the DCO, VCF and VCA, therefore, alters
+the pitch, tone color and volume in each note.
+
+Paral:neter Data Function Programmer
+Numbed Display Value
+(] YRR | OTT 5 This determines the time required for the voltage to g
+oo L rvy ' R ; reach its maximum from the moment the key is
+‘I played. i
+ENV-1 Attack Time |
+__lt 5
+[ W T T
+H1oe NV o HT j
+J o
+[}
+ENV-2 Attack Time !
+1
+i ’.'.'f [ W ": T 'I‘l i This determines the time required for the voltage to seenr
+e Lotvy L L : drop from the maximum to the sustain level.
+: 0
+ENV-1 Decay Time i
+o
+] 5
+[ ) [ Y T g W
+TE v e Bk i
+'; 0
+ENV-2 Decay Time i S
+¥ I
+[ [ Y A | i ™1 11| This sets the sustain level to which the voltage falls
+L L1y w I LI A ! Lt L1 at the end of the decay time. Therefore, at its max- SUSTAM
+ul imum setting, Decay Time Knob has no effect. 0
+ENV-1 Sustain Level |
+[l
+i s
+[ | Zowhibe 7 [N I B
+it il B T e Jua
+- [:]
+1
+ENV-2 Sustain Level |
+—]
+g Chits A i | | This sets the time needed for the voltage to reach -
+LT Zave L e SN j zero from the moment the key is released. e
+] 0
+” i
+ENV-1 Release Time |
+|
+5
+[}
+94 ENVE REL
+L o
+|
+ENV-2 Release Time !
+I
+e A | [N Y | ™3 This changes the time required for an ENV curve to
+D0 2Ny 0 e ' ! complete its curve (= ENV time). At OFF, all the
+1 pitches have the same ENV time. As the value is oY
+ENV-1 Key Follow 1 B increased, higher kéys have shorter ENV time. {Note
+\ 2) 5
+| 3
+o Do W | W Y, i A ;
+Y5O BNV I\Ei : H i
+i)
+i
+1
+ENV-2 Key Follow b
+
+27
+=== page 28 ===
+28
+
+Tone editing can be done quicker and easier by
+using the optional programmer PG-800, but even
+without it, it can be done by calling each parame-
+ter by assigning the relevant parameter number
+and changing the value.
+
+1) Editing without using the
+programmer
+
+(@ Push the TONE of the Edit Buttons.
+(@ By pushing the relevant buttons of the Patch
+
+Memory/Number Buttons @, assign the
+number of the parameter to be edited.
+
+rl’m Highest figure —
+d / Lower figure
+
+(@ While actually listening to the sound, change
+the value of the parameter.
+
+Value
+
+@ To continue to edit other parameters, repeat
+the steps (2 and (@) as many times.
+
+» To call parameter, you can use the Alpha Dial
+instead of the Number Buttons @. Push the
+TONE then the PARAM Buttons, and rotate
+the Alpha Dial until the parameter you want is
+shown in the Display. Then push the VALUE of
+the Edit Buttons and change the value with
+the Alpha Dial.
+
+(® When editing is completed, push the TONE
+Button to return to the Playing mode.
+
+2) Editing with the programmer
+PG-800
+
+Editing will be much easier by using the program-
+mer PG-800.
+
+(@ As shown below, set up the programmer and
+
+the MKS-70 using the 6P DIN cable supplied
+with the PG-800.
+
+PROGRAMMER
+
+(@ By moving the control knobs and switches on
+the programmer’s panel, edit the Tone to your .
+taste.
+
+Here, you can turn the MKS-70 to the Editing
+mode by pushing the TONE Button, so that the
+Display shows the name and the value of the
+parameter currently in use.
+
+When the switch or button on the programmer is
+even slightly moved, the value of the relevant
+parameter is changed. In other words, the value of
+the parameter remains intact if the relevant switch
+or the button is not moved at all.
+
+The MKS-70 features Manual mode in which the
+whole panel setting on the programmer decides
+the Tone. That is, existing Tone written in memory
+has nothing to do with your sound synthesis. To
+turn the MKS-70 to the Manual mode, simply push
+the Manual Button on the programmer.
+
+* The programmer does not work when the MKS-
+70 is set to the Writing mode or Bulk Damp
+mode {see page 45).
+=== page 29 ===
+» If the Write Button on the programmer is acci-
+dentally pushed during Tone editing, the
+edited Tone will automatically rewrite the
+Tone previously written. To avoid this, be sure
+to set the Protect Switch on the MKS-70 to the
+PROTECT position (see page 40).
+
+3) Recalling a Tone
+
+“Recalling a Tone” is the function which can be
+used during Tone editing. While you are editing a
+Tone, you may want to call the original Tone
+which is intact, to probably compare it with the
+one you have edited.
+
+PROCEDURE
+(@ Push the » button if editing the Tone A and
+
+push <« button if editing the Tone B, and the
+original Tone will be called.
+
+| LR SRS RECALL
+
+(@ Push the same button pushed in the step (1) to
+return to the edited Tone.
+
+* Naturally, the recalled Tone cannot be edited.
+
+ERE R R R ’
+
+b. Patch Editing
+
+1) Patch Factors
+
+® Tone
+
+l 1-A1 23l A TONE NUMBER LR |
+
+| 41 BE TONE NUMBER * % & |
+1-100
+
+These Factors set the Tone Numbers of Tones A
+and B.
+
+* The Tone Factor includes the Tone Number, but
+it does not include the contents (parameters) of
+the Tone.
+
+] 11 A B BALANCE * *
+
+00-99
+
+This Factor determines the volume balance of the
+Tone A and the Tone B. When the value is set
+around 50, the volumes of the both Tones are the
+highest, and as the value increases, the Tone B's
+volume decreases, the Tone A's volume remain-
+ing the highest. That is, when the value in the Dis-
+play is 99, only the Tone A will be heard. When the
+value is smaller than 50, the opposite effect will be
+obtained.
+
+I 32
+
+A CHROMATIC SHIFT W |
+| 42 B CHROMATIC SHIFT * kR l
+~24-00—+24
+
+These Factors can shift the pitches of the Tone A
+and Tone B separately in semi-tone steps in the
+range of 4 octaves; 2 octaves upper and lower. If
+the key exceeding AO to C8 is played, it will be
+substituted by the highest or the lowest octave
+within the range.
+
+29
+=== page 30 ===
+30
+
+e Key Mode
+
+| 17 KEY MODE LR
+
+DUAL
+T-VOICE
+X-FADE
+
+A WHOLE
+B WHOLE
+SPLIT
+
+» See page 14,
+
+12 DUAL DETUNE ]
+
+----- 50—00— +50
+
+When the Key Mode is set to Dual, this Factor can
+detune the Tone B from the Tone A, At “ + " value,
+the Tone B’s pitch is raised and at “—" value, itis
+lowered.
+
+e Split Point
+
+| 13
+
+UPPER SPLIT POINT * l
+| 14 LOWER SPLIT POINT *EH |
+A0-C8
+
+These Factors are the Upper Split Point and the
+Lower Split Point in the Split | mode (see page 15).
+
+The Upper Split Point sets the lowest key number,
+and the Lower Split Point sets the highest key
+number. The signal higher than the Upper Split
+Point will play the Tone A and the signal lower
+than the Lower Split Point will play the Tone B.
+The value is shown with the octave and the note
+name; the lowerst note is A0 and the highest note
+is C8 and the middle C is C4. ("+" indication
+represents #.)
+
+» The Split Point can also be set by sending the
+Key On message from the connected MIDI
+controller, as well as using the Alpha Dial on
+the MKS-70. Call the relevant Factor, then play
+the appropriate key on the keyboard while
+holding down the C button of the Patch
+Memory Buttons @.
+=== page 31 ===
+° Key Assign
+
+The MKS-70 has six modules for the Tone A and
+another six for the Tone B, altogether twelve
+modules. The following Factors determine how to
+assign these modules to the keys played.
+
+In the MIDI Mono mode, these Factors are irrelevant.
+
+l 33 A KEY ASSIGN Wk kR |
+
+{ 43 B KEY ASSIGN LR ‘
+
+POLY 1
+POLY 2
+UNISON 1
+UNISON 2
+MONO 1
+MONO 2
+
+POLY 1
+
+This mode turns the MKS-70 to six voice
+polyphonic, assigning one module to each key pres-
+sed. This mode is ideal for the sound whose
+envelope curve is similar to the piano’s or guitar's,
+therefore should be selected for usual performance.
+
+POLY 2
+
+This mode is very similar to Poly 1, assigning only
+one module to each key played. However, the
+same module as assigned to the key previously
+played is assigned to the note played later. So, this
+mode is ideal for the preformance with portamento
+effect.
+
+UNISON 1
+
+In this mode, two sound modules are assigned to
+each key, therefore the created sound is richer than
+Poly mode. That is, each of the Tones A and B
+becomes three voice polyphonic.
+
+UNISON 2
+
+This is similar to the Unison 1 mode, but one of the
+two modules is one octave lower than the other,
+therefore creating even fatter sound than Unison 1.
+
+MONO 1
+
+This mode turns each of the Tones A and B to a
+single voice synthsizer that assigns one module to
+each key. When more than one key is played at a
+time, the last key has priority.
+
+MONO 2
+
+This mode turns each of the Tones A and B to the
+monophonic synthesizer that assigns all six modules
+to one key pressed. When more than one key is
+played at a time, the last key has priority.
+
+Key Modes and Key Assign Modes
+<DUAL>
+
+— Each of Tone A and Tone B is played in the
+individual Key Assign mode.
+
+<TOUCH VOICE SELECT>
+
+— The Key Assign set with “43 B KEY ASSIGN” is
+ignored, and both of Tones A and B are played
+in the Key Assign mode set with “33 A KEY
+ASSIGN".
+
+<CROSS FADE>
+
+— The Key Assign set with “43 B KEY ASSIGN” is
+ignored, and both of Tones A and B are played
+in the Key Assign mode set with "33 A KEY
+ASSIGN”,
+
+<A WHOLE>
+
+— The Key Assign set with “33 AKEY ASSIGN" is
+ignored, and both of Tones A and B are played
+in the Poly 1 Key Assign mode when the “37 A
+PORTAMENT" is set to OFF, and played in Poly
+2 mode when the Portamento is ON.
+
+31
+=== page 32 ===
+32
+
+<B WHOLE>
+
+— The Key Assign set with "43 B KEY ASSIGN" is
+ignored, and both Tones are played in Poly
+1 mode when “47 B PORTAMENTO is OFF,
+and played in Poly 2 when the Portamento is
+ON.
+
+<SPLIT>
+
+— Each of Tones A and B is played in the indi-
+vidual Key Assign.
+
+| 34
+
+A UNISON DETUNE * & |
+I 44 B UNISON DETUNE * ok |
+~50-00-+50
+
+When the Key Assign is UNISON 1 or UNISON 2,
+this Factor can detune one of the two modules.
+”+" raises the pitch and “ —" lowers.
+
+e Total Volume
+
+| 18 TOTAL VOLUME * * |
+
+00-99
+
+This Factor allows to set an individual volume of
+each Patch. This is useful to reduce the volume dif-
+ference between the Patches.
+
+l 23
+
+e Aftertouch
+
+Aftertouch is the change caused by playing the
+key harder after a usual manner. The MSK-70
+features three Aftertouch effects, vibrato, bril-
+liance and volume. The sensitivity of each After-
+touch can be set here. All the three Aftertouch
+effects can be obtained at a time, if you like.
+
+AFTER TOUCH VIB * ®
+
+| 21
+
+00-99
+
+Aftertouch causes the vibrato effect. At 00, no
+effect is obtained, and increasing the value
+deepens the effect.
+
+22 AFTER TOUCH BRI * *
+
+0099
+
+Aftertouch causes the brilliance effect. At 00, no
+effect is obtained, and increasing the value
+deepens the effect.
+
+AFTER TOUCH VOL W j
+
+00-99
+
+Aftertouch causes volume alteration. At 00, no
+
+" effect is obtained, and increasing the value
+
+deepens the effect.
+=== page 33 ===
+e Hold
+
+| 35 A HOLD o w I
+
+r- 45 B HOLD * J
+“ON
+OFF
+
+When the MKS-70 is receiving the Hold message
+from the MIDI IN, these Factors can turn on or off
+the Hold effect separately for the Tone A and Tone
+B.
+
+e Modulation
+
+| 36 A LFO MOD DEPTH * |
+I 46 B LFO MOD DEPTH *
+00-99
+
+When the MKS-70 is receiving Modulation mes-
+sage from the MIDI IN, these Factors can set the
+depth of the Vibrato effect separately for the Tone
+A and Tone B. At 00, no effect is obtained, and
+increasing the value deepens the effect.
+
+¢ Portamento
+
+] a7 A PORTAMENTO * 1
+
+| 47 B PORTAMENTO * 1
+ON
+OFF
+
+When the MKS-70 is receiving Portament mes-
+sage from the MIDI IN, these Factors can turn on
+or off the Portamento effects separately for the
+Tone A and Tone B.
+
+| 15 PORTAMENTO TIME ¥k
+
+00-99
+
+This Factor controls the portamento time. Higher
+value is longer portamento time.
+
+e Bender
+
+| 38 A BENDER EE R |
+
+L 48 B BENDER * I
+ON
+OFF
+
+When the MKS-70 is receiving Bender message
+from the MIDI IN, these Factors can turn on or off
+the Bender functions separately for the Tone A
+and Tone B.
+
+33
+=== page 34 ===
+34
+
+16 BEND RANGE * l
+
+2:3-4-7-12
+
+When the MKS-70 is receiving Bender message
+from the MIDI IN, this Factor sets the maximum
+effect of the Bender. The value represents semi-
+tone; 2 is the major 2nd 3 is the minor 3rd, 4 is the
+major 3rd, 7 is the perfect 5th and 12 is one octave.
+When using the MIDI Guitar System, 12 may be
+the optimum value. Also, be sure to set the Bend
+range of the guiter system to the MKS-70’s.
+
+* The JX-10 does not work properly with the MKS-
+70’s catridge whose Bender Range is set to 12.
+This is because the JX-10's bend range is less
+than one octave, so change it to any other value.
+
+e Chase Play
+
+Chase Playing function can play one of the two
+Tones slightly later than the other Tone or repeat
+playing the sound. This function, therefore is avail-
+able only in the Dual mode. Depending on the
+delay time and the Tone in use, the effects created
+differ: delay like effect, sound-on-sound like effect
+etc.
+
+51 CHASE PLAY LEVEL * * I
+
+00-99
+
+This Factor sets the level of the delayed sound
+(= Tone B).
+
+I 52 CHASE PLAY MODE o R
+
+A-B-A-
+A-B-B-
+
+This Factor determines in what sequence the
+delayed sound should be palyed.
+
+A-B-A-: Inthis mode, Tone A is played first, then
+Tone B, Tone A, Tone B, Tone A and so
+on.
+
+A-B-B-: In this mode, Tone A is palyed first, then
+Tone B is played repeatedly.
+
+A-B: In this mode, Tone A is first played, then
+
+Tone B. That is all to be played.
+
+53 CHASE PLAY TIME '
+
+01-99
+
+This Factor sets the time between the first (Tone
+A) and the second (Tone B) sounds. Higher value
+is the longer time.
+
+| 54
+
+CHASE PLAY SWITCH ek
+
+ON
+OFF
+
+This Factor turns on or off the Chase Playing func-
+tion. If the Patch of the Chase Play ON is selected
+here, the Chase Play Button lights up, engaging
+the Chase Playing function.
+=== page 35 ===
+Patch Factor Table
+
+1
+
+A/B BALANCE
+
+12
+
+DUAL DETUNE
+
+13
+
+UPPER SPLIT POINT
+
+14
+
+LOWER SPLIT POINT
+
+PORTAMENTO TIME
+
+BEND RANGE
+
+KEY MODE
+
+TOTAL VOLUME
+
+21
+
+AFTER TOUCH VIB
+
+22
+
+AFTER TOUCH BRI
+
+23
+
+AFTER TOUCH VOL
+
+3
+
+ATONE NUMBER
+
+41
+
+B TONE NUMBER
+
+32
+
+A CHROMATIC SHIFT
+
+42
+
+B CHROMATIC SHIFT
+
+33
+
+AKEY ASSIGN
+
+43
+
+B KEY ASSIGN
+
+AUNISON DETUNE
+
+B UNISON DETUNE
+
+35
+
+AHOLD
+
+45
+
+BHOLD
+
+36
+
+A LFOMOD DEPTH
+
+46
+
+B LFOMOD DETPH
+
+w
+
+A PORTAMENTO
+
+a7
+
+B PORTAMENTO
+
+38
+
+A BENDER
+
+B BENDER
+
+51
+
+CHASE PLAY LEVEL
+
+52
+
+CHASE PLAY MODE
+
+53
+
+CHASE PLAY TIME
+
+CHASE PLAY SWITCH
+
+2) How to edit the Patch Factors
+(D Push the PATCH of the Edit Buttons.
+(@ Using the Patch Memory/Number Buttons (1
+
+to 8), assign the number of the Factor to be
+edited.
+
+J]'n) Highest figure —
+Lower figure
+
+(@ By rotating the Alpha Dial, change the value of
+the Factor.
+
+—— Rt
+
+Value
+
+@ To continue to edit other Factors, repeat the
+steps (2 and @) as many times.
+
+P> To select the Factor to be edited, you can use
+the Alpha Dial instead of the Patch Memory/
+Number Buttons. After pushing PATCH, then
+the PARAM buttons, rotate the Alpha Dial
+until the Factor you want appears in the
+Display, then push the VALUE of the Edit
+Buttons. Now, change the value by rotating
+the Alpha Dial.
+
+(3 When the editing is completed, push the
+PATCH Button to return to the Playing mode.
+
+Now, the Patch Number flashes showing that the
+Patch is now edited but not yet written into
+memory.
+
+356
+=== page 36 ===
+36
+
+¢. Naming
+
+A Tone can be named using up to 10 letters, and a
+Patch up to 18 letters.
+
+(® Make sure that the MKS-70 is in the Editing
+mode.
+
+*If naming a Tone, using the » or <« Button,
+select either the Tone A or B which is to be
+
+renamed.
+
+* The MKS-70 is in the Editing mode when the
+TONE or the PATCH Button is lit.
+
+(@ Push the NAME Button.,
+
+Patch Naming
+
+| I-Al ELECTRIC PIANO 1 _1
+
+Tone Naming
+
+| I-Al1 TONE-A 39 HARMO 1 |
+
+® Move the cursor to the letter to be changed
+using the P or « Button, then write the letter
+with the Alpha Dial or the Patch Memory/
+Number Buttons.
+
+The letters available are as follows:
+
+Alphabets
+
+Number and Signs
+SPACE  — * g TR 9 0
+
+A [:] [+ [} E F G H
+
+(@ When the naming is completed, take the
+appropriate writing procedure that varies
+depending on whether you are writing a Tone
+or a Patch. (See page 41.)
+
+* If you fail to write the Tone or Patch, the name
+will be erased.
+
+* Please do not take the naming procedure in the
+middle of editing, or the edited -data will be
+rewritten.
+=== page 37 ===
+d. Setting MIDI Functions
+
+1) MIDI Functions
+¢ Mode
+
+I 11 MODE LEE R R E R RS
+
+OMNI OFF POLY
+OMNI OFF MONO
+
+This Function selects one of the MIDI modes;
+POLY or MONO. Usually select Poly mode, and
+select Mono mode when the guitar controller is
+used.
+
+-* The MKS-70 is always in the OMNI OFF mode.
+
+e Channel
+
+‘ 21 CHANNEL A * * |
+
+r 31 CHANNEL B * # J
+1-16
+
+This Function selects Channel A or B.
+
+12 CONTROL CHANNEL *
+
+MIDI Control Channel number should be set in the
+following cases:
+
+(1) To change Patches with the Program Change
+message
+
+(2) To transfer the System Exclusive
+
+e Program Change Receive
+
+This Factor is to determine how the Program
+Change messages should work.
+
+PATCH PROG CHANGE o w
+
+‘ 13
+
+OFF
+
+When this Function is ON, the Program Change
+message sent on the Control Channel works to
+change the Patch Numbers on the MKS-70.
+
+The Patch Numbers on the MKS-70 correspond to
+the Program Change Numbers as shown below.
+
+Received Program Selected
+
+Change Number Patch Number
+1 1 A1
+64 1 H8
+65 C A1
+128 C H8
+
+37
+=== page 38 ===
+38
+
+| 22 A PROG CHANGE LR |
+
+| 32 BE PROG CHANGE * ¥ # |
+ON
+OFF
+
+When the Function 22 is ON, the Program Change
+message sent on the Channel A changes the Tone
+A. When the Function 32 is ON, the Program
+Change sent on the Channel B changes the Tone B.
+
+The Tone Numbers on the MKS-70 correspond to
+the Program Change Numbers as shown below.
+
+Received Program Selected
+Change Number Tone Number
+1 !
+50 50
+100 100
+
+* When either the Channel A or Channel B is set to
+Control Channel Function ON, the Program
+Change message sent on that channel will
+change the Patches.
+
+e Aftertouch
+
+1 23 A AFTER TOUCH * ok I
+
+; 3z B AFTER TOUCH L x |
+ON
+OFF
+
+This Function selects whether to receive or ignore
+the Aftertouch message.
+
+¢ MIDI Volume
+
+I 24 A MIDI VOLUME * |
+
+| 34 B MIDI VOLUME * |
+OMN
+OFF
+
+This Function selects whether to receive or ignore
+the MIDI Volume message.
+
+e System Exclusive
+
+| 14 SISTEM EXCLUSIVE *
+
+ON
+OFF
+
+This Function selects whether to receive or ignore
+the System Exclusive message.
+
+> For the detailed explanation on the System
+Exclusive, refer to page 44.
+=== page 39 ===
+MIDI Function Table
+
+1M
+
+MODE
+
+CONTROL CHANNEL
+
+PATCH PROG CHANGE
+
+SYSTEM EXCLUSIVE
+
+21 | CHANNEL A 31 | CHANNELB
+
+22 | APROG CHANGE 32 | BPROG CHANGE
+23 | AAFTER TOUCH 33 | BAFTER TOUCH
+24 | AMIDIVOLUME 34 | BMIDIVOLUME
+
+2) Setting MIDI Functions
+(D Push the MIDI of the Edit Buttons.
+@ Using the Patch Memory/Number Buttons 1 to
+
+5, assign the number of the MIDI Function to
+be edited.
+
+b
+
+Highest figure — Lower figure
+
+(3 By rotating the Alpha Dial, change the value.
+
+@ To continue to edit other MIDI Functions,
+repeat the steps (@) and (@.
+
+P> To select a Function, the Alpha Dial can be
+used instead of the Patch Memory/Number
+Buttons. Push the MIDI Button then the
+PARAM Buttun, then rotate the Alpha Dial
+until the Function you want appears in the Dis-
+play. Then push the VALUE of the Edit Buttons
+and change the value with the Alpha Dial.
+
+(5) When the editing is completed, push the MIDI
+Button to return to the Playing mode.
+
+The edited data will be retained until the unit is
+turned off.
+
+39
+=== page 40 ===
+40
+
+4. Writing Mode
+
+Writing mode allows to write the edited data into
+the internal memory or onto the memory car-
+tridge.
+
+® Protect Switch
+
+To write the date into the internal memory, set the
+Protect Switch on the MKS-70 to the OFF position,
+and to write onto the memory cartridge, set the
+Protect Switch on the cartridge to OFF.
+
+Protect Switch ON
+
+Usually, the Protect Switch should be set to the
+ON position to prevent accidental loss of the data
+in memory. With the Protect Switch set to ON,
+pushing the WRITE Button causes the Display to
+respond with as shown below, without the data
+being written.
+
+MEMORY PROTECTED
+
+Protect Switch OFF
+
+OFF position should be selected when writing the
+data into memory. The switch, however, should
+be returned to the ON position after writing with-
+out fail.
+
+e Memory Cartridge
+
+Patches (A1 to H8), Tones (1 to 50) and MIDI Func-
+tions can be written into the memory cartridge.
+
+Before connecting or disconnecting the memory
+cartridge, be sure to set the Protect Switch on the
+cartridge to the ON position.
+
+As shown in the picture, securely connect the car-
+tridge to the MKS-70 with the Protect Switch side
+facing upward.
+
+Protect ON
+
+JX-8P's Memory Cartridge
+
+The memory cartridge of the JX-8P “"M-16C" can
+be used as Tone Banks for the MKS-70. The JX-8P
+has only 32 Tones from Memory Numbers 1 to 32,
+therefore, assigning other number than 1 to 32 will
+cause the Display to respond with:
+
+SELECT NO. 1-32 J
+
+Reassign an appropriate Memory Number.
+=== page 41 ===
+JX-10's Memory cartridge
+
+The JX-10's memory cartridge for the Voice data
+(not for the sequencer data) can also be used
+with the MSK-70. However, the MIDI Functions of
+the JX-10 cannot be transferred to the MKS-70.
+Also, writing MIDI Functions on the MKS-70 does
+not erase the MIDI Functions on the JX-10.
+
+The Patch Factors “61-68 MIDI SEND"” cannot be
+used on the MKS-70.
+
+Other Memory Cartridge cannot be used with the
+MKS-70.
+
+If using any cartridge other than the above two
+types, the following error message will be shown
+in the Display.
+
+MISMATCH
+
+If you wish to erase the previous data written on
+the cartridge and write the MKS-70's data on it,
+take the same Writing procedure twice more. The
+first time, the Display shows the same indication,
+and the second time, the writing is executed.
+
+When a brand new cartridge is used, the same
+error message is shown in the Display. Take the
+same procedure as above.
+
+B Writing Procedure
+
+You may normally enter to the Writing mode from
+the Editing mode, as you may wish to write the
+edited data. To enter to the Writing mode from the
+Playing mode, simply push the relevant Edit But-
+ton before pushing the WRITE Button.
+
+» Pushing the WRITE Button in the Playing
+mode will cause the Display to respond with:
+
+WRITE MODE
+
+Now, push the relevant Edit Button. {The indicator
+lights up.)
+
+41
+=== page 42 ===
+42
+
+a. Writing a Tone
+
+1 to 50 Tone Numbers can be rewritten, but 51 to
+100 are non-volatile. This fact applied to the Tones
+on the cartridge.
+
+If any of the Tone Numbers 51 to 100 is assigned,
+the Display responds with:
+
+| SELECT NO. 1-50 |
+
+Reassign the appropriate Tone Number.
+
+(@ Set the Protect Switch on the destination mem-
+ory (either the MKS-70 or the cartridge) to the
+OFF position.
+
+@ Push the WRITE Button.
+
+I WRITE TONE TO CART 39 OK? I
+
+The Tone Number currently in use is shown at the
+underlined position.
+
+To write the Tone to other Tone Number:
+
+® Select the destination memory (either the
+internal memory or the memory cartridge) by
+pushing the Cartridge Button. Then using the
+Patch Memory/Number Buttons 0 to 9, assign
+the Tone Number where the Tone is to be
+written, then push the ENTER Button.
+
+@ Push the ENTER Button,
+
+To write the Tone to the Tone Number currently
+shown in the Display:
+
+| WRITTEN TONE
+
+@ Push the ENTER Button.
+
+The Display shows that the writing is completed
+then returns to the Playing mode indication.
+
+b. Writing a Patch
+
+(M Set the Protect Switch on the destination mem-
+ory {either the MKS-70 or the cartridge} to the
+OFF position.
+
+(2 Push the WRITE Button.
+
+I WRITE PATCH TO CART Al OK? I
+
+The Patch currently in use is shown at the under-
+lined position.
+
+To write the Patch to other location:
+
+@ Select the destination memory (either the
+internal memory or the memory cartridge) by
+pushing the Cartridge Button. Then using the
+Patch Memory/Number Buttons 0 to 9, assign
+the location (Patch) where the Patch is to be
+written.
+
+@ Push the ENTER Button.
+
+To write the Patch to the location (Patch) currently
+shown in the Display:
+
+@ Push the ENTER Button.
+
+I WRITTEN PATCH
+
+The Display shows that the writing is completed
+then returns to the Playing mode indication.
+
+* When writing is completed, be sure to return
+the Protect Switch to the ON position.
+=== page 43 ===
+c. Writing MIDI Functions
+
+(@ Set the Protect Switch on the MKS-70 to the
+OFF position.
+
+(@ Push the WRITE Button.
+(@ Push the ENTER Button.
+® Return the Protect Switch to the ON position.
+* The MIDI Functions cannot be directly written on
+
+the cartridge, but can be transferred from the
+internal memory of the MKS-70.
+
+d. Saving and Loading
+
+The entire data of 64 Patches, 50 Tones and MIDI
+Functions can be transferred from the internal
+memory to the memory cartridge (=saving) or
+vice versa (=loading).
+
+You should enter to the saving or the loading
+mode from the Playing mode.
+
+e Saving
+
+Saving is transferring the data from the internal
+memory of the MKS-70 to the memory cartridge.
+
+(1) Make sure that the Protect Switch on the MKS-
+70 is set to the ON position.
+
+(@ Set the Protect Switch on the memory car-
+tridge to the OFF position.
+
+@ Push the WRITE Button.
+
+| WRITE MODE
+
+(@ Rotate the Alpha Dial until the Display
+responds with:
+
+| COPY INTERNALMEMORY TO CARTRIDGE
+
+(® Push the ENTER Button.
+
+When the saving is done, the Display returns to
+the Playing mode indication.
+
+(® Return the Protect Switch on the cartridge to
+the ON position.
+
+43
+=== page 44 ===
+44
+
+e Loading
+
+Loading is the transferring the data from the car-
+tridge to the internal memory.
+
+(D Make sure that the Protect Switch on the car-
+tridge is set to the ON position.
+
+(@ Set the Protect Switch on the MKS-70 to the
+OFF position.
+
+@ Push the WRITE Button.
+
+| WRITE MODE 1
+
+@ Rotate the Alpha Dial until the Display
+responds with:
+
+| COPY CARTRIDGE TO INTERNALMEMORY
+
+(® Push the ENTER Button.
+
+When the loading is completed, the Display
+returns to the Playing mode indication.
+
+(® Return the Protect Switch on the MKS-70 to the
+ON position.
+
+5. System Exclusive
+
+Using the MIDI System Exclusive, the Patch and
+Tone data in the MKS-70’s internal memory can
+be transmitted to the receiver device. However,
+the receiver device must have the function of
+receiving the data. Here, we use the MKS-70 as a
+receiver.
+
+" To transmit and receive System Exclusive, take
+
+the following procedure first.
+
+(O Match the MIDI Control Channel numbers of
+the two MKS-70’s.
+
+@ Set the MIDI Function “14 SYSTEM EXCLU-
+SIVE” on the both MKS-70's to ON.
+
+Nowv, take the following procedure, and the trans-
+mitter MKS-70 will transmit the corresponding
+data, and the receiver will receive it and therefore
+edited. (Bulk Damp explained later will replace the
+previous data in the receiver's memory.)
+
+Patch Selection with System Exclusive
+
+® This does not include the Patch selection with
+the Program Change message.
+
+The whole data of the selected Patch is transmit-
+ted:
+
+Patch Number
+
+Patch Name
+
+Values of all the Patch Factors
+
+Values of all the Parameters of Tone A used in
+the selected Patch
+
+Values of all the Parameters of Tone B used in
+the selected Patch
+
+If the receiver MKS-70 is set to the Playing mode,
+the Display shows the flashing Patch Number and
+the Tone Numbers of the selected Patch instead of
+the usual Patch indication.
+
+I-A1 ELECTRIC PIANO 1 39 83.
+
+Fleﬁ‘mg Flashing Flashing
+=== page 45 ===
+Tone Selection with System Exclusive
+
+e This does not include the Tone selection with
+the Program Change messages.
+
+The whole data of the selected Tone will be trans-
+ferred:
+
+Tone Number
+Tone Name
+Values of Tone Parameters
+
+If the receiver is set to the Playing mode, the
+selected Tone Number will flash.
+
+1-Al1 ELECTRIC PIANO 1 39. 83 I
+
+Flashing
+
+Editing Patch Factors or Tone Parameters with
+System Exclusive
+
+The edited values of the Patch Factors or Tone
+Parameters are transferred.
+
+If the receiver is in the Playing mode, the selected
+Patch Number or the Tone Number(s) flashes.
+
+e Bulk Damp
+
+Bulk Damp is transferring all the 64 Patches and 50
+Tones stored in the internal memory to the
+receiver device.
+
+* While in Bulk Damp, the MKS-70 cannot be
+played.
+
+<How to Bulk Damp>
+
+Set the Protect Switch on the receiver to the OFF
+position, then take the following procedure on the
+transmitter.
+
+(D Push the MIDI Button.
+
+The indicator on the MIDI Button lights up.
+
+@ Push the WRITE Button.
+
+The Display responds with:
+
+| WRITE MIDI
+
+@ Rotate the Alpha Dial until the Display
+responds with:
+
+| MIDI BULK DUMP
+
+(@ Push the ENTER Button.
+
+Now, Bulk Damp is executed, and the Display of
+the receiver responds with:
+
+BULK LOAD
+
+LMID[
+
+* While the above indication is shown in the Dis-
+play, the MKS-70 cannot be played.
+
+* Return the Protect Switch on the receiver to the
+ON position.
+
+45
+=== page 46 ===
+46
+
+[3] ERROR MESSAGES
+
+1) MEMORY PROTECTED
+
+When this error message is shown in the Display,
+the Protect Switch of the destination memory is
+set to the On position (during the Writing mode).
+
+Set the relevant Protect Switch to the OFF posi-
+tion, and repeat the writing procedure,
+
+2) INSERT CARTRIDGE
+
+The cartridge is not properly connected.
+
+Securely and correctly connect the cartridge to the
+MKS-70, and repeat the procedure.
+
+3) MISMATCH
+
+The cartridge connected is not appropriate for
+what you are going to do. Change the cartridges.
+
+However, if you want to erase the previous data
+and write on that cartridge, take the same writing
+procedure two more times. The first time, the
+same indication “MISMATCH"” is shown, and the
+second time, writing is done.
+
+When a brand new cartridge is used, the same
+error message is shown. Do exactly the same as
+above.
+
+4) NOT M-64C
+
+This is shown when you try to write Patch, Tone
+or MIDI data onto the M-16C cartridge. Change it
+to the M-64C cartridge.
+
+5) SELECT NO.I-50
+
+This appears when you try to write a Tone
+Number 51 to 100 which can be edited but cannot
+be rewritten. Select the Tone Number 1 to 50.
+
+6) SELECT NO.I1-32
+
+When you try to call a Tone other than 1 to 32
+from the JX-8P's memory cartridge, this error
+message appears in the Display. Select the Tone
+Number 1 to 32.
+
+7) MEMORY ERR
+
+The data is not properly written into memory. If
+this error message is frequently shown, ask for
+your local Roland service station.
+=== page 47 ===
+12-voice Sound module
+
+mooe MIKS-70 MIDI Implementation Chart
+
+Date:Sep,6 1986
+
+Version:1.00
+Transmitted Recognized Remarks
+Function...c.e.....
+Basic Default X 1-16 memorized
+Channel Changed X 1-16
+Defauit X Mode 3,Mode 4 memorized
+Mode Messages X POLY , MONO
+Altered 3ok ok ok sk ok ok ok ok ok ok ok ok % X
+Note X 0-127
+Number True voice 3k sk ok sk ok ok ok ok ok ok ok ok ok 21-108
+Velocity Note ON X O v=1-127
+Note OFF X X
+After Key's X X
+Touch Ch's X *
+Pitch Bender pd * 2/3/4/7/12 semi 8bits reso.
+1] X O Modulation
+5| X O Portamento time
+71 X * Volume
+Control 64 | X O Hold 1
+65| X Q Portamento
+Change Switch
+Prog * 0-99 (0-127) * 0-99 (0-127) k%
+Change True # 0-99 (0-127) 0-99 (0-127)
+System Exclusive * *
+System Song Pos X X
+Song Sel X X
+Common Tune X X
+System Clock X X
+Real Time Commands x X
+Aux Local ON//QOFF X X
+All Notes OFF X O (123-127)
+Mes- Active Sense X X
+sages Reset X b4
+Notes %  Can be set toQorxmanually, and memorized.
+* % Astone # ! 0-99(100-127 ignored if received.)
+As patch # ! 0-127
+See implementation notes for details.
+Mode 1 OMNI ON. POLY Mode 2 © OMNI ON, MONO Yes
+Mode 3 . OMNI OFF. POLY Mode 4 © OMNI OFF MONO No
+=== page 48 ===
+12-voice Sound module
+
+mooeL MKS-70 MIDI Implementation Voo
+
+1. TRANSMITTED DATA 3.z Individual Patch Parameter { IPR )
+e D When the Patch Memory Factor is changed.
+Status Second Third Description
+-------------------------------------------------------- Byte Description
+1100 nnnn dppp PPPP Program Change ~  mdrdeer | eemmmmmmmmmemmmmmmmeeeeaeeacn
+PPPPPPR = 0 - 127 {0 - 99) a 1111 0000 Exclusive status
+b 0100 0001 Roland ID #
+Notes : Program Change { TONE # } are transmitted on CHANNEL A and/or e 0011 0110 Operation code = IPR {individual parameter)
+channel B according to KEY MODE. d 0000 nnnn Unit # = control channel, nnnn = 0 - 15
+Program Change { PATCH # ) are transmitted on CONTROL CHANNEL where nnnn + 1 = channel #
+: e D010 0100 Format type ( JX-10 )
+a. On CHANNEL A OR CHANNEL B £ 0011 0000 Level 2 Patch
+TONE # is Transmitted if the corresponding function switch is ON. £ 0000 0001 Group #
+PPPPPPP = 0 - 99 : TONE Ko. 1 - 100 h 00pp pppp Parameter ¢ ( 0 - 51 )
+b. On CONTROL CHANNEL i Ovwy vvvy Value { 0 - 127 )
+PATCH # is Tramsmitted if the corresponding function switeh is ON. H h and i { repeatedly )
+ppppppp = 0 - 63 @ Internal  Memory PATCH Al - HB J 1111 0111 End of System Exclusive
+64 =127 : Cartridge Memory PATCH Al - HE
+Notes
+parameter
+z. RECOGNIZED RECEIVE DATA 4 Function Value
+Status Second ‘Third Deseription 0-17 PATCH NAME 1..18 In ASCII
+-------------------------------------------------------- 18 U/L BALANCE 0 - 127
+1000 nnnn Okkk kkkk Ovvy vvvw Note OFF, velocity ignored 19 DUAL DETUNE 0 - 127
+1001 nnpn Okkk kkkk Q000 0000 Note OFF 20 UPPER SPLIT POINT 21 - 108
+kkkkkkk = 0 - 127 (21 - 108) *1 21 LOWER SPLIT POINT 21 - 108
+22 PORTAMENTO TIME o - 127
+1001 nnnn Okkk kkkk Ovvy wvvy Note ON 23 BEND RANGE Oaaananaa 0,32,64,96
+kkkkkkk = 0 - 127 {21 - 108) %1 - 52 BEND RANGE 0Obbbbbbb 0,1
+vvvvvvy = 1 - 127 BEND RANGE = bbbbbbbasaaaaa
+0 = 2 Semi Tones
+1011 nnnn 0000 0001 Ovvy vvwy Modulation 32 = 3 Semi Tones
+vvvvyvy = 0 = 127 . 64 = 4 Semi Tones
+96 = 7 Semi Tones
+1011 nnnn 0000 0101 Ovvv wvvy Portamento time 128 =12 Semi Tones
+vvvvvvy = 0 - 127 160 =12 Semi Tones
+192 =12 Semi Tgpes
+1011 nnnn 0000 0111 Ovvy wvvy Volume 2 224 =12 Semi Tones
+vewvvyy = 0 - 127 24 HKEY MODE 000000aa 0 - 3
+51 HKEY MODE 000000bb o - 2
+1011 nnnn 0100 0000 Olxx xxxx Hold 1 ON KEY MODE = bbaa 0 = DUAL
+1011 nnnn 0100 0000 00xx xxxx Hold 2 OFF 1 = SPLIT
+2 = A WHOLE
+1011 nnnn 0100 0001 Olxx xxxx Portamento ON 3 = B WHOLE
+1011 nnnn 0100 0001 Dlhxx xxxx Portamento OFF 4 = X - FADE
+8 = T - VDICE
+1100 nnnn Oppp pppPp Program Change 25 TOTAL VOLUME 0o - 127
+PEPRPPRE = 0 - 127 (0 - 99) 2,53 26 AFTER TOUCH VIBRATO 0 - 127
+27 AFTER TOUCH BRILLIANCE o - 127
+1101 nnnn Ovvy vvvw Channel After Touch 2 Z8 AFTER TOUCH VOLUME 0 - 127
+vvvvvyy = 0 - 127 29 UPPER TOME NUMBER 0 - 99
+30 UPPER CHROMATIC SHIFT 0 - 24 = 0 - (+24) semi tones
+1110 nnnn Dvvy wvwy Dvvy wvvy Pitch Bender Change 2 104 - 127 = (-24) - (-1) semi tones
+41 UPPER KEY ASSIGN 0 = Poly-1
+1011 nnnn 0111 1110 000m mmmm Mono ON 2 1 = VUnison-1
+1011 nonn 0111 1111 0000 0000 Poly ON 2 2 = Mono-1
+1011 nnnn 0111 1011 G000 0000 ALL NOTES OFF 4 = Poly-2
+5 = Unison=2
+Notes @ All messages except PATCH # {Program Change) are received 6 = Mono-2
+from CHANNEL A and/or CHANNEL B according to KEY MODE. 32 UPPER UNISON DETUNE o - 127
+33 UPPER HOLD O = OFF
+*1 Note numbers outside of the range 21 - 108 are transposed to 1 = ON
+the nearest octave inside this range. 34 UPPER LFO MOD DEPTH g - 127
+35 UPPER PORTAMENTO 0 = OFF
+#2 Received if the corresponding function switch is ON. 1 = oON
+. 36 UPPER BENDER 0 = OFF
+*t3 a. ON CHANNEL A OR CHANNEL B 1 = ON
+Received as TONE # if the corresponding function switch is ON, 37 Undefined
+PPPPPPP = 0 - 99 : TONE No. 1 - 100 38 LOWER TONE NUMBER 0 - 99
+b. ON CONTROL CHANNEL : . 3% LOWER CHROMATIC SHIFT 0 - 24 = = (+24) semi tones
+Received as PATCH # if the corresponding functien switch iz ON. 104 =127 (=24) - {-1) semi tones
+PPPPPPP = O = 63 : Internal Memory PATCH Al - H8 30 LOWER KEY ASSIGN 0 = Poly-1
+64 -127 : Cartridge Memory PATCH Al - H8 1 = Unison-1
+2 = Mono-1
+4 = Poly-2
+5 = Unison-2
+3. TRANSMITTED EXCLUSIVE MESSAGES & = Mono-2
+—= e 41 LOWER UNISON DETUNE o - 127
+42 LOWER HOLD 0 = OFF
+3.0 When the 'Patch Bank' or 'Patch Number® is changed, the following 1 = ON
+exclusive measages (3.1.1 POR and 3.1.2 APR) are sent in sequence. : 43 LOWER LFO MOD DEPTH o - 127
+44 LOWER PORTAMENTO 0 = OFF
+4.1.1 Program Number { PGR } 1 = ON
+45 LOWER BENDER 0 = OFF
+Brte Description i = ON
+————————————————————————————————————————— 46 Undefined
+a 1111 0000 Exclusive status 47 CHASE LEVEL o - 127
+b 0100 0001 Roland ID # 48 CHASE MODE o = A-B
+e 0011 0100 Operation code = PGR (program number) 1 = A-B-B-
+d 0000 nnnn Unit # = control channel, nnnn = 0 - 15 2 = A-B-A-
+where nnnn + 1 = channel # 49 CHASE TIME 1 - 127
+e 0010 0100 Format type { JX-10 ) 50 CHASE PLAY 0 = OFF
+£ 0011 0000 Level 2 Patch 1 = ON
+g 0000 0001 Group #
+h 0000 0000 PG# indicates the patch number
+i 00pp pppp Patch number
+J 0000 0000 NOP
+Kk 1111 0111 End of System Exclusive
+3.1.2 All Patch Parameters { APR }
+Byte Description
+a 1111 0000 Exclusive status
+b 0100 0001 Roland ID # .
+e 0011 0101 Operation code = APR (all parameters)
+d 0000 nnnn Unit # = control channel, nnnn = 0 - 15
+
+where nnnn + 1 = channel #
+0010 0100 Format type { JX-10 )
+0011 0000 Level 2 Patch
+0000 0001 Group #
+Owvy wvvy Value { 0 - 127 )
+H In sequence {51 byte total}
+1111 0111 End of System Exclusive
+
+TR
+
+-
+=== page 49 ===
+3.3 When the 'Tone Number' is changed, the following exclusive 34 VCF CUTOFF FREQ 0 127
+meszages (3.3.1 PGR and 3.3.2 APR) are sent in sequence, 35 VCF RESONANCE 4] 127
+36 VCF LFO MOD DEPTH 0 - 127
+3.3.1 Program Number { PGR } 37 VCF ENV MOD DEPTH 0 - 127
+38 VCF KEY FOLLOW 0 - 127
+Byte Description 39  VCF DYNAMICS gz - 2; = OFF
+________________ - = 1
+a 1111 0000 Exclusive status 64 - 95 = 2
+b 0100 0001 Roland ID # 96 - 127 = 3
+c 0011 0100 Operation code = PGR {program number} 40 VCF ENV MODE 0 - 31 = ENV-2 Inverted
+d 0000 nnnn Unit # = control channel, nnnn = 0 - 13 32 - 63 = ENV-Z Normal
+where nonn + 1 = channel # 64 = 95 = ENV-1 Inverted
+e 0010 0100 Format type { JX-10 } 96 - 127 = ENV-1 Normal
+f 0010 0000 Level 1 Tone 41 VCA LEVEL o - 127
+£ 0000 00gg Group # g2 = 01 Tone A 42 VvCA DYNAMICS 0 - 31 = OFF
+g€ = 10 Tone B 32 - 83 = 1
+h 0000 0000 PGE# indicates the tone number 64 - 95 = 2
+i Ottt thtt Tone number 96 - 127 = 3
+Jj 0000 0000 NOP 43 CHORUS 0 = 31 = OFF
+k 1111 0111 End of Syatem Exclusive 32 - B3 = 1
+64 - 127 = 2
+44 LFO WAVEFORM 0 - 31 = Random
+3.3.2 All Tone Parameters { AFR ) 32 - 63 = Square Wave
+64 - 127 = Triangle Wave
+Byte Description 45 LFO DELAY TIME o - 127
+46 LFO RATE - 127
+a 1111 0000 Exclusive status 47  ENV-1 ATTACK TIME 0 - 127
+b 0100 0001 Roland ID # 48 DECAY TIME Q 127
+c 0011 0101 Operation code = APR (all parameters) 48 SUSTAIN LEVEL o - 127
+d 0000 nnnn Unit # = control channel, nnnn = ¢ - 15 50 RELEASE TIME o - 127
+where nnnn + 1 = channel # 51 KEY FOLLOW 0 - 31 = OFF
+e 0010 0100 Format type { JX-10 ) 32 - 63 = 1
+£ 0010 0000 Level # = 64 - 895 = 2
+£ 0000 00gg Group # EE = 01 Tone A 96 - 127 = 3
+gg = 10 Tone B 52 ENV-2 ATTACK TIME o - 127
+h Ovvwv vwvy Value { 0 - 127 ) 53 ENV-2 DECAY TIME o - 127
+H In sequence {59 byte total) 54 ERV-2 SUSTAIN LEVEL o - 127
+i 1111 0111 End of System Exclusive 55 ENV-Z RELEASE TIME 0 - 127
+56 ENV-Z KEY FOLLOW 0 - 31 = OFF
+3.4 Individual Tone Parameter |{ IPR ) 32 - 83 = 1
+When the Parameter is changed. 64 - 95 = 2
+96 - 127 = 3
+Description 57 Undefined
+58 VCA ENV MODE 0 - B3 = Gate
+a 1111 0000 Exclusive status 64 - 127 = ENV-2 Normal
+b 0100 0001 Roland ID #
+e 0011 0110 Operation code = IPR (individual parameter)
+d 0000 nnnn Unit # = control channel, nnan = 0 - 15 3.5 Bulk Dump { BLD }
+where nnnn + 1 = channel #
+e 0010 0100 Format type ( JX-10 ) * How to enter to 'BULK DUMP' mode
+f 0010 0000 Level ¢ = 1 1. Press both MIDI and WRITE button.
+£ 0000 0Dgg Group # gg = 01 Tone A 2. Select BULK DUMP by ALPHA-DIAL, then press ENTER.
+#g = 10 Tone B
+h 00pp pppp Parameter # ( 0 - 58 ) 3.5.1 Bulk Dump [ PATCH ] i
+i Ovvy vvvy value ( 0 - 127 ) Byte Description
+
+h-oand- LoC repeateddy-y 0000 memEEERmms e e e T T
+End of Syatem Exclusive 1111 0000 Exclusive status
+
+Q100 0001 Roland ID #
+Operation code = BLD ([ bulk dump )
+
+L™
+-
+-
+-
+=3
+-
+-
+
+o oe
+=
+=
+=l
+-
+
+Notes 0000 nnnn Unit # = control channel, nnnn = 0 = 15
+Parameter where nnnn ¢ 1 = channel §
+4 Function Value e 0010 0100 Format type ( JX-10 }
+= s emmem e ——— - e ————————————— f 0011 0000 Level # = 2 Patch
+0-9 NAME-0..9 In ASCII g 0000 0001 Group #
+10 Undefined h 0000 0000 PG¢ indicates the Patch number
+11 DCO-1 RANGE o - 31 = 16' i 00pp pPPP Patch number ( 0 - 63 )
+32 - 63 = B8' J 0000 weww Value ( 0 - 15 )
+64 - 95 = &' £ in sequence { 96 bytes total )}
+96 - 127 = 2! k 1111 0111 End of System Exclusive
+12 DCO=-1 WAVEFORM 0 = 31 = Noise
+32 - 63 = Sawtooth Wave Hotes
+64 - 95 = Pulse Wave Bulk Damp [ PATCH | iz available the Internal Memory PATCH
+96 - 127 = Square Wave Al - H8(pppppp = O - 63) only.
+13 DCO-1 TUNE 0 - 127 { -1 oct == +1 oct )
+14 DCO-1 LFO MOD DEPTH o - 127 3.5.2 Bulk Dump [ TONE |
+15 DCO-1 ENV MOD DEPTH 0 - 127 Byte Description
+16 DCO-2 RANGE ¢ - 31 =18  esssssess eeeeee e e ssss—s——me— s ————————
+32 - B3 = 8" a 1111 0000 Exclusive status
+64 - 95 = 4’ b 0100 (001 Roland ID #
+96 - 127 = 27 o 0011 0111 Operation code = BLD ( bulk dump )
+17 DCO-2 WAVEFORM 0 - 31 = Neiase d 0000 nnnn Unit # = control channel, nann = 0 - 15
+32 - 63 = Sawtooth Wave where nnnn + 1 = channel #
+64 - 895 = Pulse Wave e 0010 0100 Format type [ JX-10 )
+96 - 127 = Square Wave f o010 0000 Level # = 1 Tone
+18 DCO=-2 CROSSMOD o - 31 = OFF £ 0000 0001 Group &
+32 - 63 = SYNC 1 h 0000 0000 PG# indicates the Tone
+64 - 95 = SYNC 2 i 0Ott ttet Tone number ( 0 - 49 )
+96 - 127 = XMOD (cress modulation} J Dvwy wvwy Value { 0 - 127 )
+15 DCO-2 TUNE 4 = 127 { =1 oot == #1 oot } } in seguence ( 59 bytes total )
+20 DpCO-2 FINE TUNE @ = 127 { =50 cent =-- +50 cent ) k 1111 0111 End of System Exclusive
+21 DCO-2 LFD MOD DEPTH o - 127
+22 DCOo-1 ENV MOD DEPTH o - 127 Notes :
+23 Undefined Bulk Dump [ TONKE ] is available the Internal Memory TONE 2 1 - 30
+24 Undefined (ttttet = 0 -49) only.
+25 Undefined
+26 DCO DYNAMICS 0 - 31 = OFF 3.5.3 Sequence of Bulk Dump
+32 - 63 = 1
+64 - 95 = 2 Pl Bulk Dump [ PATCH | message repeats 64 times,
+96 - 127 = 3 2: Bulk Dump [ TOME ]| message repeats 50 Limes.
+27 DCO ENV MODE 0 - 31 = ENV-2 Inverted
+32 - 63 = ENV-2 Normal
+64 - 95 = ENV-1 Inverted
+96 - 127 = ENV-1 Normal 4. RECOGNIZED EXCLUSIVE MESSAGES
+
+28 MIXER DCO-1
+
+28 MIXER DCO-2
+
+30 MIXER ENV MOD DEPTH
+31 MIXER DYNAMICS
+
+All Exclusive messages described in section 1.
+
+32 MIXER ENV MODE Inverted
+Normal
+
+Inverted
+
+‘ 96 - 127 = ENV-1 Normal
+33 HPF CUTOFF FRER 0 - 31l =20
+2 - 63 =1
+64 - 95 = 2
+96 - 127 = 3
+=== page 50 ===
+MKS-70 Operation Table
+
+Play Mode
+
+Changing Patches Quick Edit Function Display
+1 . Changing Key Modes 2 . Changing Tone Numbers 3 . Turning Chase Play on or off
+
+El s FTF T[T E - [T []~E =
+
+T T T [T
+
+Edit Mode
+
+Patch Editing Tone Editing MIDI Editing Master Tune
+
+E°N° P — . - s — j‘:" Py - — - ‘:‘N“ — — o
+
+1 [E] - [T [ ]-O~E B DE- T -0O-E | |+ B » (T 1 1 -0O-E = -0
+
+2*@*@*@** s F+ = O = - O » F 2 [E] e[ s O [ = F
+Patch Naming Tone Naming
+
+F ® - o E F o ] F N .
+
+o e e g I O O A =] FlE]» == [F[-0=]
+
+Write Mode
+
+Patch Writing Tone Writing MIDI Writing Writing
+Master Tune
+
+a |as Jc Jo JE JF |G |m & |Im
+LI ] | o
+B~ B T - ENENE R aaEp =)~ [ - E = -
+
+| Copying
+Saving Loading Bulk Dump
+
+o
+IE - ® | COPY INTERNALMEMORY TO CARTRIDGE J - = ®L¢opv CARTRIDGE TOQ INTERNALMEMORY ‘ - o EI - ®| MIDI BULK DUMP i -
+=== page 51 ===
+SPECIFICATIONS
+
+MKS-70: 12 Voices (24 DCO’s) Polyphonic Synthesizer Module
+
+Memory
+a. Patch
+Internal Memory: 64
+(Memory Cartridge): 64
+b. Tone
+Preset: 50
+‘Internal Memory: 50
+{(Memory Cartridge): 50
+
+Edit
+Patch Factors
+Tone Parameter
+
+Weight: 7.6 kg /70 Ib 10 oz
+Power Consumption: 32 W
+
+Accessories
+
+Connection Cord x 2
+
+MIDI Cable
+
+Memory Cartridge M-64C x1
+Edit Map
+
+Owner's Manual
+
+Guide Book “MIDI"
+
+MIDI Functions OPTIONS
+Master Tune Programmer PG-800
+Name Memory Cartridge M-64C
+
+Carrying Case
+Front Panel
+Patch Memory/Number (A — H, 1 — 8) Buttons
+Edit Buttons (PATCH, TONE, MIDI, PARAM,
+VALUE, NAME)
+
+Function Display Button
+A/B Buttons
+
+Chase Play Button
+Write Button
+
+Ten Key Pad
+
+Enter Button
+
+Master Tune Button
+Volume Knob
+
+Alpha Dial
+
+Protect Switch
+
+Power Switch
+Programmer Connector
+Headphones Jack
+
+32 figures Fluolescent Indicator Panel Display
+
+Rear Panel
+
+Mix Output Jack
+
+Output Level Switch
+Parallel Qutput Jack x 4
+MIDI Connector x 3
+
+Dimensions: 480 (W) x 400 (D} x 88 (H) mm/
+18-7/8"x1 5_-3./4" x3-716"
+
+53
+=== page 52 ===
+=Roland
+
+0L-SHIIN

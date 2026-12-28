@@ -1,0 +1,2600 @@
+[    0.000] SuperJX, check on a real JX-10, 2026-12-24 00:28:18. The times are in seconds from here.
+[    0.001] This program checks the MIDI exchange of SuperJX with a real JX-10.
+[    0.001] It only moves the LPF cutoff of Tone A, and of Tone B if you agree.
+[    0.001] The changes are temporary: do not press WRITE on the JX-10 during the check, or they will be stored.
+[    0.001] On the JX-10, look at these MIDI menus first:
+[    0.002]   15, 13, 14  CONTROL CHANNEL, UPPER CHANNEL, LOWER CHANNEL: you will be asked for them.
+[    0.002]   21 SYSTEM EXCLUSIVE: ON, to receive and to send.
+[    0.003]   22 SYSEX APR: ON, to receive and to send whole sounds.
+[    0.003]   23 SYSEX IPR and 17 TONE CC: may matter too, but the manual does not give their values.
+[    0.003] Type q to stop, at any question.
+[    0.046] MIDI inputs of this computer:
+[    0.046]   0. none
+[    0.046]   1. LoopBe Internal MIDI
+[    0.047]   2. Babyface Midi Port 1
+[    0.047] Number of the MIDI input:
+[    1.634] Answer: 2
+[    1.636] MIDI outputs of this computer:
+[    1.636]   1. Microsoft GS Wavetable Synth
+[    1.636]   2. LoopBe Internal MIDI
+[    1.636]   3. Babyface Midi Port 1
+[    1.636] Number of the MIDI output:
+[    2.067] Answer: 3
+[    2.067] 15 CONTROL CHANNEL of the JX-10, from 1 to 16:
+[    5.380] Answer: 16
+[    5.380] 13 UPPER CHANNEL of the JX-10, from 1 to 16:
+[    6.055] Answer: 1
+[    6.055] 14 LOWER CHANNEL of the JX-10, from 1 to 16:
+[    7.564] Answer: 2
+[    7.567] The ports are open.
+[    7.567] ------------------------------------------------------------
+[    7.568] Choose a Patch that plays Tone A (Upper), with a bright sound that lasts.
+[    7.568] Hold a note, or play it again and again. Press Enter when you hear it.
+[   14.024] received  90 30 66  other MIDI message
+[   15.796] Answer: 
+[   15.797] Tone A (Upper), by SysEx on channel 16:
+[   15.797]   LPF Cutoff = 0 (shown as 00)
+[   15.797] sent      F0 41 36 0F 24 20 01 22 00 F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 0 (shown as 00)
+[   17.327]   LPF Cutoff = 127 (shown as 99)
+[   17.327] sent      F0 41 36 0F 24 20 01 22 7F F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 127 (shown as 99)
+[   18.854]   LPF Cutoff = 64 (shown as 50)
+[   18.854] sent      F0 41 36 0F 24 20 01 22 40 F7  IPR, Tone A (Upper), channel 16: LPF Cutoff = 64 (shown as 50)
+[   20.381] Did the sound become dark, then bright, then in between? (y/n)
+[   20.853] received  80 30 00  other MIDI message
+[   23.369] Answer: y
+[   23.369] Now the same by NRPN, which no document describes completely: up to 6 ways are tried.
+[   23.369] Controllers 6 and 38 alone are also DCO 2 Wave and Env 1 Sustain: answer y only if the cutoff itself moves.
+[   23.369] Tone A (Upper), by NRPN with the value in controller 6 on channel 16:
+[   23.370]   LPF Cutoff = 0 (shown as 00)
+[   23.370] sent      BF 63 00  controller 99 = 0, channel 16
+[   23.370] sent      BF 62 17  controller 98 = 23, channel 16
+[   23.370] sent      BF 06 00  controller 6 = 0, channel 16
+[   24.127] received  90 30 4F  other MIDI message
+[   24.901]   LPF Cutoff = 127 (shown as 99)
+[   24.901] sent      BF 63 00  controller 99 = 0, channel 16
+[   24.902] sent      BF 62 17  controller 98 = 23, channel 16
+[   24.902] sent      BF 06 7F  controller 6 = 127, channel 16
+[   26.442]   LPF Cutoff = 64 (shown as 50)
+[   26.442] sent      BF 63 00  controller 99 = 0, channel 16
+[   26.442] sent      BF 62 17  controller 98 = 23, channel 16
+[   26.442] sent      BF 06 40  controller 6 = 64, channel 16
+[   27.981] Did the sound become dark, then bright, then in between? (y/n)
+[   28.637] received  80 30 00  other MIDI message
+[   30.405] Answer: y
+[   30.405] NRPN works with the value in controller 6 on channel 16.
+[   30.406] Check Tone B too? (y/n)
+[   30.814] received  90 30 49  other MIDI message
+[   34.093] received  80 30 00  other MIDI message
+[   34.227] received  90 30 43  other MIDI message
+[   34.376] received  80 30 00  other MIDI message
+[   35.629] received  90 30 52  other MIDI message
+[   36.592] received  80 30 00  other MIDI message
+[   37.870] received  90 30 32  other MIDI message
+[   38.664] Answer: y
+[   38.665] ------------------------------------------------------------
+[   38.665] Choose a Patch that plays Tone B (Lower), with a bright sound that lasts.
+[   38.665] Hold a note, or play it again and again. Press Enter when you hear it.
+[   38.973] received  80 30 00  other MIDI message
+[   39.020] received  90 30 46  other MIDI message
+[   41.651] received  80 30 00  other MIDI message
+[   41.818] received  90 30 59  other MIDI message
+[   42.354] Answer: 
+[   42.354] Tone B (Lower), by SysEx on channel 16:
+[   42.355]   LPF Cutoff = 0 (shown as 00)
+[   42.355] sent      F0 41 36 0F 24 20 02 22 00 F7  IPR, Tone B (Lower), channel 16: LPF Cutoff = 0 (shown as 00)
+[   43.879]   LPF Cutoff = 127 (shown as 99)
+[   43.879] sent      F0 41 36 0F 24 20 02 22 7F F7  IPR, Tone B (Lower), channel 16: LPF Cutoff = 127 (shown as 99)
+[   45.407]   LPF Cutoff = 64 (shown as 50)
+[   45.407] sent      F0 41 36 0F 24 20 02 22 40 F7  IPR, Tone B (Lower), channel 16: LPF Cutoff = 64 (shown as 50)
+[   46.937] Did the sound become dark, then bright, then in between? (y/n)
+[   48.163] received  80 30 00  other MIDI message
+[   49.300] Answer: y
+[   49.300] Now the same by NRPN, which no document describes completely: up to 6 ways are tried.
+[   49.301] Controllers 6 and 38 alone are also DCO 2 Wave and Env 1 Sustain: answer y only if the cutoff itself moves.
+[   49.301] Tone B (Lower), by NRPN with the value in controller 6 on channel 16:
+[   49.301]   LPF Cutoff = 0 (shown as 00)
+[   49.301] sent      BF 63 01  controller 99 = 1, channel 16
+[   49.301] sent      BF 62 17  controller 98 = 23, channel 16
+[   49.301] sent      BF 06 00  controller 6 = 0, channel 16
+[   49.615] received  90 30 51  other MIDI message  (possible repetition)
+[   50.826]   LPF Cutoff = 127 (shown as 99)
+[   50.826] sent      BF 63 01  controller 99 = 1, channel 16
+[   50.826] sent      BF 62 17  controller 98 = 23, channel 16
+[   50.826] sent      BF 06 7F  controller 6 = 127, channel 16
+[   52.352]   LPF Cutoff = 64 (shown as 50)
+[   52.352] sent      BF 63 01  controller 99 = 1, channel 16
+[   52.352] sent      BF 62 17  controller 98 = 23, channel 16
+[   52.352] sent      BF 06 40  controller 6 = 64, channel 16
+[   53.887] Did the sound become dark, then bright, then in between? (y/n)
+[   55.045] received  80 30 00  other MIDI message
+[   56.150] Answer: y
+[   56.150] NRPN works with the value in controller 6 on channel 16.
+[   56.150] ------------------------------------------------------------
+[   56.150] Listen to the JX-10 now, while you move the controls of its front panel? (y/n)
+[   56.419] received  90 30 42  other MIDI message
+[   56.429] received  90 32 48  other MIDI message
+[   56.656] received  80 32 00  other MIDI message
+[   62.127] received  80 30 00  other MIDI message
+[   62.204] received  90 30 54  other MIDI message
+[   77.957] received  80 30 00  other MIDI message
+[   78.204] received  90 3E 46  other MIDI message
+[   78.217] received  90 3C 3F  other MIDI message
+[   78.367] received  80 3C 00  other MIDI message
+[   79.294] received  90 40 49  other MIDI message
+[   79.347] received  80 3E 00  other MIDI message
+[   79.730] received  90 39 44  other MIDI message
+[   80.285] received  90 3E 46  other MIDI message
+[   80.315] received  80 40 00  other MIDI message
+[   80.984] received  E0 46 46  other MIDI message
+[   80.988] received  E0 4C 4C  other MIDI message
+[   80.993] received  E0 53 53  other MIDI message
+[   80.997] received  E0 5A 5A  other MIDI message
+[   81.001] received  E0 60 60  other MIDI message
+[   81.005] received  E0 67 67  other MIDI message
+[   81.010] received  E0 6D 6D  other MIDI message
+[   81.014] received  E0 73 73  other MIDI message
+[   81.018] received  E0 79 79  other MIDI message
+[   81.023] received  E0 7F 7F  other MIDI message
+[   81.176] received  E0 7E 7E  other MIDI message
+[   81.181] received  E0 77 77  other MIDI message
+[   81.185] received  E0 71 71  other MIDI message
+[   81.189] received  E0 69 69  other MIDI message
+[   81.193] received  E0 60 60  other MIDI message
+[   81.198] received  E0 56 56  other MIDI message
+[   81.202] received  E0 4B 4B  other MIDI message
+[   81.206] received  E0 00 40  other MIDI message
+[   81.293] received  E0 48 48  other MIDI message
+[   81.298] received  E0 50 50  other MIDI message
+[   81.302] received  E0 58 58  other MIDI message
+[   81.306] received  E0 5E 5E  other MIDI message
+[   81.311] received  E0 66 66  other MIDI message
+[   81.315] received  E0 6C 6C  other MIDI message
+[   81.319] received  E0 73 73  other MIDI message
+[   81.324] received  E0 79 79  other MIDI message
+[   81.328] received  E0 7F 7F  other MIDI message
+[   81.442] received  E0 7D 7D  other MIDI message
+[   81.446] received  E0 79 79  other MIDI message
+[   81.450] received  E0 74 74  other MIDI message
+[   81.455] received  E0 6E 6E  other MIDI message
+[   81.459] received  E0 69 69  other MIDI message
+[   81.463] received  E0 64 64  other MIDI message
+[   81.468] received  E0 5E 5E  other MIDI message
+[   81.472] received  E0 58 58  other MIDI message
+[   81.476] received  E0 52 52  other MIDI message
+[   81.480] received  E0 4D 4D  other MIDI message
+[   81.485] received  E0 49 49  other MIDI message
+[   81.489] received  E0 46 46  other MIDI message
+[   81.493] received  E0 44 44  other MIDI message
+[   81.501] received  E0 43 43  other MIDI message
+[   81.512] received  E0 43 43  other MIDI message
+[   81.516] received  E0 45 45  other MIDI message
+[   81.520] received  E0 4A 4A  other MIDI message
+[   81.524] received  E0 51 51  other MIDI message
+[   81.529] received  E0 5B 5B  other MIDI message
+[   81.533] received  E0 65 65  other MIDI message
+[   81.537] received  E0 6F 6F  other MIDI message
+[   81.541] received  E0 7A 7A  other MIDI message
+[   81.546] received  E0 7F 7F  other MIDI message
+[   81.626] received  E0 7B 7B  other MIDI message
+[   81.631] received  E0 73 73  other MIDI message
+[   81.635] received  E0 6B 6B  other MIDI message
+[   81.639] received  E0 61 61  other MIDI message
+[   81.643] received  E0 57 57  other MIDI message
+[   81.648] received  E0 4D 4D  other MIDI message
+[   81.652] received  E0 44 44  other MIDI message
+[   81.656] received  E0 00 40  other MIDI message
+[   81.717] received  E0 47 47  other MIDI message
+[   81.721] received  E0 51 51  other MIDI message
+[   81.726] received  E0 5D 5D  other MIDI message
+[   81.730] received  E0 69 69  other MIDI message
+[   81.734] received  E0 72 72  other MIDI message
+[   81.738] received  E0 7A 7A  other MIDI message
+[   81.743] received  E0 7F 7F  other MIDI message
+[   81.827] received  E0 7D 7D  other MIDI message
+[   81.831] received  E0 79 79  other MIDI message
+[   81.835] received  E0 75 75  other MIDI message
+[   81.839] received  E0 72 72  other MIDI message
+[   81.844] received  E0 6D 6D  other MIDI message
+[   81.848] received  E0 69 69  other MIDI message
+[   81.852] received  E0 65 65  other MIDI message
+[   81.857] received  E0 60 60  other MIDI message
+[   81.861] received  E0 5D 5D  other MIDI message
+[   81.865] received  E0 59 59  other MIDI message
+[   81.869] received  E0 56 56  other MIDI message
+[   81.874] received  E0 51 51  other MIDI message
+[   81.878] received  E0 4D 4D  other MIDI message
+[   81.882] received  E0 48 48  other MIDI message
+[   81.887] received  E0 44 44  other MIDI message
+[   81.891] received  E0 00 40  other MIDI message
+[   81.936] received  E0 3B 3B  other MIDI message
+[   81.940] received  E0 36 36  other MIDI message
+[   81.944] received  E0 2E 2E  other MIDI message
+[   81.948] received  E0 27 27  other MIDI message
+[   81.953] received  E0 20 20  other MIDI message
+[   81.957] received  E0 18 18  other MIDI message
+[   81.961] received  E0 11 11  other MIDI message
+[   81.965] received  E0 0A 0A  other MIDI message
+[   81.970] received  E0 09 09  other MIDI message
+[   81.974] received  E0 01 01  other MIDI message
+[   81.978] received  E0 00 00  other MIDI message
+[   82.182] received  E0 00 00  other MIDI message
+[   82.186] received  E0 04 04  other MIDI message
+[   82.191] received  E0 08 08  other MIDI message
+[   82.195] received  E0 0C 0C  other MIDI message
+[   82.199] received  E0 10 10  other MIDI message
+[   82.203] received  E0 17 17  other MIDI message
+[   82.208] received  E0 1E 1E  other MIDI message
+[   82.212] received  E0 26 26  other MIDI message
+[   82.216] received  E0 31 31  other MIDI message
+[   82.220] received  E0 3B 3B  other MIDI message
+[   82.226] received  E0 00 40  other MIDI message
+[   82.896] received  80 3E 00  other MIDI message
+[   82.903] received  80 39 00  other MIDI message
+[   83.030] received  90 3E 4B  other MIDI message
+[   83.363] received  80 3E 00  other MIDI message
+[   83.429] received  90 3E 54  other MIDI message
+[   83.748] received  80 3E 00  other MIDI message
+[   85.073] received  90 28 4B  other MIDI message
+[   85.074] received  90 29 46  other MIDI message
+[   85.318] received  80 29 00  other MIDI message
+[   97.417] received  80 28 00  other MIDI message
+[   97.618] received  90 2F 64  other MIDI message
+[   97.624] received  90 30 66  other MIDI message
+[   97.921] received  80 30 00  other MIDI message
+[  113.671] received  80 2F 00  other MIDI message
+[  113.871] received  90 2F 46  other MIDI message
+[  114.070] received  80 2F 00  other MIDI message
+[  114.170] received  90 2F 45  other MIDI message
+[  114.277] received  80 2F 00  other MIDI message
+[  114.357] received  90 2F 46  other MIDI message
+[  114.464] received  80 2F 00  other MIDI message
+[  114.634] received  90 2F 0C  other MIDI message
+[  114.770] received  80 2F 00  other MIDI message
+[  114.824] received  90 2F 3E  other MIDI message
+[  114.983] received  80 2F 00  other MIDI message
+[  115.083] received  90 2F 49  other MIDI message
+[  115.250] received  80 2F 00  other MIDI message
+[  115.330] received  90 2F 4F  other MIDI message
+[  115.450] received  80 2F 00  other MIDI message
+[  115.530] received  90 2F 4D  other MIDI message
+[  115.640] received  80 2F 00  other MIDI message
+[  115.710] received  90 2F 4D  other MIDI message
+[  115.813] received  80 2F 00  other MIDI message
+[  115.887] received  90 2F 4F  other MIDI message
+[  115.986] received  80 2F 00  other MIDI message
+[  116.040] received  90 2F 42  other MIDI message
+[  116.133] received  80 2F 00  other MIDI message
+[  116.200] received  90 2F 51  other MIDI message
+[  116.293] received  80 2F 00  other MIDI message
+[  116.360] received  90 2F 4E  other MIDI message
+[  116.453] received  80 2F 00  other MIDI message
+[  116.523] received  90 2F 4F  other MIDI message
+[  116.613] received  80 2F 00  other MIDI message
+[  116.680] received  90 2F 46  other MIDI message
+[  116.770] received  80 2F 00  other MIDI message
+[  116.834] received  90 2F 44  other MIDI message
+[  116.947] received  80 2F 00  other MIDI message
+[  117.007] received  90 2F 3F  other MIDI message
+[  117.121] received  80 2F 00  other MIDI message
+[  117.191] received  90 2F 43  other MIDI message
+[  117.344] received  80 2F 00  other MIDI message
+[  117.467] received  90 2F 46  other MIDI message
+[  117.607] received  80 2F 00  other MIDI message
+[  117.731] received  90 2F 47  other MIDI message
+[  117.864] received  80 2F 00  other MIDI message
+[  117.941] received  90 2F 3D  other MIDI message
+[  118.094] received  80 2F 00  other MIDI message
+[  118.161] received  90 2F 3F  other MIDI message
+[  118.320] received  80 2F 00  other MIDI message
+[  118.557] received  90 2F 4F  other MIDI message
+[  118.777] received  80 2F 00  other MIDI message
+[  118.937] received  90 2F 4D  other MIDI message
+[  119.103] received  80 2F 00  other MIDI message
+[  119.250] received  90 2F 49  other MIDI message
+[  119.390] received  80 2F 00  other MIDI message
+[  119.489] received  90 2F 4D  other MIDI message
+[  119.643] received  80 2F 00  other MIDI message
+[  119.726] received  90 2F 4C  other MIDI message
+[  119.832] received  80 2F 00  other MIDI message
+[  119.923] received  90 2F 44  other MIDI message
+[  120.083] received  80 2F 00  other MIDI message
+[  120.159] received  90 2F 4D  other MIDI message
+[  120.286] received  80 2F 00  other MIDI message
+[  120.359] received  90 2F 46  other MIDI message
+[  120.499] received  80 2F 00  other MIDI message
+[  120.613] received  90 2F 4B  other MIDI message
+[  120.802] received  80 2F 00  other MIDI message
+[  120.919] received  90 2F 46  other MIDI message
+[  127.788] received  80 2F 00  other MIDI message
+[  188.763] Answer: y
+[  188.764] How many seconds, up to 600? 0 = until you press Enter:
+[  189.381] received  90 2D 3C  other MIDI message
+[  190.560] received  80 2D 00  other MIDI message
+[  191.325] Answer: 0
+[  191.326] Listening. Move one control at a time. Press Enter to end.
+[  192.054] received  90 2D 4D  other MIDI message
+[  194.145] received  80 2D 00  other MIDI message
+[  203.784] received  F0 41 36 0F 24 20 01 0B 01 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 1 (shown as 16')
+[  203.785] received  BF 63 00  controller 99 = 0, channel 16
+[  203.786] received  BF 62 00  controller 98 = 0, channel 16
+[  203.787] received  BF 06 01  controller 6 = 1, channel 16
+[  204.742] received  F0 41 36 0F 24 20 01 0B 02 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 2 (shown as 16')
+[  204.743] received  BF 63 00  controller 99 = 0, channel 16
+[  204.744] received  BF 62 00  controller 98 = 0, channel 16
+[  204.746] received  BF 06 02  controller 6 = 2, channel 16
+[  204.770] received  B0 40 00  controller 64 = 0, channel 1
+[  205.174] received  F0 41 36 0F 24 20 01 0B 01 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 1 (shown as 16')
+[  205.175] received  BF 63 00  controller 99 = 0, channel 16
+[  205.176] received  BF 62 00  controller 98 = 0, channel 16
+[  205.177] received  BF 06 01  controller 6 = 1, channel 16
+[  205.245] received  F0 41 36 0F 24 20 01 0B 02 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 2 (shown as 16')
+[  205.246] received  BF 63 00  controller 99 = 0, channel 16
+[  205.247] received  BF 62 00  controller 98 = 0, channel 16
+[  205.248] received  BF 06 02  controller 6 = 2, channel 16
+[  205.266] received  F0 41 36 0F 24 20 01 0B 03 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 3 (shown as 16')
+[  205.267] received  BF 63 00  controller 99 = 0, channel 16
+[  205.268] received  BF 62 00  controller 98 = 0, channel 16
+[  205.269] received  BF 06 03  controller 6 = 3, channel 16
+[  205.284] received  F0 41 36 0F 24 20 01 0B 04 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 4 (shown as 16')
+[  205.285] received  BF 63 00  controller 99 = 0, channel 16
+[  205.286] received  BF 62 00  controller 98 = 0, channel 16
+[  205.287] received  BF 06 04  controller 6 = 4, channel 16
+[  205.305] received  F0 41 36 0F 24 20 01 0B 05 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 5 (shown as 16')
+[  205.306] received  BF 63 00  controller 99 = 0, channel 16
+[  205.307] received  BF 62 00  controller 98 = 0, channel 16
+[  205.308] received  BF 06 05  controller 6 = 5, channel 16
+[  205.320] received  F0 41 36 0F 24 20 01 0B 06 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 6 (shown as 16')
+[  205.321] received  BF 63 00  controller 99 = 0, channel 16
+[  205.322] received  BF 62 00  controller 98 = 0, channel 16
+[  205.323] received  BF 06 06  controller 6 = 6, channel 16
+[  205.338] received  F0 41 36 0F 24 20 01 0B 07 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 7 (shown as 16')
+[  205.339] received  BF 63 00  controller 99 = 0, channel 16
+[  205.340] received  BF 62 00  controller 98 = 0, channel 16
+[  205.341] received  BF 06 07  controller 6 = 7, channel 16
+[  205.352] received  F0 41 36 0F 24 20 01 0B 08 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 8 (shown as 16')
+[  205.353] received  BF 63 00  controller 99 = 0, channel 16
+[  205.354] received  BF 62 00  controller 98 = 0, channel 16
+[  205.355] received  BF 06 08  controller 6 = 8, channel 16
+[  205.367] received  F0 41 36 0F 24 20 01 0B 09 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 9 (shown as 16')
+[  205.368] received  BF 63 00  controller 99 = 0, channel 16
+[  205.369] received  BF 62 00  controller 98 = 0, channel 16
+[  205.370] received  BF 06 09  controller 6 = 9, channel 16
+[  205.378] received  F0 41 36 0F 24 20 01 0B 0A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 10 (shown as 16')
+[  205.379] received  BF 63 00  controller 99 = 0, channel 16
+[  205.380] received  BF 62 00  controller 98 = 0, channel 16
+[  205.381] received  BF 06 0A  controller 6 = 10, channel 16
+[  205.392] received  F0 41 36 0F 24 20 01 0B 0B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 11 (shown as 16')
+[  205.394] received  BF 63 00  controller 99 = 0, channel 16
+[  205.395] received  BF 62 00  controller 98 = 0, channel 16
+[  205.396] received  BF 06 0B  controller 6 = 11, channel 16
+[  205.404] received  F0 41 36 0F 24 20 01 0B 0C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 12 (shown as 16')
+[  205.405] received  BF 63 00  controller 99 = 0, channel 16
+[  205.406] received  BF 62 00  controller 98 = 0, channel 16
+[  205.407] received  BF 06 0C  controller 6 = 12, channel 16
+[  205.415] received  F0 41 36 0F 24 20 01 0B 0D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 13 (shown as 16')
+[  205.416] received  BF 63 00  controller 99 = 0, channel 16
+[  205.417] received  BF 62 00  controller 98 = 0, channel 16
+[  205.418] received  BF 06 0D  controller 6 = 13, channel 16
+[  205.426] received  F0 41 36 0F 24 20 01 0B 0E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 14 (shown as 16')
+[  205.427] received  BF 63 00  controller 99 = 0, channel 16
+[  205.428] received  BF 62 00  controller 98 = 0, channel 16
+[  205.429] received  BF 06 0E  controller 6 = 14, channel 16
+[  205.441] received  F0 41 36 0F 24 20 01 0B 0F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 15 (shown as 16')
+[  205.442] received  BF 63 00  controller 99 = 0, channel 16
+[  205.443] received  BF 62 00  controller 98 = 0, channel 16
+[  205.444] received  BF 06 0F  controller 6 = 15, channel 16
+[  205.462] received  F0 41 36 0F 24 20 01 0B 10 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 16 (shown as 16')
+[  205.463] received  BF 63 00  controller 99 = 0, channel 16
+[  205.464] received  BF 62 00  controller 98 = 0, channel 16
+[  205.465] received  BF 06 10  controller 6 = 16, channel 16
+[  205.510] received  F0 41 36 0F 24 20 01 0B 11 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 17 (shown as 16')
+[  205.511] received  BF 63 00  controller 99 = 0, channel 16
+[  205.512] received  BF 62 00  controller 98 = 0, channel 16
+[  205.513] received  BF 06 11  controller 6 = 17, channel 16
+[  205.538] received  F0 41 36 0F 24 20 01 0B 12 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 18 (shown as 16')
+[  205.539] received  BF 63 00  controller 99 = 0, channel 16
+[  205.540] received  BF 62 00  controller 98 = 0, channel 16
+[  205.541] received  BF 06 12  controller 6 = 18, channel 16
+[  205.549] received  F0 41 36 0F 24 20 01 0B 13 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 19 (shown as 16')
+[  205.550] received  BF 63 00  controller 99 = 0, channel 16
+[  205.551] received  BF 62 00  controller 98 = 0, channel 16
+[  205.552] received  BF 06 13  controller 6 = 19, channel 16
+[  205.560] received  F0 41 36 0F 24 20 01 0B 14 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 20 (shown as 16')
+[  205.561] received  BF 63 00  controller 99 = 0, channel 16
+[  205.562] received  BF 62 00  controller 98 = 0, channel 16
+[  205.563] received  BF 06 14  controller 6 = 20, channel 16
+[  205.571] received  F0 41 36 0F 24 20 01 0B 15 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 21 (shown as 16')
+[  205.572] received  BF 63 00  controller 99 = 0, channel 16
+[  205.573] received  BF 62 00  controller 98 = 0, channel 16
+[  205.574] received  BF 06 15  controller 6 = 21, channel 16
+[  205.586] received  F0 41 36 0F 24 20 01 0B 16 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 22 (shown as 16')
+[  205.587] received  BF 63 00  controller 99 = 0, channel 16
+[  205.588] received  BF 62 00  controller 98 = 0, channel 16
+[  205.589] received  BF 06 16  controller 6 = 22, channel 16
+[  205.604] received  F0 41 36 0F 24 20 01 0B 17 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 23 (shown as 16')
+[  205.605] received  BF 63 00  controller 99 = 0, channel 16
+[  205.606] received  BF 62 00  controller 98 = 0, channel 16
+[  205.607] received  BF 06 17  controller 6 = 23, channel 16
+[  205.618] received  F0 41 36 0F 24 20 01 0B 18 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 24 (shown as 16')
+[  205.619] received  BF 63 00  controller 99 = 0, channel 16
+[  205.620] received  BF 62 00  controller 98 = 0, channel 16
+[  205.621] received  BF 06 18  controller 6 = 24, channel 16
+[  205.634] received  F0 41 36 0F 24 20 01 0B 19 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 25 (shown as 16')
+[  205.653] received  BF 63 00  controller 99 = 0, channel 16
+[  205.653] received  BF 62 00  controller 98 = 0, channel 16
+[  205.653] received  BF 06 19  controller 6 = 25, channel 16
+[  205.653] received  F0 41 36 0F 24 20 01 0B 1A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 26 (shown as 16')
+[  205.653] received  BF 63 00  controller 99 = 0, channel 16
+[  205.653] received  BF 62 00  controller 98 = 0, channel 16
+[  205.653] received  BF 06 1A  controller 6 = 26, channel 16
+[  205.657] received  F0 41 36 0F 24 20 01 0B 1B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 27 (shown as 16')
+[  205.658] received  BF 63 00  controller 99 = 0, channel 16
+[  205.658] received  BF 62 00  controller 98 = 0, channel 16
+[  205.662] received  BF 06 1B  controller 6 = 27, channel 16
+[  205.675] received  F0 41 36 0F 24 20 01 0B 1C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 28 (shown as 16')
+[  205.675] received  BF 63 00  controller 99 = 0, channel 16
+[  205.676] received  BF 62 00  controller 98 = 0, channel 16
+[  205.676] received  BF 06 1C  controller 6 = 28, channel 16
+[  205.687] received  F0 41 36 0F 24 20 01 0B 1D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 29 (shown as 16')
+[  205.687] received  BF 63 00  controller 99 = 0, channel 16
+[  205.687] received  BF 62 00  controller 98 = 0, channel 16
+[  205.688] received  BF 06 1D  controller 6 = 29, channel 16
+[  205.699] received  F0 41 36 0F 24 20 01 0B 1E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 30 (shown as 16')
+[  205.700] received  BF 63 00  controller 99 = 0, channel 16
+[  205.701] received  BF 62 00  controller 98 = 0, channel 16
+[  205.702] received  BF 06 1E  controller 6 = 30, channel 16
+[  205.718] received  F0 41 36 0F 24 20 01 0B 1F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 31 (shown as 16')
+[  205.718] received  BF 63 00  controller 99 = 0, channel 16
+[  205.718] received  BF 62 00  controller 98 = 0, channel 16
+[  205.719] received  BF 06 1F  controller 6 = 31, channel 16
+[  205.728] received  F0 41 36 0F 24 20 01 0B 20 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 32 (shown as 8')
+[  205.729] received  BF 63 00  controller 99 = 0, channel 16
+[  205.731] received  BF 62 00  controller 98 = 0, channel 16
+[  205.732] received  BF 06 20  controller 6 = 32, channel 16
+[  205.754] received  F0 41 36 0F 24 20 01 0B 21 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 33 (shown as 8')
+[  205.756] received  BF 63 00  controller 99 = 0, channel 16
+[  205.757] received  BF 62 00  controller 98 = 0, channel 16
+[  205.758] received  BF 06 21  controller 6 = 33, channel 16
+[  205.862] received  F0 41 36 0F 24 20 01 0B 22 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 34 (shown as 8')
+[  205.863] received  BF 63 00  controller 99 = 0, channel 16
+[  205.864] received  BF 62 00  controller 98 = 0, channel 16
+[  205.865] received  BF 06 22  controller 6 = 34, channel 16
+[  205.887] received  F0 41 36 0F 24 20 01 0B 23 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 35 (shown as 8')
+[  205.888] received  BF 63 00  controller 99 = 0, channel 16
+[  205.889] received  BF 62 00  controller 98 = 0, channel 16
+[  205.890] received  BF 06 23  controller 6 = 35, channel 16
+[  205.911] received  F0 41 36 0F 24 20 01 0B 24 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 36 (shown as 8')
+[  205.912] received  BF 63 00  controller 99 = 0, channel 16
+[  205.913] received  BF 62 00  controller 98 = 0, channel 16
+[  205.914] received  BF 06 24  controller 6 = 36, channel 16
+[  205.932] received  F0 41 36 0F 24 20 01 0B 25 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 37 (shown as 8')
+[  205.933] received  BF 63 00  controller 99 = 0, channel 16
+[  205.934] received  BF 62 00  controller 98 = 0, channel 16
+[  205.935] received  BF 06 25  controller 6 = 37, channel 16
+[  205.947] received  F0 41 36 0F 24 20 01 0B 26 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 38 (shown as 8')
+[  205.948] received  BF 63 00  controller 99 = 0, channel 16
+[  205.949] received  BF 62 00  controller 98 = 0, channel 16
+[  205.950] received  BF 06 26  controller 6 = 38, channel 16
+[  205.971] received  F0 41 36 0F 24 20 01 0B 27 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 39 (shown as 8')
+[  205.973] received  BF 63 00  controller 99 = 0, channel 16
+[  205.973] received  BF 62 00  controller 98 = 0, channel 16
+[  205.974] received  BF 06 27  controller 6 = 39, channel 16
+[  205.986] received  F0 41 36 0F 24 20 01 0B 28 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 40 (shown as 8')
+[  205.987] received  BF 63 00  controller 99 = 0, channel 16
+[  205.988] received  BF 62 00  controller 98 = 0, channel 16
+[  205.989] received  BF 06 28  controller 6 = 40, channel 16
+[  205.997] received  F0 41 36 0F 24 20 01 0B 29 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 41 (shown as 8')
+[  205.998] received  BF 63 00  controller 99 = 0, channel 16
+[  205.999] received  BF 62 00  controller 98 = 0, channel 16
+[  206.000] received  BF 06 29  controller 6 = 41, channel 16
+[  206.012] received  F0 41 36 0F 24 20 01 0B 2A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 42 (shown as 8')
+[  206.013] received  BF 63 00  controller 99 = 0, channel 16
+[  206.014] received  BF 62 00  controller 98 = 0, channel 16
+[  206.015] received  BF 06 2A  controller 6 = 42, channel 16
+[  206.030] received  F0 41 36 0F 24 20 01 0B 2B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 43 (shown as 8')
+[  206.031] received  BF 63 00  controller 99 = 0, channel 16
+[  206.032] received  BF 62 00  controller 98 = 0, channel 16
+[  206.033] received  BF 06 2B  controller 6 = 43, channel 16
+[  206.044] received  F0 41 36 0F 24 20 01 0B 2C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 44 (shown as 8')
+[  206.045] received  BF 63 00  controller 99 = 0, channel 16
+[  206.046] received  BF 62 00  controller 98 = 0, channel 16
+[  206.047] received  BF 06 2C  controller 6 = 44, channel 16
+[  206.059] received  F0 41 36 0F 24 20 01 0B 2D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 45 (shown as 8')
+[  206.060] received  BF 63 00  controller 99 = 0, channel 16
+[  206.061] received  BF 62 00  controller 98 = 0, channel 16
+[  206.062] received  BF 06 2D  controller 6 = 45, channel 16
+[  206.076] received  F0 41 36 0F 24 20 01 0B 2E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 46 (shown as 8')
+[  206.078] received  BF 63 00  controller 99 = 0, channel 16
+[  206.079] received  BF 62 00  controller 98 = 0, channel 16
+[  206.080] received  BF 06 2E  controller 6 = 46, channel 16
+[  206.098] received  F0 41 36 0F 24 20 01 0B 2F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 47 (shown as 8')
+[  206.099] received  BF 63 00  controller 99 = 0, channel 16
+[  206.100] received  BF 62 00  controller 98 = 0, channel 16
+[  206.101] received  BF 06 2F  controller 6 = 47, channel 16
+[  206.109] received  F0 41 36 0F 24 20 01 0B 30 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 48 (shown as 8')
+[  206.110] received  BF 63 00  controller 99 = 0, channel 16
+[  206.111] received  BF 62 00  controller 98 = 0, channel 16
+[  206.112] received  BF 06 30  controller 6 = 48, channel 16
+[  206.120] received  F0 41 36 0F 24 20 01 0B 31 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 49 (shown as 8')
+[  206.121] received  BF 63 00  controller 99 = 0, channel 16
+[  206.122] received  BF 62 00  controller 98 = 0, channel 16
+[  206.123] received  BF 06 31  controller 6 = 49, channel 16
+[  206.131] received  F0 41 36 0F 24 20 01 0B 32 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 50 (shown as 8')
+[  206.132] received  BF 63 00  controller 99 = 0, channel 16
+[  206.133] received  BF 62 00  controller 98 = 0, channel 16
+[  206.134] received  BF 06 32  controller 6 = 50, channel 16
+[  206.149] received  F0 41 36 0F 24 20 01 0B 33 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 51 (shown as 8')
+[  206.151] received  BF 63 00  controller 99 = 0, channel 16
+[  206.151] received  BF 62 00  controller 98 = 0, channel 16
+[  206.152] received  BF 06 33  controller 6 = 51, channel 16
+[  206.164] received  F0 41 36 0F 24 20 01 0B 34 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 52 (shown as 8')
+[  206.165] received  BF 63 00  controller 99 = 0, channel 16
+[  206.166] received  BF 62 00  controller 98 = 0, channel 16
+[  206.167] received  BF 06 34  controller 6 = 52, channel 16
+[  206.178] received  F0 41 36 0F 24 20 01 0B 35 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 53 (shown as 8')
+[  206.179] received  BF 63 00  controller 99 = 0, channel 16
+[  206.180] received  BF 62 00  controller 98 = 0, channel 16
+[  206.181] received  BF 06 35  controller 6 = 53, channel 16
+[  206.196] received  F0 41 36 0F 24 20 01 0B 36 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 54 (shown as 8')
+[  206.197] received  BF 63 00  controller 99 = 0, channel 16
+[  206.199] received  BF 62 00  controller 98 = 0, channel 16
+[  206.200] received  BF 06 36  controller 6 = 54, channel 16
+[  206.207] received  F0 41 36 0F 24 20 01 0B 37 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 55 (shown as 8')
+[  206.208] received  BF 63 00  controller 99 = 0, channel 16
+[  206.209] received  BF 62 00  controller 98 = 0, channel 16
+[  206.210] received  BF 06 37  controller 6 = 55, channel 16
+[  206.219] received  F0 41 36 0F 24 20 01 0B 38 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 56 (shown as 8')
+[  206.220] received  BF 63 00  controller 99 = 0, channel 16
+[  206.221] received  BF 62 00  controller 98 = 0, channel 16
+[  206.222] received  BF 06 38  controller 6 = 56, channel 16
+[  206.230] received  F0 41 36 0F 24 20 01 0B 39 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 57 (shown as 8')
+[  206.231] received  BF 63 00  controller 99 = 0, channel 16
+[  206.232] received  BF 62 00  controller 98 = 0, channel 16
+[  206.233] received  BF 06 39  controller 6 = 57, channel 16
+[  206.241] received  F0 41 36 0F 24 20 01 0B 3A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 58 (shown as 8')
+[  206.242] received  BF 63 00  controller 99 = 0, channel 16
+[  206.243] received  BF 62 00  controller 98 = 0, channel 16
+[  206.244] received  BF 06 3A  controller 6 = 58, channel 16
+[  206.256] received  F0 41 36 0F 24 20 01 0B 3B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 59 (shown as 8')
+[  206.258] received  BF 63 00  controller 99 = 0, channel 16
+[  206.258] received  BF 62 00  controller 98 = 0, channel 16
+[  206.259] received  BF 06 3B  controller 6 = 59, channel 16
+[  206.270] received  F0 41 36 0F 24 20 01 0B 3C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 60 (shown as 8')
+[  206.272] received  BF 63 00  controller 99 = 0, channel 16
+[  206.272] received  BF 62 00  controller 98 = 0, channel 16
+[  206.273] received  BF 06 3C  controller 6 = 60, channel 16
+[  206.285] received  F0 41 36 0F 24 20 01 0B 3D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 61 (shown as 8')
+[  206.286] received  BF 63 00  controller 99 = 0, channel 16
+[  206.287] received  BF 62 00  controller 98 = 0, channel 16
+[  206.288] received  BF 06 3D  controller 6 = 61, channel 16
+[  206.303] received  F0 41 36 0F 24 20 01 0B 3E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 62 (shown as 8')
+[  206.304] received  BF 63 00  controller 99 = 0, channel 16
+[  206.305] received  BF 62 00  controller 98 = 0, channel 16
+[  206.306] received  BF 06 3E  controller 6 = 62, channel 16
+[  206.334] received  F0 41 36 0F 24 20 01 0B 3F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 63 (shown as 8')
+[  206.335] received  BF 63 00  controller 99 = 0, channel 16
+[  206.336] received  BF 62 00  controller 98 = 0, channel 16
+[  206.337] received  BF 06 3F  controller 6 = 63, channel 16
+[  206.375] received  F0 41 36 0F 24 20 01 0B 40 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 64 (shown as 4')
+[  206.376] received  BF 63 00  controller 99 = 0, channel 16
+[  206.377] received  BF 62 00  controller 98 = 0, channel 16
+[  206.378] received  BF 06 40  controller 6 = 64, channel 16
+[  206.404] received  F0 41 36 0F 24 20 01 0B 41 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 65 (shown as 4')
+[  206.405] received  BF 63 00  controller 99 = 0, channel 16
+[  206.406] received  BF 62 00  controller 98 = 0, channel 16
+[  206.407] received  BF 06 41  controller 6 = 65, channel 16
+[  206.429] received  F0 41 36 0F 24 20 01 0B 42 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 66 (shown as 4')
+[  206.430] received  BF 63 00  controller 99 = 0, channel 16
+[  206.430] received  BF 62 00  controller 98 = 0, channel 16
+[  206.432] received  BF 06 42  controller 6 = 66, channel 16
+[  206.443] received  F0 41 36 0F 24 20 01 0B 43 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 67 (shown as 4')
+[  206.444] received  BF 63 00  controller 99 = 0, channel 16
+[  206.445] received  BF 62 00  controller 98 = 0, channel 16
+[  206.446] received  BF 06 43  controller 6 = 67, channel 16
+[  206.458] received  F0 41 36 0F 24 20 01 0B 44 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 68 (shown as 4')
+[  206.459] received  BF 63 00  controller 99 = 0, channel 16
+[  206.460] received  BF 62 00  controller 98 = 0, channel 16
+[  206.461] received  BF 06 44  controller 6 = 68, channel 16
+[  206.472] received  F0 41 36 0F 24 20 01 0B 45 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 69 (shown as 4')
+[  206.473] received  BF 63 00  controller 99 = 0, channel 16
+[  206.474] received  BF 62 00  controller 98 = 0, channel 16
+[  206.475] received  BF 06 45  controller 6 = 69, channel 16
+[  206.490] received  F0 41 36 0F 24 20 01 0B 46 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 70 (shown as 4')
+[  206.491] received  BF 63 00  controller 99 = 0, channel 16
+[  206.493] received  BF 62 00  controller 98 = 0, channel 16
+[  206.493] received  BF 06 46  controller 6 = 70, channel 16
+[  206.548] received  F0 41 36 0F 24 20 01 0B 47 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 71 (shown as 4')
+[  206.549] received  BF 63 00  controller 99 = 0, channel 16
+[  206.550] received  BF 62 00  controller 98 = 0, channel 16
+[  206.551] received  BF 06 47  controller 6 = 71, channel 16
+[  207.176] received  F0 41 36 0F 24 20 01 0B 46 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 70 (shown as 4')
+[  207.177] received  BF 63 00  controller 99 = 0, channel 16
+[  207.178] received  BF 62 00  controller 98 = 0, channel 16
+[  207.179] received  BF 06 46  controller 6 = 70, channel 16
+[  207.244] received  F0 41 36 0F 24 20 01 0B 47 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 71 (shown as 4')
+[  207.245] received  BF 63 00  controller 99 = 0, channel 16
+[  207.246] received  BF 62 00  controller 98 = 0, channel 16
+[  207.247] received  BF 06 47  controller 6 = 71, channel 16
+[  207.275] received  F0 41 36 0F 24 20 01 0B 48 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 72 (shown as 4')
+[  207.276] received  BF 63 00  controller 99 = 0, channel 16
+[  207.277] received  BF 62 00  controller 98 = 0, channel 16
+[  207.278] received  BF 06 48  controller 6 = 72, channel 16
+[  207.296] received  F0 41 36 0F 24 20 01 0B 49 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 73 (shown as 4')
+[  207.297] received  BF 63 00  controller 99 = 0, channel 16
+[  207.298] received  BF 62 00  controller 98 = 0, channel 16
+[  207.299] received  BF 06 49  controller 6 = 73, channel 16
+[  207.311] received  F0 41 36 0F 24 20 01 0B 4A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 74 (shown as 4')
+[  207.312] received  BF 63 00  controller 99 = 0, channel 16
+[  207.313] received  BF 62 00  controller 98 = 0, channel 16
+[  207.314] received  BF 06 4A  controller 6 = 74, channel 16
+[  207.325] received  F0 41 36 0F 24 20 01 0B 4B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 75 (shown as 4')
+[  207.326] received  BF 63 00  controller 99 = 0, channel 16
+[  207.327] received  BF 62 00  controller 98 = 0, channel 16
+[  207.328] received  BF 06 4B  controller 6 = 75, channel 16
+[  207.340] received  F0 41 36 0F 24 20 01 0B 4C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 76 (shown as 4')
+[  207.342] received  BF 63 00  controller 99 = 0, channel 16
+[  207.342] received  BF 62 00  controller 98 = 0, channel 16
+[  207.343] received  BF 06 4C  controller 6 = 76, channel 16
+[  207.358] received  F0 41 36 0F 24 20 01 0B 4D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 77 (shown as 4')
+[  207.359] received  BF 63 00  controller 99 = 0, channel 16
+[  207.360] received  BF 62 00  controller 98 = 0, channel 16
+[  207.361] received  BF 06 4D  controller 6 = 77, channel 16
+[  207.379] received  F0 41 36 0F 24 20 01 0B 4E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 78 (shown as 4')
+[  207.380] received  BF 63 00  controller 99 = 0, channel 16
+[  207.381] received  BF 62 00  controller 98 = 0, channel 16
+[  207.382] received  BF 06 4E  controller 6 = 78, channel 16
+[  207.400] received  F0 41 36 0F 24 20 01 0B 4F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 79 (shown as 4')
+[  207.402] received  BF 63 00  controller 99 = 0, channel 16
+[  207.403] received  BF 62 00  controller 98 = 0, channel 16
+[  207.403] received  BF 06 4F  controller 6 = 79, channel 16
+[  207.418] received  F0 41 36 0F 24 20 01 0B 50 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 80 (shown as 4')
+[  207.419] received  BF 63 00  controller 99 = 0, channel 16
+[  207.420] received  BF 62 00  controller 98 = 0, channel 16
+[  207.421] received  BF 06 50  controller 6 = 80, channel 16
+[  207.436] received  F0 41 36 0F 24 20 01 0B 51 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 81 (shown as 4')
+[  207.437] received  BF 63 00  controller 99 = 0, channel 16
+[  207.438] received  BF 62 00  controller 98 = 0, channel 16
+[  207.439] received  BF 06 51  controller 6 = 81, channel 16
+[  207.448] received  F0 41 36 0F 24 20 01 0B 52 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 82 (shown as 4')
+[  207.448] received  BF 63 00  controller 99 = 0, channel 16
+[  207.450] received  BF 62 00  controller 98 = 0, channel 16
+[  207.451] received  BF 06 52  controller 6 = 82, channel 16
+[  207.458] received  F0 41 36 0F 24 20 01 0B 53 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 83 (shown as 4')
+[  207.459] received  BF 63 00  controller 99 = 0, channel 16
+[  207.460] received  BF 62 00  controller 98 = 0, channel 16
+[  207.461] received  BF 06 53  controller 6 = 83, channel 16
+[  207.470] received  F0 41 36 0F 24 20 01 0B 54 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 84 (shown as 4')
+[  207.471] received  BF 63 00  controller 99 = 0, channel 16
+[  207.472] received  BF 62 00  controller 98 = 0, channel 16
+[  207.473] received  BF 06 54  controller 6 = 84, channel 16
+[  207.481] received  F0 41 36 0F 24 20 01 0B 55 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 85 (shown as 4')
+[  207.482] received  BF 63 00  controller 99 = 0, channel 16
+[  207.483] received  BF 62 00  controller 98 = 0, channel 16
+[  207.484] received  BF 06 55  controller 6 = 85, channel 16
+[  207.492] received  F0 41 36 0F 24 20 01 0B 56 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 86 (shown as 4')
+[  207.493] received  BF 63 00  controller 99 = 0, channel 16
+[  207.494] received  BF 62 00  controller 98 = 0, channel 16
+[  207.495] received  BF 06 56  controller 6 = 86, channel 16
+[  207.503] received  F0 41 36 0F 24 20 01 0B 57 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 87 (shown as 4')
+[  207.504] received  BF 63 00  controller 99 = 0, channel 16
+[  207.505] received  BF 62 00  controller 98 = 0, channel 16
+[  207.506] received  BF 06 57  controller 6 = 87, channel 16
+[  207.521] received  F0 41 36 0F 24 20 01 0B 58 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 88 (shown as 4')
+[  207.522] received  BF 63 00  controller 99 = 0, channel 16
+[  207.523] received  BF 62 00  controller 98 = 0, channel 16
+[  207.524] received  BF 06 58  controller 6 = 88, channel 16
+[  207.532] received  F0 41 36 0F 24 20 01 0B 59 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 89 (shown as 4')
+[  207.534] received  BF 63 00  controller 99 = 0, channel 16
+[  207.534] received  BF 62 00  controller 98 = 0, channel 16
+[  207.536] received  BF 06 59  controller 6 = 89, channel 16
+[  207.544] received  F0 41 36 0F 24 20 01 0B 5A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 90 (shown as 4')
+[  207.545] received  BF 63 00  controller 99 = 0, channel 16
+[  207.546] received  BF 62 00  controller 98 = 0, channel 16
+[  207.547] received  BF 06 5A  controller 6 = 90, channel 16
+[  207.555] received  F0 41 36 0F 24 20 01 0B 5B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 91 (shown as 4')
+[  207.556] received  BF 63 00  controller 99 = 0, channel 16
+[  207.557] received  BF 62 00  controller 98 = 0, channel 16
+[  207.558] received  BF 06 5B  controller 6 = 91, channel 16
+[  207.566] received  F0 41 36 0F 24 20 01 0B 5C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 92 (shown as 4')
+[  207.567] received  BF 63 00  controller 99 = 0, channel 16
+[  207.568] received  BF 62 00  controller 98 = 0, channel 16
+[  207.569] received  BF 06 5C  controller 6 = 92, channel 16
+[  207.585] received  F0 41 36 0F 24 20 01 0B 5D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 93 (shown as 4')
+[  207.586] received  BF 63 00  controller 99 = 0, channel 16
+[  207.586] received  BF 62 00  controller 98 = 0, channel 16
+[  207.587] received  BF 06 5D  controller 6 = 93, channel 16
+[  207.602] received  F0 41 36 0F 24 20 01 0B 5E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 94 (shown as 4')
+[  207.603] received  BF 63 00  controller 99 = 0, channel 16
+[  207.604] received  BF 62 00  controller 98 = 0, channel 16
+[  207.605] received  BF 06 5E  controller 6 = 94, channel 16
+[  207.620] received  F0 41 36 0F 24 20 01 0B 5F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 95 (shown as 4')
+[  207.621] received  BF 63 00  controller 99 = 0, channel 16
+[  207.622] received  BF 62 00  controller 98 = 0, channel 16
+[  207.623] received  BF 06 5F  controller 6 = 95, channel 16
+[  207.641] received  F0 41 36 0F 24 20 01 0B 60 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 96 (shown as 2')
+[  207.642] received  BF 63 00  controller 99 = 0, channel 16
+[  207.643] received  BF 62 00  controller 98 = 0, channel 16
+[  207.644] received  BF 06 60  controller 6 = 96, channel 16
+[  207.657] received  F0 41 36 0F 24 20 01 0B 61 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 97 (shown as 2')
+[  207.658] received  BF 63 00  controller 99 = 0, channel 16
+[  207.659] received  BF 62 00  controller 98 = 0, channel 16
+[  207.660] received  BF 06 61  controller 6 = 97, channel 16
+[  207.728] received  F0 41 36 0F 24 20 01 0B 62 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 98 (shown as 2')
+[  207.729] received  BF 63 00  controller 99 = 0, channel 16
+[  207.730] received  BF 62 00  controller 98 = 0, channel 16
+[  207.731] received  BF 06 62  controller 6 = 98, channel 16
+[  207.785] received  F0 41 36 0F 24 20 01 0B 63 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 99 (shown as 2')
+[  207.786] received  BF 63 00  controller 99 = 0, channel 16
+[  207.787] received  BF 62 00  controller 98 = 0, channel 16
+[  207.789] received  BF 06 63  controller 6 = 99, channel 16
+[  207.872] received  F0 41 36 0F 24 20 01 0B 64 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 100 (shown as 2')
+[  207.872] received  BF 63 00  controller 99 = 0, channel 16
+[  207.872] received  BF 62 00  controller 98 = 0, channel 16
+[  207.872] received  BF 06 64  controller 6 = 100, channel 16
+[  207.900] received  F0 41 36 0F 24 20 01 0B 65 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 101 (shown as 2')
+[  207.901] received  BF 63 00  controller 99 = 0, channel 16
+[  207.901] received  BF 62 00  controller 98 = 0, channel 16
+[  207.901] received  BF 06 65  controller 6 = 101, channel 16
+[  207.905] received  F0 41 36 0F 24 20 01 0B 66 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 102 (shown as 2')
+[  207.909] received  BF 63 00  controller 99 = 0, channel 16
+[  207.909] received  BF 62 00  controller 98 = 0, channel 16
+[  207.909] received  BF 06 66  controller 6 = 102, channel 16
+[  207.924] received  F0 41 36 0F 24 20 01 0B 67 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 103 (shown as 2')
+[  207.925] received  BF 63 00  controller 99 = 0, channel 16
+[  207.926] received  BF 62 00  controller 98 = 0, channel 16
+[  207.927] received  BF 06 67  controller 6 = 103, channel 16
+[  207.998] received  F0 41 36 0F 24 20 01 0B 68 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 104 (shown as 2')
+[  207.999] received  BF 63 00  controller 99 = 0, channel 16
+[  208.000] received  BF 62 00  controller 98 = 0, channel 16
+[  208.002] received  BF 06 68  controller 6 = 104, channel 16
+[  208.019] received  F0 41 36 0F 24 20 01 0B 69 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 105 (shown as 2')
+[  208.020] received  BF 63 00  controller 99 = 0, channel 16
+[  208.021] received  BF 62 00  controller 98 = 0, channel 16
+[  208.022] received  BF 06 69  controller 6 = 105, channel 16
+[  208.034] received  F0 41 36 0F 24 20 01 0B 6A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 106 (shown as 2')
+[  208.035] received  BF 63 00  controller 99 = 0, channel 16
+[  208.036] received  BF 62 00  controller 98 = 0, channel 16
+[  208.037] received  BF 06 6A  controller 6 = 106, channel 16
+[  208.052] received  F0 41 36 0F 24 20 01 0B 6B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 107 (shown as 2')
+[  208.053] received  BF 63 00  controller 99 = 0, channel 16
+[  208.054] received  BF 62 00  controller 98 = 0, channel 16
+[  208.055] received  BF 06 6B  controller 6 = 107, channel 16
+[  208.063] received  F0 41 36 0F 24 20 01 0B 6C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 108 (shown as 2')
+[  208.064] received  BF 63 00  controller 99 = 0, channel 16
+[  208.065] received  BF 62 00  controller 98 = 0, channel 16
+[  208.066] received  BF 06 6C  controller 6 = 108, channel 16
+[  208.074] received  F0 41 36 0F 24 20 01 0B 6D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 109 (shown as 2')
+[  208.075] received  BF 63 00  controller 99 = 0, channel 16
+[  208.076] received  BF 62 00  controller 98 = 0, channel 16
+[  208.077] received  BF 06 6D  controller 6 = 109, channel 16
+[  208.085] received  F0 41 36 0F 24 20 01 0B 6E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 110 (shown as 2')
+[  208.086] received  BF 63 00  controller 99 = 0, channel 16
+[  208.087] received  BF 62 00  controller 98 = 0, channel 16
+[  208.088] received  BF 06 6E  controller 6 = 110, channel 16
+[  208.103] received  F0 41 36 0F 24 20 01 0B 6F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 111 (shown as 2')
+[  208.104] received  BF 63 00  controller 99 = 0, channel 16
+[  208.105] received  BF 62 00  controller 98 = 0, channel 16
+[  208.106] received  BF 06 6F  controller 6 = 111, channel 16
+[  208.121] received  F0 41 36 0F 24 20 01 0B 70 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 112 (shown as 2')
+[  208.122] received  BF 63 00  controller 99 = 0, channel 16
+[  208.123] received  BF 62 00  controller 98 = 0, channel 16
+[  208.124] received  BF 06 70  controller 6 = 112, channel 16
+[  208.145] received  F0 41 36 0F 24 20 01 0B 71 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 113 (shown as 2')
+[  208.147] received  BF 63 00  controller 99 = 0, channel 16
+[  208.148] received  BF 62 00  controller 98 = 0, channel 16
+[  208.149] received  BF 06 71  controller 6 = 113, channel 16
+[  208.216] received  F0 41 36 0F 24 20 01 0B 72 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 114 (shown as 2')
+[  208.218] received  BF 63 00  controller 99 = 0, channel 16
+[  208.219] received  BF 62 00  controller 98 = 0, channel 16
+[  208.220] received  BF 06 72  controller 6 = 114, channel 16
+[  208.238] received  F0 41 36 0F 24 20 01 0B 73 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 115 (shown as 2')
+[  208.239] received  BF 63 00  controller 99 = 0, channel 16
+[  208.240] received  BF 62 00  controller 98 = 0, channel 16
+[  208.241] received  BF 06 73  controller 6 = 115, channel 16
+[  208.250] received  F0 41 36 0F 24 20 01 0B 74 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 116 (shown as 2')
+[  208.250] received  BF 63 00  controller 99 = 0, channel 16
+[  208.251] received  BF 62 00  controller 98 = 0, channel 16
+[  208.253] received  BF 06 74  controller 6 = 116, channel 16
+[  208.263] received  F0 41 36 0F 24 20 01 0B 75 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 117 (shown as 2')
+[  208.264] received  BF 63 00  controller 99 = 0, channel 16
+[  208.265] received  BF 62 00  controller 98 = 0, channel 16
+[  208.266] received  BF 06 75  controller 6 = 117, channel 16
+[  208.278] received  F0 41 36 0F 24 20 01 0B 76 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 118 (shown as 2')
+[  208.279] received  BF 63 00  controller 99 = 0, channel 16
+[  208.280] received  BF 62 00  controller 98 = 0, channel 16
+[  208.281] received  BF 06 76  controller 6 = 118, channel 16
+[  208.289] received  F0 41 36 0F 24 20 01 0B 77 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 119 (shown as 2')
+[  208.290] received  BF 63 00  controller 99 = 0, channel 16
+[  208.291] received  BF 62 00  controller 98 = 0, channel 16
+[  208.292] received  BF 06 77  controller 6 = 119, channel 16
+[  208.307] received  F0 41 36 0F 24 20 01 0B 78 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 120 (shown as 2')
+[  208.308] received  BF 63 00  controller 99 = 0, channel 16
+[  208.309] received  BF 62 00  controller 98 = 0, channel 16
+[  208.310] received  BF 06 78  controller 6 = 120, channel 16
+[  208.319] received  F0 41 36 0F 24 20 01 0B 79 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 121 (shown as 2')
+[  208.319] received  BF 63 00  controller 99 = 0, channel 16
+[  208.320] received  BF 62 00  controller 98 = 0, channel 16
+[  208.322] received  BF 06 79  controller 6 = 121, channel 16
+[  208.330] received  F0 41 36 0F 24 20 01 0B 7A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 122 (shown as 2')
+[  208.331] received  BF 63 00  controller 99 = 0, channel 16
+[  208.332] received  BF 62 00  controller 98 = 0, channel 16
+[  208.333] received  BF 06 7A  controller 6 = 122, channel 16
+[  208.344] received  F0 41 36 0F 24 20 01 0B 7B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 123 (shown as 2')
+[  208.345] received  BF 63 00  controller 99 = 0, channel 16
+[  208.346] received  BF 62 00  controller 98 = 0, channel 16
+[  208.347] received  BF 06 7B  controller 6 = 123, channel 16
+[  208.359] received  F0 41 36 0F 24 20 01 0B 7C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 124 (shown as 2')
+[  208.360] received  BF 63 00  controller 99 = 0, channel 16
+[  208.361] received  BF 62 00  controller 98 = 0, channel 16
+[  208.362] received  BF 06 7C  controller 6 = 124, channel 16
+[  208.373] received  F0 41 36 0F 24 20 01 0B 7D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 125 (shown as 2')
+[  208.375] received  BF 63 00  controller 99 = 0, channel 16
+[  208.376] received  BF 62 00  controller 98 = 0, channel 16
+[  208.377] received  BF 06 7D  controller 6 = 125, channel 16
+[  208.388] received  F0 41 36 0F 24 20 01 0B 7E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 126 (shown as 2')
+[  208.389] received  BF 63 00  controller 99 = 0, channel 16
+[  208.390] received  BF 62 00  controller 98 = 0, channel 16
+[  208.391] received  BF 06 7E  controller 6 = 126, channel 16
+[  208.399] received  F0 41 36 0F 24 20 01 0B 7F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 127 (shown as 2')
+[  208.400] received  BF 63 00  controller 99 = 0, channel 16
+[  208.401] received  BF 62 00  controller 98 = 0, channel 16
+[  208.402] received  BF 06 7F  controller 6 = 127, channel 16
+[  210.758] received  F0 41 36 0F 24 20 01 0B 7E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 126 (shown as 2')
+[  210.759] received  BF 63 00  controller 99 = 0, channel 16
+[  210.760] received  BF 62 00  controller 98 = 0, channel 16
+[  210.761] received  BF 06 7E  controller 6 = 126, channel 16
+[  210.769] received  F0 41 36 0F 24 20 01 0B 7D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 125 (shown as 2')
+[  210.770] received  BF 63 00  controller 99 = 0, channel 16
+[  210.771] received  BF 62 00  controller 98 = 0, channel 16
+[  210.772] received  BF 06 7D  controller 6 = 125, channel 16
+[  210.784] received  F0 41 36 0F 24 20 01 0B 7C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 124 (shown as 2')
+[  210.785] received  BF 63 00  controller 99 = 0, channel 16
+[  210.786] received  BF 62 00  controller 98 = 0, channel 16
+[  210.787] received  BF 06 7C  controller 6 = 124, channel 16
+[  210.795] received  F0 41 36 0F 24 20 01 0B 7B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 123 (shown as 2')
+[  210.796] received  BF 63 00  controller 99 = 0, channel 16
+[  210.797] received  BF 62 00  controller 98 = 0, channel 16
+[  210.798] received  BF 06 7B  controller 6 = 123, channel 16
+[  210.813] received  F0 41 36 0F 24 20 01 0B 7A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 122 (shown as 2')
+[  210.814] received  BF 63 00  controller 99 = 0, channel 16
+[  210.815] received  BF 62 00  controller 98 = 0, channel 16
+[  210.816] received  BF 06 7A  controller 6 = 122, channel 16
+[  210.824] received  F0 41 36 0F 24 20 01 0B 79 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 121 (shown as 2')
+[  210.825] received  BF 63 00  controller 99 = 0, channel 16
+[  210.826] received  BF 62 00  controller 98 = 0, channel 16
+[  210.827] received  BF 06 79  controller 6 = 121, channel 16
+[  210.835] received  F0 41 36 0F 24 20 01 0B 78 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 120 (shown as 2')
+[  210.836] received  BF 63 00  controller 99 = 0, channel 16
+[  210.837] received  BF 62 00  controller 98 = 0, channel 16
+[  210.838] received  BF 06 78  controller 6 = 120, channel 16
+[  210.850] received  F0 41 36 0F 24 20 01 0B 77 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 119 (shown as 2')
+[  210.851] received  BF 63 00  controller 99 = 0, channel 16
+[  210.852] received  BF 62 00  controller 98 = 0, channel 16
+[  210.853] received  BF 06 77  controller 6 = 119, channel 16
+[  210.861] received  F0 41 36 0F 24 20 01 0B 76 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 118 (shown as 2')
+[  210.862] received  BF 63 00  controller 99 = 0, channel 16
+[  210.863] received  BF 62 00  controller 98 = 0, channel 16
+[  210.864] received  BF 06 76  controller 6 = 118, channel 16
+[  210.879] received  F0 41 36 0F 24 20 01 0B 75 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 117 (shown as 2')
+[  210.880] received  BF 63 00  controller 99 = 0, channel 16
+[  210.881] received  BF 62 00  controller 98 = 0, channel 16
+[  210.882] received  BF 06 75  controller 6 = 117, channel 16
+[  210.893] received  F0 41 36 0F 24 20 01 0B 74 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 116 (shown as 2')
+[  210.894] received  BF 63 00  controller 99 = 0, channel 16
+[  210.896] received  BF 62 00  controller 98 = 0, channel 16
+[  210.897] received  BF 06 74  controller 6 = 116, channel 16
+[  210.908] received  F0 41 36 0F 24 20 01 0B 73 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 115 (shown as 2')
+[  210.909] received  BF 63 00  controller 99 = 0, channel 16
+[  210.910] received  BF 62 00  controller 98 = 0, channel 16
+[  210.911] received  BF 06 73  controller 6 = 115, channel 16
+[  210.926] received  F0 41 36 0F 24 20 01 0B 72 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 114 (shown as 2')
+[  210.927] received  BF 63 00  controller 99 = 0, channel 16
+[  210.928] received  BF 62 00  controller 98 = 0, channel 16
+[  210.929] received  BF 06 72  controller 6 = 114, channel 16
+[  210.944] received  F0 41 36 0F 24 20 01 0B 71 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 113 (shown as 2')
+[  210.945] received  BF 63 00  controller 99 = 0, channel 16
+[  210.946] received  BF 62 00  controller 98 = 0, channel 16
+[  210.947] received  BF 06 71  controller 6 = 113, channel 16
+[  210.959] received  F0 41 36 0F 24 20 01 0B 70 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 112 (shown as 2')
+[  210.960] received  BF 63 00  controller 99 = 0, channel 16
+[  210.961] received  BF 62 00  controller 98 = 0, channel 16
+[  210.962] received  BF 06 70  controller 6 = 112, channel 16
+[  210.970] received  F0 41 36 0F 24 20 01 0B 6F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 111 (shown as 2')
+[  210.971] received  BF 63 00  controller 99 = 0, channel 16
+[  210.972] received  BF 62 00  controller 98 = 0, channel 16
+[  210.973] received  BF 06 6F  controller 6 = 111, channel 16
+[  210.984] received  F0 41 36 0F 24 20 01 0B 6E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 110 (shown as 2')
+[  210.985] received  BF 63 00  controller 99 = 0, channel 16
+[  210.987] received  BF 62 00  controller 98 = 0, channel 16
+[  210.987] received  BF 06 6E  controller 6 = 110, channel 16
+[  210.996] received  F0 41 36 0F 24 20 01 0B 6D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 109 (shown as 2')
+[  210.996] received  BF 63 00  controller 99 = 0, channel 16
+[  210.998] received  BF 62 00  controller 98 = 0, channel 16
+[  210.999] received  BF 06 6D  controller 6 = 109, channel 16
+[  211.010] received  F0 41 36 0F 24 20 01 0B 6C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 108 (shown as 2')
+[  211.011] received  BF 63 00  controller 99 = 0, channel 16
+[  211.012] received  BF 62 00  controller 98 = 0, channel 16
+[  211.013] received  BF 06 6C  controller 6 = 108, channel 16
+[  211.024] received  F0 41 36 0F 24 20 01 0B 6B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 107 (shown as 2')
+[  211.026] received  BF 63 00  controller 99 = 0, channel 16
+[  211.027] received  BF 62 00  controller 98 = 0, channel 16
+[  211.028] received  BF 06 6B  controller 6 = 107, channel 16
+[  211.036] received  F0 41 36 0F 24 20 01 0B 6A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 106 (shown as 2')
+[  211.037] received  BF 63 00  controller 99 = 0, channel 16
+[  211.038] received  BF 62 00  controller 98 = 0, channel 16
+[  211.039] received  BF 06 6A  controller 6 = 106, channel 16
+[  211.047] received  F0 41 36 0F 24 20 01 0B 69 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 105 (shown as 2')
+[  211.048] received  BF 63 00  controller 99 = 0, channel 16
+[  211.049] received  BF 62 00  controller 98 = 0, channel 16
+[  211.050] received  BF 06 69  controller 6 = 105, channel 16
+[  211.065] received  F0 41 36 0F 24 20 01 0B 68 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 104 (shown as 2')
+[  211.066] received  BF 63 00  controller 99 = 0, channel 16
+[  211.067] received  BF 62 00  controller 98 = 0, channel 16
+[  211.068] received  BF 06 68  controller 6 = 104, channel 16
+[  211.080] received  F0 41 36 0F 24 20 01 0B 67 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 103 (shown as 2')
+[  211.081] received  BF 63 00  controller 99 = 0, channel 16
+[  211.082] received  BF 62 00  controller 98 = 0, channel 16
+[  211.083] received  BF 06 67  controller 6 = 103, channel 16
+[  211.091] received  F0 41 36 0F 24 20 01 0B 66 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 102 (shown as 2')
+[  211.092] received  BF 63 00  controller 99 = 0, channel 16
+[  211.093] received  BF 62 00  controller 98 = 0, channel 16
+[  211.094] received  BF 06 66  controller 6 = 102, channel 16
+[  211.102] received  F0 41 36 0F 24 20 01 0B 65 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 101 (shown as 2')
+[  211.103] received  BF 63 00  controller 99 = 0, channel 16
+[  211.104] received  BF 62 00  controller 98 = 0, channel 16
+[  211.105] received  BF 06 65  controller 6 = 101, channel 16
+[  211.113] received  F0 41 36 0F 24 20 01 0B 64 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 100 (shown as 2')
+[  211.114] received  BF 63 00  controller 99 = 0, channel 16
+[  211.116] received  BF 62 00  controller 98 = 0, channel 16
+[  211.117] received  BF 06 64  controller 6 = 100, channel 16
+[  211.128] received  F0 41 36 0F 24 20 01 0B 63 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 99 (shown as 2')
+[  211.129] received  BF 63 00  controller 99 = 0, channel 16
+[  211.130] received  BF 62 00  controller 98 = 0, channel 16
+[  211.131] received  BF 06 63  controller 6 = 99, channel 16
+[  211.146] received  F0 41 36 0F 24 20 01 0B 62 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 98 (shown as 2')
+[  211.148] received  BF 63 00  controller 99 = 0, channel 16
+[  211.148] received  BF 62 00  controller 98 = 0, channel 16
+[  211.149] received  BF 06 62  controller 6 = 98, channel 16
+[  211.161] received  F0 41 36 0F 24 20 01 0B 61 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 97 (shown as 2')
+[  211.162] received  BF 63 00  controller 99 = 0, channel 16
+[  211.163] received  BF 62 00  controller 98 = 0, channel 16
+[  211.164] received  BF 06 61  controller 6 = 97, channel 16
+[  211.178] received  F0 41 36 0F 24 20 01 0B 60 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 96 (shown as 2')
+[  211.179] received  BF 63 00  controller 99 = 0, channel 16
+[  211.180] received  BF 62 00  controller 98 = 0, channel 16
+[  211.181] received  BF 06 60  controller 6 = 96, channel 16
+[  211.193] received  F0 41 36 0F 24 20 01 0B 5F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 95 (shown as 4')
+[  211.194] received  BF 63 00  controller 99 = 0, channel 16
+[  211.195] received  BF 62 00  controller 98 = 0, channel 16
+[  211.196] received  BF 06 5F  controller 6 = 95, channel 16
+[  211.205] received  F0 41 36 0F 24 20 01 0B 5E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 94 (shown as 4')
+[  211.206] received  BF 63 00  controller 99 = 0, channel 16
+[  211.207] received  BF 62 00  controller 98 = 0, channel 16
+[  211.208] received  BF 06 5E  controller 6 = 94, channel 16
+[  211.217] received  F0 41 36 0F 24 20 01 0B 5D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 93 (shown as 4')
+[  211.218] received  BF 63 00  controller 99 = 0, channel 16
+[  211.219] received  BF 62 00  controller 98 = 0, channel 16
+[  211.220] received  BF 06 5D  controller 6 = 93, channel 16
+[  211.228] received  F0 41 36 0F 24 20 01 0B 5C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 92 (shown as 4')
+[  211.229] received  BF 63 00  controller 99 = 0, channel 16
+[  211.230] received  BF 62 00  controller 98 = 0, channel 16
+[  211.231] received  BF 06 5C  controller 6 = 92, channel 16
+[  211.246] received  F0 41 36 0F 24 20 01 0B 5B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 91 (shown as 4')
+[  211.247] received  BF 63 00  controller 99 = 0, channel 16
+[  211.248] received  BF 62 00  controller 98 = 0, channel 16
+[  211.249] received  BF 06 5B  controller 6 = 91, channel 16
+[  211.260] received  F0 41 36 0F 24 20 01 0B 5A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 90 (shown as 4')
+[  211.261] received  BF 63 00  controller 99 = 0, channel 16
+[  211.262] received  BF 62 00  controller 98 = 0, channel 16
+[  211.263] received  BF 06 5A  controller 6 = 90, channel 16
+[  211.278] received  F0 41 36 0F 24 20 01 0B 59 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 89 (shown as 4')
+[  211.279] received  BF 63 00  controller 99 = 0, channel 16
+[  211.280] received  BF 62 00  controller 98 = 0, channel 16
+[  211.282] received  BF 06 59  controller 6 = 89, channel 16
+[  211.293] received  F0 41 36 0F 24 20 01 0B 58 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 88 (shown as 4')
+[  211.294] received  BF 63 00  controller 99 = 0, channel 16
+[  211.295] received  BF 62 00  controller 98 = 0, channel 16
+[  211.296] received  BF 06 58  controller 6 = 88, channel 16
+[  211.307] received  F0 41 36 0F 24 20 01 0B 57 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 87 (shown as 4')
+[  211.308] received  BF 63 00  controller 99 = 0, channel 16
+[  211.310] received  BF 62 00  controller 98 = 0, channel 16
+[  211.310] received  BF 06 57  controller 6 = 87, channel 16
+[  211.318] received  F0 41 36 0F 24 20 01 0B 56 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 86 (shown as 4')
+[  211.320] received  BF 63 00  controller 99 = 0, channel 16
+[  211.321] received  BF 62 00  controller 98 = 0, channel 16
+[  211.322] received  BF 06 56  controller 6 = 86, channel 16
+[  211.333] received  F0 41 36 0F 24 20 01 0B 55 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 85 (shown as 4')
+[  211.334] received  BF 63 00  controller 99 = 0, channel 16
+[  211.335] received  BF 62 00  controller 98 = 0, channel 16
+[  211.336] received  BF 06 55  controller 6 = 85, channel 16
+[  211.348] received  F0 41 36 0F 24 20 01 0B 54 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 84 (shown as 4')
+[  211.349] received  BF 63 00  controller 99 = 0, channel 16
+[  211.350] received  BF 62 00  controller 98 = 0, channel 16
+[  211.351] received  BF 06 54  controller 6 = 84, channel 16
+[  211.365] received  F0 41 36 0F 24 20 01 0B 53 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 83 (shown as 4')
+[  211.366] received  BF 63 00  controller 99 = 0, channel 16
+[  211.368] received  BF 62 00  controller 98 = 0, channel 16
+[  211.369] received  BF 06 53  controller 6 = 83, channel 16
+[  211.377] received  F0 41 36 0F 24 20 01 0B 52 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 82 (shown as 4')
+[  211.378] received  BF 63 00  controller 99 = 0, channel 16
+[  211.379] received  BF 62 00  controller 98 = 0, channel 16
+[  211.380] received  BF 06 52  controller 6 = 82, channel 16
+[  211.395] received  F0 41 36 0F 24 20 01 0B 51 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 81 (shown as 4')
+[  211.396] received  BF 63 00  controller 99 = 0, channel 16
+[  211.397] received  BF 62 00  controller 98 = 0, channel 16
+[  211.398] received  BF 06 51  controller 6 = 81, channel 16
+[  211.409] received  F0 41 36 0F 24 20 01 0B 50 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 80 (shown as 4')
+[  211.410] received  BF 63 00  controller 99 = 0, channel 16
+[  211.411] received  BF 62 00  controller 98 = 0, channel 16
+[  211.412] received  BF 06 50  controller 6 = 80, channel 16
+[  211.427] received  F0 41 36 0F 24 20 01 0B 4F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 79 (shown as 4')
+[  211.428] received  BF 63 00  controller 99 = 0, channel 16
+[  211.429] received  BF 62 00  controller 98 = 0, channel 16
+[  211.430] received  BF 06 4F  controller 6 = 79, channel 16
+[  211.438] received  F0 41 36 0F 24 20 01 0B 4E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 78 (shown as 4')
+[  211.439] received  BF 63 00  controller 99 = 0, channel 16
+[  211.440] received  BF 62 00  controller 98 = 0, channel 16
+[  211.441] received  BF 06 4E  controller 6 = 78, channel 16
+[  211.450] received  F0 41 36 0F 24 20 01 0B 4D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 77 (shown as 4')
+[  211.451] received  BF 63 00  controller 99 = 0, channel 16
+[  211.452] received  BF 62 00  controller 98 = 0, channel 16
+[  211.453] received  BF 06 4D  controller 6 = 77, channel 16
+[  211.461] received  F0 41 36 0F 24 20 01 0B 4C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 76 (shown as 4')
+[  211.462] received  BF 63 00  controller 99 = 0, channel 16
+[  211.463] received  BF 62 00  controller 98 = 0, channel 16
+[  211.464] received  BF 06 4C  controller 6 = 76, channel 16
+[  211.472] received  F0 41 36 0F 24 20 01 0B 4B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 75 (shown as 4')
+[  211.473] received  BF 63 00  controller 99 = 0, channel 16
+[  211.474] received  BF 62 00  controller 98 = 0, channel 16
+[  211.475] received  BF 06 4B  controller 6 = 75, channel 16
+[  211.483] received  F0 41 36 0F 24 20 01 0B 4A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 74 (shown as 4')
+[  211.484] received  BF 63 00  controller 99 = 0, channel 16
+[  211.485] received  BF 62 00  controller 98 = 0, channel 16
+[  211.486] received  BF 06 4A  controller 6 = 74, channel 16
+[  211.495] received  F0 41 36 0F 24 20 01 0B 49 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 73 (shown as 4')
+[  211.496] received  BF 63 00  controller 99 = 0, channel 16
+[  211.497] received  BF 62 00  controller 98 = 0, channel 16
+[  211.498] received  BF 06 49  controller 6 = 73, channel 16
+[  211.512] received  F0 41 36 0F 24 20 01 0B 48 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 72 (shown as 4')
+[  211.513] received  BF 63 00  controller 99 = 0, channel 16
+[  211.514] received  BF 62 00  controller 98 = 0, channel 16
+[  211.516] received  BF 06 48  controller 6 = 72, channel 16
+[  211.527] received  F0 41 36 0F 24 20 01 0B 47 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 71 (shown as 4')
+[  211.528] received  BF 63 00  controller 99 = 0, channel 16
+[  211.529] received  BF 62 00  controller 98 = 0, channel 16
+[  211.530] received  BF 06 47  controller 6 = 71, channel 16
+[  211.539] received  F0 41 36 0F 24 20 01 0B 46 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 70 (shown as 4')
+[  211.539] received  BF 63 00  controller 99 = 0, channel 16
+[  211.540] received  BF 62 00  controller 98 = 0, channel 16
+[  211.541] received  BF 06 46  controller 6 = 70, channel 16
+[  211.553] received  F0 41 36 0F 24 20 01 0B 45 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 69 (shown as 4')
+[  211.554] received  BF 63 00  controller 99 = 0, channel 16
+[  211.555] received  BF 62 00  controller 98 = 0, channel 16
+[  211.556] received  BF 06 45  controller 6 = 69, channel 16
+[  211.567] received  F0 41 36 0F 24 20 01 0B 44 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 68 (shown as 4')
+[  211.569] received  BF 63 00  controller 99 = 0, channel 16
+[  211.570] received  BF 62 00  controller 98 = 0, channel 16
+[  211.571] received  BF 06 44  controller 6 = 68, channel 16
+[  211.585] received  F0 41 36 0F 24 20 01 0B 43 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 67 (shown as 4')
+[  211.587] received  BF 63 00  controller 99 = 0, channel 16
+[  211.588] received  BF 62 00  controller 98 = 0, channel 16
+[  211.589] received  BF 06 43  controller 6 = 67, channel 16
+[  211.597] received  F0 41 36 0F 24 20 01 0B 42 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 66 (shown as 4')
+[  211.598] received  BF 63 00  controller 99 = 0, channel 16
+[  211.599] received  BF 62 00  controller 98 = 0, channel 16
+[  211.600] received  BF 06 42  controller 6 = 66, channel 16
+[  211.611] received  F0 41 36 0F 24 20 01 0B 41 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 65 (shown as 4')
+[  211.612] received  BF 63 00  controller 99 = 0, channel 16
+[  211.613] received  BF 62 00  controller 98 = 0, channel 16
+[  211.614] received  BF 06 41  controller 6 = 65, channel 16
+[  211.622] received  F0 41 36 0F 24 20 01 0B 40 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 64 (shown as 4')
+[  211.624] received  BF 63 00  controller 99 = 0, channel 16
+[  211.625] received  BF 62 00  controller 98 = 0, channel 16
+[  211.626] received  BF 06 40  controller 6 = 64, channel 16
+[  211.634] received  F0 41 36 0F 24 20 01 0B 3F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 63 (shown as 8')
+[  211.635] received  BF 63 00  controller 99 = 0, channel 16
+[  211.636] received  BF 62 00  controller 98 = 0, channel 16
+[  211.637] received  BF 06 3F  controller 6 = 63, channel 16
+[  211.649] received  F0 41 36 0F 24 20 01 0B 3E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 62 (shown as 8')
+[  211.651] received  BF 63 00  controller 99 = 0, channel 16
+[  211.652] received  BF 62 00  controller 98 = 0, channel 16
+[  211.653] received  BF 06 3E  controller 6 = 62, channel 16
+[  211.667] received  F0 41 36 0F 24 20 01 0B 3D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 61 (shown as 8')
+[  211.668] received  BF 63 00  controller 99 = 0, channel 16
+[  211.669] received  BF 62 00  controller 98 = 0, channel 16
+[  211.670] received  BF 06 3D  controller 6 = 61, channel 16
+[  211.679] received  F0 41 36 0F 24 20 01 0B 3C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 60 (shown as 8')
+[  211.680] received  BF 63 00  controller 99 = 0, channel 16
+[  211.681] received  BF 62 00  controller 98 = 0, channel 16
+[  211.682] received  BF 06 3C  controller 6 = 60, channel 16
+[  211.690] received  F0 41 36 0F 24 20 01 0B 3B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 59 (shown as 8')
+[  211.692] received  BF 63 00  controller 99 = 0, channel 16
+[  211.692] received  BF 62 00  controller 98 = 0, channel 16
+[  211.693] received  BF 06 3B  controller 6 = 59, channel 16
+[  211.711] received  F0 41 36 0F 24 20 01 0B 3A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 58 (shown as 8')
+[  211.712] received  BF 63 00  controller 99 = 0, channel 16
+[  211.713] received  BF 62 00  controller 98 = 0, channel 16
+[  211.714] received  BF 06 3A  controller 6 = 58, channel 16
+[  211.722] received  F0 41 36 0F 24 20 01 0B 39 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 57 (shown as 8')
+[  211.723] received  BF 63 00  controller 99 = 0, channel 16
+[  211.724] received  BF 62 00  controller 98 = 0, channel 16
+[  211.725] received  BF 06 39  controller 6 = 57, channel 16
+[  211.740] received  F0 41 36 0F 24 20 01 0B 38 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 56 (shown as 8')
+[  211.741] received  BF 63 00  controller 99 = 0, channel 16
+[  211.742] received  BF 62 00  controller 98 = 0, channel 16
+[  211.743] received  BF 06 38  controller 6 = 56, channel 16
+[  211.751] received  F0 41 36 0F 24 20 01 0B 37 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 55 (shown as 8')
+[  211.752] received  BF 63 00  controller 99 = 0, channel 16
+[  211.754] received  BF 62 00  controller 98 = 0, channel 16
+[  211.755] received  BF 06 37  controller 6 = 55, channel 16
+[  211.766] received  F0 41 36 0F 24 20 01 0B 36 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 54 (shown as 8')
+[  211.767] received  BF 63 00  controller 99 = 0, channel 16
+[  211.768] received  BF 62 00  controller 98 = 0, channel 16
+[  211.769] received  BF 06 36  controller 6 = 54, channel 16
+[  211.780] received  F0 41 36 0F 24 20 01 0B 35 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 53 (shown as 8')
+[  211.782] received  BF 63 00  controller 99 = 0, channel 16
+[  211.783] received  BF 62 00  controller 98 = 0, channel 16
+[  211.784] received  BF 06 35  controller 6 = 53, channel 16
+[  211.795] received  F0 41 36 0F 24 20 01 0B 34 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 52 (shown as 8')
+[  211.796] received  BF 63 00  controller 99 = 0, channel 16
+[  211.797] received  BF 62 00  controller 98 = 0, channel 16
+[  211.798] received  BF 06 34  controller 6 = 52, channel 16
+[  211.810] received  F0 41 36 0F 24 20 01 0B 33 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 51 (shown as 8')
+[  211.811] received  BF 63 00  controller 99 = 0, channel 16
+[  211.812] received  BF 62 00  controller 98 = 0, channel 16
+[  211.813] received  BF 06 33  controller 6 = 51, channel 16
+[  211.824] received  F0 41 36 0F 24 20 01 0B 32 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 50 (shown as 8')
+[  211.825] received  BF 63 00  controller 99 = 0, channel 16
+[  211.826] received  BF 62 00  controller 98 = 0, channel 16
+[  211.827] received  BF 06 32  controller 6 = 50, channel 16
+[  211.839] received  F0 41 36 0F 24 20 01 0B 31 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 49 (shown as 8')
+[  211.840] received  BF 63 00  controller 99 = 0, channel 16
+[  211.841] received  BF 62 00  controller 98 = 0, channel 16
+[  211.842] received  BF 06 31  controller 6 = 49, channel 16
+[  211.853] received  F0 41 36 0F 24 20 01 0B 30 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 48 (shown as 8')
+[  211.855] received  BF 63 00  controller 99 = 0, channel 16
+[  211.856] received  BF 62 00  controller 98 = 0, channel 16
+[  211.857] received  BF 06 30  controller 6 = 48, channel 16
+[  211.871] received  F0 41 36 0F 24 20 01 0B 2F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 47 (shown as 8')
+[  211.872] received  BF 63 00  controller 99 = 0, channel 16
+[  211.873] received  BF 62 00  controller 98 = 0, channel 16
+[  211.874] received  BF 06 2F  controller 6 = 47, channel 16
+[  211.883] received  F0 41 36 0F 24 20 01 0B 2E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 46 (shown as 8')
+[  211.884] received  BF 63 00  controller 99 = 0, channel 16
+[  211.885] received  BF 62 00  controller 98 = 0, channel 16
+[  211.886] received  BF 06 2E  controller 6 = 46, channel 16
+[  211.900] received  F0 41 36 0F 24 20 01 0B 2D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 45 (shown as 8')
+[  211.901] received  BF 63 00  controller 99 = 0, channel 16
+[  211.902] received  BF 62 00  controller 98 = 0, channel 16
+[  211.904] received  BF 06 2D  controller 6 = 45, channel 16
+[  211.911] received  F0 41 36 0F 24 20 01 0B 2C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 44 (shown as 8')
+[  211.913] received  BF 63 00  controller 99 = 0, channel 16
+[  211.914] received  BF 62 00  controller 98 = 0, channel 16
+[  211.916] received  BF 06 2C  controller 6 = 44, channel 16
+[  211.923] received  F0 41 36 0F 24 20 01 0B 2B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 43 (shown as 8')
+[  211.924] received  BF 63 00  controller 99 = 0, channel 16
+[  211.925] received  BF 62 00  controller 98 = 0, channel 16
+[  211.926] received  BF 06 2B  controller 6 = 43, channel 16
+[  211.934] received  F0 41 36 0F 24 20 01 0B 2A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 42 (shown as 8')
+[  211.935] received  BF 63 00  controller 99 = 0, channel 16
+[  211.936] received  BF 62 00  controller 98 = 0, channel 16
+[  211.937] received  BF 06 2A  controller 6 = 42, channel 16
+[  211.945] received  F0 41 36 0F 24 20 01 0B 29 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 41 (shown as 8')
+[  211.946] received  BF 63 00  controller 99 = 0, channel 16
+[  211.947] received  BF 62 00  controller 98 = 0, channel 16
+[  211.948] received  BF 06 29  controller 6 = 41, channel 16
+[  211.963] received  F0 41 36 0F 24 20 01 0B 28 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 40 (shown as 8')
+[  211.964] received  BF 63 00  controller 99 = 0, channel 16
+[  211.965] received  BF 62 00  controller 98 = 0, channel 16
+[  211.967] received  BF 06 28  controller 6 = 40, channel 16
+[  211.981] received  F0 41 36 0F 24 20 01 0B 27 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 39 (shown as 8')
+[  211.982] received  BF 63 00  controller 99 = 0, channel 16
+[  211.984] received  BF 62 00  controller 98 = 0, channel 16
+[  211.984] received  BF 06 27  controller 6 = 39, channel 16
+[  211.997] received  F0 41 36 0F 24 20 01 0B 26 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 38 (shown as 8')
+[  211.998] received  BF 63 00  controller 99 = 0, channel 16
+[  211.998] received  BF 62 00  controller 98 = 0, channel 16
+[  212.007] received  BF 06 26  controller 6 = 38, channel 16
+[  212.016] received  F0 41 36 0F 24 20 01 0B 25 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 37 (shown as 8')
+[  212.017] received  BF 63 00  controller 99 = 0, channel 16
+[  212.017] received  BF 62 00  controller 98 = 0, channel 16
+[  212.017] received  BF 06 25  controller 6 = 37, channel 16
+[  212.026] received  F0 41 36 0F 24 20 01 0B 24 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 36 (shown as 8')
+[  212.028] received  BF 63 00  controller 99 = 0, channel 16
+[  212.028] received  BF 62 00  controller 98 = 0, channel 16
+[  212.028] received  BF 06 24  controller 6 = 36, channel 16
+[  212.037] received  F0 41 36 0F 24 20 01 0B 23 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 35 (shown as 8')
+[  212.038] received  BF 63 00  controller 99 = 0, channel 16
+[  212.038] received  BF 62 00  controller 98 = 0, channel 16
+[  212.039] received  BF 06 23  controller 6 = 35, channel 16
+[  212.056] received  F0 41 36 0F 24 20 01 0B 22 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 34 (shown as 8')
+[  212.057] received  BF 63 00  controller 99 = 0, channel 16
+[  212.057] received  BF 62 00  controller 98 = 0, channel 16
+[  212.057] received  BF 06 22  controller 6 = 34, channel 16
+[  212.062] received  F0 41 36 0F 24 20 01 0B 21 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 33 (shown as 8')
+[  212.063] received  BF 63 00  controller 99 = 0, channel 16
+[  212.064] received  BF 62 00  controller 98 = 0, channel 16
+[  212.065] received  BF 06 21  controller 6 = 33, channel 16
+[  212.073] received  F0 41 36 0F 24 20 01 0B 20 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 32 (shown as 8')
+[  212.074] received  BF 63 00  controller 99 = 0, channel 16
+[  212.079] received  BF 62 00  controller 98 = 0, channel 16
+[  212.079] received  BF 06 20  controller 6 = 32, channel 16
+[  212.084] received  F0 41 36 0F 24 20 01 0B 1F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 31 (shown as 16')
+[  212.085] received  BF 63 00  controller 99 = 0, channel 16
+[  212.086] received  BF 62 00  controller 98 = 0, channel 16
+[  212.087] received  BF 06 1F  controller 6 = 31, channel 16
+[  212.097] received  F0 41 36 0F 24 20 01 0B 1E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 30 (shown as 16')
+[  212.098] received  BF 63 00  controller 99 = 0, channel 16
+[  212.099] received  BF 62 00  controller 98 = 0, channel 16
+[  212.100] received  BF 06 1E  controller 6 = 30, channel 16
+[  212.112] received  F0 41 36 0F 24 20 01 0B 1D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 29 (shown as 16')
+[  212.113] received  BF 63 00  controller 99 = 0, channel 16
+[  212.115] received  BF 62 00  controller 98 = 0, channel 16
+[  212.115] received  BF 06 1D  controller 6 = 29, channel 16
+[  212.126] received  F0 41 36 0F 24 20 01 0B 1C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 28 (shown as 16')
+[  212.127] received  BF 63 00  controller 99 = 0, channel 16
+[  212.128] received  BF 62 00  controller 98 = 0, channel 16
+[  212.130] received  BF 06 1C  controller 6 = 28, channel 16
+[  212.141] received  F0 41 36 0F 24 20 01 0B 1B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 27 (shown as 16')
+[  212.142] received  BF 63 00  controller 99 = 0, channel 16
+[  212.143] received  BF 62 00  controller 98 = 0, channel 16
+[  212.144] received  BF 06 1B  controller 6 = 27, channel 16
+[  212.159] received  F0 41 36 0F 24 20 01 0B 1A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 26 (shown as 16')
+[  212.160] received  BF 63 00  controller 99 = 0, channel 16
+[  212.161] received  BF 62 00  controller 98 = 0, channel 16
+[  212.162] received  BF 06 1A  controller 6 = 26, channel 16
+[  212.177] received  F0 41 36 0F 24 20 01 0B 19 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 25 (shown as 16')
+[  212.178] received  BF 63 00  controller 99 = 0, channel 16
+[  212.179] received  BF 62 00  controller 98 = 0, channel 16
+[  212.180] received  BF 06 19  controller 6 = 25, channel 16
+[  212.188] received  F0 41 36 0F 24 20 01 0B 18 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 24 (shown as 16')
+[  212.189] received  BF 63 00  controller 99 = 0, channel 16
+[  212.190] received  BF 62 00  controller 98 = 0, channel 16
+[  212.191] received  BF 06 18  controller 6 = 24, channel 16
+[  212.202] received  F0 41 36 0F 24 20 01 0B 17 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 23 (shown as 16')
+[  212.204] received  BF 63 00  controller 99 = 0, channel 16
+[  212.205] received  BF 62 00  controller 98 = 0, channel 16
+[  212.206] received  BF 06 17  controller 6 = 23, channel 16
+[  212.214] received  F0 41 36 0F 24 20 01 0B 16 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 22 (shown as 16')
+[  212.215] received  BF 63 00  controller 99 = 0, channel 16
+[  212.216] received  BF 62 00  controller 98 = 0, channel 16
+[  212.217] received  BF 06 16  controller 6 = 22, channel 16
+[  212.228] received  F0 41 36 0F 24 20 01 0B 15 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 21 (shown as 16')
+[  212.229] received  BF 63 00  controller 99 = 0, channel 16
+[  212.230] received  BF 62 00  controller 98 = 0, channel 16
+[  212.231] received  BF 06 15  controller 6 = 21, channel 16
+[  212.243] received  F0 41 36 0F 24 20 01 0B 14 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 20 (shown as 16')
+[  212.244] received  BF 63 00  controller 99 = 0, channel 16
+[  212.245] received  BF 62 00  controller 98 = 0, channel 16
+[  212.246] received  BF 06 14  controller 6 = 20, channel 16
+[  212.258] received  F0 41 36 0F 24 20 01 0B 13 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 19 (shown as 16')
+[  212.259] received  BF 63 00  controller 99 = 0, channel 16
+[  212.260] received  BF 62 00  controller 98 = 0, channel 16
+[  212.261] received  BF 06 13  controller 6 = 19, channel 16
+[  212.275] received  F0 41 36 0F 24 20 01 0B 12 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 18 (shown as 16')
+[  212.276] received  BF 63 00  controller 99 = 0, channel 16
+[  212.277] received  BF 62 00  controller 98 = 0, channel 16
+[  212.278] received  BF 06 12  controller 6 = 18, channel 16
+[  212.290] received  F0 41 36 0F 24 20 01 0B 11 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 17 (shown as 16')
+[  212.291] received  BF 63 00  controller 99 = 0, channel 16
+[  212.292] received  BF 62 00  controller 98 = 0, channel 16
+[  212.293] received  BF 06 11  controller 6 = 17, channel 16
+[  212.304] received  F0 41 36 0F 24 20 01 0B 10 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 16 (shown as 16')
+[  212.306] received  BF 63 00  controller 99 = 0, channel 16
+[  212.306] received  BF 62 00  controller 98 = 0, channel 16
+[  212.308] received  BF 06 10  controller 6 = 16, channel 16
+[  212.323] received  F0 41 36 0F 24 20 01 0B 0F F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 15 (shown as 16')
+[  212.324] received  BF 63 00  controller 99 = 0, channel 16
+[  212.325] received  BF 62 00  controller 98 = 0, channel 16
+[  212.326] received  BF 06 0F  controller 6 = 15, channel 16
+[  212.334] received  F0 41 36 0F 24 20 01 0B 0E F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 14 (shown as 16')
+[  212.335] received  BF 63 00  controller 99 = 0, channel 16
+[  212.336] received  BF 62 00  controller 98 = 0, channel 16
+[  212.337] received  BF 06 0E  controller 6 = 14, channel 16
+[  212.356] received  F0 41 36 0F 24 20 01 0B 0D F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 13 (shown as 16')
+[  212.357] received  BF 63 00  controller 99 = 0, channel 16
+[  212.357] received  BF 62 00  controller 98 = 0, channel 16
+[  212.358] received  BF 06 0D  controller 6 = 13, channel 16
+[  212.366] received  F0 41 36 0F 24 20 01 0B 0C F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 12 (shown as 16')
+[  212.367] received  BF 63 00  controller 99 = 0, channel 16
+[  212.368] received  BF 62 00  controller 98 = 0, channel 16
+[  212.369] received  BF 06 0C  controller 6 = 12, channel 16
+[  212.381] received  F0 41 36 0F 24 20 01 0B 0B F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 11 (shown as 16')
+[  212.382] received  BF 63 00  controller 99 = 0, channel 16
+[  212.383] received  BF 62 00  controller 98 = 0, channel 16
+[  212.384] received  BF 06 0B  controller 6 = 11, channel 16
+[  212.395] received  F0 41 36 0F 24 20 01 0B 0A F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 10 (shown as 16')
+[  212.396] received  BF 63 00  controller 99 = 0, channel 16
+[  212.398] received  BF 62 00  controller 98 = 0, channel 16
+[  212.399] received  BF 06 0A  controller 6 = 10, channel 16
+[  212.410] received  F0 41 36 0F 24 20 01 0B 09 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 9 (shown as 16')
+[  212.411] received  BF 63 00  controller 99 = 0, channel 16
+[  212.412] received  BF 62 00  controller 98 = 0, channel 16
+[  212.413] received  BF 06 09  controller 6 = 9, channel 16
+[  212.425] received  F0 41 36 0F 24 20 01 0B 08 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 8 (shown as 16')
+[  212.426] received  BF 63 00  controller 99 = 0, channel 16
+[  212.427] received  BF 62 00  controller 98 = 0, channel 16
+[  212.428] received  BF 06 08  controller 6 = 8, channel 16
+[  212.449] received  F0 41 36 0F 24 20 01 0B 07 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 7 (shown as 16')
+[  212.450] received  BF 63 00  controller 99 = 0, channel 16
+[  212.451] received  BF 62 00  controller 98 = 0, channel 16
+[  212.452] received  BF 06 07  controller 6 = 7, channel 16
+[  212.463] received  F0 41 36 0F 24 20 01 0B 06 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 6 (shown as 16')
+[  212.465] received  BF 63 00  controller 99 = 0, channel 16
+[  212.466] received  BF 62 00  controller 98 = 0, channel 16
+[  212.467] received  BF 06 06  controller 6 = 6, channel 16
+[  212.482] received  F0 41 36 0F 24 20 01 0B 05 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 5 (shown as 16')
+[  212.483] received  BF 63 00  controller 99 = 0, channel 16
+[  212.484] received  BF 62 00  controller 98 = 0, channel 16
+[  212.485] received  BF 06 05  controller 6 = 5, channel 16
+[  212.493] received  F0 41 36 0F 24 20 01 0B 04 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 4 (shown as 16')
+[  212.494] received  BF 63 00  controller 99 = 0, channel 16
+[  212.496] received  BF 62 00  controller 98 = 0, channel 16
+[  212.496] received  BF 06 04  controller 6 = 4, channel 16
+[  212.507] received  F0 41 36 0F 24 20 01 0B 03 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 3 (shown as 16')
+[  212.509] received  BF 63 00  controller 99 = 0, channel 16
+[  212.510] received  BF 62 00  controller 98 = 0, channel 16
+[  212.511] received  BF 06 03  controller 6 = 3, channel 16
+[  212.522] received  F0 41 36 0F 24 20 01 0B 02 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 2 (shown as 16')
+[  212.523] received  BF 63 00  controller 99 = 0, channel 16
+[  212.524] received  BF 62 00  controller 98 = 0, channel 16
+[  212.525] received  BF 06 02  controller 6 = 2, channel 16
+[  212.537] received  F0 41 36 0F 24 20 01 0B 01 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 1 (shown as 16')
+[  212.538] received  BF 63 00  controller 99 = 0, channel 16
+[  212.539] received  BF 62 00  controller 98 = 0, channel 16
+[  212.540] received  BF 06 01  controller 6 = 1, channel 16
+[  212.554] received  F0 41 36 0F 24 20 01 0B 00 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 0 (shown as 16')
+[  212.556] received  BF 63 00  controller 99 = 0, channel 16
+[  212.557] received  BF 62 00  controller 98 = 0, channel 16
+[  212.558] received  BF 06 00  controller 6 = 0, channel 16
+[  213.006] received  F0 41 36 0F 24 20 01 0B 01 F7  IPR, Tone A (Upper), channel 16: DCO1 Range = 1 (shown as 16')
+[  213.007] received  BF 63 00  controller 99 = 0, channel 16
+[  213.008] received  BF 62 00  controller 98 = 0, channel 16
+[  213.009] received  BF 06 01  controller 6 = 1, channel 16
+[  238.321] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  238.558] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  239.138] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  239.897] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  240.138] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  240.336] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  240.554] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  240.776] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  248.951] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  251.413] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  251.903] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  253.940] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  255.002] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  257.493] received  F0 41 36 0F 24 30 01 2A 01 F7  IPR, Patch, channel 16: Lower Hold = 1 (shown as On)
+[  258.428] received  F0 41 36 0F 24 30 01 2A 00 F7  IPR, Patch, channel 16: Lower Hold = 0 (shown as Off)
+[  269.120] received  B0 07 7E  controller 7 = 126, channel 1
+[  269.124] received  F0 41 34 0F 24 30 01 08 00 F7  PGR (program change), Patch, channel 16: number 8 counted from 0
+[  269.145] received  F0 41 35 0F 24 30 01 20 20 43 48 4F 52 55 53 45 44 20 50 49 41 4E 4F 20 20 3D 53 27 26 00 00 00 6A 00 00 00 33 00 00 20 01 01 00 01 00 52 00 00 40 01 00 00 01 00 5A 01 1A 00 00 01 F7  other MIDI message
+[  269.149] received  F0 41 34 0F 24 20 01 33 00 F7  PGR (program change), Tone A (Upper), channel 16: number 51 counted from 0
+[  269.172] received  F0 41 35 0F 24 20 01 45 2E 47 52 41 4E 44 20 31 20 20 20 60 00 00 00 40 60 20 6E 2F 06 00 00 00 00 00 40 47 1E 3B 20 60 00 3A 00 00 13 48 20 20 7F 40 00 40 00 40 00 2E 63 4E 20 00 4A 00 30 20 00 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[  269.176] received  F0 41 34 0F 24 20 02 52 00 F7  PGR (program change), Tone B (Lower), channel 16: number 82 counted from 0
+[  269.199] received  F0 41 35 0F 24 20 02 20 50 49 41 4E 4F 20 34 20 20 20 20 60 00 00 00 60 20 00 76 00 00 00 7F 7F 7F 40 60 52 42 7F 60 60 00 2C 1B 00 14 62 40 60 7F 20 20 20 00 67 00 40 30 50 20 00 4F 00 29 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[  269.200] received  CF 08  other MIDI message
+[  269.377] received  B0 07 7E  controller 7 = 126, channel 1
+[  269.381] received  F0 41 34 0F 24 30 01 08 00 F7  PGR (program change), Patch, channel 16: number 8 counted from 0
+[  269.402] received  F0 41 35 0F 24 30 01 20 20 43 48 4F 52 55 53 45 44 20 50 49 41 4E 4F 20 20 3D 53 27 26 00 00 00 6A 00 00 00 33 00 00 20 01 01 00 01 00 52 00 00 40 01 00 00 01 00 5A 01 1A 00 00 01 F7  other MIDI message
+[  269.406] received  F0 41 34 0F 24 20 01 33 00 F7  PGR (program change), Tone A (Upper), channel 16: number 51 counted from 0
+[  269.429] received  F0 41 35 0F 24 20 01 45 2E 47 52 41 4E 44 20 31 20 20 20 60 00 00 00 40 60 20 6E 2F 06 00 00 00 00 00 40 47 1E 3B 20 60 00 3A 00 00 13 48 20 20 7F 40 00 40 00 40 00 2E 63 4E 20 00 4A 00 30 20 00 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[  269.433] received  F0 41 34 0F 24 20 02 52 00 F7  PGR (program change), Tone B (Lower), channel 16: number 82 counted from 0
+[  269.456] received  F0 41 35 0F 24 20 02 20 50 49 41 4E 4F 20 34 20 20 20 20 60 00 00 00 60 20 00 76 00 00 00 7F 7F 7F 40 60 52 42 7F 60 60 00 2C 1B 00 14 62 40 60 7F 20 20 20 00 67 00 40 30 50 20 00 4F 00 29 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[  269.457] received  CF 08  other MIDI message
+[  273.457] received  F0 41 36 0F 24 30 01 18 02 F7  IPR, Patch, channel 16: Key Mode = 2 (shown as Whole Upper)
+[  273.461] received  F0 41 36 0F 24 30 01 33 00 F7  IPR, Patch, channel 16: Key Mode Extension = 0 (shown as None)
+[  274.708] received  B0 07 7E  controller 7 = 126, channel 1
+[  274.712] received  F0 41 34 0F 24 30 01 08 00 F7  PGR (program change), Patch, channel 16: number 8 counted from 0
+[  274.733] received  F0 41 35 0F 24 30 01 20 20 43 48 4F 52 55 53 45 44 20 50 49 41 4E 4F 20 20 3D 53 27 26 00 00 00 6A 00 00 00 33 00 00 20 01 01 00 01 00 52 00 00 40 01 00 00 01 00 5A 01 1A 00 00 01 F7  other MIDI message
+[  274.737] received  F0 41 34 0F 24 20 01 33 00 F7  PGR (program change), Tone A (Upper), channel 16: number 51 counted from 0
+[  274.760] received  F0 41 35 0F 24 20 01 45 2E 47 52 41 4E 44 20 31 20 20 20 60 00 00 00 40 60 20 6E 2F 06 00 00 00 00 00 40 47 1E 3B 20 60 00 3A 00 00 13 48 20 20 7F 40 00 40 00 40 00 2E 63 4E 20 00 4A 00 30 20 00 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[  274.764] received  F0 41 34 0F 24 20 02 52 00 F7  PGR (program change), Tone B (Lower), channel 16: number 82 counted from 0
+[  274.787] received  F0 41 35 0F 24 20 02 20 50 49 41 4E 4F 20 34 20 20 20 20 60 00 00 00 60 20 00 76 00 00 00 7F 7F 7F 40 60 52 42 7F 60 60 00 2C 1B 00 14 62 40 60 7F 20 20 20 00 67 00 40 30 50 20 00 4F 00 29 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[  274.788] received  CF 08  other MIDI message
+[  274.859] received  B0 07 7E  controller 7 = 126, channel 1
+[  274.863] received  F0 41 34 0F 24 30 01 08 00 F7  PGR (program change), Patch, channel 16: number 8 counted from 0
+[  274.885] received  F0 41 35 0F 24 30 01 20 20 43 48 4F 52 55 53 45 44 20 50 49 41 4E 4F 20 20 3D 53 27 26 00 00 00 6A 00 00 00 33 00 00 20 01 01 00 01 00 52 00 00 40 01 00 00 01 00 5A 01 1A 00 00 01 F7  other MIDI message
+[  274.888] received  F0 41 34 0F 24 20 01 33 00 F7  PGR (program change), Tone A (Upper), channel 16: number 51 counted from 0
+[  274.912] received  F0 41 35 0F 24 20 01 45 2E 47 52 41 4E 44 20 31 20 20 20 60 00 00 00 40 60 20 6E 2F 06 00 00 00 00 00 40 47 1E 3B 20 60 00 3A 00 00 13 48 20 20 7F 40 00 40 00 40 00 2E 63 4E 20 00 4A 00 30 20 00 40 F7  APR (whole sound), Tone A (Upper), channel 16
+[  274.915] received  F0 41 34 0F 24 20 02 52 00 F7  PGR (program change), Tone B (Lower), channel 16: number 82 counted from 0
+[  274.939] received  F0 41 35 0F 24 20 02 20 50 49 41 4E 4F 20 34 20 20 20 20 60 00 00 00 60 20 00 76 00 00 00 7F 7F 7F 40 60 52 42 7F 60 60 00 2C 1B 00 14 62 40 60 7F 20 20 20 00 67 00 40 30 50 20 00 4F 00 29 20 7F 40 F7  APR (whole sound), Tone B (Lower), channel 16
+[  274.939] received  CF 08  other MIDI message
+[  276.022] received  F0 41 36 0F 24 30 01 18 02 F7  IPR, Patch, channel 16: Key Mode = 2 (shown as Whole Upper)
+[  276.025] received  F0 41 36 0F 24 30 01 33 00 F7  IPR, Patch, channel 16: Key Mode Extension = 0 (shown as None)
+[  276.063] received  F0 41 36 0F 24 30 01 18 03 F7  IPR, Patch, channel 16: Key Mode = 3 (shown as Whole Lower)
+[  276.066] received  F0 41 36 0F 24 30 01 33 00 F7  IPR, Patch, channel 16: Key Mode Extension = 0 (shown as None)
+[  308.757] received  F0 41 36 0F 24 20 02 0C 5F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 95 (shown as Pulse)
+[  308.758] received  BF 63 01  controller 99 = 1, channel 16
+[  308.759] received  BF 62 01  controller 98 = 1, channel 16
+[  308.760] received  BF 06 5F  controller 6 = 95, channel 16
+[  308.817] received  F0 41 36 0F 24 20 02 0C 60 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 96 (shown as Square)
+[  308.818] received  BF 63 01  controller 99 = 1, channel 16
+[  308.819] received  BF 62 01  controller 98 = 1, channel 16
+[  308.820] received  BF 06 60  controller 6 = 96, channel 16
+[  308.843] received  F0 41 36 0F 24 20 02 0C 61 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 97 (shown as Square)
+[  308.844] received  BF 63 01  controller 99 = 1, channel 16
+[  308.845] received  BF 62 01  controller 98 = 1, channel 16
+[  308.846] received  BF 06 61  controller 6 = 97, channel 16
+[  308.867] received  F0 41 36 0F 24 20 02 0C 62 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 98 (shown as Square)
+[  308.868] received  BF 63 01  controller 99 = 1, channel 16
+[  308.869] received  BF 62 01  controller 98 = 1, channel 16
+[  308.870] received  BF 06 62  controller 6 = 98, channel 16
+[  308.907] received  F0 41 36 0F 24 20 02 0C 63 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 99 (shown as Square)
+[  308.909] received  BF 63 01  controller 99 = 1, channel 16
+[  308.910] received  BF 62 01  controller 98 = 1, channel 16
+[  308.911] received  BF 06 63  controller 6 = 99, channel 16
+[  308.967] received  F0 41 36 0F 24 20 02 0C 64 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 100 (shown as Square)
+[  308.968] received  BF 63 01  controller 99 = 1, channel 16
+[  308.969] received  BF 62 01  controller 98 = 1, channel 16
+[  308.970] received  BF 06 64  controller 6 = 100, channel 16
+[  309.217] received  F0 41 36 0F 24 20 02 0C 65 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 101 (shown as Square)
+[  309.218] received  BF 63 01  controller 99 = 1, channel 16
+[  309.219] received  BF 62 01  controller 98 = 1, channel 16
+[  309.220] received  BF 06 65  controller 6 = 101, channel 16
+[  309.263] received  F0 41 36 0F 24 20 02 0C 66 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 102 (shown as Square)
+[  309.265] received  BF 63 01  controller 99 = 1, channel 16
+[  309.265] received  BF 62 01  controller 98 = 1, channel 16
+[  309.267] received  BF 06 66  controller 6 = 102, channel 16
+[  309.291] received  F0 41 36 0F 24 20 02 0C 67 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 103 (shown as Square)
+[  309.292] received  BF 63 01  controller 99 = 1, channel 16
+[  309.293] received  BF 62 01  controller 98 = 1, channel 16
+[  309.294] received  BF 06 67  controller 6 = 103, channel 16
+[  309.321] received  F0 41 36 0F 24 20 02 0C 68 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 104 (shown as Square)
+[  309.322] received  BF 63 01  controller 99 = 1, channel 16
+[  309.323] received  BF 62 01  controller 98 = 1, channel 16
+[  309.324] received  BF 06 68  controller 6 = 104, channel 16
+[  309.345] received  F0 41 36 0F 24 20 02 0C 69 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 105 (shown as Square)
+[  309.346] received  BF 63 01  controller 99 = 1, channel 16
+[  309.347] received  BF 62 01  controller 98 = 1, channel 16
+[  309.348] received  BF 06 69  controller 6 = 105, channel 16
+[  309.375] received  F0 41 36 0F 24 20 02 0C 6A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 106 (shown as Square)
+[  309.376] received  BF 63 01  controller 99 = 1, channel 16
+[  309.377] received  BF 62 01  controller 98 = 1, channel 16
+[  309.378] received  BF 06 6A  controller 6 = 106, channel 16
+[  309.402] received  F0 41 36 0F 24 20 02 0C 6B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 107 (shown as Square)
+[  309.403] received  BF 63 01  controller 99 = 1, channel 16
+[  309.404] received  BF 62 01  controller 98 = 1, channel 16
+[  309.405] received  BF 06 6B  controller 6 = 107, channel 16
+[  309.436] received  F0 41 36 0F 24 20 02 0C 6C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 108 (shown as Square)
+[  309.437] received  BF 63 01  controller 99 = 1, channel 16
+[  309.438] received  BF 62 01  controller 98 = 1, channel 16
+[  309.439] received  BF 06 6C  controller 6 = 108, channel 16
+[  309.463] received  F0 41 36 0F 24 20 02 0C 6D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 109 (shown as Square)
+[  309.464] received  BF 63 01  controller 99 = 1, channel 16
+[  309.465] received  BF 62 01  controller 98 = 1, channel 16
+[  309.466] received  BF 06 6D  controller 6 = 109, channel 16
+[  309.497] received  F0 41 36 0F 24 20 02 0C 6E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 110 (shown as Square)
+[  309.498] received  BF 63 01  controller 99 = 1, channel 16
+[  309.499] received  BF 62 01  controller 98 = 1, channel 16
+[  309.500] received  BF 06 6E  controller 6 = 110, channel 16
+[  309.550] received  F0 41 36 0F 24 20 02 0C 6F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 111 (shown as Square)
+[  309.551] received  BF 63 01  controller 99 = 1, channel 16
+[  309.552] received  BF 62 01  controller 98 = 1, channel 16
+[  309.553] received  BF 06 6F  controller 6 = 111, channel 16
+[  309.651] received  F0 41 36 0F 24 20 02 0C 70 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 112 (shown as Square)
+[  309.652] received  BF 63 01  controller 99 = 1, channel 16
+[  309.653] received  BF 62 01  controller 98 = 1, channel 16
+[  309.654] received  BF 06 70  controller 6 = 112, channel 16
+[  309.685] received  F0 41 36 0F 24 20 02 0C 6F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 111 (shown as Square)
+[  309.686] received  BF 63 01  controller 99 = 1, channel 16
+[  309.687] received  BF 62 01  controller 98 = 1, channel 16
+[  309.688] received  BF 06 6F  controller 6 = 111, channel 16
+[  309.712] received  F0 41 36 0F 24 20 02 0C 6E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 110 (shown as Square)
+[  309.714] received  BF 63 01  controller 99 = 1, channel 16
+[  309.714] received  BF 62 01  controller 98 = 1, channel 16
+[  309.715] received  BF 06 6E  controller 6 = 110, channel 16
+[  309.746] received  F0 41 36 0F 24 20 02 0C 6D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 109 (shown as Square)
+[  309.747] received  BF 63 01  controller 99 = 1, channel 16
+[  309.748] received  BF 62 01  controller 98 = 1, channel 16
+[  309.749] received  BF 06 6D  controller 6 = 109, channel 16
+[  309.763] received  F0 41 36 0F 24 20 02 0C 6C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 108 (shown as Square)
+[  309.764] received  BF 63 01  controller 99 = 1, channel 16
+[  309.765] received  BF 62 01  controller 98 = 1, channel 16
+[  309.766] received  BF 06 6C  controller 6 = 108, channel 16
+[  309.777] received  F0 41 36 0F 24 20 02 0C 6B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 107 (shown as Square)
+[  309.778] received  BF 63 01  controller 99 = 1, channel 16
+[  309.779] received  BF 62 01  controller 98 = 1, channel 16
+[  309.780] received  BF 06 6B  controller 6 = 107, channel 16
+[  309.788] received  F0 41 36 0F 24 20 02 0C 6A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 106 (shown as Square)
+[  309.789] received  BF 63 01  controller 99 = 1, channel 16
+[  309.790] received  BF 62 01  controller 98 = 1, channel 16
+[  309.791] received  BF 06 6A  controller 6 = 106, channel 16
+[  309.799] received  F0 41 36 0F 24 20 02 0C 69 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 105 (shown as Square)
+[  309.800] received  BF 63 01  controller 99 = 1, channel 16
+[  309.801] received  BF 62 01  controller 98 = 1, channel 16
+[  309.802] received  BF 06 69  controller 6 = 105, channel 16
+[  309.820] received  F0 41 36 0F 24 20 02 0C 68 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 104 (shown as Square)
+[  309.821] received  BF 63 01  controller 99 = 1, channel 16
+[  309.822] received  BF 62 01  controller 98 = 1, channel 16
+[  309.823] received  BF 06 68  controller 6 = 104, channel 16
+[  309.834] received  F0 41 36 0F 24 20 02 0C 67 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 103 (shown as Square)
+[  309.835] received  BF 63 01  controller 99 = 1, channel 16
+[  309.836] received  BF 62 01  controller 98 = 1, channel 16
+[  309.837] received  BF 06 67  controller 6 = 103, channel 16
+[  309.861] received  F0 41 36 0F 24 20 02 0C 66 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 102 (shown as Square)
+[  309.862] received  BF 63 01  controller 99 = 1, channel 16
+[  309.863] received  BF 62 01  controller 98 = 1, channel 16
+[  309.864] received  BF 06 66  controller 6 = 102, channel 16
+[  309.888] received  F0 41 36 0F 24 20 02 0C 65 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 101 (shown as Square)
+[  309.889] received  BF 63 01  controller 99 = 1, channel 16
+[  309.890] received  BF 62 01  controller 98 = 1, channel 16
+[  309.891] received  BF 06 65  controller 6 = 101, channel 16
+[  309.912] received  F0 41 36 0F 24 20 02 0C 64 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 100 (shown as Square)
+[  309.913] received  BF 63 01  controller 99 = 1, channel 16
+[  309.914] received  BF 62 01  controller 98 = 1, channel 16
+[  309.915] received  BF 06 64  controller 6 = 100, channel 16
+[  309.927] received  F0 41 36 0F 24 20 02 0C 63 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 99 (shown as Square)
+[  309.927] received  BF 63 01  controller 99 = 1, channel 16
+[  309.928] received  BF 62 01  controller 98 = 1, channel 16
+[  309.929] received  BF 06 63  controller 6 = 99, channel 16
+[  309.937] received  F0 41 36 0F 24 20 02 0C 62 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 98 (shown as Square)
+[  309.938] received  BF 63 01  controller 99 = 1, channel 16
+[  309.939] received  BF 62 01  controller 98 = 1, channel 16
+[  309.940] received  BF 06 62  controller 6 = 98, channel 16
+[  309.951] received  F0 41 36 0F 24 20 02 0C 61 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 97 (shown as Square)
+[  309.952] received  BF 63 01  controller 99 = 1, channel 16
+[  309.954] received  BF 62 01  controller 98 = 1, channel 16
+[  309.955] received  BF 06 61  controller 6 = 97, channel 16
+[  309.962] received  F0 41 36 0F 24 20 02 0C 60 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 96 (shown as Square)
+[  309.964] received  BF 63 01  controller 99 = 1, channel 16
+[  309.965] received  BF 62 01  controller 98 = 1, channel 16
+[  309.966] received  BF 06 60  controller 6 = 96, channel 16
+[  309.973] received  F0 41 36 0F 24 20 02 0C 5F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 95 (shown as Pulse)
+[  309.974] received  BF 63 01  controller 99 = 1, channel 16
+[  309.975] received  BF 62 01  controller 98 = 1, channel 16
+[  309.976] received  BF 06 5F  controller 6 = 95, channel 16
+[  309.991] received  F0 41 36 0F 24 20 02 0C 5E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 94 (shown as Pulse)
+[  309.992] received  BF 63 01  controller 99 = 1, channel 16
+[  309.993] received  BF 62 01  controller 98 = 1, channel 16
+[  309.994] received  BF 06 5E  controller 6 = 94, channel 16
+[  310.001] received  F0 41 36 0F 24 20 02 0C 5D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 93 (shown as Pulse)
+[  310.003] received  BF 63 01  controller 99 = 1, channel 16
+[  310.004] received  BF 62 01  controller 98 = 1, channel 16
+[  310.005] received  BF 06 5D  controller 6 = 93, channel 16
+[  310.012] received  F0 41 36 0F 24 20 02 0C 5C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 92 (shown as Pulse)
+[  310.016] received  BF 63 01  controller 99 = 1, channel 16
+[  310.016] received  BF 62 01  controller 98 = 1, channel 16
+[  310.016] received  BF 06 5C  controller 6 = 92, channel 16
+[  310.027] received  F0 41 36 0F 24 20 02 0C 5B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 91 (shown as Pulse)
+[  310.028] received  BF 63 01  controller 99 = 1, channel 16
+[  310.029] received  BF 62 01  controller 98 = 1, channel 16
+[  310.030] received  BF 06 5B  controller 6 = 91, channel 16
+[  310.041] received  F0 41 36 0F 24 20 02 0C 5A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 90 (shown as Pulse)
+[  310.041] received  BF 63 01  controller 99 = 1, channel 16
+[  310.041] received  BF 62 01  controller 98 = 1, channel 16
+[  310.042] received  BF 06 5A  controller 6 = 90, channel 16
+[  310.052] received  F0 41 36 0F 24 20 02 0C 59 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 89 (shown as Pulse)
+[  310.055] received  BF 63 01  controller 99 = 1, channel 16
+[  310.055] received  BF 62 01  controller 98 = 1, channel 16
+[  310.056] received  BF 06 59  controller 6 = 89, channel 16
+[  310.063] received  F0 41 36 0F 24 20 02 0C 58 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 88 (shown as Pulse)
+[  310.064] received  BF 63 01  controller 99 = 1, channel 16
+[  310.065] received  BF 62 01  controller 98 = 1, channel 16
+[  310.066] received  BF 06 58  controller 6 = 88, channel 16
+[  310.074] received  F0 41 36 0F 24 20 02 0C 57 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 87 (shown as Pulse)
+[  310.075] received  BF 63 01  controller 99 = 1, channel 16
+[  310.076] received  BF 62 01  controller 98 = 1, channel 16
+[  310.086] received  BF 06 57  controller 6 = 87, channel 16
+[  310.086] received  F0 41 36 0F 24 20 02 0C 56 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 86 (shown as Pulse)
+[  310.092] received  BF 63 01  controller 99 = 1, channel 16
+[  310.092] received  BF 62 01  controller 98 = 1, channel 16
+[  310.093] received  BF 06 56  controller 6 = 86, channel 16
+[  310.103] received  F0 41 36 0F 24 20 02 0C 55 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 85 (shown as Pulse)
+[  310.104] received  BF 63 01  controller 99 = 1, channel 16
+[  310.104] received  BF 62 01  controller 98 = 1, channel 16
+[  310.105] received  BF 06 55  controller 6 = 85, channel 16
+[  310.126] received  F0 41 36 0F 24 20 02 0C 54 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 84 (shown as Pulse)
+[  310.127] received  BF 63 01  controller 99 = 1, channel 16
+[  310.128] received  BF 62 01  controller 98 = 1, channel 16
+[  310.129] received  BF 06 54  controller 6 = 84, channel 16
+[  310.153] received  F0 41 36 0F 24 20 02 0C 53 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 83 (shown as Pulse)
+[  310.154] received  BF 63 01  controller 99 = 1, channel 16
+[  310.155] received  BF 62 01  controller 98 = 1, channel 16
+[  310.156] received  BF 06 53  controller 6 = 83, channel 16
+[  310.190] received  F0 41 36 0F 24 20 02 0C 52 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 82 (shown as Pulse)
+[  310.191] received  BF 63 01  controller 99 = 1, channel 16
+[  310.192] received  BF 62 01  controller 98 = 1, channel 16
+[  310.193] received  BF 06 52  controller 6 = 82, channel 16
+[  310.227] received  F0 41 36 0F 24 20 02 0C 51 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 81 (shown as Pulse)
+[  310.228] received  BF 63 01  controller 99 = 1, channel 16
+[  310.229] received  BF 62 01  controller 98 = 1, channel 16
+[  310.230] received  BF 06 51  controller 6 = 81, channel 16
+[  310.273] received  F0 41 36 0F 24 20 02 0C 50 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 80 (shown as Pulse)
+[  310.274] received  BF 63 01  controller 99 = 1, channel 16
+[  310.276] received  BF 62 01  controller 98 = 1, channel 16
+[  310.276] received  BF 06 50  controller 6 = 80, channel 16
+[  310.446] received  F0 41 36 0F 24 20 02 0C 4F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 79 (shown as Pulse)
+[  310.447] received  BF 63 01  controller 99 = 1, channel 16
+[  310.448] received  BF 62 01  controller 98 = 1, channel 16
+[  310.449] received  BF 06 4F  controller 6 = 79, channel 16
+[  310.460] received  F0 41 36 0F 24 20 02 0C 4E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 78 (shown as Pulse)
+[  310.461] received  BF 63 01  controller 99 = 1, channel 16
+[  310.462] received  BF 62 01  controller 98 = 1, channel 16
+[  310.463] received  BF 06 4E  controller 6 = 78, channel 16
+[  310.474] received  F0 41 36 0F 24 20 02 0C 4D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 77 (shown as Pulse)
+[  310.475] received  BF 63 01  controller 99 = 1, channel 16
+[  310.476] received  BF 62 01  controller 98 = 1, channel 16
+[  310.477] received  BF 06 4D  controller 6 = 77, channel 16
+[  310.485] received  F0 41 36 0F 24 20 02 0C 4C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 76 (shown as Pulse)
+[  310.486] received  BF 63 01  controller 99 = 1, channel 16
+[  310.488] received  BF 62 01  controller 98 = 1, channel 16
+[  310.489] received  BF 06 4C  controller 6 = 76, channel 16
+[  310.503] received  F0 41 36 0F 24 20 02 0C 4B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 75 (shown as Pulse)
+[  310.504] received  BF 63 01  controller 99 = 1, channel 16
+[  310.505] received  BF 62 01  controller 98 = 1, channel 16
+[  310.506] received  BF 06 4B  controller 6 = 75, channel 16
+[  310.524] received  F0 41 36 0F 24 20 02 0C 4A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 74 (shown as Pulse)
+[  310.525] received  BF 63 01  controller 99 = 1, channel 16
+[  310.526] received  BF 62 01  controller 98 = 1, channel 16
+[  310.527] received  BF 06 4A  controller 6 = 74, channel 16
+[  310.547] received  F0 41 36 0F 24 20 02 0C 49 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 73 (shown as Pulse)
+[  310.549] received  BF 63 01  controller 99 = 1, channel 16
+[  310.550] received  BF 62 01  controller 98 = 1, channel 16
+[  310.551] received  BF 06 49  controller 6 = 73, channel 16
+[  310.576] received  F0 41 36 0F 24 20 02 0C 48 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 72 (shown as Pulse)
+[  310.576] received  BF 63 01  controller 99 = 1, channel 16
+[  310.577] received  BF 62 01  controller 98 = 1, channel 16
+[  310.578] received  BF 06 48  controller 6 = 72, channel 16
+[  310.605] received  F0 41 36 0F 24 20 02 0C 47 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 71 (shown as Pulse)
+[  310.606] received  BF 63 01  controller 99 = 1, channel 16
+[  310.607] received  BF 62 01  controller 98 = 1, channel 16
+[  310.608] received  BF 06 47  controller 6 = 71, channel 16
+[  310.629] received  F0 41 36 0F 24 20 02 0C 46 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 70 (shown as Pulse)
+[  310.630] received  BF 63 01  controller 99 = 1, channel 16
+[  310.631] received  BF 62 01  controller 98 = 1, channel 16
+[  310.632] received  BF 06 46  controller 6 = 70, channel 16
+[  310.646] received  F0 41 36 0F 24 20 02 0C 45 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 69 (shown as Pulse)
+[  310.647] received  BF 63 01  controller 99 = 1, channel 16
+[  310.649] received  BF 62 01  controller 98 = 1, channel 16
+[  310.650] received  BF 06 45  controller 6 = 69, channel 16
+[  310.661] received  F0 41 36 0F 24 20 02 0C 44 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 68 (shown as Pulse)
+[  310.662] received  BF 63 01  controller 99 = 1, channel 16
+[  310.663] received  BF 62 01  controller 98 = 1, channel 16
+[  310.664] received  BF 06 44  controller 6 = 68, channel 16
+[  310.672] received  F0 41 36 0F 24 20 02 0C 43 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 67 (shown as Pulse)
+[  310.673] received  BF 63 01  controller 99 = 1, channel 16
+[  310.674] received  BF 62 01  controller 98 = 1, channel 16
+[  310.675] received  BF 06 43  controller 6 = 67, channel 16
+[  310.683] received  F0 41 36 0F 24 20 02 0C 42 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 66 (shown as Pulse)
+[  310.684] received  BF 63 01  controller 99 = 1, channel 16
+[  310.685] received  BF 62 01  controller 98 = 1, channel 16
+[  310.686] received  BF 06 42  controller 6 = 66, channel 16
+[  310.694] received  F0 41 36 0F 24 20 02 0C 41 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 65 (shown as Pulse)
+[  310.695] received  BF 63 01  controller 99 = 1, channel 16
+[  310.696] received  BF 62 01  controller 98 = 1, channel 16
+[  310.697] received  BF 06 41  controller 6 = 65, channel 16
+[  310.708] received  F0 41 36 0F 24 20 02 0C 40 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 64 (shown as Pulse)
+[  310.709] received  BF 63 01  controller 99 = 1, channel 16
+[  310.710] received  BF 62 01  controller 98 = 1, channel 16
+[  310.711] received  BF 06 40  controller 6 = 64, channel 16
+[  310.719] received  F0 41 36 0F 24 20 02 0C 3F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 63 (shown as Saw)
+[  310.720] received  BF 63 01  controller 99 = 1, channel 16
+[  310.721] received  BF 62 01  controller 98 = 1, channel 16
+[  310.722] received  BF 06 3F  controller 6 = 63, channel 16
+[  310.739] received  F0 41 36 0F 24 20 02 0C 3E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 62 (shown as Saw)
+[  310.740] received  BF 63 01  controller 99 = 1, channel 16
+[  310.741] received  BF 62 01  controller 98 = 1, channel 16
+[  310.742] received  BF 06 3E  controller 6 = 62, channel 16
+[  310.750] received  F0 41 36 0F 24 20 02 0C 3D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 61 (shown as Saw)
+[  310.751] received  BF 63 01  controller 99 = 1, channel 16
+[  310.752] received  BF 62 01  controller 98 = 1, channel 16
+[  310.754] received  BF 06 3D  controller 6 = 61, channel 16
+[  310.761] received  F0 41 36 0F 24 20 02 0C 3C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 60 (shown as Saw)
+[  310.763] received  BF 63 01  controller 99 = 1, channel 16
+[  310.763] received  BF 62 01  controller 98 = 1, channel 16
+[  310.764] received  BF 06 3C  controller 6 = 60, channel 16
+[  310.772] received  F0 41 36 0F 24 20 02 0C 3B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 59 (shown as Saw)
+[  310.773] received  BF 63 01  controller 99 = 1, channel 16
+[  310.774] received  BF 62 01  controller 98 = 1, channel 16
+[  310.775] received  BF 06 3B  controller 6 = 59, channel 16
+[  310.783] received  F0 41 36 0F 24 20 02 0C 3A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 58 (shown as Saw)
+[  310.784] received  BF 63 01  controller 99 = 1, channel 16
+[  310.785] received  BF 62 01  controller 98 = 1, channel 16
+[  310.786] received  BF 06 3A  controller 6 = 58, channel 16
+[  310.794] received  F0 41 36 0F 24 20 02 0C 39 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 57 (shown as Saw)
+[  310.795] received  BF 63 01  controller 99 = 1, channel 16
+[  310.796] received  BF 62 01  controller 98 = 1, channel 16
+[  310.797] received  BF 06 39  controller 6 = 57, channel 16
+[  310.808] received  F0 41 36 0F 24 20 02 0C 38 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 56 (shown as Saw)
+[  310.809] received  BF 63 01  controller 99 = 1, channel 16
+[  310.810] received  BF 62 01  controller 98 = 1, channel 16
+[  310.812] received  BF 06 38  controller 6 = 56, channel 16
+[  310.819] received  F0 41 36 0F 24 20 02 0C 37 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 55 (shown as Saw)
+[  310.820] received  BF 63 01  controller 99 = 1, channel 16
+[  310.821] received  BF 62 01  controller 98 = 1, channel 16
+[  310.823] received  BF 06 37  controller 6 = 55, channel 16
+[  310.830] received  F0 41 36 0F 24 20 02 0C 36 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 54 (shown as Saw)
+[  310.831] received  BF 63 01  controller 99 = 1, channel 16
+[  310.832] received  BF 62 01  controller 98 = 1, channel 16
+[  310.833] received  BF 06 36  controller 6 = 54, channel 16
+[  310.844] received  F0 41 36 0F 24 20 02 0C 35 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 53 (shown as Saw)
+[  310.846] received  BF 63 01  controller 99 = 1, channel 16
+[  310.847] received  BF 62 01  controller 98 = 1, channel 16
+[  310.848] received  BF 06 35  controller 6 = 53, channel 16
+[  310.855] received  F0 41 36 0F 24 20 02 0C 34 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 52 (shown as Saw)
+[  310.856] received  BF 63 01  controller 99 = 1, channel 16
+[  310.857] received  BF 62 01  controller 98 = 1, channel 16
+[  310.858] received  BF 06 34  controller 6 = 52, channel 16
+[  310.870] received  F0 41 36 0F 24 20 02 0C 33 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 51 (shown as Saw)
+[  310.871] received  BF 63 01  controller 99 = 1, channel 16
+[  310.872] received  BF 62 01  controller 98 = 1, channel 16
+[  310.873] received  BF 06 33  controller 6 = 51, channel 16
+[  310.884] received  F0 41 36 0F 24 20 02 0C 32 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 50 (shown as Saw)
+[  310.885] received  BF 63 01  controller 99 = 1, channel 16
+[  310.886] received  BF 62 01  controller 98 = 1, channel 16
+[  310.887] received  BF 06 32  controller 6 = 50, channel 16
+[  310.901] received  F0 41 36 0F 24 20 02 0C 31 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 49 (shown as Saw)
+[  310.903] received  BF 63 01  controller 99 = 1, channel 16
+[  310.903] received  BF 62 01  controller 98 = 1, channel 16
+[  310.905] received  BF 06 31  controller 6 = 49, channel 16
+[  310.919] received  F0 41 36 0F 24 20 02 0C 30 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 48 (shown as Saw)
+[  310.920] received  BF 63 01  controller 99 = 1, channel 16
+[  310.921] received  BF 62 01  controller 98 = 1, channel 16
+[  310.922] received  BF 06 30  controller 6 = 48, channel 16
+[  310.942] received  F0 41 36 0F 24 20 02 0C 2F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 47 (shown as Saw)
+[  310.943] received  BF 63 01  controller 99 = 1, channel 16
+[  310.945] received  BF 62 01  controller 98 = 1, channel 16
+[  310.946] received  BF 06 2F  controller 6 = 47, channel 16
+[  311.067] received  F0 41 36 0F 24 20 02 0C 2E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 46 (shown as Saw)
+[  311.068] received  BF 63 01  controller 99 = 1, channel 16
+[  311.069] received  BF 62 01  controller 98 = 1, channel 16
+[  311.070] received  BF 06 2E  controller 6 = 46, channel 16
+[  311.139] received  F0 41 36 0F 24 20 02 0C 2D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 45 (shown as Saw)
+[  311.140] received  BF 63 01  controller 99 = 1, channel 16
+[  311.141] received  BF 62 01  controller 98 = 1, channel 16
+[  311.142] received  BF 06 2D  controller 6 = 45, channel 16
+[  311.156] received  F0 41 36 0F 24 20 02 0C 2C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 44 (shown as Saw)
+[  311.158] received  BF 63 01  controller 99 = 1, channel 16
+[  311.159] received  BF 62 01  controller 98 = 1, channel 16
+[  311.160] received  BF 06 2C  controller 6 = 44, channel 16
+[  311.174] received  F0 41 36 0F 24 20 02 0C 2B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 43 (shown as Saw)
+[  311.175] received  BF 63 01  controller 99 = 1, channel 16
+[  311.176] received  BF 62 01  controller 98 = 1, channel 16
+[  311.177] received  BF 06 2B  controller 6 = 43, channel 16
+[  311.191] received  F0 41 36 0F 24 20 02 0C 2A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 42 (shown as Saw)
+[  311.193] received  BF 63 01  controller 99 = 1, channel 16
+[  311.194] received  BF 62 01  controller 98 = 1, channel 16
+[  311.195] received  BF 06 2A  controller 6 = 42, channel 16
+[  311.206] received  F0 41 36 0F 24 20 02 0C 29 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 41 (shown as Saw)
+[  311.207] received  BF 63 01  controller 99 = 1, channel 16
+[  311.208] received  BF 62 01  controller 98 = 1, channel 16
+[  311.209] received  BF 06 29  controller 6 = 41, channel 16
+[  311.220] received  F0 41 36 0F 24 20 02 0C 28 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 40 (shown as Saw)
+[  311.221] received  BF 63 01  controller 99 = 1, channel 16
+[  311.222] received  BF 62 01  controller 98 = 1, channel 16
+[  311.223] received  BF 06 28  controller 6 = 40, channel 16
+[  311.232] received  F0 41 36 0F 24 20 02 0C 27 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 39 (shown as Saw)
+[  311.232] received  BF 63 01  controller 99 = 1, channel 16
+[  311.233] received  BF 62 01  controller 98 = 1, channel 16
+[  311.235] received  BF 06 27  controller 6 = 39, channel 16
+[  311.242] received  F0 41 36 0F 24 20 02 0C 26 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 38 (shown as Saw)
+[  311.243] received  BF 63 01  controller 99 = 1, channel 16
+[  311.244] received  BF 62 01  controller 98 = 1, channel 16
+[  311.245] received  BF 06 26  controller 6 = 38, channel 16
+[  311.253] received  F0 41 36 0F 24 20 02 0C 25 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 37 (shown as Saw)
+[  311.254] received  BF 63 01  controller 99 = 1, channel 16
+[  311.256] received  BF 62 01  controller 98 = 1, channel 16
+[  311.256] received  BF 06 25  controller 6 = 37, channel 16
+[  311.264] received  F0 41 36 0F 24 20 02 0C 24 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 36 (shown as Saw)
+[  311.265] received  BF 63 01  controller 99 = 1, channel 16
+[  311.266] received  BF 62 01  controller 98 = 1, channel 16
+[  311.267] received  BF 06 24  controller 6 = 36, channel 16
+[  311.275] received  F0 41 36 0F 24 20 02 0C 23 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 35 (shown as Saw)
+[  311.276] received  BF 63 01  controller 99 = 1, channel 16
+[  311.277] received  BF 62 01  controller 98 = 1, channel 16
+[  311.278] received  BF 06 23  controller 6 = 35, channel 16
+[  311.286] received  F0 41 36 0F 24 20 02 0C 22 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 34 (shown as Saw)
+[  311.287] received  BF 63 01  controller 99 = 1, channel 16
+[  311.288] received  BF 62 01  controller 98 = 1, channel 16
+[  311.289] received  BF 06 22  controller 6 = 34, channel 16
+[  311.297] received  F0 41 36 0F 24 20 02 0C 21 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 33 (shown as Saw)
+[  311.298] received  BF 63 01  controller 99 = 1, channel 16
+[  311.299] received  BF 62 01  controller 98 = 1, channel 16
+[  311.300] received  BF 06 21  controller 6 = 33, channel 16
+[  311.321] received  F0 41 36 0F 24 20 02 0C 20 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 32 (shown as Saw)
+[  311.322] received  BF 63 01  controller 99 = 1, channel 16
+[  311.323] received  BF 62 01  controller 98 = 1, channel 16
+[  311.324] received  BF 06 20  controller 6 = 32, channel 16
+[  311.348] received  F0 41 36 0F 24 20 02 0C 1F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 31 (shown as Noise)
+[  311.349] received  BF 63 01  controller 99 = 1, channel 16
+[  311.350] received  BF 62 01  controller 98 = 1, channel 16
+[  311.351] received  BF 06 1F  controller 6 = 31, channel 16
+[  311.362] received  F0 41 36 0F 24 20 02 0C 1E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 30 (shown as Noise)
+[  311.363] received  BF 63 01  controller 99 = 1, channel 16
+[  311.364] received  BF 62 01  controller 98 = 1, channel 16
+[  311.365] received  BF 06 1E  controller 6 = 30, channel 16
+[  311.373] received  F0 41 36 0F 24 20 02 0C 1D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 29 (shown as Noise)
+[  311.374] received  BF 63 01  controller 99 = 1, channel 16
+[  311.375] received  BF 62 01  controller 98 = 1, channel 16
+[  311.376] received  BF 06 1D  controller 6 = 29, channel 16
+[  311.384] received  F0 41 36 0F 24 20 02 0C 1C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 28 (shown as Noise)
+[  311.385] received  BF 63 01  controller 99 = 1, channel 16
+[  311.387] received  BF 62 01  controller 98 = 1, channel 16
+[  311.387] received  BF 06 1C  controller 6 = 28, channel 16
+[  311.395] received  F0 41 36 0F 24 20 02 0C 1B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 27 (shown as Noise)
+[  311.396] received  BF 63 01  controller 99 = 1, channel 16
+[  311.397] received  BF 62 01  controller 98 = 1, channel 16
+[  311.398] received  BF 06 1B  controller 6 = 27, channel 16
+[  311.406] received  F0 41 36 0F 24 20 02 0C 1A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 26 (shown as Noise)
+[  311.407] received  BF 63 01  controller 99 = 1, channel 16
+[  311.408] received  BF 62 01  controller 98 = 1, channel 16
+[  311.409] received  BF 06 1A  controller 6 = 26, channel 16
+[  311.417] received  F0 41 36 0F 24 20 02 0C 19 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 25 (shown as Noise)
+[  311.418] received  BF 63 01  controller 99 = 1, channel 16
+[  311.419] received  BF 62 01  controller 98 = 1, channel 16
+[  311.420] received  BF 06 19  controller 6 = 25, channel 16
+[  311.428] received  F0 41 36 0F 24 20 02 0C 18 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 24 (shown as Noise)
+[  311.429] received  BF 63 01  controller 99 = 1, channel 16
+[  311.430] received  BF 62 01  controller 98 = 1, channel 16
+[  311.431] received  BF 06 18  controller 6 = 24, channel 16
+[  311.452] received  F0 41 36 0F 24 20 02 0C 17 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 23 (shown as Noise)
+[  311.453] received  BF 63 01  controller 99 = 1, channel 16
+[  311.454] received  BF 62 01  controller 98 = 1, channel 16
+[  311.455] received  BF 06 17  controller 6 = 23, channel 16
+[  311.475] received  F0 41 36 0F 24 20 02 0C 16 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 22 (shown as Noise)
+[  311.477] received  BF 63 01  controller 99 = 1, channel 16
+[  311.478] received  BF 62 01  controller 98 = 1, channel 16
+[  311.479] received  BF 06 16  controller 6 = 22, channel 16
+[  311.493] received  F0 41 36 0F 24 20 02 0C 15 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 21 (shown as Noise)
+[  311.494] received  BF 63 01  controller 99 = 1, channel 16
+[  311.495] received  BF 62 01  controller 98 = 1, channel 16
+[  311.496] received  BF 06 15  controller 6 = 21, channel 16
+[  311.520] received  F0 41 36 0F 24 20 02 0C 14 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 20 (shown as Noise)
+[  311.521] received  BF 63 01  controller 99 = 1, channel 16
+[  311.522] received  BF 62 01  controller 98 = 1, channel 16
+[  311.523] received  BF 06 14  controller 6 = 20, channel 16
+[  311.567] received  F0 41 36 0F 24 20 02 0C 13 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 19 (shown as Noise)
+[  311.568] received  BF 63 01  controller 99 = 1, channel 16
+[  311.569] received  BF 62 01  controller 98 = 1, channel 16
+[  311.570] received  BF 06 13  controller 6 = 19, channel 16
+[  311.592] received  F0 41 36 0F 24 20 02 0C 12 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 18 (shown as Noise)
+[  311.592] received  BF 63 01  controller 99 = 1, channel 16
+[  311.609] received  BF 62 01  controller 98 = 1, channel 16
+[  311.609] received  BF 06 12  controller 6 = 18, channel 16
+[  311.615] received  F0 41 36 0F 24 20 02 0C 11 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 17 (shown as Noise)
+[  311.615] received  BF 63 01  controller 99 = 1, channel 16
+[  311.615] received  BF 62 01  controller 98 = 1, channel 16
+[  311.615] received  BF 06 11  controller 6 = 17, channel 16
+[  311.632] received  F0 41 36 0F 24 20 02 0C 10 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 16 (shown as Noise)
+[  311.632] received  BF 63 01  controller 99 = 1, channel 16
+[  311.632] received  BF 62 01  controller 98 = 1, channel 16
+[  311.632] received  BF 06 10  controller 6 = 16, channel 16
+[  311.636] received  F0 41 36 0F 24 20 02 0C 0F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 15 (shown as Noise)
+[  311.637] received  BF 63 01  controller 99 = 1, channel 16
+[  311.639] received  BF 62 01  controller 98 = 1, channel 16
+[  311.640] received  BF 06 0F  controller 6 = 15, channel 16
+[  311.647] received  F0 41 36 0F 24 20 02 0C 0E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 14 (shown as Noise)
+[  311.655] received  BF 63 01  controller 99 = 1, channel 16
+[  311.655] received  BF 62 01  controller 98 = 1, channel 16
+[  311.656] received  BF 06 0E  controller 6 = 14, channel 16
+[  311.659] received  F0 41 36 0F 24 20 02 0C 0D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 13 (shown as Noise)
+[  311.659] received  BF 63 01  controller 99 = 1, channel 16
+[  311.662] received  BF 62 01  controller 98 = 1, channel 16
+[  311.663] received  BF 06 0D  controller 6 = 13, channel 16
+[  311.676] received  F0 41 36 0F 24 20 02 0C 0C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 12 (shown as Noise)
+[  311.677] received  BF 63 01  controller 99 = 1, channel 16
+[  311.678] received  BF 62 01  controller 98 = 1, channel 16
+[  311.679] received  BF 06 0C  controller 6 = 12, channel 16
+[  311.687] received  F0 41 36 0F 24 20 02 0C 0B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 11 (shown as Noise)
+[  311.688] received  BF 63 01  controller 99 = 1, channel 16
+[  311.689] received  BF 62 01  controller 98 = 1, channel 16
+[  311.690] received  BF 06 0B  controller 6 = 11, channel 16
+[  311.698] received  F0 41 36 0F 24 20 02 0C 0A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 10 (shown as Noise)
+[  311.699] received  BF 63 01  controller 99 = 1, channel 16
+[  311.700] received  BF 62 01  controller 98 = 1, channel 16
+[  311.701] received  BF 06 0A  controller 6 = 10, channel 16
+[  311.712] received  F0 41 36 0F 24 20 02 0C 09 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 9 (shown as Noise)
+[  311.713] received  BF 63 01  controller 99 = 1, channel 16
+[  311.714] received  BF 62 01  controller 98 = 1, channel 16
+[  311.715] received  BF 06 09  controller 6 = 9, channel 16
+[  311.726] received  F0 41 36 0F 24 20 02 0C 08 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 8 (shown as Noise)
+[  311.727] received  BF 63 01  controller 99 = 1, channel 16
+[  311.728] received  BF 62 01  controller 98 = 1, channel 16
+[  311.729] received  BF 06 08  controller 6 = 8, channel 16
+[  311.744] received  F0 41 36 0F 24 20 02 0C 07 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 7 (shown as Noise)
+[  311.745] received  BF 63 01  controller 99 = 1, channel 16
+[  311.746] received  BF 62 01  controller 98 = 1, channel 16
+[  311.747] received  BF 06 07  controller 6 = 7, channel 16
+[  311.777] received  F0 41 36 0F 24 20 02 0C 06 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 6 (shown as Noise)
+[  311.778] received  BF 63 01  controller 99 = 1, channel 16
+[  311.779] received  BF 62 01  controller 98 = 1, channel 16
+[  311.780] received  BF 06 06  controller 6 = 6, channel 16
+[  311.804] received  F0 41 36 0F 24 20 02 0C 05 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 5 (shown as Noise)
+[  311.805] received  BF 63 01  controller 99 = 1, channel 16
+[  311.806] received  BF 62 01  controller 98 = 1, channel 16
+[  311.807] received  BF 06 05  controller 6 = 5, channel 16
+[  311.819] received  F0 41 36 0F 24 20 02 0C 04 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 4 (shown as Noise)
+[  311.820] received  BF 63 01  controller 99 = 1, channel 16
+[  311.821] received  BF 62 01  controller 98 = 1, channel 16
+[  311.822] received  BF 06 04  controller 6 = 4, channel 16
+[  311.833] received  F0 41 36 0F 24 20 02 0C 03 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 3 (shown as Noise)
+[  311.834] received  BF 63 01  controller 99 = 1, channel 16
+[  311.835] received  BF 62 01  controller 98 = 1, channel 16
+[  311.836] received  BF 06 03  controller 6 = 3, channel 16
+[  311.847] received  F0 41 36 0F 24 20 02 0C 02 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 2 (shown as Noise)
+[  311.848] received  BF 63 01  controller 99 = 1, channel 16
+[  311.849] received  BF 62 01  controller 98 = 1, channel 16
+[  311.850] received  BF 06 02  controller 6 = 2, channel 16
+[  311.858] received  F0 41 36 0F 24 20 02 0C 01 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 1 (shown as Noise)
+[  311.859] received  BF 63 01  controller 99 = 1, channel 16
+[  311.860] received  BF 62 01  controller 98 = 1, channel 16
+[  311.861] received  BF 06 01  controller 6 = 1, channel 16
+[  311.872] received  F0 41 36 0F 24 20 02 0C 00 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 0 (shown as Noise)
+[  311.873] received  BF 63 01  controller 99 = 1, channel 16
+[  311.874] received  BF 62 01  controller 98 = 1, channel 16
+[  311.875] received  BF 06 00  controller 6 = 0, channel 16
+[  312.262] received  F0 41 36 0F 24 20 02 0C 01 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 1 (shown as Noise)
+[  312.263] received  BF 63 01  controller 99 = 1, channel 16
+[  312.264] received  BF 62 01  controller 98 = 1, channel 16
+[  312.265] received  BF 06 01  controller 6 = 1, channel 16
+[  312.813] received  F0 41 36 0F 24 20 02 0C 00 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 0 (shown as Noise)
+[  312.814] received  BF 63 01  controller 99 = 1, channel 16
+[  312.815] received  BF 62 01  controller 98 = 1, channel 16
+[  312.816] received  BF 06 00  controller 6 = 0, channel 16
+[  314.133] received  F0 41 36 0F 24 20 02 0C 01 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 1 (shown as Noise)
+[  314.134] received  BF 63 01  controller 99 = 1, channel 16
+[  314.135] received  BF 62 01  controller 98 = 1, channel 16
+[  314.136] received  BF 06 01  controller 6 = 1, channel 16
+[  314.189] received  F0 41 36 0F 24 20 02 0C 02 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 2 (shown as Noise)
+[  314.190] received  BF 63 01  controller 99 = 1, channel 16
+[  314.191] received  BF 62 01  controller 98 = 1, channel 16
+[  314.192] received  BF 06 02  controller 6 = 2, channel 16
+[  314.443] received  F0 41 36 0F 24 20 02 0C 03 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 3 (shown as Noise)
+[  314.444] received  BF 63 01  controller 99 = 1, channel 16
+[  314.445] received  BF 62 01  controller 98 = 1, channel 16
+[  314.446] received  BF 06 03  controller 6 = 3, channel 16
+[  314.777] received  F0 41 36 0F 24 20 02 0C 04 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 4 (shown as Noise)
+[  314.778] received  BF 63 01  controller 99 = 1, channel 16
+[  314.779] received  BF 62 01  controller 98 = 1, channel 16
+[  314.780] received  BF 06 04  controller 6 = 4, channel 16
+[  314.846] received  F0 41 36 0F 24 20 02 0C 03 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 3 (shown as Noise)
+[  314.847] received  BF 63 01  controller 99 = 1, channel 16
+[  314.848] received  BF 62 01  controller 98 = 1, channel 16
+[  314.849] received  BF 06 03  controller 6 = 3, channel 16
+[  314.889] received  F0 41 36 0F 24 20 02 0C 02 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 2 (shown as Noise)
+[  314.890] received  BF 63 01  controller 99 = 1, channel 16
+[  314.891] received  BF 62 01  controller 98 = 1, channel 16
+[  314.893] received  BF 06 02  controller 6 = 2, channel 16
+[  315.793] received  F0 41 36 0F 24 20 02 0C 01 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 1 (shown as Noise)
+[  315.794] received  BF 63 01  controller 99 = 1, channel 16
+[  315.795] received  BF 62 01  controller 98 = 1, channel 16
+[  315.796] received  BF 06 01  controller 6 = 1, channel 16
+[  315.917] received  F0 41 36 0F 24 20 02 0C 00 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 0 (shown as Noise)
+[  315.918] received  BF 63 01  controller 99 = 1, channel 16
+[  315.919] received  BF 62 01  controller 98 = 1, channel 16
+[  315.920] received  BF 06 00  controller 6 = 0, channel 16
+[  317.290] received  F0 41 36 0F 24 20 02 0C 01 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 1 (shown as Noise)
+[  317.291] received  BF 63 01  controller 99 = 1, channel 16
+[  317.292] received  BF 62 01  controller 98 = 1, channel 16
+[  317.294] received  BF 06 01  controller 6 = 1, channel 16
+[  317.330] received  F0 41 36 0F 24 20 02 0C 02 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 2 (shown as Noise)
+[  317.332] received  BF 63 01  controller 99 = 1, channel 16
+[  317.333] received  BF 62 01  controller 98 = 1, channel 16
+[  317.334] received  BF 06 02  controller 6 = 2, channel 16
+[  317.367] received  F0 41 36 0F 24 20 02 0C 03 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 3 (shown as Noise)
+[  317.368] received  BF 63 01  controller 99 = 1, channel 16
+[  317.369] received  BF 62 01  controller 98 = 1, channel 16
+[  317.370] received  BF 06 03  controller 6 = 3, channel 16
+[  317.404] received  F0 41 36 0F 24 20 02 0C 04 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 4 (shown as Noise)
+[  317.405] received  BF 63 01  controller 99 = 1, channel 16
+[  317.406] received  BF 62 01  controller 98 = 1, channel 16
+[  317.407] received  BF 06 04  controller 6 = 4, channel 16
+[  317.441] received  F0 41 36 0F 24 20 02 0C 05 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 5 (shown as Noise)
+[  317.442] received  BF 63 01  controller 99 = 1, channel 16
+[  317.443] received  BF 62 01  controller 98 = 1, channel 16
+[  317.444] received  BF 06 05  controller 6 = 5, channel 16
+[  317.487] received  F0 41 36 0F 24 20 02 0C 06 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 6 (shown as Noise)
+[  317.488] received  BF 63 01  controller 99 = 1, channel 16
+[  317.489] received  BF 62 01  controller 98 = 1, channel 16
+[  317.491] received  BF 06 06  controller 6 = 6, channel 16
+[  317.530] received  F0 41 36 0F 24 20 02 0C 07 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 7 (shown as Noise)
+[  317.532] received  BF 63 01  controller 99 = 1, channel 16
+[  317.533] received  BF 62 01  controller 98 = 1, channel 16
+[  317.534] received  BF 06 07  controller 6 = 7, channel 16
+[  317.574] received  F0 41 36 0F 24 20 02 0C 08 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 8 (shown as Noise)
+[  317.575] received  BF 63 01  controller 99 = 1, channel 16
+[  317.576] received  BF 62 01  controller 98 = 1, channel 16
+[  317.577] received  BF 06 08  controller 6 = 8, channel 16
+[  317.614] received  F0 41 36 0F 24 20 02 0C 09 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 9 (shown as Noise)
+[  317.615] received  BF 63 01  controller 99 = 1, channel 16
+[  317.616] received  BF 62 01  controller 98 = 1, channel 16
+[  317.617] received  BF 06 09  controller 6 = 9, channel 16
+[  317.673] received  F0 41 36 0F 24 20 02 0C 0A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 10 (shown as Noise)
+[  317.675] received  BF 63 01  controller 99 = 1, channel 16
+[  317.675] received  BF 62 01  controller 98 = 1, channel 16
+[  317.677] received  BF 06 0A  controller 6 = 10, channel 16
+[  317.852] received  F0 41 36 0F 24 20 02 0C 0B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 11 (shown as Noise)
+[  317.853] received  BF 63 01  controller 99 = 1, channel 16
+[  317.854] received  BF 62 01  controller 98 = 1, channel 16
+[  317.855] received  BF 06 0B  controller 6 = 11, channel 16
+[  317.970] received  F0 41 36 0F 24 20 02 0C 0C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 12 (shown as Noise)
+[  317.971] received  BF 63 01  controller 99 = 1, channel 16
+[  317.972] received  BF 62 01  controller 98 = 1, channel 16
+[  317.973] received  BF 06 0C  controller 6 = 12, channel 16
+[  318.058] received  F0 41 36 0F 24 20 02 0C 0D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 13 (shown as Noise)
+[  318.060] received  BF 63 01  controller 99 = 1, channel 16
+[  318.061] received  BF 62 01  controller 98 = 1, channel 16
+[  318.062] received  BF 06 0D  controller 6 = 13, channel 16
+[  318.147] received  F0 41 36 0F 24 20 02 0C 0E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 14 (shown as Noise)
+[  318.148] received  BF 63 01  controller 99 = 1, channel 16
+[  318.149] received  BF 62 01  controller 98 = 1, channel 16
+[  318.150] received  BF 06 0E  controller 6 = 14, channel 16
+[  318.223] received  F0 41 36 0F 24 20 02 0C 0F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 15 (shown as Noise)
+[  318.224] received  BF 63 01  controller 99 = 1, channel 16
+[  318.225] received  BF 62 01  controller 98 = 1, channel 16
+[  318.226] received  BF 06 0F  controller 6 = 15, channel 16
+[  318.288] received  F0 41 36 0F 24 20 02 0C 10 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 16 (shown as Noise)
+[  318.290] received  BF 63 01  controller 99 = 1, channel 16
+[  318.291] received  BF 62 01  controller 98 = 1, channel 16
+[  318.292] received  BF 06 10  controller 6 = 16, channel 16
+[  318.380] received  F0 41 36 0F 24 20 02 0C 11 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 17 (shown as Noise)
+[  318.381] received  BF 63 01  controller 99 = 1, channel 16
+[  318.382] received  BF 62 01  controller 98 = 1, channel 16
+[  318.383] received  BF 06 11  controller 6 = 17, channel 16
+[  318.433] received  F0 41 36 0F 24 20 02 0C 12 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 18 (shown as Noise)
+[  318.434] received  BF 63 01  controller 99 = 1, channel 16
+[  318.435] received  BF 62 01  controller 98 = 1, channel 16
+[  318.436] received  BF 06 12  controller 6 = 18, channel 16
+[  318.480] received  F0 41 36 0F 24 20 02 0C 13 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 19 (shown as Noise)
+[  318.481] received  BF 63 01  controller 99 = 1, channel 16
+[  318.482] received  BF 62 01  controller 98 = 1, channel 16
+[  318.483] received  BF 06 13  controller 6 = 19, channel 16
+[  318.539] received  F0 41 36 0F 24 20 02 0C 14 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 20 (shown as Noise)
+[  318.540] received  BF 63 01  controller 99 = 1, channel 16
+[  318.541] received  BF 62 01  controller 98 = 1, channel 16
+[  318.542] received  BF 06 14  controller 6 = 20, channel 16
+[  318.621] received  F0 41 36 0F 24 20 02 0C 15 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 21 (shown as Noise)
+[  318.622] received  BF 63 01  controller 99 = 1, channel 16
+[  318.623] received  BF 62 01  controller 98 = 1, channel 16
+[  318.624] received  BF 06 15  controller 6 = 21, channel 16
+[  318.684] received  F0 41 36 0F 24 20 02 0C 16 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 22 (shown as Noise)
+[  318.685] received  BF 63 01  controller 99 = 1, channel 16
+[  318.686] received  BF 62 01  controller 98 = 1, channel 16
+[  318.687] received  BF 06 16  controller 6 = 22, channel 16
+[  318.750] received  F0 41 36 0F 24 20 02 0C 17 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 23 (shown as Noise)
+[  318.751] received  BF 63 01  controller 99 = 1, channel 16
+[  318.752] received  BF 62 01  controller 98 = 1, channel 16
+[  318.753] received  BF 06 17  controller 6 = 23, channel 16
+[  318.835] received  F0 41 36 0F 24 20 02 0C 18 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 24 (shown as Noise)
+[  318.836] received  BF 63 01  controller 99 = 1, channel 16
+[  318.837] received  BF 62 01  controller 98 = 1, channel 16
+[  318.838] received  BF 06 18  controller 6 = 24, channel 16
+[  318.914] received  F0 41 36 0F 24 20 02 0C 19 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 25 (shown as Noise)
+[  318.915] received  BF 63 01  controller 99 = 1, channel 16
+[  318.916] received  BF 62 01  controller 98 = 1, channel 16
+[  318.917] received  BF 06 19  controller 6 = 25, channel 16
+[  318.990] received  F0 41 36 0F 24 20 02 0C 1A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 26 (shown as Noise)
+[  318.991] received  BF 63 01  controller 99 = 1, channel 16
+[  318.992] received  BF 62 01  controller 98 = 1, channel 16
+[  318.993] received  BF 06 1A  controller 6 = 26, channel 16
+[  319.191] received  F0 41 36 0F 24 20 02 0C 1B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 27 (shown as Noise)
+[  319.192] received  BF 63 01  controller 99 = 1, channel 16
+[  319.194] received  BF 62 01  controller 98 = 1, channel 16
+[  319.195] received  BF 06 1B  controller 6 = 27, channel 16
+[  319.299] received  F0 41 36 0F 24 20 02 0C 1C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 28 (shown as Noise)
+[  319.300] received  BF 63 01  controller 99 = 1, channel 16
+[  319.302] received  BF 62 01  controller 98 = 1, channel 16
+[  319.303] received  BF 06 1C  controller 6 = 28, channel 16
+[  319.352] received  F0 41 36 0F 24 20 02 0C 1D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 29 (shown as Noise)
+[  319.353] received  BF 63 01  controller 99 = 1, channel 16
+[  319.354] received  BF 62 01  controller 98 = 1, channel 16
+[  319.355] received  BF 06 1D  controller 6 = 29, channel 16
+[  319.389] received  F0 41 36 0F 24 20 02 0C 1E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 30 (shown as Noise)
+[  319.390] received  BF 63 01  controller 99 = 1, channel 16
+[  319.391] received  BF 62 01  controller 98 = 1, channel 16
+[  319.392] received  BF 06 1E  controller 6 = 30, channel 16
+[  319.423] received  F0 41 36 0F 24 20 02 0C 1F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 31 (shown as Noise)
+[  319.424] received  BF 63 01  controller 99 = 1, channel 16
+[  319.425] received  BF 62 01  controller 98 = 1, channel 16
+[  319.426] received  BF 06 1F  controller 6 = 31, channel 16
+[  319.466] received  F0 41 36 0F 24 20 02 0C 20 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 32 (shown as Saw)
+[  319.467] received  BF 63 01  controller 99 = 1, channel 16
+[  319.468] received  BF 62 01  controller 98 = 1, channel 16
+[  319.469] received  BF 06 20  controller 6 = 32, channel 16
+[  319.516] received  F0 41 36 0F 24 20 02 0C 21 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 33 (shown as Saw)
+[  319.517] received  BF 63 01  controller 99 = 1, channel 16
+[  319.518] received  BF 62 01  controller 98 = 1, channel 16
+[  319.519] received  BF 06 21  controller 6 = 33, channel 16
+[  319.646] received  F0 41 36 0F 24 20 02 0C 22 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 34 (shown as Saw)
+[  319.647] received  BF 63 01  controller 99 = 1, channel 16
+[  319.648] received  BF 62 01  controller 98 = 1, channel 16
+[  319.649] received  BF 06 22  controller 6 = 34, channel 16
+[  319.693] received  F0 41 36 0F 24 20 02 0C 23 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 35 (shown as Saw)
+[  319.694] received  BF 63 01  controller 99 = 1, channel 16
+[  319.695] received  BF 62 01  controller 98 = 1, channel 16
+[  319.696] received  BF 06 23  controller 6 = 35, channel 16
+[  319.736] received  F0 41 36 0F 24 20 02 0C 24 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 36 (shown as Saw)
+[  319.737] received  BF 63 01  controller 99 = 1, channel 16
+[  319.738] received  BF 62 01  controller 98 = 1, channel 16
+[  319.739] received  BF 06 24  controller 6 = 36, channel 16
+[  319.850] received  F0 41 36 0F 24 20 02 0C 25 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 37 (shown as Saw)
+[  319.851] received  BF 63 01  controller 99 = 1, channel 16
+[  319.852] received  BF 62 01  controller 98 = 1, channel 16
+[  319.854] received  BF 06 25  controller 6 = 37, channel 16
+[  319.984] received  F0 41 36 0F 24 20 02 0C 26 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 38 (shown as Saw)
+[  319.985] received  BF 63 01  controller 99 = 1, channel 16
+[  319.986] received  BF 62 01  controller 98 = 1, channel 16
+[  319.987] received  BF 06 26  controller 6 = 38, channel 16
+[  320.063] received  F0 41 36 0F 24 20 02 0C 27 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 39 (shown as Saw)
+[  320.064] received  BF 63 01  controller 99 = 1, channel 16
+[  320.065] received  BF 62 01  controller 98 = 1, channel 16
+[  320.066] received  BF 06 27  controller 6 = 39, channel 16
+[  320.138] received  F0 41 36 0F 24 20 02 0C 28 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 40 (shown as Saw)
+[  320.139] received  BF 63 01  controller 99 = 1, channel 16
+[  320.141] received  BF 62 01  controller 98 = 1, channel 16
+[  320.142] received  BF 06 28  controller 6 = 40, channel 16
+[  320.185] received  F0 41 36 0F 24 20 02 0C 29 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 41 (shown as Saw)
+[  320.186] received  BF 63 01  controller 99 = 1, channel 16
+[  320.187] received  BF 62 01  controller 98 = 1, channel 16
+[  320.188] received  BF 06 29  controller 6 = 41, channel 16
+[  320.219] received  F0 41 36 0F 24 20 02 0C 2A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 42 (shown as Saw)
+[  320.220] received  BF 63 01  controller 99 = 1, channel 16
+[  320.221] received  BF 62 01  controller 98 = 1, channel 16
+[  320.222] received  BF 06 2A  controller 6 = 42, channel 16
+[  320.249] received  F0 41 36 0F 24 20 02 0C 2B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 43 (shown as Saw)
+[  320.250] received  BF 63 01  controller 99 = 1, channel 16
+[  320.251] received  BF 62 01  controller 98 = 1, channel 16
+[  320.252] received  BF 06 2B  controller 6 = 43, channel 16
+[  320.273] received  F0 41 36 0F 24 20 02 0C 2C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 44 (shown as Saw)
+[  320.274] received  BF 63 01  controller 99 = 1, channel 16
+[  320.275] received  BF 62 01  controller 98 = 1, channel 16
+[  320.276] received  BF 06 2C  controller 6 = 44, channel 16
+[  320.297] received  F0 41 36 0F 24 20 02 0C 2D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 45 (shown as Saw)
+[  320.298] received  BF 63 01  controller 99 = 1, channel 16
+[  320.299] received  BF 62 01  controller 98 = 1, channel 16
+[  320.300] received  BF 06 2D  controller 6 = 45, channel 16
+[  320.343] received  F0 41 36 0F 24 20 02 0C 2E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 46 (shown as Saw)
+[  320.344] received  BF 63 01  controller 99 = 1, channel 16
+[  320.345] received  BF 62 01  controller 98 = 1, channel 16
+[  320.346] received  BF 06 2E  controller 6 = 46, channel 16
+[  320.474] received  F0 41 36 0F 24 20 02 0C 2D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 45 (shown as Saw)
+[  320.475] received  BF 63 01  controller 99 = 1, channel 16
+[  320.476] received  BF 62 01  controller 98 = 1, channel 16
+[  320.477] received  BF 06 2D  controller 6 = 45, channel 16
+[  320.760] received  F0 41 36 0F 24 20 02 0C 2E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 46 (shown as Saw)
+[  320.761] received  BF 63 01  controller 99 = 1, channel 16
+[  320.762] received  BF 62 01  controller 98 = 1, channel 16
+[  320.763] received  BF 06 2E  controller 6 = 46, channel 16
+[  320.819] received  F0 41 36 0F 24 20 02 0C 2F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 47 (shown as Saw)
+[  320.820] received  BF 63 01  controller 99 = 1, channel 16
+[  320.821] received  BF 62 01  controller 98 = 1, channel 16
+[  320.822] received  BF 06 2F  controller 6 = 47, channel 16
+[  320.853] received  F0 41 36 0F 24 20 02 0C 30 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 48 (shown as Saw)
+[  320.854] received  BF 63 01  controller 99 = 1, channel 16
+[  320.855] received  BF 62 01  controller 98 = 1, channel 16
+[  320.856] received  BF 06 30  controller 6 = 48, channel 16
+[  320.889] received  F0 41 36 0F 24 20 02 0C 31 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 49 (shown as Saw)
+[  320.901] received  BF 63 01  controller 99 = 1, channel 16
+[  320.902] received  BF 62 01  controller 98 = 1, channel 16
+[  320.902] received  BF 06 31  controller 6 = 49, channel 16
+[  320.920] received  F0 41 36 0F 24 20 02 0C 32 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 50 (shown as Saw)
+[  320.921] received  BF 63 01  controller 99 = 1, channel 16
+[  320.922] received  BF 62 01  controller 98 = 1, channel 16
+[  320.923] received  BF 06 32  controller 6 = 50, channel 16
+[  320.965] received  F0 41 36 0F 24 20 02 0C 33 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 51 (shown as Saw)
+[  320.965] received  BF 63 01  controller 99 = 1, channel 16
+[  320.965] received  BF 62 01  controller 98 = 1, channel 16
+[  320.965] received  BF 06 33  controller 6 = 51, channel 16
+[  321.006] received  F0 41 36 0F 24 20 02 0C 34 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 52 (shown as Saw)
+[  321.008] received  BF 63 01  controller 99 = 1, channel 16
+[  321.009] received  BF 62 01  controller 98 = 1, channel 16
+[  321.010] received  BF 06 34  controller 6 = 52, channel 16
+[  321.066] received  F0 41 36 0F 24 20 02 0C 35 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 53 (shown as Saw)
+[  321.067] received  BF 63 01  controller 99 = 1, channel 16
+[  321.068] received  BF 62 01  controller 98 = 1, channel 16
+[  321.069] received  BF 06 35  controller 6 = 53, channel 16
+[  321.122] received  F0 41 36 0F 24 20 02 0C 36 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 54 (shown as Saw)
+[  321.123] received  BF 63 01  controller 99 = 1, channel 16
+[  321.124] received  BF 62 01  controller 98 = 1, channel 16
+[  321.125] received  BF 06 36  controller 6 = 54, channel 16
+[  321.165] received  F0 41 36 0F 24 20 02 0C 37 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 55 (shown as Saw)
+[  321.166] received  BF 63 01  controller 99 = 1, channel 16
+[  321.167] received  BF 62 01  controller 98 = 1, channel 16
+[  321.168] received  BF 06 37  controller 6 = 55, channel 16
+[  321.202] received  F0 41 36 0F 24 20 02 0C 38 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 56 (shown as Saw)
+[  321.203] received  BF 63 01  controller 99 = 1, channel 16
+[  321.204] received  BF 62 01  controller 98 = 1, channel 16
+[  321.205] received  BF 06 38  controller 6 = 56, channel 16
+[  321.249] received  F0 41 36 0F 24 20 02 0C 39 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 57 (shown as Saw)
+[  321.250] received  BF 63 01  controller 99 = 1, channel 16
+[  321.251] received  BF 62 01  controller 98 = 1, channel 16
+[  321.252] received  BF 06 39  controller 6 = 57, channel 16
+[  321.292] received  F0 41 36 0F 24 20 02 0C 3A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 58 (shown as Saw)
+[  321.293] received  BF 63 01  controller 99 = 1, channel 16
+[  321.294] received  BF 62 01  controller 98 = 1, channel 16
+[  321.295] received  BF 06 3A  controller 6 = 58, channel 16
+[  321.332] received  F0 41 36 0F 24 20 02 0C 3B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 59 (shown as Saw)
+[  321.333] received  BF 63 01  controller 99 = 1, channel 16
+[  321.334] received  BF 62 01  controller 98 = 1, channel 16
+[  321.335] received  BF 06 3B  controller 6 = 59, channel 16
+[  321.369] received  F0 41 36 0F 24 20 02 0C 3C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 60 (shown as Saw)
+[  321.370] received  BF 63 01  controller 99 = 1, channel 16
+[  321.371] received  BF 62 01  controller 98 = 1, channel 16
+[  321.372] received  BF 06 3C  controller 6 = 60, channel 16
+[  321.415] received  F0 41 36 0F 24 20 02 0C 3D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 61 (shown as Saw)
+[  321.416] received  BF 63 01  controller 99 = 1, channel 16
+[  321.417] received  BF 62 01  controller 98 = 1, channel 16
+[  321.418] received  BF 06 3D  controller 6 = 61, channel 16
+[  321.468] received  F0 41 36 0F 24 20 02 0C 3E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 62 (shown as Saw)
+[  321.469] received  BF 63 01  controller 99 = 1, channel 16
+[  321.470] received  BF 62 01  controller 98 = 1, channel 16
+[  321.471] received  BF 06 3E  controller 6 = 62, channel 16
+[  321.521] received  F0 41 36 0F 24 20 02 0C 3F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 63 (shown as Saw)
+[  321.522] received  BF 63 01  controller 99 = 1, channel 16
+[  321.523] received  BF 62 01  controller 98 = 1, channel 16
+[  321.524] received  BF 06 3F  controller 6 = 63, channel 16
+[  321.568] received  F0 41 36 0F 24 20 02 0C 40 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 64 (shown as Pulse)
+[  321.569] received  BF 63 01  controller 99 = 1, channel 16
+[  321.570] received  BF 62 01  controller 98 = 1, channel 16
+[  321.571] received  BF 06 40  controller 6 = 64, channel 16
+[  321.621] received  F0 41 36 0F 24 20 02 0C 41 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 65 (shown as Pulse)
+[  321.622] received  BF 63 01  controller 99 = 1, channel 16
+[  321.623] received  BF 62 01  controller 98 = 1, channel 16
+[  321.624] received  BF 06 41  controller 6 = 65, channel 16
+[  321.690] received  F0 41 36 0F 24 20 02 0C 42 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 66 (shown as Pulse)
+[  321.691] received  BF 63 01  controller 99 = 1, channel 16
+[  321.692] received  BF 62 01  controller 98 = 1, channel 16
+[  321.693] received  BF 06 42  controller 6 = 66, channel 16
+[  321.782] received  F0 41 36 0F 24 20 02 0C 43 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 67 (shown as Pulse)
+[  321.783] received  BF 63 01  controller 99 = 1, channel 16
+[  321.784] received  BF 62 01  controller 98 = 1, channel 16
+[  321.785] received  BF 06 43  controller 6 = 67, channel 16
+[  321.854] received  F0 41 36 0F 24 20 02 0C 44 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 68 (shown as Pulse)
+[  321.855] received  BF 63 01  controller 99 = 1, channel 16
+[  321.856] received  BF 62 01  controller 98 = 1, channel 16
+[  321.857] received  BF 06 44  controller 6 = 68, channel 16
+[  321.900] received  F0 41 36 0F 24 20 02 0C 45 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 69 (shown as Pulse)
+[  321.902] received  BF 63 01  controller 99 = 1, channel 16
+[  321.903] received  BF 62 01  controller 98 = 1, channel 16
+[  321.904] received  BF 06 45  controller 6 = 69, channel 16
+[  321.963] received  F0 41 36 0F 24 20 02 0C 46 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 70 (shown as Pulse)
+[  321.965] received  BF 63 01  controller 99 = 1, channel 16
+[  321.965] received  BF 62 01  controller 98 = 1, channel 16
+[  321.966] received  BF 06 46  controller 6 = 70, channel 16
+[  322.812] received  F0 41 36 0F 24 20 02 0C 45 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 69 (shown as Pulse)
+[  322.813] received  BF 63 01  controller 99 = 1, channel 16
+[  322.814] received  BF 62 01  controller 98 = 1, channel 16
+[  322.815] received  BF 06 45  controller 6 = 69, channel 16
+[  322.871] received  F0 41 36 0F 24 20 02 0C 44 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 68 (shown as Pulse)
+[  322.872] received  BF 63 01  controller 99 = 1, channel 16
+[  322.873] received  BF 62 01  controller 98 = 1, channel 16
+[  322.874] received  BF 06 44  controller 6 = 68, channel 16
+[  322.911] received  F0 41 36 0F 24 20 02 0C 43 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 67 (shown as Pulse)
+[  322.912] received  BF 63 01  controller 99 = 1, channel 16
+[  322.913] received  BF 62 01  controller 98 = 1, channel 16
+[  322.914] received  BF 06 43  controller 6 = 67, channel 16
+[  322.954] received  F0 41 36 0F 24 20 02 0C 42 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 66 (shown as Pulse)
+[  322.956] received  BF 63 01  controller 99 = 1, channel 16
+[  322.957] received  BF 62 01  controller 98 = 1, channel 16
+[  322.958] received  BF 06 42  controller 6 = 66, channel 16
+[  322.998] received  F0 41 36 0F 24 20 02 0C 41 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 65 (shown as Pulse)
+[  322.999] received  BF 63 01  controller 99 = 1, channel 16
+[  323.000] received  BF 62 01  controller 98 = 1, channel 16
+[  323.001] received  BF 06 41  controller 6 = 65, channel 16
+[  323.061] received  F0 41 36 0F 24 20 02 0C 40 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 64 (shown as Pulse)
+[  323.062] received  BF 63 01  controller 99 = 1, channel 16
+[  323.063] received  BF 62 01  controller 98 = 1, channel 16
+[  323.064] received  BF 06 40  controller 6 = 64, channel 16
+[  323.127] received  F0 41 36 0F 24 20 02 0C 3F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 63 (shown as Saw)
+[  323.127] received  BF 63 01  controller 99 = 1, channel 16
+[  323.129] received  BF 62 01  controller 98 = 1, channel 16
+[  323.130] received  BF 06 3F  controller 6 = 63, channel 16
+[  323.186] received  F0 41 36 0F 24 20 02 0C 3E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 62 (shown as Saw)
+[  323.187] received  BF 63 01  controller 99 = 1, channel 16
+[  323.188] received  BF 62 01  controller 98 = 1, channel 16
+[  323.189] received  BF 06 3E  controller 6 = 62, channel 16
+[  323.242] received  F0 41 36 0F 24 20 02 0C 3D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 61 (shown as Saw)
+[  323.243] received  BF 63 01  controller 99 = 1, channel 16
+[  323.244] received  BF 62 01  controller 98 = 1, channel 16
+[  323.245] received  BF 06 3D  controller 6 = 61, channel 16
+[  323.275] received  F0 41 36 0F 24 20 02 0C 3C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 60 (shown as Saw)
+[  323.276] received  BF 63 01  controller 99 = 1, channel 16
+[  323.278] received  BF 62 01  controller 98 = 1, channel 16
+[  323.279] received  BF 06 3C  controller 6 = 60, channel 16
+[  323.299] received  F0 41 36 0F 24 20 02 0C 3B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 59 (shown as Saw)
+[  323.300] received  BF 63 01  controller 99 = 1, channel 16
+[  323.301] received  BF 62 01  controller 98 = 1, channel 16
+[  323.302] received  BF 06 3B  controller 6 = 59, channel 16
+[  323.320] received  F0 41 36 0F 24 20 02 0C 3A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 58 (shown as Saw)
+[  323.321] received  BF 63 01  controller 99 = 1, channel 16
+[  323.322] received  BF 62 01  controller 98 = 1, channel 16
+[  323.323] received  BF 06 3A  controller 6 = 58, channel 16
+[  323.386] received  F0 41 36 0F 24 20 02 0C 39 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 57 (shown as Saw)
+[  323.387] received  BF 63 01  controller 99 = 1, channel 16
+[  323.388] received  BF 62 01  controller 98 = 1, channel 16
+[  323.389] received  BF 06 39  controller 6 = 57, channel 16
+[  323.420] received  F0 41 36 0F 24 20 02 0C 3A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 58 (shown as Saw)
+[  323.421] received  BF 63 01  controller 99 = 1, channel 16
+[  323.422] received  BF 62 01  controller 98 = 1, channel 16
+[  323.423] received  BF 06 3A  controller 6 = 58, channel 16
+[  323.463] received  F0 41 36 0F 24 20 02 0C 3B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 59 (shown as Saw)
+[  323.464] received  BF 63 01  controller 99 = 1, channel 16
+[  323.465] received  BF 62 01  controller 98 = 1, channel 16
+[  323.466] received  BF 06 3B  controller 6 = 59, channel 16
+[  323.490] received  F0 41 36 0F 24 20 02 0C 3C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 60 (shown as Saw)
+[  323.491] received  BF 63 01  controller 99 = 1, channel 16
+[  323.492] received  BF 62 01  controller 98 = 1, channel 16
+[  323.493] received  BF 06 3C  controller 6 = 60, channel 16
+[  323.507] received  F0 41 36 0F 24 20 02 0C 3D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 61 (shown as Saw)
+[  323.509] received  BF 63 01  controller 99 = 1, channel 16
+[  323.510] received  BF 62 01  controller 98 = 1, channel 16
+[  323.511] received  BF 06 3D  controller 6 = 61, channel 16
+[  323.518] received  F0 41 36 0F 24 20 02 0C 3E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 62 (shown as Saw)
+[  323.519] received  BF 63 01  controller 99 = 1, channel 16
+[  323.521] received  BF 62 01  controller 98 = 1, channel 16
+[  323.522] received  BF 06 3E  controller 6 = 62, channel 16
+[  323.533] received  F0 41 36 0F 24 20 02 0C 3F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 63 (shown as Saw)
+[  323.534] received  BF 63 01  controller 99 = 1, channel 16
+[  323.535] received  BF 62 01  controller 98 = 1, channel 16
+[  323.536] received  BF 06 3F  controller 6 = 63, channel 16
+[  323.544] received  F0 41 36 0F 24 20 02 0C 40 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 64 (shown as Pulse)
+[  323.545] received  BF 63 01  controller 99 = 1, channel 16
+[  323.546] received  BF 62 01  controller 98 = 1, channel 16
+[  323.547] received  BF 06 40  controller 6 = 64, channel 16
+[  323.567] received  F0 41 36 0F 24 20 02 0C 41 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 65 (shown as Pulse)
+[  323.568] received  BF 63 01  controller 99 = 1, channel 16
+[  323.570] received  BF 62 01  controller 98 = 1, channel 16
+[  323.571] received  BF 06 41  controller 6 = 65, channel 16
+[  323.598] received  F0 41 36 0F 24 20 02 0C 42 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 66 (shown as Pulse)
+[  323.599] received  BF 63 01  controller 99 = 1, channel 16
+[  323.600] received  BF 62 01  controller 98 = 1, channel 16
+[  323.601] received  BF 06 42  controller 6 = 66, channel 16
+[  323.628] received  F0 41 36 0F 24 20 02 0C 43 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 67 (shown as Pulse)
+[  323.629] received  BF 63 01  controller 99 = 1, channel 16
+[  323.630] received  BF 62 01  controller 98 = 1, channel 16
+[  323.631] received  BF 06 43  controller 6 = 67, channel 16
+[  323.649] received  F0 41 36 0F 24 20 02 0C 44 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 68 (shown as Pulse)
+[  323.650] received  BF 63 01  controller 99 = 1, channel 16
+[  323.651] received  BF 62 01  controller 98 = 1, channel 16
+[  323.652] received  BF 06 44  controller 6 = 68, channel 16
+[  323.679] received  F0 41 36 0F 24 20 02 0C 45 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 69 (shown as Pulse)
+[  323.680] received  BF 63 01  controller 99 = 1, channel 16
+[  323.681] received  BF 62 01  controller 98 = 1, channel 16
+[  323.682] received  BF 06 45  controller 6 = 69, channel 16
+[  323.958] received  F0 41 36 0F 24 20 02 0C 46 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 70 (shown as Pulse)
+[  323.959] received  BF 63 01  controller 99 = 1, channel 16
+[  323.960] received  BF 62 01  controller 98 = 1, channel 16
+[  323.962] received  BF 06 46  controller 6 = 70, channel 16
+[  323.976] received  F0 41 36 0F 24 20 02 0C 47 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 71 (shown as Pulse)
+[  323.977] received  BF 63 01  controller 99 = 1, channel 16
+[  323.978] received  BF 62 01  controller 98 = 1, channel 16
+[  323.979] received  BF 06 47  controller 6 = 71, channel 16
+[  323.987] received  F0 41 36 0F 24 20 02 0C 48 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 72 (shown as Pulse)
+[  323.988] received  BF 63 01  controller 99 = 1, channel 16
+[  323.989] received  BF 62 01  controller 98 = 1, channel 16
+[  323.990] received  BF 06 48  controller 6 = 72, channel 16
+[  324.004] received  F0 41 36 0F 24 20 02 0C 49 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 73 (shown as Pulse)
+[  324.005] received  BF 63 01  controller 99 = 1, channel 16
+[  324.006] received  BF 62 01  controller 98 = 1, channel 16
+[  324.007] received  BF 06 49  controller 6 = 73, channel 16
+[  324.015] received  F0 41 36 0F 24 20 02 0C 4A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 74 (shown as Pulse)
+[  324.016] received  BF 63 01  controller 99 = 1, channel 16
+[  324.017] received  BF 62 01  controller 98 = 1, channel 16
+[  324.018] received  BF 06 4A  controller 6 = 74, channel 16
+[  324.029] received  F0 41 36 0F 24 20 02 0C 4B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 75 (shown as Pulse)
+[  324.030] received  BF 63 01  controller 99 = 1, channel 16
+[  324.031] received  BF 62 01  controller 98 = 1, channel 16
+[  324.032] received  BF 06 4B  controller 6 = 75, channel 16
+[  324.043] received  F0 41 36 0F 24 20 02 0C 4C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 76 (shown as Pulse)
+[  324.045] received  BF 63 01  controller 99 = 1, channel 16
+[  324.046] received  BF 62 01  controller 98 = 1, channel 16
+[  324.047] received  BF 06 4C  controller 6 = 76, channel 16
+[  324.061] received  F0 41 36 0F 24 20 02 0C 4D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 77 (shown as Pulse)
+[  324.062] received  BF 63 01  controller 99 = 1, channel 16
+[  324.063] received  BF 62 01  controller 98 = 1, channel 16
+[  324.064] received  BF 06 4D  controller 6 = 77, channel 16
+[  324.078] received  F0 41 36 0F 24 20 02 0C 4E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 78 (shown as Pulse)
+[  324.079] received  BF 63 01  controller 99 = 1, channel 16
+[  324.080] received  BF 62 01  controller 98 = 1, channel 16
+[  324.082] received  BF 06 4E  controller 6 = 78, channel 16
+[  324.096] received  F0 41 36 0F 24 20 02 0C 4F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 79 (shown as Pulse)
+[  324.097] received  BF 63 01  controller 99 = 1, channel 16
+[  324.098] received  BF 62 01  controller 98 = 1, channel 16
+[  324.099] received  BF 06 4F  controller 6 = 79, channel 16
+[  324.123] received  F0 41 36 0F 24 20 02 0C 50 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 80 (shown as Pulse)
+[  324.124] received  BF 63 01  controller 99 = 1, channel 16
+[  324.125] received  BF 62 01  controller 98 = 1, channel 16
+[  324.126] received  BF 06 50  controller 6 = 80, channel 16
+[  324.153] received  F0 41 36 0F 24 20 02 0C 51 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 81 (shown as Pulse)
+[  324.154] received  BF 63 01  controller 99 = 1, channel 16
+[  324.155] received  BF 62 01  controller 98 = 1, channel 16
+[  324.156] received  BF 06 51  controller 6 = 81, channel 16
+[  324.184] received  F0 41 36 0F 24 20 02 0C 52 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 82 (shown as Pulse)
+[  324.185] received  BF 63 01  controller 99 = 1, channel 16
+[  324.186] received  BF 62 01  controller 98 = 1, channel 16
+[  324.187] received  BF 06 52  controller 6 = 82, channel 16
+[  324.208] received  F0 41 36 0F 24 20 02 0C 53 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 83 (shown as Pulse)
+[  324.209] received  BF 63 01  controller 99 = 1, channel 16
+[  324.210] received  BF 62 01  controller 98 = 1, channel 16
+[  324.211] received  BF 06 53  controller 6 = 83, channel 16
+[  324.228] received  F0 41 36 0F 24 20 02 0C 54 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 84 (shown as Pulse)
+[  324.229] received  BF 63 01  controller 99 = 1, channel 16
+[  324.230] received  BF 62 01  controller 98 = 1, channel 16
+[  324.231] received  BF 06 54  controller 6 = 84, channel 16
+[  324.239] received  F0 41 36 0F 24 20 02 0C 55 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 85 (shown as Pulse)
+[  324.240] received  BF 63 01  controller 99 = 1, channel 16
+[  324.241] received  BF 62 01  controller 98 = 1, channel 16
+[  324.242] received  BF 06 55  controller 6 = 85, channel 16
+[  324.255] received  F0 41 36 0F 24 20 02 0C 56 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 86 (shown as Pulse)
+[  324.255] received  BF 63 01  controller 99 = 1, channel 16
+[  324.256] received  BF 62 01  controller 98 = 1, channel 16
+[  324.256] received  BF 06 56  controller 6 = 86, channel 16
+[  324.267] received  F0 41 36 0F 24 20 02 0C 57 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 87 (shown as Pulse)
+[  324.269] received  BF 63 01  controller 99 = 1, channel 16
+[  324.270] received  BF 62 01  controller 98 = 1, channel 16
+[  324.271] received  BF 06 57  controller 6 = 87, channel 16
+[  324.288] received  F0 41 36 0F 24 20 02 0C 58 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 88 (shown as Pulse)
+[  324.289] received  BF 63 01  controller 99 = 1, channel 16
+[  324.290] received  BF 62 01  controller 98 = 1, channel 16
+[  324.291] received  BF 06 58  controller 6 = 88, channel 16
+[  324.338] received  F0 41 36 0F 24 20 02 0C 59 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 89 (shown as Pulse)
+[  324.339] received  BF 63 01  controller 99 = 1, channel 16
+[  324.340] received  BF 62 01  controller 98 = 1, channel 16
+[  324.341] received  BF 06 59  controller 6 = 89, channel 16
+[  324.380] received  F0 41 36 0F 24 20 02 0C 5A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 90 (shown as Pulse)
+[  324.381] received  BF 63 01  controller 99 = 1, channel 16
+[  324.381] received  BF 62 01  controller 98 = 1, channel 16
+[  324.382] received  BF 06 5A  controller 6 = 90, channel 16
+[  324.386] received  F0 41 36 0F 24 20 02 0C 5B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 91 (shown as Pulse)
+[  324.387] received  BF 63 01  controller 99 = 1, channel 16
+[  324.388] received  BF 62 01  controller 98 = 1, channel 16
+[  324.389] received  BF 06 5B  controller 6 = 91, channel 16
+[  324.410] received  F0 41 36 0F 24 20 02 0C 5C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 92 (shown as Pulse)
+[  324.411] received  BF 63 01  controller 99 = 1, channel 16
+[  324.412] received  BF 62 01  controller 98 = 1, channel 16
+[  324.413] received  BF 06 5C  controller 6 = 92, channel 16
+[  324.437] received  F0 41 36 0F 24 20 02 0C 5D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 93 (shown as Pulse)
+[  324.438] received  BF 63 01  controller 99 = 1, channel 16
+[  324.439] received  BF 62 01  controller 98 = 1, channel 16
+[  324.440] received  BF 06 5D  controller 6 = 93, channel 16
+[  324.461] received  F0 41 36 0F 24 20 02 0C 5E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 94 (shown as Pulse)
+[  324.462] received  BF 63 01  controller 99 = 1, channel 16
+[  324.463] received  BF 62 01  controller 98 = 1, channel 16
+[  324.464] received  BF 06 5E  controller 6 = 94, channel 16
+[  324.478] received  F0 41 36 0F 24 20 02 0C 5F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 95 (shown as Pulse)
+[  324.479] received  BF 63 01  controller 99 = 1, channel 16
+[  324.480] received  BF 62 01  controller 98 = 1, channel 16
+[  324.481] received  BF 06 5F  controller 6 = 95, channel 16
+[  324.492] received  F0 41 36 0F 24 20 02 0C 60 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 96 (shown as Square)
+[  324.494] received  BF 63 01  controller 99 = 1, channel 16
+[  324.495] received  BF 62 01  controller 98 = 1, channel 16
+[  324.495] received  BF 06 60  controller 6 = 96, channel 16
+[  324.510] received  F0 41 36 0F 24 20 02 0C 61 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 97 (shown as Square)
+[  324.511] received  BF 63 01  controller 99 = 1, channel 16
+[  324.512] received  BF 62 01  controller 98 = 1, channel 16
+[  324.513] received  BF 06 61  controller 6 = 97, channel 16
+[  324.527] received  F0 41 36 0F 24 20 02 0C 62 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 98 (shown as Square)
+[  324.528] received  BF 63 01  controller 99 = 1, channel 16
+[  324.529] received  BF 62 01  controller 98 = 1, channel 16
+[  324.530] received  BF 06 62  controller 6 = 98, channel 16
+[  324.538] received  F0 41 36 0F 24 20 02 0C 63 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 99 (shown as Square)
+[  324.539] received  BF 63 01  controller 99 = 1, channel 16
+[  324.540] received  BF 62 01  controller 98 = 1, channel 16
+[  324.541] received  BF 06 63  controller 6 = 99, channel 16
+[  324.552] received  F0 41 36 0F 24 20 02 0C 64 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 100 (shown as Square)
+[  324.553] received  BF 63 01  controller 99 = 1, channel 16
+[  324.554] received  BF 62 01  controller 98 = 1, channel 16
+[  324.556] received  BF 06 64  controller 6 = 100, channel 16
+[  324.579] received  F0 41 36 0F 24 20 02 0C 65 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 101 (shown as Square)
+[  324.581] received  BF 63 01  controller 99 = 1, channel 16
+[  324.581] received  BF 62 01  controller 98 = 1, channel 16
+[  324.582] received  BF 06 65  controller 6 = 101, channel 16
+[  324.616] received  F0 41 36 0F 24 20 02 0C 66 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 102 (shown as Square)
+[  324.617] received  BF 63 01  controller 99 = 1, channel 16
+[  324.618] received  BF 62 01  controller 98 = 1, channel 16
+[  324.620] received  BF 06 66  controller 6 = 102, channel 16
+[  324.640] received  F0 41 36 0F 24 20 02 0C 67 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 103 (shown as Square)
+[  324.641] received  BF 63 01  controller 99 = 1, channel 16
+[  324.642] received  BF 62 01  controller 98 = 1, channel 16
+[  324.644] received  BF 06 67  controller 6 = 103, channel 16
+[  324.661] received  F0 41 36 0F 24 20 02 0C 68 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 104 (shown as Square)
+[  324.662] received  BF 63 01  controller 99 = 1, channel 16
+[  324.663] received  BF 62 01  controller 98 = 1, channel 16
+[  324.664] received  BF 06 68  controller 6 = 104, channel 16
+[  324.691] received  F0 41 36 0F 24 20 02 0C 69 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 105 (shown as Square)
+[  324.693] received  BF 63 01  controller 99 = 1, channel 16
+[  324.694] received  BF 62 01  controller 98 = 1, channel 16
+[  324.694] received  BF 06 69  controller 6 = 105, channel 16
+[  324.847] received  F0 41 36 0F 24 20 02 0C 6A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 106 (shown as Square)
+[  324.849] received  BF 63 01  controller 99 = 1, channel 16
+[  324.850] received  BF 62 01  controller 98 = 1, channel 16
+[  324.851] received  BF 06 6A  controller 6 = 106, channel 16
+[  324.923] received  F0 41 36 0F 24 20 02 0C 6B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 107 (shown as Square)
+[  324.924] received  BF 63 01  controller 99 = 1, channel 16
+[  324.925] received  BF 62 01  controller 98 = 1, channel 16
+[  324.926] received  BF 06 6B  controller 6 = 107, channel 16
+[  324.969] received  F0 41 36 0F 24 20 02 0C 6C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 108 (shown as Square)
+[  324.971] received  BF 63 01  controller 99 = 1, channel 16
+[  324.972] received  BF 62 01  controller 98 = 1, channel 16
+[  324.973] received  BF 06 6C  controller 6 = 108, channel 16
+[  324.990] received  F0 41 36 0F 24 20 02 0C 6D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 109 (shown as Square)
+[  324.991] received  BF 63 01  controller 99 = 1, channel 16
+[  324.992] received  BF 62 01  controller 98 = 1, channel 16
+[  324.993] received  BF 06 6D  controller 6 = 109, channel 16
+[  325.001] received  F0 41 36 0F 24 20 02 0C 6E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 110 (shown as Square)
+[  325.002] received  BF 63 01  controller 99 = 1, channel 16
+[  325.003] received  BF 62 01  controller 98 = 1, channel 16
+[  325.004] received  BF 06 6E  controller 6 = 110, channel 16
+[  325.012] received  F0 41 36 0F 24 20 02 0C 6F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 111 (shown as Square)
+[  325.013] received  BF 63 01  controller 99 = 1, channel 16
+[  325.014] received  BF 62 01  controller 98 = 1, channel 16
+[  325.015] received  BF 06 6F  controller 6 = 111, channel 16
+[  325.030] received  F0 41 36 0F 24 20 02 0C 70 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 112 (shown as Square)
+[  325.031] received  BF 63 01  controller 99 = 1, channel 16
+[  325.032] received  BF 62 01  controller 98 = 1, channel 16
+[  325.033] received  BF 06 70  controller 6 = 112, channel 16
+[  325.044] received  F0 41 36 0F 24 20 02 0C 71 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 113 (shown as Square)
+[  325.045] received  BF 63 01  controller 99 = 1, channel 16
+[  325.046] received  BF 62 01  controller 98 = 1, channel 16
+[  325.047] received  BF 06 71  controller 6 = 113, channel 16
+[  325.058] received  F0 41 36 0F 24 20 02 0C 72 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 114 (shown as Square)
+[  325.059] received  BF 63 01  controller 99 = 1, channel 16
+[  325.060] received  BF 62 01  controller 98 = 1, channel 16
+[  325.061] received  BF 06 72  controller 6 = 114, channel 16
+[  325.075] received  F0 41 36 0F 24 20 02 0C 73 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 115 (shown as Square)
+[  325.076] received  BF 63 01  controller 99 = 1, channel 16
+[  325.077] received  BF 62 01  controller 98 = 1, channel 16
+[  325.079] received  BF 06 73  controller 6 = 115, channel 16
+[  325.096] received  F0 41 36 0F 24 20 02 0C 74 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 116 (shown as Square)
+[  325.097] received  BF 63 01  controller 99 = 1, channel 16
+[  325.098] received  BF 62 01  controller 98 = 1, channel 16
+[  325.099] received  BF 06 74  controller 6 = 116, channel 16
+[  325.120] received  F0 41 36 0F 24 20 02 0C 75 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 117 (shown as Square)
+[  325.121] received  BF 63 01  controller 99 = 1, channel 16
+[  325.122] received  BF 62 01  controller 98 = 1, channel 16
+[  325.123] received  BF 06 75  controller 6 = 117, channel 16
+[  325.147] received  F0 41 36 0F 24 20 02 0C 76 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 118 (shown as Square)
+[  325.148] received  BF 63 01  controller 99 = 1, channel 16
+[  325.149] received  BF 62 01  controller 98 = 1, channel 16
+[  325.150] received  BF 06 76  controller 6 = 118, channel 16
+[  325.168] received  F0 41 36 0F 24 20 02 0C 77 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 119 (shown as Square)
+[  325.169] received  BF 63 01  controller 99 = 1, channel 16
+[  325.170] received  BF 62 01  controller 98 = 1, channel 16
+[  325.171] received  BF 06 77  controller 6 = 119, channel 16
+[  325.189] received  F0 41 36 0F 24 20 02 0C 78 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 120 (shown as Square)
+[  325.190] received  BF 63 01  controller 99 = 1, channel 16
+[  325.190] received  BF 62 01  controller 98 = 1, channel 16
+[  325.192] received  BF 06 78  controller 6 = 120, channel 16
+[  325.216] received  F0 41 36 0F 24 20 02 0C 79 F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 121 (shown as Square)
+[  325.217] received  BF 63 01  controller 99 = 1, channel 16
+[  325.218] received  BF 62 01  controller 98 = 1, channel 16
+[  325.219] received  BF 06 79  controller 6 = 121, channel 16
+[  325.268] received  F0 41 36 0F 24 20 02 0C 7A F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 122 (shown as Square)
+[  325.270] received  BF 63 01  controller 99 = 1, channel 16
+[  325.271] received  BF 62 01  controller 98 = 1, channel 16
+[  325.272] received  BF 06 7A  controller 6 = 122, channel 16
+[  325.309] received  F0 41 36 0F 24 20 02 0C 7B F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 123 (shown as Square)
+[  325.310] received  BF 63 01  controller 99 = 1, channel 16
+[  325.311] received  BF 62 01  controller 98 = 1, channel 16
+[  325.312] received  BF 06 7B  controller 6 = 123, channel 16
+[  325.333] received  F0 41 36 0F 24 20 02 0C 7C F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 124 (shown as Square)
+[  325.334] received  BF 63 01  controller 99 = 1, channel 16
+[  325.335] received  BF 62 01  controller 98 = 1, channel 16
+[  325.336] received  BF 06 7C  controller 6 = 124, channel 16
+[  325.353] received  F0 41 36 0F 24 20 02 0C 7D F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 125 (shown as Square)
+[  325.354] received  BF 63 01  controller 99 = 1, channel 16
+[  325.355] received  BF 62 01  controller 98 = 1, channel 16
+[  325.356] received  BF 06 7D  controller 6 = 125, channel 16
+[  325.377] received  F0 41 36 0F 24 20 02 0C 7E F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 126 (shown as Square)
+[  325.378] received  BF 63 01  controller 99 = 1, channel 16
+[  325.379] received  BF 62 01  controller 98 = 1, channel 16
+[  325.380] received  BF 06 7E  controller 6 = 126, channel 16
+[  325.395] received  F0 41 36 0F 24 20 02 0C 7F F7  IPR, Tone B (Lower), channel 16: DCO1 Waveform = 127 (shown as Square)
+[  325.396] received  BF 63 01  controller 99 = 1, channel 16
+[  325.397] received  BF 62 01  controller 98 = 1, channel 16
+[  325.398] received  BF 06 7F  controller 6 = 127, channel 16
+[  326.953] End of the listening.
+[  326.953] ------------------------------------------------------------
+[  326.953] SUMMARY
+[  326.953] The check is complete.
+[  326.953] Input: Babyface Midi Port 1
+[  326.954] Output: Babyface Midi Port 1
+[  326.954] Channels: control 16, Upper 1, Lower 2
+[  326.954] Tone A (Upper), SysEx: change heard
+[  326.954] Tone A (Upper), NRPN: change heard with the value in controller 6 on channel 16
+[  326.955] Tone B (Lower), SysEx: change heard
+[  326.955] Tone B (Lower), NRPN: change heard with the value in controller 6 on channel 16
+[  326.955] Received: 2487 messages, of which 1 possible repetitions (at most 500 ms after a sending)
+[  326.955] To restore the sound, choose the Patch again on the JX-10, without WRITE.
+[  326.955] SuperJX does not know the cutoff that the sound had before, so it cannot restore it.

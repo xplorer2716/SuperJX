@@ -1,0 +1,36 @@
+# Starts the program on macOS and keeps a picture of the screen: a program can be built without a fault and stop at its start
+# (RQ-CIN-013, DEC-CIN-011). Adapted from the Xplorer editor, same owner and licence: .github/actions/screenshot-macos-app/ of
+# XplorerEditor, commit 3345327.
+name: Start the macOS program
+description: Checks that the program still runs after 5 seconds, and takes a picture of the screen
+inputs:
+  artefacts:
+    description: Output artefacts of build-app
+    required: true
+outputs:
+  picture:
+    description: Path of the picture
+    value: ${{ steps.start.outputs.picture }}
+runs:
+  using: composite
+  steps:
+    - id: start
+      shell: bash
+      env:
+        ARTEFACTS: ${{ inputs.artefacts }}
+      run: |
+        picture="$RUNNER_TEMP/superjx-macos.png"
+        open "$ARTEFACTS/Standalone/SuperJX.app"
+        sleep 5
+        # `open` does not wait for the program: only its name can tell whether it runs
+        if ! pgrep -x SuperJX; then
+          echo "::error::SuperJX does not run 5 seconds after its start"
+          exit 1
+        fi
+        screencapture -x "$picture"
+        echo "picture=$picture" >>"$GITHUB_OUTPUT"
+
+    - name: Quit the program
+      if: always()
+      shell: bash
+      run: pkill -x SuperJX || true

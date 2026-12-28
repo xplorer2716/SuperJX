@@ -1,0 +1,41 @@
+# Builds and tests the layers below the user interface on a Linux where nothing is installed: they need neither the packages of
+# JUCE nor a screen (RQ-CIN-002, RQ-BLD-003). Started by hand. Adapted from the Xplorer editor, same owner and licence:
+# .github/workflows/linux-headless-release.yml of XplorerEditor, commit 3345327.
+name: linux-headless-release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer start replaces the previous one (RQ-CIN-003)
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  linux-headless-release:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configure
+        run: cmake --preset core
+
+      # Never without a number of compilations: make would start them all at once
+      - name: Build
+        run: cmake --build --preset core --parallel 3
+
+      # CTest succeeds with a skipped or disabled test: its report must count 0 of each (RQ-CIN-004, DEC-CIN-006)
+      - name: Test
+        run: |
+          ctest --preset core --output-junit test-report.xml
+          test "$(grep -cE '^[[:space:]]*(skipped|disabled)="0"' build/core/test-report.xml)" = 2

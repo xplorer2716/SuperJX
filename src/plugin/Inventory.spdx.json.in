@@ -1,0 +1,200 @@
+{
+  "spdxVersion": "SPDX-2.3",
+  "dataLicense": "CC0-1.0",
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "name": "SuperJX",
+  "documentNamespace": "https://github.com/xplorer2716/SuperJX/spdx/@SUPERJX_VERSION_FULL@",
+  "creationInfo": {
+    "created": "@SUPERJX_VERSION_TIMESTAMP@",
+    "creators": [
+      "Tool: superjx-cmake-inventory",
+      "Organization: SuperJX"
+    ],
+    "comment": "Made by the build from src/plugin/Inventory.spdx.json.in (RQ-BLD-011, DEC-BLD-010). The versions of the downloaded components come from the build files; the list is kept by hand and checked against DEPENDENCIES.md. The date is that of the commit, so that the same commit gives the same file."
+  },
+  "documentDescribes": [
+    "SPDXRef-Package-SuperJX"
+  ],
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-Package-SuperJX",
+      "name": "SuperJX",
+      "versionInfo": "@SUPERJX_VERSION_FULL@",
+      "downloadLocation": "https://github.com/xplorer2716/SuperJX",
+      "homepage": "https://github.com/xplorer2716/SuperJX",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-or-later",
+      "licenseDeclared": "AGPL-3.0-or-later",
+      "copyrightText": "Copyright (c) 2026 https://github.com/xplorer2716",
+      "comment": "The subject of this document, not one of its components."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-JUCE",
+      "name": "JUCE",
+      "versionInfo": "@SUPERJX_JUCE_VERSION@",
+      "downloadLocation": "https://github.com/juce-framework/JUCE",
+      "homepage": "https://juce.com",
+      "filesAnalyzed": false,
+      "licenseConcluded": "AGPL-3.0-only",
+      "licenseDeclared": "AGPL-3.0-only",
+      "copyrightText": "Copyright (c) Raw Material Software Limited",
+      "comment": "Under AGPL-3.0-only or a commercial licence: the first one applies here."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Arimo",
+      "name": "Arimo",
+      "versionInfo": "@SUPERJX_Arimo_REVISION@",
+      "downloadLocation": "https://github.com/google/fonts",
+      "homepage": "https://github.com/googlefonts/arimo",
+      "filesAnalyzed": false,
+      "licenseConcluded": "OFL-1.1",
+      "licenseDeclared": "OFL-1.1",
+      "copyrightText": "Copyright 2026 The Arimo Project Authors (https://github.com/googlefonts/arimo)",
+      "comment": "Typeface of the user interface, unchanged. Its licence text is in the program."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-LED-Segment-ASCII",
+      "name": "LED-Segment-ASCII",
+      "versionInfo": "revision 497bffc",
+      "downloadLocation": "https://github.com/dmadison/LED-Segment-ASCII",
+      "homepage": "https://github.com/dmadison/LED-Segment-ASCII",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "Copyright (c) 2017 David Madison",
+      "comment": "Table copied into src/plugin/ui/SegmentShapes.cpp with its notice."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-Catch2",
+      "name": "Catch2",
+      "versionInfo": "@SUPERJX_Catch2_VERSION@",
+      "downloadLocation": "https://github.com/catchorg/Catch2",
+      "homepage": "https://github.com/catchorg/Catch2",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSL-1.0",
+      "licenseDeclared": "BSL-1.0",
+      "copyrightText": "NOASSERTION",
+      "comment": "Used for the tests only: not in the plugin nor in the program."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-VST3Validator",
+      "name": "VST3Validator",
+      "versionInfo": "@SUPERJX_VST3Validator_VERSION@",
+      "downloadLocation": "https://github.com/steinbergmedia/vst3sdk",
+      "homepage": "https://github.com/steinbergmedia/vst3sdk",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "comment": "Used for the tests only: not in the plugin nor in the program."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-VST3-SDK",
+      "name": "VST3 SDK",
+      "versionInfo": "3.8.0",
+      "downloadLocation": "https://github.com/steinbergmedia/vst3sdk",
+      "homepage": "https://github.com/steinbergmedia/vst3sdk",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-zlib",
+      "name": "zlib",
+      "versionInfo": "1.3.2",
+      "downloadLocation": "https://zlib.net",
+      "homepage": "https://zlib.net",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Zlib",
+      "licenseDeclared": "Zlib",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-HarfBuzz",
+      "name": "HarfBuzz",
+      "versionInfo": "15.0.0",
+      "downloadLocation": "https://harfbuzz.github.io",
+      "homepage": "https://harfbuzz.github.io",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT-Modern-Variant",
+      "licenseDeclared": "MIT-Modern-Variant",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-SheenBidi",
+      "name": "SheenBidi",
+      "versionInfo": "2.9.0",
+      "downloadLocation": "https://github.com/Tehreer/SheenBidi",
+      "homepage": "https://github.com/Tehreer/SheenBidi",
+      "filesAnalyzed": false,
+      "licenseConcluded": "Apache-2.0",
+      "licenseDeclared": "Apache-2.0",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-LunaSVG",
+      "name": "LunaSVG",
+      "versionInfo": "3.5.0",
+      "downloadLocation": "https://github.com/sammycage/lunasvg",
+      "homepage": "https://github.com/sammycage/lunasvg",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-PlutoVG",
+      "name": "PlutoVG",
+      "versionInfo": "1.3.2",
+      "downloadLocation": "https://github.com/sammycage/plutovg",
+      "homepage": "https://github.com/sammycage/plutovg",
+      "filesAnalyzed": false,
+      "licenseConcluded": "MIT",
+      "licenseDeclared": "MIT",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libpng",
+      "name": "libpng",
+      "versionInfo": "1.6.58",
+      "downloadLocation": "http://www.libpng.org/pub/png/libpng.html",
+      "homepage": "http://www.libpng.org/pub/png/libpng.html",
+      "filesAnalyzed": false,
+      "licenseConcluded": "libpng-2.0",
+      "licenseDeclared": "libpng-2.0",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-jpeglib",
+      "name": "jpeglib",
+      "versionInfo": "10.0",
+      "downloadLocation": "https://ijg.org",
+      "homepage": "https://ijg.org",
+      "filesAnalyzed": false,
+      "licenseConcluded": "IJG",
+      "licenseDeclared": "IJG",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    },
+    {
+      "SPDXID": "SPDXRef-Package-libwebp",
+      "name": "libwebp",
+      "versionInfo": "1.6.0",
+      "downloadLocation": "https://developers.google.com/speed/webp",
+      "homepage": "https://developers.google.com/speed/webp",
+      "filesAnalyzed": false,
+      "licenseConcluded": "BSD-3-Clause",
+      "licenseDeclared": "BSD-3-Clause",
+      "copyrightText": "NOASSERTION",
+      "comment": "Included in JUCE, version of its own inventory (JUCE.spdx.json)."
+    }
+  ]
+}

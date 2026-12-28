@@ -1,0 +1,6 @@
+# RQ-IDX-010: the hashes of the source facts and of their index depend on the exact bytes
+agnos-process/0.facts/** -text
+# RQ-BLD-006, DEC-DSN-009: files of other projects, kept byte for byte
+third_party/** -text
+# DEC-CIN-011: Bash refuses the end of line of Windows, which Git would write on the Windows computers of GitHub
+*.sh text eol=lf

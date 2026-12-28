@@ -1,0 +1,92 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+#include "editor/Encoder.hpp"
+
+#include "editor/Nrpn.hpp"
+
+#include <utility>
+
+namespace superjx::editor
+{
+
+namespace
+{
+
+/// NRPN change, made of three controllers (RQ-MID-003).
+std::vector<midi::Bytes> nrpnChange(int channel, int tone, int number, int value)
+{
+    return {controllerMessage(channel, {nrpnToneController, tone}), controllerMessage(channel, {nrpnNumberController, number}),
+            controllerMessage(channel, {nrpnValueController, value})};
+}
+
+} // namespace
+
+// RQ-MID-002, RQ-MID-004: SysEx reaches every value
+std::optional<Unavailability> SysExEncoder::unavailability(ParameterId) const noexcept
+{
+    return std::nullopt;
+}
+
+// RQ-MID-002, RQ-SYX-001
+std::vector<midi::Bytes> SysExEncoder::encode(ParameterId parameter, int value, int channel) const
+{
+    return {jx10::encode(jx10::ParameterMessage{addressOf(parameter.target, channel), {{parameter.number, value}}})};
+}
+
+// RQ-MID-004, DEC-MID-005
+std::optional<Unavailability> SysExEncoder::wholeUnavailability() const noexcept
+{
+    return std::nullopt;
+}
+
+// RQ-TON-003: a SysEx message has one group only
+std::vector<midi::Bytes> SysExEncoder::encodeForBothTones(int, int, int) const
+{
+    return {};
+}
+
+// RQ-TON-002, RQ-SYX-003, RQ-SYX-004
+std::vector<midi::Bytes> SysExEncoder::encodeWhole(Target target, jx10::Bytes values, int channel) const
+{
+    return {jx10::encode(jx10::SoundMessage{addressOf(target, channel), std::move(values)})};
+}
+
+// RQ-MID-003
+NrpnEncoder::NrpnEncoder(const jx10::ParameterSet& descriptions) noexcept : parameters(descriptions) {}
+
+// RQ-MID-004, DEC-MID-005: the NRPN table holds no name and no Patch parameter (FACT-NRS-002 to FACT-NRS-045)
+std::optional<Unavailability> NrpnEncoder::unavailability(ParameterId parameter) const noexcept
+{
+    if (parameter.target == Target::patch)
+        return Unavailability::patchByNrpn;
+    if (!controlNumber(parameter))
+        return Unavailability::noNrpnNumber;
+    return std::nullopt;
+}
+
+// RQ-MID-002, RQ-MID-003
+std::vector<midi::Bytes> NrpnEncoder::encode(ParameterId parameter, int value, int channel) const
+{
+    return nrpnChange(channel, parameter.target == Target::toneB ? nrpnToneB : nrpnToneA, controlNumber(parameter).value(), value);
+}
+
+// RQ-MID-004, DEC-MID-005
+std::optional<Unavailability> NrpnEncoder::wholeUnavailability() const noexcept
+{
+    return Unavailability::wholeByNrpn;
+}
+
+// RQ-TON-003, RQ-MID-003: the A+B numbers
+std::vector<midi::Bytes> NrpnEncoder::encodeForBothTones(int number, int value, int channel) const
+{
+    const auto control = controlNumber({Target::toneA, number});
+    return control ? nrpnChange(channel, nrpnBothTones, *control, value) : std::vector<midi::Bytes>{};
+}
+
+// RQ-MID-003: control number of a value, if it has one
+std::optional<int> NrpnEncoder::controlNumber(ParameterId parameter) const noexcept
+{
+    const auto* description = parameters.findBySysex(levelOf(parameter.target), parameter.number);
+    return description == nullptr ? std::nullopt : description->controlNumber;
+}
+
+} // namespace superjx::editor

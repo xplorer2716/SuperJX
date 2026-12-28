@@ -1,0 +1,29 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later
+   Version block of the plugin and of the program on Windows (RQ-BLD-010, DEC-BLD-009). It replaces the one of JUCE, which
+   writes the numeric form in both texts: only the product version can hold the stage. The icon is outside of this block.
+   Adapted from the Xplorer editor, same owner and licence: juce/app/XplorerVersion.rc.in of XplorerEditor, commit 3345327. */
+#undef  WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     @SUPERJX_VERSION_FIELDS@
+PRODUCTVERSION  @SUPERJX_VERSION_FIELDS@
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904E4"
+    BEGIN
+      VALUE "CompanyName",     "Xplorer\0"
+      VALUE "FileDescription", "SuperJX\0"
+      VALUE "FileVersion",     "@SUPERJX_VERSION_NUMERIC@\0"
+      VALUE "ProductName",     "SuperJX\0"
+      VALUE "ProductVersion",  "@SUPERJX_VERSION_FULL@\0"
+    END
+  END
+
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1252
+  END
+END

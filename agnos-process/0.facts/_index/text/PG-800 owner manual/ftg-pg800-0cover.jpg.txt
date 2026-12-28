@@ -1,0 +1,12 @@
+{"sha256": "b026fd7469740793e8d548248fe2059431abb5eebc4f8663d9efdddce28b27be", "tool": "tesseract v5.5.0.20241111, eng, 300 dpi", "ocr": true}
+=== page 1 ===
+=Roland
+
+>N PROGRAMMER B <
+SYNTHESIZER PROGRAMMER
+
+PG-800
+
+Owner’s Manual
+
+www.ftg.co.uk

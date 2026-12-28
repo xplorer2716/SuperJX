@@ -1,0 +1,32 @@
+{
+  "note": "Classes of each picture of docs/architecture.md, by layer (RQ-DOC-007, DEC-DOC-003). Their relations are read in the code.",
+  "layers": { "title": "Layers and their includes" },
+  "classes-overview": {
+    "title": "Main classes, from the program to the devices",
+    "groups": {
+      "plugin": ["StandaloneApp", "SettingsKeeper", "SettingsFile", "Processor", "HostParameters", "HostMailbox", "SessionRelay", "RelayListener"],
+      "plugin/ui": ["ApplicationContent", "MainMenu", "EditorWindow", "Canvas"],
+      "editor": ["SessionObserver", "EditorSession", "SessionCore", "HostChanges"],
+      "midi": ["MessageSource", "SendingThread", "SendQueue", "Ports"],
+      "midi_juce": ["JucePorts", "ListWatch"],
+      "jx10": ["ParameterSet"]
+    }
+  },
+  "classes-core": {
+    "title": "Editing session, sending and ports",
+    "groups": {
+      "editor": ["EditorSession", "SessionCore", "SessionCore::Sound", "SessionCore::Cell", "SessionCore::ReceivedMessage", "Encoder", "SysExEncoder", "NrpnEncoder", "NrpnReader", "ControllerAssignment", "SoundChoice"],
+      "midi": ["MessageSource", "SendingThread", "SendQueue", "Key", "Ports", "InputPort", "OutputPort", "SimulatedPorts"],
+      "midi_juce": ["JucePorts", "JucePorts::Input", "JucePorts::Output", "JucePorts::SystemList", "ListWatch", "Reservation"],
+      "jx10": ["ParameterSet", "Parameter", "Step", "NameField"]
+    }
+  },
+  "classes-window": {
+    "title": "Window",
+    "groups": {
+      "plugin": ["StandaloneWindow", "SettingsWindow", "SessionRelay", "RelayListener"],
+      "plugin/ui": ["SettingsView", "ApplicationContent", "MainMenu", "WindowSize", "InfoWindow", "AboutWindow", "AboutView", "DependenciesView", "EditorWindow", "Canvas", "Panel", "AlphaDial", "ConnectionPanel", "CommandStrip", "PatchArea", "ToneColumn", "ControlSections", "ParameterControl", "ValueSlider", "StepSelector", "ControlPlace", "EnvelopeDisplay", "PlotDisplay", "SegmentDisplay", "NameEntry", "CharacterPainter"],
+      "editor": ["EditorSession"]
+    }
+  }
+}
