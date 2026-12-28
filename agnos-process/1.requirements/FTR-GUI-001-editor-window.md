@@ -196,7 +196,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and, in the standalone application, the controller input.
+- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and, in the standalone application, the controller input, and to open the About window (RQ-GUI-022).
 - **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
 - **Priority**: Must
 - **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
@@ -251,6 +251,37 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given no open output, When a Patch parameter changes, Then no warning is shown.
   - Given a window opened after a project whose sound was not sent for this reason, When it is shown, Then the warning is on the display.
 - **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-017, RQ-GUI-008, RQ-GUI-009, RQ-GUI-013, RQ-GUI-015, RQ-GUI-018, RQ-DSN-003, ADR-DSN-001
+
+### RQ-GUI-022: About window
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user chooses "About SuperJX...", SuperJX SHALL open one window with the wordmark and the line below it, as drawn at the top left of the editor window, its full version, its copyright, the address of the project, the notice of the licence AGPL v3 with its address, and a key "Dependencies...".
+- **Rationale**: Asked by the owner on 2026-12-28, after the About window of Xplorer (FACT-XPR-225, FACT-XPR-227). Also offered in the plugin by choice of the owner: a user of the plugin must be able to give the version too. A host has no menu of SuperJX, hence the menu of the connection state. The owner chose the wordmark in place of an icon on 2026-12-28.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the About window, When its wordmark is compared with that of the editor window, Then the letters and the line below are the same.
+  - Given the standalone application, When Help > "About SuperJX..." is chosen, Then the window is shown.
+  - Given SuperJX in a host, When "About SuperJX..." is chosen at the end of the menu of the connection state, Then the same window is shown and the host goes on working.
+  - Given a build of `dev`, When the window is read, Then the version is the full form of RQ-BLD-009.
+  - Given an address, When it is clicked, Then the browser of the system opens it.
+  - Given the window open, When Escape is pressed, its background is clicked or its close button is used, Then it closes.
+  - Given the window open, When the entry is chosen again, Then the same window comes to the front.
+  - Given the window open, When the window of SuperJX is closed, Then it closes too.
+  - Given any text of the window, When it is drawn, Then it is neither cut nor squeezed.
+- **Dependencies**: RQ-BLD-009, RQ-BLD-010, RQ-STA-016, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009, RQ-DSN-013, ADR-DSN-001
+
+### RQ-GUI-023: List of the third-party components
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses "Dependencies..." in the About window, SuperJX SHALL open a window that lists each component of the inventory of RQ-BLD-011 by alphabetical order, with its version, its licence and its website.
+- **Rationale**: Several licences ask for their notice to be given with the program. Same window as Xplorer (FACT-XPR-299, FACT-XPR-301).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the inventory of the build, When the window is opened, Then JUCE, Arimo and LED-Segment-ASCII are listed with their versions and licences, and SuperJX itself is not.
+  - Given a component without a website, When it is listed, Then its cell shows a dash.
+  - Given more components than the window can show, When it is opened, Then the list scrolls.
+  - Given an inventory that cannot be read, When the window is opened, Then it says so instead of showing an empty list.
+- **Dependencies**: RQ-BLD-006, RQ-BLD-011, RQ-GUI-022, RQ-DSN-003, RQ-DSN-005, ADR-DSN-001
 
 ---
 

@@ -253,6 +253,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Settings... | Opens the window of RQ-STA-013 |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
 | Options | Confirm the loss of edits | On, off (RQ-SYC-006) |
+| Help | About SuperJX... | Opens the window of RQ-GUI-022 |
 
 - **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must

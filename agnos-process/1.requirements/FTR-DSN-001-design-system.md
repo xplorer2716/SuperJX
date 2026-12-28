@@ -113,7 +113,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **Rationale**: The owner chose this appearance on the mockup `docs/mockup/superjx-window-v2.svg` (2026-12-23), drawn from the photographs (FACT-PHO-009 to FACT-PHO-024). The owners of a JX-10 find its panel again. The photographs belong to their author, and the logo to Roland.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the window at 100 % beside the mockup, When the owner compares them, Then they accept the materials and the colours of each component of section 4; and each place is that of the tokens of section 2.3, to within one unit.
+  - Given the window at 100 % beside the mockup, When the owner compares them, Then they accept the materials and the colours of each component of section 4, except the R and the J of the wordmark, redrawn since; and each place is that of the tokens of section 2.3, to within one unit.
   - Given the files distributed with SuperJX, When they are listed, Then none is a photograph.
   - Given the window, When its texts and shapes are read, Then it holds the wordmark of SuperJX, and neither the name nor the logo of Roland.
   - Given a small display, When it is drawn, Then it has neither bevel, nor cast shadow, nor reflection; the main display alone is raised.
@@ -721,10 +721,19 @@ A component token refers to the semantic token shown.
 | Variants | none; standalone application only. Not scaled with the canvas, like the menu bar |
 | Behaviour owner | RQ-STA-009, RQ-STA-013 |
 
+### About window
+| Field | Value |
+|---|---|
+| Anatomy | About: wordmark with the line below it; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
+| States implemented | idle, hover, pressed, focused (addresses and key) |
+| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.keyEdge`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, the tokens of the component "Wordmark", `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
+| Variants | none; the same in a host and in the standalone application. Not scaled with the canvas, like the settings window |
+| Behaviour owner | RQ-GUI-022, RQ-GUI-023 |
+
 ### Wordmark
 | Field | Value |
 |---|---|
-| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, ROLAND SUPER JX-10 EDITOR |
+| Anatomy | SUPER JX in wide letters, R and J clearly apart; below, ROLAND SUPER JX-10 EDITOR. Every stroke ends at a right angle and turns with the same rounded corner: the leg of the R goes straight down, and the lower bar of the J ends with a straight cut. Deviation from the mockup, whose R and J ended with a slanted cut; the owner chose this J as the closest to the JX-10 (2026-12-28) |
 | States implemented | idle |
 | Tokens used | `text.primary`, `type.label`, `type.weightStrong`, `type.wordmarkSpacing`, `size.wordmarkHeight` |
 | Variants | none |

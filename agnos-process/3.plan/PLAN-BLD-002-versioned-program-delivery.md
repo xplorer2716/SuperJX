@@ -1,0 +1,135 @@
+# PLAN-BLD-002: Versioned program delivery
+
+## Overview
+Version derived from the commit, About window and GitHub releases, at the level of Xplorer (owner, 2026-12-28). The comparison is in
+ADR-CIN-002. The order lets each step be tried on this computer before anything runs on GitHub; the workflows come last, since
+each push will then start six of them.
+
+## References
+- **Requirements**: RQ-BLD-002, RQ-BLD-009 to RQ-BLD-013, RQ-CIN-001 to RQ-CIN-013, RQ-DSN-013, RQ-GUI-014, RQ-GUI-022, RQ-GUI-023, RQ-STA-016
+- **ADRs**: ADR-BLD-002, ADR-CIN-002, ADR-GUI-002, ADR-DSN-001
+
+This plan implements the tasks in the format specified below.
+---
+
+## Tasks
+
+### TASK-BLD-007: Derive the product version
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Script `resolve-version` with its tests, CMake variables, generated version source and Windows resource file.
+- **Requirement refs**: RQ-BLD-009, RQ-BLD-010
+- **ADR refs**: ADR-BLD-002 (DEC-BLD-007, DEC-BLD-008, DEC-BLD-009)
+- **Acceptance Criteria**: those of RQ-BLD-009, and of RQ-BLD-010 except the About window; and, Given the VST3 validator, When it reads a plugin with a delivery version, Then it succeeds.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-BLD-008: Link the static Windows runtime
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Static runtime for all the targets, in Debug and in Release.
+- **Requirement refs**: RQ-BLD-013
+- **ADR refs**: ADR-BLD-002 (DEC-BLD-011)
+- **Acceptance Criteria**: those of RQ-BLD-013; and, Given both configurations, When all the tests run, Then they pass.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: Debug was never built here: a failed assertion of JUCE found by it gets its own task if its correction is larger than Tier S.
+
+### TASK-BLD-009: Generate the component inventory
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: SPDX template, versions of the components in one place of the build files, embedded result, test against `DEPENDENCIES.md`.
+- **Requirement refs**: RQ-BLD-006, RQ-BLD-011
+- **ADR refs**: ADR-BLD-002 (DEC-BLD-010)
+- **Acceptance Criteria**: those of RQ-BLD-011.
+- **Dependencies**: TASK-BLD-007
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-BLD-010: Draw the program icon
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: SVG drawing in the look of the window, its PNG, and its use by JUCE. The owner approves the drawing before it is used.
+- **Requirement refs**: RQ-BLD-012
+- **ADR refs**: ADR-BLD-002 (DEC-BLD-012), ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-BLD-012.
+- **Dependencies**: None
+- **Assignee**: AI, except the approval of the drawing
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-DSN-017: Refine the wordmark letters
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: New ends of the R and of the J in `Wordmark.cpp`, and `drawWordmark()` that receives its place, for the editor window and the About window. Defect seen by the owner on 2026-12-28.
+- **Requirement refs**: RQ-DSN-013, RQ-GUI-022
+- **ADR refs**: ADR-DSN-001, ADR-GUI-002 (DEC-GUI-011)
+- **Acceptance Criteria**: Given the wordmark at 100 % and at 200 %, When the owner looks at it, Then they accept the R and the J; and, Given the wordmark drawn at two places, When both drawings are compared, Then they are the same.
+- **Dependencies**: None
+- **Assignee**: AI, except the look of the owner
+- **Verification**: 
+- **Assumptions**: The mockup file is not changed. The picture of the README is made again on Linux, with TASK-DOC-007.
+
+### TASK-GUI-016: Add the About window
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: About and dependencies windows, inventory reader, menu Help, entry in the menu of the connection state.
+- **Requirement refs**: RQ-GUI-014, RQ-GUI-022, RQ-GUI-023, RQ-STA-016, RQ-BLD-010
+- **ADR refs**: ADR-GUI-002, ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-GUI-022 and RQ-GUI-023.
+- **Dependencies**: TASK-BLD-007, TASK-BLD-009, TASK-DSN-017
+- **Assignee**: AI, except the trial in a host
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-CIN-004: Write the delivery actions
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: The five local actions: version, build, archive, publication with its notes, macOS capture.
+- **Requirement refs**: RQ-CIN-004, RQ-CIN-005, RQ-CIN-008, RQ-CIN-010 to RQ-CIN-013, RQ-BLD-010
+- **ADR refs**: ADR-CIN-002 (DEC-CIN-011, DEC-CIN-013, DEC-CIN-015, DEC-CIN-016)
+- **Acceptance Criteria**: Given the commands of the actions for Windows, When they are run on this computer without publishing, Then the archive has the content of RQ-CIN-010; and, Given `actionlint` and ShellCheck, When they read the files, Then there is no finding.
+- **Dependencies**: TASK-BLD-007, TASK-BLD-008, TASK-BLD-010
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-CIN-005: Generate the delivery workflows
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Generator with its 15 files, `cut-deployment`, `linux-headless-release`, removal of `ci.yml`, and `IntegrationWorkflowTests.cpp` written again for the amended requirements.
+- **Requirement refs**: RQ-CIN-001 to RQ-CIN-009, RQ-CIN-012, RQ-CIN-013
+- **ADR refs**: ADR-CIN-002 (DEC-CIN-010, DEC-CIN-012, DEC-CIN-014, DEC-CIN-015, DEC-CIN-017)
+- **Acceptance Criteria**: Given the tests, When a generated file is changed by hand, an action is given by a tag or a canary gets the right to write, Then one fails; and, Given `actionlint`, When it reads the files, Then there is no finding.
+- **Dependencies**: TASK-CIN-004
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: The tests of ADR-CIN-001 change because their requirements change, not to make them pass.
+
+### TASK-DOC-007: Document the release procedure
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: `README.md` (download, installation, first start), `CONTRIBUTING.md` (streams, cut of a release, secret), `AGENTS.md` and `CHANGELOG.md` (version scheme), `SECURITY.md`, `docs/architecture.md`.
+- **Requirement refs**: RQ-DOC-001, RQ-DOC-004, RQ-DOC-006, RQ-BLD-009, RQ-CIN-009
+- **ADR refs**: ADR-BLD-002, ADR-CIN-002, ADR-GUI-002
+- **Acceptance Criteria**: Given `CONTRIBUTING.md`, When the owner follows it, Then a release is cut without any other help; and, Given `check_document.py`, When it reads `docs/architecture.md`, Then there is no fault.
+- **Dependencies**: TASK-GUI-016, TASK-CIN-005
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: None
+
+### TASK-CIN-006: Check the deliveries on GitHub
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Follow the first canary, preprod and prod runs, correct what the three systems refuse, and replace the estimated prices of ADR-CIN-002 by the real ones.
+- **Requirement refs**: RQ-CIN-001 to RQ-CIN-013, RQ-BLD-010, RQ-BLD-013
+- **ADR refs**: ADR-CIN-002
+- **Acceptance Criteria**: those of RQ-CIN-001, RQ-CIN-003, RQ-CIN-008, RQ-CIN-009, RQ-CIN-011 and RQ-CIN-013, seen on GitHub; and, Given the archive of each system, When its program is started, Then its window opens.
+- **Dependencies**: TASK-CIN-005, TASK-DOC-007
+- **Assignee**: AI, except the secret `CUT_DEPLOYMENT`, the merges and the start of `cut-deployment` (owner)
+- **Verification**: 
+- **Assumptions**: None
