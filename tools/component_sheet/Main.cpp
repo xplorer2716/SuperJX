@@ -64,7 +64,7 @@ constexpr float dialRow = 146;
 constexpr float nameRow = 268;
 constexpr float connectionRow = 322;
 constexpr float connectionPitch = 120;
-constexpr float letterRow = 580;
+constexpr float partRow = 580;
 constexpr float mainRow = 720;
 constexpr float lastNameRow = 748;
 constexpr float halfColumn = 320;
@@ -109,9 +109,9 @@ void drawKeys(juce::Graphics& g, const ControlLookAndFeel& look, float x, const 
         look.drawKey(g,
                      {single.getRight() + design::spaceDefault, single.getBottom() - design::sizeCopyKeyHeight,
                       design::sizeCommandKeyWidth, design::sizeCopyKeyHeight},
-                     {"A", "B", design::accentTransfer, LightPlace::none, false, true}, named.state);
+                     {"B", "A", design::accentTransfer, LightPlace::none, false, true}, named.state);
     look.drawKey(g, {x, commandRow, design::sizeCommandKeyWidth, design::spaceLoose + design::sizeLinkKeyHeight},
-                 {"A + B", {}, design::accentFunction, LightPlace::above, named.isSelected, true}, named.state);
+                 {"A + B", {}, design::accentTransfer, LightPlace::above, named.isSelected, true}, named.state);
 }
 
 /// Tells a component that the pointer is over its first line, or double-clicks on it (RQ-DSN-005, RQ-GUI-011).
@@ -180,9 +180,6 @@ public:
         drawDials(g);
         drawSections(g);
         drawReversedCopyKey(g);
-        const Rectangle plate{rightColumn, letterRow, design::sizeLetterPlate, design::sizeLetterPlate};
-        look->drawLetter(g, "A", plate, design::accentToneA);
-        look->drawLetter(g, "B", plate.translated(0, design::sizeLetterPlate + design::spaceLoose), design::accentToneB);
         drawFocusedTransport(g);
         for (const auto& [text, area] : names)
             drawName(g, *look, text, area.getX(), area.getY() - nameAbove, area.getWidth());
@@ -208,15 +205,18 @@ private:
     {
         const float x = leftColumn + statePitch * static_cast<float>(states.size());
         look->drawKey(g, {x, commandRow, design::sizeCommandKeyWidth, design::sizeCopyKeyHeight},
-                      {"A", "B", design::accentTransfer, LightPlace::none, false, true, true}, {});
+                      {"B", "A", design::accentTransfer, LightPlace::none, false, true, true}, {});
     }
 
-    /// Title of a section in both its states (RQ-GUI-002, RQ-GUI-013).
+    /// Title of a section in both its states, then those of the parts of the Patch (RQ-GUI-002, RQ-GUI-013, RQ-DSN-006).
     void drawSections(juce::Graphics& g) const
     {
         const Rectangle line{leftColumn, sectionRow, halfColumn - 2 * design::spaceLoose, design::typeLabel};
         look->drawSectionTitle(g, "ENV-1", line, true);
         look->drawSectionTitle(g, "ENV-1: NOT AVAILABLE WITH NRPN", line.translated(halfColumn, 0), false);
+        const auto part = line.withPosition(rightColumn, partRow);
+        look->drawPartTitle(g, "LOWER [B]", part, design::accentToneB);
+        look->drawPartTitle(g, "UPPER [A]", part.translated(0, 2 * design::spaceLoose), design::accentToneA);
     }
 
     /// The keyboard goes to the keys of the transport, not to the display (RQ-GUI-018).

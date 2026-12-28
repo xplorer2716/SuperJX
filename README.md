@@ -18,7 +18,7 @@ and you can move anything in it.
 
 ## Features
 
-- Every parameter of Tones A (Upper) and B (Lower) side by side, and the whole Patch.
+- Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
 - Works in both directions: what you change on the synthesizer moves in the window too.
 - Changes sent by SysEx, or by NRPN for the Tones only.
 - Copy of a Tone to the other one, and link to edit both together.

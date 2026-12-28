@@ -26,8 +26,7 @@ W, H = TOKENS["canvas.width"], TOKENS["canvas.height"]
 INK, ORANGE, BLUE, RED = "$text.primary$", "$accent.toneA$", "$accent.toneB$", "$accent.transfer$"
 TITLE = TOKENS["type.label"]
 PATCH_INK, FUNCTION = "$accent.patch$", "$accent.function$"
-PARTS = {"PART A": ORANGE, "PART B": BLUE}  # Parts of the Patch, in the colour of their Tone (RQ-DSN-006)
-PART_PLATE = TOKENS["size.partPlate"]
+PARTS = {"LOWER [B]": BLUE, "UPPER [A]": ORANGE}  # Parts of the Patch, in the colour of their Tone (RQ-DSN-006)
 SLIDER, WIDE, NARROW, KEYMODE, SWITCH = (
     TOKENS["size." + n] for n in ("sliderWidth", "stepWidth", "stepNarrowWidth", "stepWideWidth", "toggleWidth"))
 LED_SPACE, PITCH, CONTROL = (TOKENS["size." + n] for n in ("lightSpace", "keyPitch", "controlHeight"))
@@ -47,11 +46,11 @@ def add(text):
 
 
 # Advances of these characters in the typeface of the window, Arimo, by weight, in thousandths of the size (RQ-DSN-009)
-CHARACTERS = " +-0123456789:'ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+CHARACTERS = " +-0123456789:'[]ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ADVANCES = {weight: dict(zip(CHARACTERS, map(int, line.split()), strict=True)) for weight, line in {400: """
-    278 584 332 556 556 556 556 556 556 556 556 556 556 277 191 667 667 723 722 667 611 778 722 277
+    278 584 332 556 556 556 556 556 556 556 556 556 556 277 191 278 278 667 667 723 722 667 611 778 722 277
     500 667 556 833 722 778 667 778 723 667 610 721 667 944 667 667 611""", 700: """
-    278 584 333 556 556 556 556 556 556 556 556 556 556 333 238 722 722 722 722 667 611 778 722 277
+    278 584 333 556 556 556 556 556 556 556 556 556 556 333 238 333 333 722 722 722 722 667 611 778 722 277
     556 722 611 833 722 778 667 778 723 667 611 722 667 944 667 667 611"""}.items()}
 
 
@@ -189,12 +188,6 @@ def window(x, y, w, h):
 
 
 # ---------------------------------------------------------------- panel parts
-def plate(x, y, size, letter, colour):
-    """Flat plate with the letter of a Tone: a mark, not a key, so without edge, gradient nor shadow (RQ-DSN-006, RQ-DSN-014)."""
-    add(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="1" fill="$surface.plate$"/>')
-    text(x + size / 2, y + size / 2 + 6.4, letter, 18, colour, spacing=0)
-
-
 def groove(y):
     """Horizontal groove with a rounded edge (RQ-DSN-013, FACT-PHO-014)."""
     add(f'<rect x="0" y="{y - GROOVE_EDGE}" width="{W}" height="{GROOVE_EDGE}" fill="url(#edge)"/>'
@@ -208,24 +201,13 @@ def seam(x, y0, y1):
         f'<path d="M{x + 1.4} {y0}V{y1}" stroke="$border.control$" stroke-width=".9" opacity=".35"/>')
 
 
-def title(x, w, y, value):
-    """Name in the middle of a thin line (RQ-GUI-002, FACT-PHO-016)."""
+def title(x, w, y, value, colour=INK):
+    """Name in the middle of a thin line, both in the colour of a Tone for its part (RQ-GUI-002, RQ-DSN-006, FACT-PHO-016)."""
     half = width_of(value, TITLE, 400) / 2 + TOKENS["space.default"] / 2
     middle = x + w / 2
     if w / 2 > half + 3:
-        add(f'<path d="M{x:.1f} {y}H{middle - half:.1f}M{middle + half:.1f} {y}H{x + w:.1f}" stroke="{INK}" stroke-width="1"/>')
-    text(middle, y + 3.6, value, TITLE, spacing=0, weight=400)
-
-
-def part_title(x, w, y, word, letter, colour):
-    """Title of a part of the Patch: line and letter in the colour of its Tone, the letter on a flat plate (RQ-DSN-006, RQ-DSN-014)."""
-    width = width_of(word, TITLE, 400) + 1
-    left = x + (w - width - 4 - PART_PLATE) / 2
-    right = left + width + 4 + PART_PLATE
-    add(f'<path d="M{x:.1f} {y}H{left - 4:.1f}M{right + 4:.1f} {y}H{x + w:.1f}" stroke="{colour}" stroke-width="1"/>')
-    text(left, y + 3.6, word, TITLE, anchor="start", spacing=0, weight=400)
-    add(f'<rect x="{right - PART_PLATE:.1f}" y="{y - PART_PLATE / 2}" width="{PART_PLATE}" height="{PART_PLATE}" rx="1" fill="$surface.plate$"/>')
-    text(right - PART_PLATE / 2, y + 3.6, letter, 10, colour, spacing=0, weight=400)
+        add(f'<path d="M{x:.1f} {y}H{middle - half:.1f}M{middle + half:.1f} {y}H{x + w:.1f}" stroke="{colour}" stroke-width="1"/>')
+    text(middle, y + 3.6, value, TITLE, colour, spacing=0, weight=400)
 
 
 def led(x, y, lit, colour="red"):
@@ -395,7 +377,7 @@ def row(x, w, y, sections, level, values, colours, taller=0, envelopes=None):
     for (name, controls), width in zip(content, widths):
         left = floor(free + .5)  # whole units, a half one going up, as in the window (RQ-DSN-008)
         if name in PARTS:
-            part_title(left - over, width + 2 * over, y + 9, *name.split(), PARTS[name])
+            title(left - over, width + 2 * over, y + 9, name, PARTS[name])
         else:
             title(left - over, width + 2 * over, y + 9, name)
         if envelopes and name in envelopes:
@@ -431,15 +413,16 @@ PATCH = {"patch." + k: v for k, v in {
 
 
 def tone(x, letter, side, name, colour, values):
-    """Column of a Tone: letter, title, name, sections (RQ-GUI-001, RQ-GUI-002, RQ-DSN-006)."""
+    """Column of a Tone: title, letter, name, sections (RQ-GUI-001, RQ-GUI-002, RQ-DSN-006)."""
     y = 128
     add(f'<g id="tone-{letter.lower()}">')
-    plate(x + 9, y + 3, 28, letter, colour)
-    text(x + 52, y + 23.5, side, 18, INK, "start", 700, 1.5)
+    name_of_tone = f"{side} [{letter}]"
+    text(x + 9, y + 23.5, name_of_tone, 18, colour, "start", 700, 0)
+    line = x + 9 + width_of(name_of_tone, 18) + 1 + TOKENS["layout.titleGap"]
     left = x + COLUMN - 12 - 2 * PADDING - 10 * CELL
     window(left, y + 3, 2 * PADDING + 10 * CELL, NAME_HEIGHT)
     vfd(left + PADDING, y + 7, name, 10, CELL)
-    add(f'<path d="M{x + 140} {y + 17}H{x + 452}" stroke="{INK}" stroke-width="1"/>')
+    add(f'<path d="M{line:.1f} {y + 17}H{x + 452}" stroke="{colour}" stroke-width="1"/>')
     colours = {"": colour}
     shapes = {f"ENV-{i}": [values[f"tone.env{i}.{k}"] for k in ("attack", "decay", "sustain", "release")] for i in (1, 2)}
     row(x, COLUMN, FIRST_ROW, ["DCO-1", "DCO-2", "DCO MOD"], "tone", values, colours)
@@ -495,16 +478,16 @@ def commands():
     add('<g id="commands">')
     title(688, 64, 259, "COPY")
     half, gap = TOKENS["space.default"] / 2, TOKENS["space.tight"]
-    for y, way in ((274, 1), (328, -1)):  # from A to B, then from B to A
+    for y, way in ((274, -1), (328, 1)):  # from A to B, then from B to A
         frame(693, y, 54, 46)
         cap(695, y + 2, 50, 42, " ", RED)
-        text(720 - half - gap, y + 26.5, "A", 10, RED, "end", spacing=0)
-        text(720 + half + gap, y + 26.5, "B", 10, RED, "start", spacing=0)
+        text(720 - half - gap, y + 26.5, "B", 10, RED, "end", spacing=0)
+        text(720 + half + gap, y + 26.5, "A", 10, RED, "start", spacing=0)
         add(f'<path d="M{720 - way * half} {y + 23 - half}L{720 + way * half} {y + 23}L{720 - way * half} {y + 23 + half}z" fill="{RED}"/>')
     title(688, 64, 409, "LINK")
     led(716, 424, False)
     frame(693, 433, 54, 40)
-    cap(695, 435, 50, 36, "A + B", FUNCTION, 10)
+    cap(695, 435, 50, 36, "A + B", RED, 10)
     add("</g>")
 
 
@@ -548,11 +531,11 @@ def build():
     groove(118)
     groove(670)
     header()
-    tone(16, "A", "UPPER", "SOFT BRASS", ORANGE, TONE_A)
-    tone(768, "B", "LOWER", "WARM PAD", BLUE, TONE_B)
+    tone(16, "B", "LOWER", "WARM PAD", BLUE, TONE_B)
+    tone(768, "A", "UPPER", "SOFT BRASS", ORANGE, TONE_A)
     commands()
     add('<g id="patch">')
-    row(16, 1408, 682, ["KEYS", "PERFORMANCE", "PART A", "PART B", "CHASE PLAY"], "patch", PATCH,
+    row(16, 1408, 682, ["KEYS", "LOWER [B]", "UPPER [A]", "PERFORMANCE", "CHASE PLAY"], "patch", PATCH,
         {"": PATCH_INK, "KEYS": FUNCTION, "CHASE PLAY": FUNCTION} | PARTS)
     add("</g>")
     add(f'<rect x="0" y="{H - 14}" width="{W}" height="14" fill="url(#edge)"/>'

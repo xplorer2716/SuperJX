@@ -15,9 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Script `build-superjx-release-no-tests.bat`, which builds both on Windows without the tests.
 - Editor window that can be resized from 75 % to 200 %, with the choice of the MIDI ports, of the control channel and of the
   transport (SysEx or NRPN).
-- Editing of all the parameters of both Tones, side by side, which follows the changes made on the synthesizer.
+- Editing of all the parameters of both Tones, side by side, LOWER [B] on the left and UPPER [A] on the right as on the JX-10, which follows the changes made on the synthesizer.
 - Editing of all the parameters of the Patch, except with NRPN, which cannot carry them.
-- PART A and PART B of the Patch in the colours of their Tone; the keys that concern both Tones are white.
+- Parts LOWER [B] and UPPER [A] of the Patch in the colours of their Tone; the keys that concern both Tones are white.
 - Shape of each wave above its name, on the keys of the waveforms of the DCOs and of the LFO.
 - Fine grain on the metal of the panel.
 - Drawing of the envelopes of both Tones.

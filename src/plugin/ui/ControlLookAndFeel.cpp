@@ -165,6 +165,21 @@ void fillAround(juce::Graphics& g, Rectangle area, Rectangle title)
     g.fillRect(line.withLeft(title.getRight()));
 }
 
+/// Text in the middle of a thin line, which fills the width of an area; without room for its line, it has none (RQ-GUI-002).
+void drawTitle(juce::Graphics& g, const juce::Font& font, const juce::String& title, Rectangle area, design::Colour textColour,
+               design::Colour lineColour)
+{
+    const float width = juce::GlyphArrangement::getStringWidth(font, title);
+    const auto text = area.withSizeKeepingCentre(width + design::spaceDefault, design::typeTitle);
+    g.setColour(toJuce(textColour));
+    g.setFont(font);
+    g.drawText(title, text, juce::Justification::centred, false);
+    if (text.getX() <= area.getX())
+        return;
+    g.setColour(toJuce(lineColour));
+    fillAround(g, area, text);
+}
+
 } // namespace
 
 // RQ-DSN-005, section 7.3 of FTR-DSN-001
@@ -277,44 +292,14 @@ void ControlLookAndFeel::drawCaption(juce::Graphics& g, const juce::String& text
 // RQ-GUI-002, RQ-DSN-005, FACT-PHO-016
 void ControlLookAndFeel::drawSectionTitle(juce::Graphics& g, const juce::String& title, Rectangle area, bool isEnabled) const
 {
-    const auto font = fonts->label();
-    const float width = juce::GlyphArrangement::getStringWidth(font, title);
-    const auto text = area.withSizeKeepingCentre(width + design::spaceDefault, design::typeTitle);
-    g.setColour(toJuce(isEnabled ? design::sectionTitle : design::textDisabled));
-    g.setFont(font);
-    g.drawText(title, text, juce::Justification::centred, false);
-    if (text.getX() <= area.getX())
-        return;
-    g.setColour(toJuce(isEnabled ? design::sectionLine : design::textDisabled));
-    fillAround(g, area, text);
+    drawTitle(g, fonts->label(), title, area, isEnabled ? design::sectionTitle : design::textDisabled,
+              isEnabled ? design::sectionLine : design::textDisabled);
 }
 
 // RQ-DSN-006, RQ-DSN-014, RQ-GUI-007
-void ControlLookAndFeel::drawPartTitle(juce::Graphics& g, const juce::String& word, const juce::String& letter, Rectangle area,
-                                       design::Colour accent) const
+void ControlLookAndFeel::drawPartTitle(juce::Graphics& g, const juce::String& title, Rectangle area, design::Colour accent) const
 {
-    const auto font = fonts->label();
-    const float width = juce::GlyphArrangement::getStringWidth(font, word) + design::strokeBorder;
-    const auto content = area.withSizeKeepingCentre(width + design::spaceTight + design::sizePartPlate, design::sizePartPlate);
-    const auto plate = content.withLeft(content.getRight() - design::sizePartPlate);
-    g.setFont(font);
-    g.setColour(toJuce(design::sectionTitle));
-    g.drawText(word, content.withWidth(width), juce::Justification::centredLeft, false);
-    g.setColour(toJuce(design::surfacePlate));
-    g.fillRoundedRectangle(plate, design::radiusControl);
-    g.setColour(toJuce(accent));
-    g.drawText(letter, plate, juce::Justification::centred, false);
-    fillAround(g, area, content.expanded(design::spaceTight, 0));
-}
-
-// RQ-DSN-006, RQ-DSN-014
-void ControlLookAndFeel::drawLetter(juce::Graphics& g, const juce::String& letter, Rectangle plate, design::Colour accent) const
-{
-    g.setColour(toJuce(design::surfacePlate));
-    g.fillRoundedRectangle(plate, design::radiusControl);
-    g.setFont(fonts->title());
-    g.setColour(toJuce(accent));
-    g.drawText(letter, plate, juce::Justification::centred, false);
+    drawTitle(g, fonts->label(), title, area, accent, accent);
 }
 
 // RQ-GUI-017, RQ-DSN-005, RQ-DSN-013, FACT-PHO-023
