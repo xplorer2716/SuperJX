@@ -7,7 +7,7 @@ and the version of a release is the date and the time of its commit, in UTC, suc
 
 ## [Unreleased]
 
-## [2026.12.28]
+## 2026.12.29-0045
 ### Added
 
 - Initial project structure.
