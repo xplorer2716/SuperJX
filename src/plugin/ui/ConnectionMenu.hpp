@@ -5,6 +5,8 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <functional>
+
 namespace superjx::plugin::ui
 {
 
@@ -13,6 +15,9 @@ namespace superjx::plugin::ui
 void addPortChoices(juce::PopupMenu& menu, SessionRelay& relay, editor::PortDirection direction);
 [[nodiscard]] juce::PopupMenu channelChoices(SessionRelay& relay);
 [[nodiscard]] juce::PopupMenu transportChoices(SessionRelay& relay);
+
+/// Adds the entry that asks for the About window.
+void addAboutEntry(juce::PopupMenu& menu, const std::function<void()>& showAbout);
 
 /// Name of a transport.
 [[nodiscard]] juce::String nameOf(editor::Transport transport);

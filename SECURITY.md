@@ -2,7 +2,8 @@
 
 ## Supported versions
 
-Only the latest commit on the default branch is supported.
+Only the latest [release](https://github.com/xplorer2716/SuperJX/releases) and the latest commit on the default branch are
+supported. The window "About SuperJX" shows the version of a program and the list of its third-party components.
 
 ## Reporting a vulnerability
 

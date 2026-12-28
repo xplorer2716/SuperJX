@@ -1,0 +1,23 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later
+     Icon of SuperJX (RQ-BLD-012, DEC-BLD-012). superjx.png is this drawing at 1024 x 1024 on a transparent background, made by a web
+     browser: the SVG reader of JUCE knows no blur. Make it again after any change here. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78766F"/><stop offset=".12" stop-color="#6A6861"/><stop offset="1" stop-color="#4E4D49"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B0D0C"/><stop offset="1" stop-color="#151716"/></linearGradient>
+<filter id="b" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="s" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="jx"><path d="M88 0V72Q88 91 69 91H2" fill="none" stroke-width="22"/>
+<path d="M103 0H133L153 32L173 0H203L169 51L203 102H173L153 70L133 102H103L137 51Z" stroke="none"/></g>
+</defs>
+<rect x="8" y="8" width="240" height="240" rx="44" fill="url(#m)" stroke="#33322F" stroke-width="4"/>
+<path d="M50 14H206" stroke="#C4C1B8" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+<rect x="26" y="44" width="204" height="136" rx="12" fill="#0B0B0C"/>
+<rect x="32" y="50" width="192" height="124" rx="7" fill="url(#g)" stroke="#282829" stroke-width="2"/>
+<g transform="translate(43 70) scale(.83)">
+<use href="#jx" fill="#25C9CD" stroke="#25C9CD" filter="url(#b)" opacity=".75"/>
+<use href="#jx" fill="#25C9CD" stroke="#25C9CD" filter="url(#s)"/>
+<use href="#jx" fill="#BDF8F8" stroke="#BDF8F8"/></g>
+<rect x="32" y="199" width="90" height="18" rx="5" fill="#8CC4F6"/>
+<rect x="134" y="199" width="90" height="18" rx="5" fill="#F3B062"/>
+</svg>

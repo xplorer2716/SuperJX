@@ -1,0 +1,65 @@
+# Configures, builds and tests the plugin and the program for one system and one configuration (RQ-CIN-001, RQ-CIN-004,
+# RQ-CIN-005, DEC-CIN-011), with the commands of CONTRIBUTING.md. Adapted from the Xplorer editor, same owner and licence:
+# .github/actions/build-app/ of XplorerEditor, commit 3345327.
+name: Build SuperJX
+description: Configures, builds and tests the plugin and the program for one configuration
+inputs:
+  configuration:
+    description: Debug or Release
+    required: true
+  version-numeric:
+    description: Output numeric of resolve-version
+    required: true
+  version-full:
+    description: Output full of resolve-version
+    required: true
+  version-timestamp:
+    description: Output timestamp of resolve-version
+    required: true
+outputs:
+  artefacts:
+    description: Folder of the programs, with the folders VST3 and Standalone
+    value: build/plugin/src/plugin/SuperJX_artefacts/${{ inputs.configuration }}
+runs:
+  using: composite
+  steps:
+    # Neither curl nor WebKit: SuperJX disables both in JUCE
+    - name: Install the packages of JUCE and a virtual screen
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends \
+          libasound2-dev libfontconfig1-dev libfreetype-dev libgl1-mesa-dev libx11-dev libxcomposite-dev \
+          libxcursor-dev libxext-dev libxi-dev libxinerama-dev libxrandr-dev libxrender-dev xauth xvfb
+
+    # Visual Studio takes the configuration at the build, the other systems here (RQ-BLD-009, DEC-BLD-008)
+    - name: Configure
+      shell: bash
+      env:
+        CONFIGURATION: ${{ inputs.configuration }}
+        NUMERIC: ${{ inputs.version-numeric }}
+        FULL: ${{ inputs.version-full }}
+        TIMESTAMP: ${{ inputs.version-timestamp }}
+      run: |
+        cmake --preset plugin "-DCMAKE_BUILD_TYPE=$CONFIGURATION" "-DSUPERJX_VERSION_NUMERIC=$NUMERIC" \
+          "-DSUPERJX_VERSION_FULL=$FULL" "-DSUPERJX_VERSION_TIMESTAMP=$TIMESTAMP"
+
+    # Never without a number of compilations: make would start them all at once. Three or four cores, 7 to 16 GB of memory
+    - name: Build
+      shell: bash
+      env:
+        CONFIGURATION: ${{ inputs.configuration }}
+      run: cmake --build --preset plugin --config "$CONFIGURATION" --parallel 3
+
+    # CTest succeeds with a skipped or disabled test: its report must count 0 of each (RQ-CIN-004, DEC-CIN-006). Some tests of the
+    # user interface need a screen, which the computers of Linux do not have
+    - name: Test
+      shell: bash
+      env:
+        CONFIGURATION: ${{ inputs.configuration }}
+        SCREEN: ${{ runner.os == 'Linux' && 'xvfb-run -a' || '' }}
+      run: |
+        # shellcheck disable=SC2086 # Several words, or none
+        $SCREEN ctest --preset plugin --build-config "$CONFIGURATION" --output-junit test-report.xml
+        test "$(grep -cE '^[[:space:]]*(skipped|disabled)="0"' build/plugin/test-report.xml)" = 2

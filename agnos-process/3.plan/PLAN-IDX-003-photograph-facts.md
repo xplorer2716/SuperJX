@@ -84,3 +84,30 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 61 new facts, none retired, among them FACT-HWT-134 and FACT-HWT-135 for the findings; second run byte-identical. Tests of both skills: 49 of 49 passed, 0 skipped.
 - **Assumptions**: The Patch edit mode comes from what the owner said after the test; the report does not hold it.
+
+### TASK-IDX-014: Remove the photographs under copyright
+- **Tier**: M
+- **Status**: Done
+- **Description**: The 31 photographs `*-1024x681.jpg`, which are not free of rights, leave the folder `images`; their written descriptions stay. Asked by the owner on 2026-12-28.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-008)
+- **Acceptance Criteria**:
+  - Given the folder `images`, When its files are listed, Then only the photographs of the owner and the descriptions are left.
+  - Given the facts of the descriptions, When the index is rebuilt, Then none is retired; only those of the deleted files are.
+  - Given the project, When the retired identifiers are searched, Then nothing cites them.
+- **Dependencies**: TASK-IDX-009
+- **Assignee**: AI
+- **Verification**: 31 files deleted; left: `jx-10-back1.jpg`, `jx-10-display.jpg`, the folder `display` and the descriptions. Index: 31 facts retired, those of the files, 2 changed (FACT-PHO-005 for the rights, FACT-PHO-007), 0 lost; second run byte-identical. `git grep` finds no citation of the 31 outside of the index.
+- **Assumptions**: The history of Git still holds the photographs, on GitHub too: it is to be rewritten before any publication of the repository.
+
+### TASK-IDX-015: Retire the files removed by the owner
+- **Tier**: M
+- **Status**: Done
+- **Description**: The owner deleted `jx-10-back1.jpg`, and the manual and the program of the PG-8X, on 2026-12-28: the index follows. The description of the photograph stays.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-008)
+- **Acceptance Criteria**: Given the index rebuilt, When the retired facts are read, Then they are those of the three files; and nothing cites them.
+- **Dependencies**: TASK-IDX-014
+- **Assignee**: AI
+- **Verification**: 23 facts retired (photograph 1, manual 21, program 1), 2 changed (FACT-PHO-005, FACT-PHO-007), 0 lost; second run identical; no file outside the facts cites a retired one.
+- **Assumptions**: The converted text of the manual stays in the index folder, as the descriptions of the photographs do.

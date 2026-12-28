@@ -2,6 +2,7 @@
 #include "plugin/ui/ApplicationContent.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/EditorWindow.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -30,7 +31,7 @@ juce::AudioProcessorEditor* createWindow(Processor& processor)
 
 } // namespace
 
-// RQ-STA-016, DEC-STA-001 to DEC-STA-003
+// RQ-STA-016, RQ-GUI-022, DEC-STA-001 to DEC-STA-003, DEC-GUI-009
 ApplicationContent::ApplicationContent(Processor& owner, Room availableRoom)
     : processor(owner), room(std::move(availableRoom)), mainMenu(owner.sessionRelay(), *this),
       window(createWindow(owner))
@@ -43,6 +44,11 @@ ApplicationContent::ApplicationContent(Processor& owner, Room availableRoom)
     addAndMakeVisible(*bar);
 #endif
     addAndMakeVisible(*window);
+    mainMenu.onAbout = [this]
+    {
+        if (auto* const editorWindow = dynamic_cast<EditorWindow*>(window.get()))
+            editorWindow->showAbout();
+    };
     shownWidth = window->getWidth();
     setSize(window->getWidth(), window->getHeight() + barHeight());
 }

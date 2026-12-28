@@ -39,8 +39,7 @@ Bytes patchFile(const std::string& name)
     for (const auto& entry : std::filesystem::recursive_directory_iterator(patchFolder))
         if (entry.path().filename() == name)
             return contentOf(entry.path());
-    FAIL("missing file " << name);
-    return {};
+    throw std::logic_error("missing file " + name);
 }
 
 /// SysEx messages that a report of the hardware check received from the JX-10 (RQ-SYX-004, RQ-SYX-005).

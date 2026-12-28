@@ -1,6 +1,6 @@
 # SuperJX
 
-![Status: experimental](https://img.shields.io/badge/status-experimental-orange)
+![Tested with a Roland JX-10](https://img.shields.io/badge/tested%20with-Roland%20JX--10-brightgreen)
 ![C++20 and JUCE](https://img.shields.io/badge/C%2B%2B20-JUCE-blue)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 
@@ -12,9 +12,9 @@ A JX-10 plays two Tones at once, but its panel has one alpha dial, not one contr
 Tones and the whole Patch in one window, with the sections in the order of the PG-800 programmer: you see the complete sound,
 and you can move anything in it.
 
-> [!WARNING]
-> **SuperJX is experimental and has no release yet.** Back up the memory of your JX-10 with another tool before
-> you use it. See [what was tried and what was not](#state-of-the-project).
+> [!NOTE]
+> SuperJX does not save the memory of your JX-10: back it up with another tool first. See
+> [with what SuperJX was tested](#state-of-the-project).
 
 ## Features
 
@@ -36,25 +36,44 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
 ## State of the project
 
-- **Real JX-10**: a test program moved the LPF cutoff of both Tones and sent a complete Patch. The standalone program was tried
-  with one JX-10: choice of the Patch and of the Tones, and changes in both directions.
-- **Windows**: main target. **Linux**: built and tested, without a MIDI device. **macOS**: intended, never tried.
-- **VST3**: works in FL Studio 20.8 Producer Edition on Windows, with a JX-10. No other host was tried.
+- **Windows**: main target, tested with a real JX-10: choice of the Patch and of the Tones, and changes in both directions.
+- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10. No other host was tried.
+- **macOS and Linux**: built and checked by the automatic tests at each change, but not tried with a MIDI device.
+- **Releases**: none yet, see [Installation](#installation).
 
 ## Installation
 
-There is nothing to download yet: build SuperJX from its source code.
+You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected in both directions.
 
-### You need
+### Download
 
-- A Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected in both directions.
-- [Git](https://git-scm.com/) and [CMake](https://cmake.org/) 3.25 or later.
+The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
+standalone program. There is none yet: until the first one, [build SuperJX from its source code](#build).
+
+1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
+2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
+   your host:
+
+| System | VST3 folder |
+|---|---|
+| Windows | `C:\Program Files\Common Files\VST3` |
+| macOS | `~/Library/Audio/Plug-Ins/VST3` |
+| Linux | `~/.vst3` |
+
+SuperJX is not signed, so Windows and macOS ask you to confirm the first start: the text of each release says how.
+
+A release named "pre-release" is a build to be tried, made at each change of the development branch. The window "About SuperJX" shows
+your version, which is the date and the time of its source code in UTC, such as `2026.12.28-0930`.
+
+### Build
+
+You need:
+
+- [Git](https://git-scm.com/) and [CMake](https://cmake.org/) 3.25 or later, and [Python](https://www.python.org/) 3 for one of the tests.
 - A C++20 compiler:
   - **Windows** 10 or later: Visual Studio 2022 or later, with the workload "Desktop development with C++";
   - **macOS**: Xcode;
   - **Linux**: GCC and the [packages that JUCE needs](CONTRIBUTING.md#linux-packages).
-
-### Build
 
 ```bash
 git clone https://github.com/xplorer2716/SuperJX.git
@@ -70,13 +89,7 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 `build/plugin/src/plugin/SuperJX_artefacts/Release/`:
 
 - `Standalone/` holds the program. Run it from there, or copy it where you like.
-- `VST3/` holds `SuperJX.vst3`. Copy it whole to the VST3 folder of your system, then scan the plugins again in your host:
-
-| System | VST3 folder |
-|---|---|
-| Windows | `C:\Program Files\Common Files\VST3` |
-| macOS | `~/Library/Audio/Plug-Ins/VST3` |
-| Linux | `~/.vst3` |
+- `VST3/` holds `SuperJX.vst3`. Install it as [above](#download).
 
 ## Use
 

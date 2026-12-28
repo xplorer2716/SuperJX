@@ -17,6 +17,7 @@
 #include <chrono>
 #include <memory>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -87,8 +88,7 @@ juce::PopupMenu submenu(MainMenu& menu, int index, const juce::String& title)
     while (iterator.next())
         if (iterator.getItem().text == title && iterator.getItem().subMenu != nullptr)
             return *iterator.getItem().subMenu;
-    FAIL("no submenu " << title);
-    return {};
+    throw std::logic_error(("no submenu " + title).toStdString());
 }
 
 /// Items of a menu without submenus (RQ-STA-016).
@@ -135,6 +135,7 @@ void choose(const juce::PopupMenu& menu, const juce::String& text)
 
 constexpr int midiIndex = 0;
 constexpr int optionsIndex = 1;
+constexpr int helpIndex = 2;
 
 using Texts = std::vector<juce::String>;
 
@@ -171,9 +172,9 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
     GIVEN("the menus")
     {
         Bench bench;
-        THEN("they are MIDI and Options, with these entries only, and no audio setting")
+        THEN("they are MIDI, Options and Help, with these entries only, and no audio setting")
         {
-            CHECK(bench.menu->getMenuBarNames() == juce::StringArray{"MIDI", "Options"});
+            CHECK(bench.menu->getMenuBarNames() == juce::StringArray{"MIDI", "Options", "Help"});
             CHECK(textsOf(bench.menu->getMenuForIndex(midiIndex, "MIDI")) ==
                   Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages", "Settings..."});
             CHECK(textsOf(bench.menu->getMenuForIndex(optionsIndex, "Options")) == Texts{"Window size", "Confirm the loss of edits"});
@@ -211,6 +212,16 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
             int openings = 0;
             bench.menu->onSettings = [&openings] { ++openings; };
             choose(bench.menu->getMenuForIndex(midiIndex, "MIDI"), "Settings...");
+            THEN("the application is told")
+            {
+                CHECK(openings == 1);
+            }
+        }
+        WHEN("the About window is asked for")
+        {
+            int openings = 0;
+            bench.menu->onAbout = [&openings] { ++openings; };
+            choose(bench.menu->getMenuForIndex(helpIndex, "Help"), "About SuperJX...");
             THEN("the application is told")
             {
                 CHECK(openings == 1);

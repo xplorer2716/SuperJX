@@ -2,9 +2,12 @@
 #pragma once
 
 #include "plugin/SessionRelay.hpp"
+#include "plugin/ui/AboutWindow.hpp"
 #include "plugin/ui/Canvas.hpp"
 
 #include <juce_audio_processors/juce_audio_processors.h>
+
+#include <memory>
 
 namespace superjx::plugin::ui
 {
@@ -19,6 +22,9 @@ public:
 
     [[nodiscard]] Canvas& content() noexcept;
 
+    /// Opens the About window, or brings it to the front: there is only one, which closes with this window.
+    void showAbout();
+
     void paint(juce::Graphics& g) override;
     void resized() override;
 
@@ -28,6 +34,7 @@ private:
 
     SessionRelay& relay;
     Canvas canvas;
+    std::unique_ptr<AboutWindow> about;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(EditorWindow)
 };

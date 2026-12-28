@@ -233,7 +233,16 @@ juce::Rectangle<float> ConnectionPanel::roomOf(const Line& line) const
 // RQ-GUI-014
 void ConnectionPanel::openMenu()
 {
-    connectionMenu(relay).showMenuAsync(menuOptions());
+    menu().showMenuAsync(menuOptions());
+}
+
+// RQ-GUI-014, RQ-GUI-022, DEC-GUI-009
+juce::PopupMenu ConnectionPanel::menu()
+{
+    auto settings = connectionMenu(relay);
+    settings.addSeparator();
+    addAboutEntry(settings, onAbout);
+    return settings;
 }
 
 // RQ-GUI-014, DEC-GUI-005: nothing is applied if the window goes while the menu is open. The component comes before the area, which it

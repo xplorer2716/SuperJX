@@ -1,0 +1,56 @@
+# Makes the archive of one build (RQ-CIN-010, DEC-CIN-011, DEC-CIN-016). The script is apart, so that it can be tested.
+name: Make a delivery archive
+description: Puts the plugin, the program and the licence in one archive
+inputs:
+  artefacts:
+    description: Output artefacts of build-app
+    required: true
+  version:
+    description: Output display of resolve-version
+    required: true
+  system:
+    description: windows, macos or linux
+    required: true
+  architecture:
+    description: x64 or arm64
+    required: true
+  configuration:
+    description: debug or release
+    required: true
+outputs:
+  archive:
+    description: Path of the archive
+    value: ${{ steps.package.outputs.archive }}
+  name:
+    description: Name of its file
+    value: ${{ steps.package.outputs.name }}
+runs:
+  using: composite
+  steps:
+    # It stops without the program that reads the description of an application
+    - name: Get the tool of the AppImage
+      if: inputs.system == 'linux'
+      shell: bash
+      env:
+        VERSION: 1.9.0
+        CHECKSUM: 46fdd785094c7f6e545b61afcfb0f3d98d8eab243f644b4b17698c01d06083d1
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends desktop-file-utils
+        tool="$RUNNER_TEMP/appimagetool"
+        curl --proto '=https' --tlsv1.2 -fsSL -o "$tool" \
+          "https://github.com/AppImage/appimagetool/releases/download/$VERSION/appimagetool-x86_64.AppImage"
+        echo "$CHECKSUM  $tool" | sha256sum --check
+        chmod +x "$tool"
+        echo "APPIMAGETOOL=$tool" >>"$GITHUB_ENV"
+
+    - id: package
+      name: Make the archive
+      shell: bash
+      env:
+        ARTEFACTS: ${{ inputs.artefacts }}
+        VERSION: ${{ inputs.version }}
+        SYSTEM: ${{ inputs.system }}
+        ARCHITECTURE: ${{ inputs.architecture }}
+        CONFIGURATION: ${{ inputs.configuration }}
+      run: bash "$GITHUB_ACTION_PATH/package-deployment.sh"

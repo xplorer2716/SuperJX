@@ -24,8 +24,8 @@ tested without a screen, a DAW or a synthesizer. Source: `spec_jx10_editor_vst3.
 ### RQ-BLD-002: Plugin and standalone deliverables
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: The build SHALL produce a VST3 plugin and a standalone application, for Windows and macOS, from the same source code.
-- **Rationale**: Deliverables of specification section 2. A macOS build needs a macOS machine or a build service: only Windows can be verified on the development machine.
+- **Statement**: The build SHALL produce a VST3 plugin and a standalone application, for Windows, macOS and Linux, from the same source code.
+- **Rationale**: Deliverables of specification section 2. Linux added on 2026-12-28 with the deliveries of FTR-CIN-001. Only Windows can be verified on the development machine: macOS and Linux are verified by the continuous integration.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a complete build, When it ends, Then the VST3 bundle and the standalone program exist.
@@ -52,6 +52,73 @@ tested without a screen, a DAW or a synthesizer. Source: `spec_jx10_editor_vst3.
   - Given a computer whose PATH has no CMake, When the script is started, Then it says so and its exit code is 1.
   - Given the `plugin` preset already configured, When the script ends, Then its tests are still in it.
 - **Dependencies**: RQ-BLD-001, RQ-BLD-002
+
+### RQ-BLD-009: Version derivation from the commit
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a program is built by the continuous integration, the build SHALL derive its version from the UTC committer date of the commit and from the branch, in the three forms of the table below.
+
+| Form | Example | Used by |
+|---|---|---|
+| Numeric | `2026.12.28.1740` | CMake, plugin version given to the host, numeric fields of the Windows files, macOS bundles |
+| Display | `2026.12.28-1740` | Release tag and title, archive names |
+| Full | `2026.12.28-1740-preprod` | About window, product version of the Windows files, component inventory |
+
+The full form ends with `-preprod` for `dev`, `-canary` for another branch or a pull request, `-local` for a build made by hand, and with nothing for `main` or a release tag.
+
+- **Rationale**: Asked by the owner on 2026-12-28: same version numbers as Xplorer (FACT-XPR-020 to FACT-XPR-023). Several workflows build the same commit at the same time and must find the same number without a shared counter. It replaces the semantic version `0.1.0`, which nothing increased. A Windows version field holds 16 bits, hence the numeric form.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a commit of 2026-08-09 at 07:05 UTC on `dev`, When its version is derived, Then the forms are `2026.8.9.705`, `2026.08.09-0705` and `2026.08.09-0705-preprod`.
+  - Given the same instant written in three time zones, When the version is derived, Then it is the same.
+  - Given a release tag, a feature branch and a pull request, When the version is derived, Then the full form has no ending, `-canary` and `-canary`.
+  - Given a build by hand without a version, When it ends, Then the full form is `0.0.0.0-local`.
+  - Given the files of the build, When a product version written by hand is searched, Then there is none.
+- **Dependencies**: RQ-BLD-001, RQ-BLD-002
+
+### RQ-BLD-010: Version identity of the deliverables
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The VST3 plugin and the standalone program SHALL carry the version of RQ-BLD-009: the full form in their About window and in the product version of their Windows files, the numeric form where only numbers are accepted.
+- **Rationale**: A bug report must name one build. JUCE writes the numeric form in both text fields of a Windows file, so a pre-release could not be told from a release (Xplorer, `juce/app/XplorerVersion.rc.in`, commit 3345327).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a Windows build of `dev`, When the properties of `SuperJX.exe` and of the binary of `SuperJX.vst3` are read, Then the file version is the numeric form and the product version the full form.
+  - Given another value in one of them, When the continuous integration builds, Then it fails and shows both values.
+- **Dependencies**: RQ-BLD-009, RQ-GUI-022
+
+### RQ-BLD-011: Component inventory of the program
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN SuperJX is built, the build SHALL generate an inventory of its third-party components in the format SPDX 2.3 JSON, with their name, version, licence and website, and place it inside the plugin and the program.
+- **Rationale**: Read by the window of RQ-GUI-023, as in Xplorer (FACT-XPR-025, FACT-XPR-026). The versions of the downloaded components come from the build files, so they cannot be out of date. The list itself is kept by hand: no generator sees what CMake downloads.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the inventory, When it is compared with the first two tables of `DEPENDENCIES.md`, Then it has the same components, versions and licences.
+  - Given the components included in JUCE, When the inventory is read, Then those of `DEPENDENCIES.md` are in it.
+  - Given the same commit built twice by the continuous integration, When both inventories are compared, Then they are identical.
+- **Dependencies**: RQ-BLD-006, RQ-BLD-009
+
+### RQ-BLD-012: Icon of the program
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The standalone program SHALL show the icon of SuperJX in its file, in its window and in the task bar, on Windows, macOS and Linux.
+- **Rationale**: SuperJX has no icon, and a Linux AppImage cannot be made without one. Xplorer has one for its three systems (FACT-XPR-031, FACT-XPR-032). The drawing is new, in the look of the window, and approved by the owner.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given a Windows build, When the icon of `SuperJX.exe` is extracted, Then it is that of SuperJX.
+  - Given the icon at 16, 32 and 256 pixels, When it is looked at, Then it is recognised.
+- **Dependencies**: RQ-BLD-002, RQ-DSN-003, ADR-DSN-001
+
+### RQ-BLD-013: Start without an installed runtime
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The plugin and the program SHALL start on Windows without any installation of the Microsoft C++ runtime, in Release and in Debug.
+- **Rationale**: The Debug runtime exists only with Visual Studio and may not be distributed, whereas Debug programs are delivered (FACT-XPR-029).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given both deliverables in each configuration, When the libraries that they import are listed, Then none is `MSVCP140`, `VCRUNTIME140` or `ucrtbase`, with or without the ending `D`.
+- **Dependencies**: RQ-BLD-002, RQ-CIN-008
 
 ---
 

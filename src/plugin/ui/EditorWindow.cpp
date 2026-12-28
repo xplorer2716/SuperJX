@@ -18,7 +18,7 @@ int scaled(float length, float scale)
 
 } // namespace
 
-// RQ-DSN-008, DEC-DSN-007, DEC-GUI-002
+// RQ-DSN-008, RQ-GUI-022, DEC-DSN-007, DEC-GUI-002, DEC-GUI-009
 EditorWindow::EditorWindow(juce::AudioProcessor& owner, SessionRelay& sessionRelay)
     : AudioProcessorEditor(owner), relay(sessionRelay), canvas(sessionRelay)
 {
@@ -31,6 +31,7 @@ EditorWindow::EditorWindow(juce::AudioProcessor& owner, SessionRelay& sessionRel
                     scaled(design::canvasHeight, design::canvasScaleMinimum),
                     scaled(design::canvasWidth, design::canvasScaleMaximum),
                     scaled(design::canvasHeight, design::canvasScaleMaximum));
+    canvas.connection().onAbout = [this] { showAbout(); };
     relay.setListener(this);
 }
 
@@ -44,6 +45,14 @@ EditorWindow::~EditorWindow()
 Canvas& EditorWindow::content() noexcept
 {
     return canvas;
+}
+
+// RQ-GUI-022, DEC-GUI-008, DEC-GUI-009
+void EditorWindow::showAbout()
+{
+    if (about == nullptr)
+        about = std::make_unique<AboutWindow>(*this, [this] { callLater(*this, [this] { about.reset(); }); });
+    about->toFront(true);
 }
 
 // RQ-DSN-013: what a host that ignores the proportions leaves around the canvas.

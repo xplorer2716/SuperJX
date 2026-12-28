@@ -7,14 +7,49 @@ add_executable(superjx_tests_structure
     structure/Dependencies.cpp
     structure/DependenciesTests.cpp
     structure/IntegrationWorkflowTests.cpp
+    structure/InventoryTests.cpp
     structure/LayerIncludes.cpp
     structure/LayerIncludesTests.cpp
-    structure/StandaloneSourcesTests.cpp)
+    structure/StandaloneSourcesTests.cpp
+    structure/VersionTests.cpp)
 target_compile_definitions(superjx_tests_structure PRIVATE
     SUPERJX_ROOT_DIR="${PROJECT_SOURCE_DIR}"
-    SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src")
-target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
+    SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src"
+    $<TARGET_PROPERTY:juce::juce_core,INTERFACE_COMPILE_DEFINITIONS>)
+# For its test only (RQ-BLD-011)
+set_source_files_properties(structure/InventoryTests.cpp PROPERTIES COMPILE_DEFINITIONS
+    "SUPERJX_INVENTORY=\"${SUPERJX_INVENTORY}\";SUPERJX_EXPECTED_VERSION_FULL=\"${SUPERJX_VERSION_FULL}\";SUPERJX_EXPECTED_TIMESTAMP=\"${SUPERJX_VERSION_TIMESTAMP}\"")
+target_include_directories(superjx_tests_structure SYSTEM PRIVATE
+    $<TARGET_PROPERTY:juce::juce_core,INTERFACE_INCLUDE_DIRECTORIES>)
+target_link_libraries(superjx_tests_structure PRIVATE
+    superjx_juce_core superjx_juce_options superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+# The script that derives the version (RQ-BLD-009, DEC-BLD-007). On Windows, the Bash of Git: the one of the system starts Linux
+find_package(Git REQUIRED)
+if(WIN32)
+    get_filename_component(SUPERJX_GIT_FOLDER "${GIT_EXECUTABLE}" DIRECTORY)
+    find_program(SUPERJX_BASH bash REQUIRED NO_DEFAULT_PATH
+        PATHS "${SUPERJX_GIT_FOLDER}/../bin" "${SUPERJX_GIT_FOLDER}/../../bin")
+else()
+    find_program(SUPERJX_BASH bash REQUIRED)
+endif()
+# Scripts of the local actions, each with its tests, which start nothing on GitHub (DEC-CIN-011)
+function(superjx_add_script_test name tests script)
+    add_test(NAME "${name}"
+        COMMAND "${SUPERJX_BASH}" "${CMAKE_CURRENT_SOURCE_DIR}/workflows/${tests}" "${PROJECT_SOURCE_DIR}/.github/actions/${script}")
+    set_tests_properties("${name}" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+endfunction()
+superjx_add_script_test("Version script [RQ-BLD-009]" ResolveVersionTests.sh resolve-version/resolve-version.sh)
+superjx_add_script_test("Archive script [RQ-CIN-010]" PackageDeploymentTests.sh package-deployment/package-deployment.sh)
+superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011]" PublishDeploymentTests.sh
+    publish-deployment/publish-deployment.sh)
+
+# The workflows are those that their script writes (RQ-CIN-001, DEC-CIN-010)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME "Generated workflows [DEC-CIN-010]"
+    COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/workflows/generate_workflows.py" --check)
+set_tests_properties("Generated workflows [DEC-CIN-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 add_executable(superjx_tests_design
     design/Contrast.cpp
@@ -125,15 +160,21 @@ if(SUPERJX_BUILD_PLUGIN)
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
+        plugin/InventoryTests.cpp
         plugin/ProcessorTests.cpp
         plugin/ProjectSendingTests.cpp
         plugin/ProjectStateTests.cpp
-        plugin/SessionRelayTests.cpp)
+        plugin/SessionRelayTests.cpp
+        plugin/VersionTests.cpp)
     target_include_directories(superjx_tests_plugin PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_plugin PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
-        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt")
+        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt"
+        SUPERJX_INVENTORY="${SUPERJX_INVENTORY}")
+    # For its test only (RQ-BLD-009)
+    set_source_files_properties(plugin/VersionTests.cpp PROPERTIES COMPILE_DEFINITIONS
+        "SUPERJX_EXPECTED_VERSION_NUMERIC=\"${SUPERJX_VERSION_NUMERIC}\";SUPERJX_EXPECTED_VERSION_FULL=\"${SUPERJX_VERSION_FULL}\"")
     target_link_libraries(superjx_tests_plugin PRIVATE
         SuperJX superjx_editor superjx_warnings Catch2::Catch2WithMain)
     catch_discover_tests(superjx_tests_plugin PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
@@ -142,8 +183,10 @@ if(SUPERJX_BUILD_PLUGIN)
     add_executable(superjx_tests_ui
         PendingMessages.cpp
         editor/SoundMessages.cpp
+        ui/AboutTests.cpp
         ui/AlphaDialTests.cpp
         ui/CommandStripTests.cpp
+        ui/ComponentListTests.cpp
         ui/ConnectionPanelTests.cpp
         ui/ControlLayoutTests.cpp
         ui/ControlsTests.cpp
@@ -151,6 +194,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/EnvelopeDisplayTests.cpp
         ui/MainMenuTests.cpp
         ui/FontsTests.cpp
+        ui/JuceLifetime.cpp
         ui/NameEntryTests.cpp
         ui/NumberMenuTests.cpp
         ui/DisplaysTests.cpp
@@ -160,6 +204,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/SettingsViewTests.cpp
         ui/ToneColumnTests.cpp
         ui/WindowBench.cpp
+        ui/WordmarkTests.cpp
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
         "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp"
@@ -202,4 +247,25 @@ if(SUPERJX_BUILD_PLUGIN)
         COMMAND "${SUPERJX_VALIDATOR_FOLDER}/bin/Release/validator${CMAKE_EXECUTABLE_SUFFIX}"
                 "$<TARGET_GENEX_EVAL:SuperJX_VST3,$<TARGET_PROPERTY:SuperJX_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")
     set_tests_properties("VST3 validator [RQ-DAW-016]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+    # Version fields of both deliverables, and libraries that they need (RQ-BLD-010, RQ-BLD-013, DEC-BLD-009, DEC-BLD-011)
+    if(WIN32)
+        get_filename_component(SUPERJX_LINKER_FOLDER "${CMAKE_LINKER}" DIRECTORY)
+        find_program(SUPERJX_DUMPBIN dumpbin REQUIRED HINTS "${SUPERJX_LINKER_FOLDER}")
+        foreach(format IN ITEMS VST3 Standalone)
+            add_test(NAME "Windows version: ${format} [RQ-BLD-010]"
+                COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsVersionTest.ps1"
+                        -File "$<TARGET_FILE:SuperJX_${format}>"
+                        -Numeric "${SUPERJX_VERSION_NUMERIC}" -Full "${SUPERJX_VERSION_FULL}")
+            set_tests_properties("Windows version: ${format} [RQ-BLD-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+            add_test(NAME "Windows imports: ${format} [RQ-BLD-013]"
+                COMMAND "${CMAKE_COMMAND}" "-DDUMPBIN=${SUPERJX_DUMPBIN}" "-DFILE=$<TARGET_FILE:SuperJX_${format}>"
+                        -P "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsImportsTest.cmake")
+            set_tests_properties("Windows imports: ${format} [RQ-BLD-013]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+        endforeach()
+        add_test(NAME "Windows icon [RQ-BLD-012]"
+            COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsIconTest.ps1"
+                    -File "$<TARGET_FILE:SuperJX_Standalone>" -Drawing "${SUPERJX_ICON}")
+        set_tests_properties("Windows icon [RQ-BLD-012]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+    endif()
 endif()

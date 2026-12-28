@@ -17,6 +17,7 @@ using editor::PortDirection;
 
 constexpr auto midiTitle = "MIDI";
 constexpr auto optionsTitle = "Options";
+constexpr auto helpTitle = "Help";
 constexpr auto inputTitle = "Input";
 constexpr auto outputTitle = "Output";
 constexpr auto channelTitle = "Control channel";
@@ -27,6 +28,7 @@ constexpr auto sizeTitle = "Window size";
 constexpr auto delayUnit = " ms";
 constexpr auto sizeUnit = " %";
 constexpr int midiIndex = 0;
+constexpr int optionsIndex = 1;
 /// Sizes of the window, in percent of the canvas (RQ-STA-016).
 constexpr std::array sizes{75, 100, 125, 150, 175, 200};
 
@@ -44,13 +46,15 @@ MainMenu::MainMenu(SessionRelay& sessionRelay, WindowSize& size) : relay(session
 // RQ-STA-016
 juce::StringArray MainMenu::getMenuBarNames()
 {
-    return {midiTitle, optionsTitle};
+    return {midiTitle, optionsTitle, helpTitle};
 }
 
 // RQ-STA-016, DEC-STA-002
 juce::PopupMenu MainMenu::getMenuForIndex(int index, const juce::String&)
 {
-    return index == midiIndex ? midiMenu() : optionsMenu();
+    if (index == midiIndex)
+        return midiMenu();
+    return index == optionsIndex ? optionsMenu() : helpMenu();
 }
 
 // RQ-STA-016: each item applies its own choice.
@@ -88,6 +92,14 @@ juce::PopupMenu MainMenu::optionsMenu() const
     juce::PopupMenu menu;
     menu.addSubMenu(sizeTitle, choices);
     addLossChoice(menu, relay);
+    return menu;
+}
+
+// RQ-STA-016, RQ-GUI-022, DEC-GUI-009
+juce::PopupMenu MainMenu::helpMenu() const
+{
+    juce::PopupMenu menu;
+    addAboutEntry(menu, onAbout);
     return menu;
 }
 

@@ -40,7 +40,7 @@ Guidance for AI coding agents working in this repository.
 - **Name:** SuperJX
 - **Purpose:** VST3 and standalone editor/librarian for the Roland JX-10 with Vecoven 3.x ROM.
 - **Stack:** C++ / JUCE
-- **Status:** Experimental
+- **Status:** Tested with a real JX-10 on Windows; no release yet
 
 ## Commands
 
@@ -59,7 +59,7 @@ Run the build and test commands before proposing a commit.
 - Default branch: `dev` (pull request target); `main` only holds releases
 - Branch naming: `type/short-description`
 - Commit messages: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-- Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html) — record user-facing changes in `CHANGELOG.md` under `[Unreleased]`.
+- Versioning: the date and the time of the commit in UTC, never typed (`CONTRIBUTING.md`, "Versions"). Record user-facing changes in `CHANGELOG.md` under `[Unreleased]`.
 
 ## Working with issues and pull requests
 

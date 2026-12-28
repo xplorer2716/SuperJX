@@ -19,7 +19,7 @@ constexpr auto weightAxis = "wght";
 juce::Font fontOf(const juce::Typeface::Ptr& typeface, float emSize)
 {
     // A point height is the size of the em square, a JUCE height goes from ascent to descent
-    return juce::FontOptions{}.withTypeface(typeface).withPointHeight(emSize).withFallbackEnabled(false);
+    return juce::FontOptions{typeface}.withPointHeight(emSize).withFallbackEnabled(false);
 }
 
 } // namespace

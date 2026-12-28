@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 
@@ -32,8 +33,7 @@ int rawShownAs(const std::string& identifier, const std::string& text)
     for (int raw = parameter.minimum; raw <= parameter.maximum; ++raw)
         if (parameter.displayText(raw) == text)
             return raw;
-    FAIL("no value shown as " << text);
-    return 0;
+    throw std::logic_error(("no value shown as " + juce::String(text)).toStdString());
 }
 
 /// Second line of the main display (RQ-GUI-009).

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <map>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -51,8 +52,7 @@ ControlPlace controlNamed(const std::string& name)
         for (const auto& control : controlsOf(sections))
             if (control.parameter->name == name)
                 return control;
-    FAIL("no control for " << name);
-    return {};
+    throw std::logic_error("no control for " + name);
 }
 
 /// Checks that the controls are inside an area, away from the titles, and without overlap (RQ-GUI-001, RQ-GUI-002).

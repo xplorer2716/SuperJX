@@ -3,6 +3,8 @@
 ## Status
 Accepted
 
+DEC-CIN-001, DEC-CIN-002, DEC-CIN-004 and DEC-CIN-005 are superseded by ADR-CIN-002, and DEC-CIN-009 is extended by it.
+
 ## Context
 A change must be checked on Windows at each push (RQ-CIN-001), without outdated checks (RQ-CIN-003), with all its tests (RQ-CIN-004) and readable failures (RQ-CIN-005), at a limited price
 (RQ-CIN-006) and without rights (RQ-CIN-007). Linux and macOS are checked by hand only (RQ-CIN-002). The repository is private and belongs to a personal account.

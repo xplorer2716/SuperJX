@@ -298,7 +298,7 @@ private:
     /// What never changes, in the image of the panel (DEC-DSN-010).
     void drawMarks(juce::Graphics& g) const
     {
-        drawWordmark(g);
+        drawWordmark(g, {design::layoutWordmarkInset, design::layoutWordmarkOffset});
         dial.paintSurroundings(g);
         for (const auto& display : displays)
             display->paintSurroundings(g);
@@ -330,7 +330,7 @@ double panelTime(float scale)
     std::array<double, count> times{};
     for (auto& time : times)
     {
-        Panel panel([](juce::Graphics& g) { drawWordmark(g); });
+        Panel panel([](juce::Graphics& g) { drawWordmark(g, {design::layoutWordmarkInset, design::layoutWordmarkOffset}); });
         const auto start = std::chrono::steady_clock::now();
         static_cast<void>(panel.imageAt(scale));
         time = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count();

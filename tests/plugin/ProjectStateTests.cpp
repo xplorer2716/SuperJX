@@ -46,7 +46,11 @@ std::string replaced(std::string text, const std::string& part, const std::strin
     return text.replace(place, part.size(), by);
 }
 
-const auto& descriptions = jx10::ParameterSet::vecoven3();
+/// Parameters of the ROM. A function, since JUCE, which reads them, is not ready before main() (RQ-DAW-007).
+const jx10::ParameterSet& descriptions()
+{
+    return jx10::ParameterSet::vecoven3();
+}
 
 } // namespace
 
@@ -62,8 +66,8 @@ SCENARIO("A project text gives back what was saved", "[RQ-DAW-006][RQ-DAW-007][R
         }
         WHEN("it is written then read")
         {
-            const auto text = toJson(state, descriptions);
-            const auto read = projectStateFromJson(text, descriptions);
+            const auto text = toJson(state, descriptions());
+            const auto read = projectStateFromJson(text, descriptions());
             THEN("all is identical, in less than 1 KB")
             {
                 REQUIRE(std::holds_alternative<ProjectState>(read));
@@ -76,10 +80,10 @@ SCENARIO("A project text gives back what was saved", "[RQ-DAW-006][RQ-DAW-007][R
 
 SCENARIO("A project text with a fault is refused", "[RQ-DAW-012][DEC-DAW-006]")
 {
-    const auto whole = toJson(exampleState(), descriptions);
+    const auto whole = toJson(exampleState(), descriptions());
     const auto refusal = [](const std::string& text)
     {
-        const auto read = projectStateFromJson(text, descriptions);
+        const auto read = projectStateFromJson(text, descriptions());
         const auto* const found = std::get_if<SettingsRefusal>(&read);
         return found == nullptr ? std::string{} : found->reason;
     };
@@ -97,7 +101,7 @@ SCENARIO("A project text with a fault is refused", "[RQ-DAW-012][DEC-DAW-006]")
         THEN("the reason names it")
         {
             CHECK(refusal(replaced(whole, "\"format\": 1", "\"format\": 2")) == "the format is that of a later version of SuperJX");
-            CHECK(refusal(replaced(whole, descriptions.rom(), "vecoven4")).find("ROM") != std::string::npos);
+            CHECK(refusal(replaced(whole, descriptions().rom(), "vecoven4")).find("ROM") != std::string::npos);
             CHECK(refusal(replaced(whole, "\"toneA\"", "\"toneC\"")).find("toneA") != std::string::npos);
             CHECK(refusal(replaced(whole, "55", "80")).find("toneA") != std::string::npos);
             CHECK(refusal(replaced(whole, "55", "--")).find("toneA") != std::string::npos);
@@ -169,7 +173,7 @@ SCENARIO("A project is saved and loaded by a new plugin", "[RQ-DAW-006][RQ-DAW-0
             std::thread([&] { text = first.relay.projectText(); }).join();
             THEN("the state, asked by another thread, holds it")
             {
-                const auto read = projectStateFromJson(text, descriptions);
+                const auto read = projectStateFromJson(text, descriptions());
                 REQUIRE(std::holds_alternative<ProjectState>(read));
                 CHECK(std::get<ProjectState>(read).sound[static_cast<std::size_t>(Target::toneB)][0x23] == 7);
             }

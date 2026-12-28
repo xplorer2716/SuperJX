@@ -26,6 +26,7 @@ constexpr auto controllerStart = "Controller input: ";
 constexpr auto takenByController = " - used by the controller";
 constexpr auto takenBySynthesizer = " - used by the synthesizer";
 constexpr auto refusedStart = "Project not loaded: ";
+constexpr auto aboutCommand = "About SuperJX...";
 
 /// End of the line of a failure, after the name of its port (RQ-DAW-011, RQ-DAW-013, RQ-STA-001, RQ-GUI-015).
 juce::String endOf(midi::FailureReason reason)
@@ -109,6 +110,12 @@ juce::PopupMenu transportChoices(SessionRelay& relay)
         transports.addItem(nameOf(transport), true, relay.session().transport() == transport,
                            [&relay, chosen = transport] { relay.chooseTransport(chosen); });
     return transports;
+}
+
+// RQ-GUI-014, RQ-GUI-022, RQ-STA-016, DEC-GUI-009
+void addAboutEntry(juce::PopupMenu& menu, const std::function<void()>& showAbout)
+{
+    menu.addItem(aboutCommand, showAbout);
 }
 
 // RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-DAW-017, RQ-STA-001, DEC-GUI-005: only the application has a controller input

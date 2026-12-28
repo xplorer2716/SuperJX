@@ -13,6 +13,7 @@
 
 #include <functional>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -50,8 +51,7 @@ juce::PopupMenu::Item itemNamed(const juce::PopupMenu& menu, const juce::String&
     for (const auto& item : itemsOf(menu))
         if (item.text == text && item.subMenu == nullptr)
             return item;
-    FAIL("no item " << text);
-    return {};
+    throw std::logic_error(("no item " + juce::String(text)).toStdString());
 }
 
 /// Items that choose a number: neither a submenu nor another line (RQ-SYC-002).

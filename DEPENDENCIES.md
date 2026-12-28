@@ -1,7 +1,8 @@
 # Dependencies
 
 Third-party software used by SuperJX, whose own licence is AGPL-3.0-or-later. The versions of the first two tables are
-checked by a test against the build file, except that of LED-Segment-ASCII, whose table is part of the source code.
+checked by a test against the build file, except that of LED-Segment-ASCII, whose table is part of the source code. All the
+tables are checked against the inventory that the build places in the program, `src/plugin/Inventory.spdx.json.in`.
 
 ## Distributed with SuperJX
 

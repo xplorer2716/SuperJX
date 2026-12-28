@@ -7,6 +7,7 @@
 #include "plugin/ui/Light.hpp"
 
 #include <cstdint>
+#include <functional>
 #include <optional>
 #include <vector>
 
@@ -38,9 +39,15 @@ public:
     /// Area that opens the menu.
     [[nodiscard]] juce::Rectangle<int> menuArea() const;
 
+    /// Menu of the settings, which ends with the entry of the About window.
+    [[nodiscard]] juce::PopupMenu menu();
+
     /// How the menu is shown: it belongs to this panel, beside this area.
     [[nodiscard]] juce::PopupMenu::Options menuOptions();
     [[nodiscard]] KeyButton& transportKey(editor::Transport transport) noexcept;
+
+    /// Called when the user asks for the About window.
+    std::function<void()> onAbout;
 
     void paint(juce::Graphics& g) override;
     void mouseMove(const juce::MouseEvent& event) override;

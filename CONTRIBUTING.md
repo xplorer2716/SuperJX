@@ -24,9 +24,10 @@ to avoid duplicates.
 - Windows 10 or later with Visual Studio 2022 or later ("Desktop development with C++" workload), or macOS with Xcode
 - CMake 3.25 or later
 - Git
+- Python 3, for one of the tests
 - The AGNOS plugin, if you work with an AI assistant: see [below](#the-agnos-process)
 
-The first configuration downloads the dependencies at fixed versions; no other installation is needed on Windows and macOS.
+The first configuration downloads the dependencies at fixed versions; nothing else is to be installed on Windows and macOS.
 
 ### Linux packages
 
@@ -61,9 +62,23 @@ includes a higher one. No MIDI device is needed.
 
 ### Checks on GitHub
 
-Each push builds and tests SuperJX on Windows; the result is shown on the commit and in its pull request. Linux and macOS
-are checked by hand only: open the tab "Actions" of the repository, choose "CI", then "Run workflow", the branch and the
-system. A push that only changes documentation starts nothing.
+Each check builds SuperJX for one system in one configuration, runs all the tests and makes an archive. Its name says which:
+`windows-x64-release-canary`. The systems are Windows x64, macOS arm64 and Linux x64.
+
+| Stream | Started by | Configurations | Result |
+|---|---|---|---|
+| `canary` | A push to any branch but `dev` and `main` | Debug, Release | Archives kept with the run |
+| `preprod` | A pull request to `dev` | Debug, Release | Archives kept with the run |
+| `preprod` | A push to `dev`, such as a merge | Debug, Release | Pre-release on GitHub |
+| `prod` | The tag of a [release](#release) | Release | Release on GitHub |
+
+- A push that only changes documentation starts nothing.
+- The archives of a run are at the bottom of its page, in the tab "Actions", for 7 days.
+- `linux-headless-release` checks the layers below the user interface on a Linux without any package. It is started by hand.
+- The 15 files of the streams are written by a script. Change `tools/workflows/generate_workflows.py`, never the files, then run
+  `python tools/workflows/generate_workflows.py`: a test fails if they differ.
+- The checks are free on a public repository. On a private one, GitHub charges the minutes: about 1.10 USD for each push, twice as much
+  with an open pull request to `dev`.
 
 ### Check with a real JX-10
 
@@ -147,6 +162,36 @@ Explain *why* the change is needed, not only what it does.
 
 Closes #123
 ```
+
+## Versions
+
+Nobody types a version: it is the date and the time of the commit, in UTC, such as `2026.12.28-0930`. An ending gives the
+origin of the program: `-preprod` for `dev`, `-canary` for another branch, `-local` for a build made on your computer, and none for a
+release. The window "About SuperJX", the properties of the Windows files, the archives and the tags show it.
+
+## Release
+
+Only the owner of the repository can cut a release.
+
+Once:
+
+1. On GitHub, open "Settings > Developer settings > Personal access tokens > Fine-grained tokens" of your account, and generate a
+   token for this repository only, with the permission "Contents: Read and write" and nothing else.
+2. In the repository, open "Settings > Secrets and variables > Actions", and add this token as the secret `CUT_DEPLOYMENT`.
+   Without it, GitHub does not start the workflows of a tag. Replace it when it expires.
+
+For each release:
+
+1. Try the last pre-release of `dev`.
+2. In `CHANGELOG.md`, on `dev`, rename `[Unreleased]` to the date of the release, and add an empty `[Unreleased]` above.
+3. Open a pull request from `dev` to `main`, and merge it with a merge commit: the notes of the release then name the pre-release that
+   you tried. Nothing is published yet.
+4. In the tab "Actions", choose `cut-deployment`, then "Run workflow" on the branch `main`. It sets the tag, which starts the three `prod`
+   workflows.
+5. When they have ended, check that the release holds three archives. If one failed, use "Re-run failed jobs" on its page.
+
+`cut-deployment` refuses another branch, a missing secret and a commit already released, and says which. GitHub shows it in the tab
+"Actions" only once it is on `dev`, and runs it on `main` only once it is there too.
 
 ## Pull request review
 

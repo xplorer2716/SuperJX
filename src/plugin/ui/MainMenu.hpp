@@ -37,7 +37,7 @@ public:
     virtual void chooseSize(int percent) = 0;
 };
 
-/// Menus MIDI and Options of the menu bar. Each menu is read from the relay and the window when it opens, so that no setting
+/// Menus MIDI, Options and Help of the menu bar. Each menu is read from the relay and the window when it opens, so that no setting
 /// is copied here.
 class MainMenu final : public juce::MenuBarModel
 {
@@ -52,9 +52,13 @@ public:
     /// Called when the user asks for the window of the MIDI settings.
     std::function<void()> onSettings;
 
+    /// Called when the user asks for the About window.
+    std::function<void()> onAbout;
+
 private:
     [[nodiscard]] juce::PopupMenu midiMenu() const;
     [[nodiscard]] juce::PopupMenu optionsMenu() const;
+    [[nodiscard]] juce::PopupMenu helpMenu() const;
 
     SessionRelay& relay;
     WindowSize& windowSize;

@@ -19,7 +19,7 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: The `README.md` of the project SHALL tell what SuperJX does and does not do yet, show its window, and explain how to install it, use it, get help and contribute.
-- **Rationale**: Asked by the owner. The program is experimental: a reader must know, before building it, what was tried on a real JX-10 and what was not.
+- **Rationale**: Asked by the owner. A reader must know, before installing the program, what was tried on a real JX-10 and what was not. Amended on 2026-12-28: tested by the owner, the program is no longer called experimental.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a feature written as available, When the requirements and `CHANGELOG.md` are read, Then it exists in the program.

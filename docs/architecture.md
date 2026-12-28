@@ -94,6 +94,23 @@ flowchart BT
   program; the Steinberg validator checks the plugin (RQ-DAW-016, DEC-DAW-011).
 - JUCE and Catch2 come at fixed versions (RQ-BLD-001, DEC-BLD-001, DEC-BLD-002, DEC-BLD-006).
 
+A build becomes a delivery on GitHub. Each of the 15 workflows makes one archive, for one system in one configuration
+(RQ-CIN-008 to RQ-CIN-010, DEC-CIN-010, DEC-CIN-011):
+
+```mermaid
+flowchart LR
+    commit["Commit"] -->|"resolve-version"| version["Version<br/>date of the commit, stream"]
+    version -->|"build-app"| build["Plugin, program, tests"]
+    build -->|"package-deployment"| archive["Archive of one system<br/>and one configuration"]
+    archive -->|"other branch, pull request"| run["Kept with the run"]
+    archive -->|"push to dev"| pre["Pre-release"]
+    archive -->|"tag"| release["Release"]
+    cut["cut-deployment<br/>started by the owner on main"] -->|"sets the tag"| release
+```
+
+The version is compiled in the shared code, with an inventory of the third-party components in the SPDX format: the About window shows
+both (RQ-BLD-009, RQ-BLD-011, DEC-BLD-007, DEC-BLD-010).
+
 ## 3. Classes
 
 Relations read in the code by tree-sitter (DEC-DOC-002): "holds" is a member by value or by a smart pointer, "refers to" a member that
@@ -145,6 +162,9 @@ Four interfaces turn the dependencies around, so that the low layers know nothin
 - The places are computed from the parameter descriptions and the tokens, without JUCE, in `src/plugin/ui/ControlLayout.cpp` (DEC-GUI-003).
 - The numbers of the Patch and of the Tones belong to their `SegmentDisplay`. The functions of `src/plugin/ui/NumberMenu.cpp` open the list,
   then the question before a loss, as asynchronous menus (DEC-SYC-004).
+- `EditorWindow` holds the `AboutWindow`, in the program and in the plugin. It shows the version and the addresses, then the list of the
+  third-party components, read in the inventory of the build (RQ-GUI-022, RQ-GUI-023, RQ-BLD-011).
+  `InfoWindow` knows its content as a `juce::Component`, so the picture has no arrow to `AboutView` nor to `DependenciesView`.
 - `StandaloneWindow`, `SettingsWindow`, `ApplicationContent` and `SettingsView` exist in the program only (DEC-STA-001, DEC-STA-014).
 
 ## 4. Threads and locks
@@ -746,7 +766,8 @@ Some names and details of the ADR diagrams, drawn before the code, are not those
 
 Points that the architecture leaves open:
 
-- **No try in a real host yet**: the ports in a plugin, the infinite tail and the keyboard focus are to be confirmed (TASK-DAW-003, RQ-DAW-016).
+- **One host tried**: the plugin works with a JX-10 in FL Studio on Windows; the infinite tail, the keyboard focus and the other hosts are to be confirmed
+  (TASK-DAW-003, RQ-DAW-016).
 - **Reservation inside one process only**: a host that gives each plugin its own process hides it (ADR-DAW-001).
 - **A device that leaves and comes back in less than about 500 ms** is not seen, and its ports stay dead until they are opened again (ADR-MID-001).
 
@@ -764,7 +785,6 @@ A requirement without code or without test is not always a fault:
 |---|---|---|
 | RQ-GUI-019 | No code | Withdrawn by the owner; a test proves that the drawings are gone |
 | RQ-SYX-010 | No code | Property of the conversions, proved by the tests on real files |
-| RQ-CIN-005 | No code, no test | Answered by the presets of `CMakePresets.json`, a format without comments (DEC-CIN-001) |
 | RQ-BLD-001, RQ-BLD-005 | No test | Proved by the build itself |
 | RQ-BLD-008 | No code, no test | Answered by `build-superjx-release-no-tests.bat`, a kind of file that the table does not read; run by hand |
 
@@ -773,7 +793,7 @@ The features about the project itself (FTR-DOC-001, FTR-IDX-001) are not in the 
 <!-- traceability: written by the skill architecture-doc, never by hand -->
 
 <details>
-<summary><b>FTR-BLD-001</b> Project build (8 requirements)</summary>
+<summary><b>FTR-BLD-001</b> Project build (13 requirements)</summary>
 
 Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-001-project-build.md)
 
@@ -781,29 +801,40 @@ Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-0
 |---|---|---|---|
 | **RQ-BLD-001** Dependency retrieval at fixed versions | DEC-BLD-001 | `.claude/skills/linux-checks/scripts/checks.sh`, `CMakeLists.txt` | — |
 | **RQ-BLD-002** Plugin and standalone deliverables | ADR-BLD-001 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/StandaloneApp.cpp` | `plugin/ProcessorTests.cpp` |
-| **RQ-BLD-003** Test execution without user interface | DEC-CIN-005, DEC-DSN-004, DEC-PRM-002 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `.github/workflows/ci.yml`, `CMakeLists.txt` | `CMakeLists.txt`, `design/DocumentText.hpp`, `design/LayoutTests.cpp` |
+| **RQ-BLD-003** Test execution without user interface | DEC-CIN-005, DEC-DSN-004, DEC-PRM-002 | `.claude/skills/linux-checks/SKILL.md`, `.claude/skills/linux-checks/scripts/checks.sh`, `.github/workflows/linux-headless-release.yml`, `CMakeLists.txt` | `CMakeLists.txt`, `design/DocumentText.hpp`, `design/LayoutTests.cpp`, `structure/IntegrationWorkflowTests.cpp` |
 | **RQ-BLD-008** Deliverable build by one Windows script | — | — | — |
+| **RQ-BLD-009** Version derivation from the commit | DEC-BLD-007 | `.github/actions/build-app/action.yml`, `.github/actions/resolve-version/action.yml`, `.github/actions/resolve-version/resolve-version.sh`, `CMakeLists.txt`, `plugin/CMakeLists.txt` | `CMakeLists.txt`, `plugin/VersionTests.cpp`, `structure/VersionTests.cpp`, `workflows/ResolveVersionTests.sh` |
+| **RQ-BLD-010** Version identity of the deliverables | DEC-BLD-009 | `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp`, `plugin/ui/AboutView.cpp` | `CMakeLists.txt`, `plugin/VersionTests.cpp`, `ui/AboutTests.cpp` |
+| **RQ-BLD-011** Component inventory of the program | DEC-BLD-010 | `CMakeLists.txt`, `plugin/CMakeLists.txt`, `plugin/Inventory.cpp` | `CMakeLists.txt`, `plugin/InventoryTests.cpp`, `structure/Dependencies.cpp`, `structure/InventoryTests.cpp`, `ui/ComponentListTests.cpp` |
+| **RQ-BLD-012** Icon of the program | DEC-BLD-012 | `CMakeLists.txt`, `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp` | `CMakeLists.txt` |
+| **RQ-BLD-013** Start without an installed runtime | DEC-BLD-011 | `CMakeLists.txt` | `CMakeLists.txt`, `plugin/WindowsImportsTest.cmake` |
 | **RQ-BLD-004** Dependency direction between layers | DEC-BLD-003, DEC-DSN-004 | `CMakeLists.txt`, `design/CMakeLists.txt`, `tools/hardware_check/CMakeLists.txt` | `design/TokensTests.cpp`, `structure/LayerIncludes.cpp`, `structure/LayerIncludesTests.cpp` |
-| **RQ-BLD-005** Compiler warning count | DEC-BLD-004, DEC-CIN-004 | `CMakeLists.txt` | — |
-| **RQ-BLD-006** Licence compatibility of dependencies | DEC-BLD-002, DEC-DSN-009 | `CMakeLists.txt`, `plugin/CMakeLists.txt`, `plugin/ui/SegmentShapes.cpp` | `structure/Dependencies.cpp`, `structure/DependenciesTests.cpp`, `ui/FontsTests.cpp` |
+| **RQ-BLD-005** Compiler warning count | DEC-BLD-004, DEC-CIN-004, DEC-CIN-014 | `CMakeLists.txt` | — |
+| **RQ-BLD-006** Licence compatibility of dependencies | DEC-BLD-002, DEC-BLD-010, DEC-DSN-009 | `CMakeLists.txt`, `plugin/CMakeLists.txt`, `plugin/ui/SegmentShapes.cpp` | `structure/Dependencies.cpp`, `structure/DependenciesTests.cpp`, `structure/InventoryTests.cpp`, `ui/FontsTests.cpp` |
 | **RQ-BLD-007** Static analysis finding count | — | `.claude/skills/code-analysis/SKILL.md`, `.claude/skills/code-analysis/scripts/analyse.sh`, `jx10/SysEx.cpp`, `tools/hardware_check/StreamTerminal.cpp` | `ui/ControlsTests.cpp` |
 
 </details>
 
 <details>
-<summary><b>FTR-CIN-001</b> Continuous integration (7 requirements)</summary>
+<summary><b>FTR-CIN-001</b> Continuous integration (13 requirements)</summary>
 
 Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/FTR-CIN-001-continuous-integration.md)
 
 | Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |
 |---|---|---|---|
-| **RQ-CIN-001** Build check at each push | DEC-CIN-001, DEC-CIN-002, DEC-CIN-003 | `.github/workflows/ci.yml` | `structure/IntegrationWorkflowTests.cpp` |
-| **RQ-CIN-002** Build check on Linux and macOS by hand | DEC-CIN-001, DEC-CIN-002 | `.github/workflows/ci.yml` | `PendingMessages.cpp`, `structure/IntegrationWorkflowTests.cpp` |
-| **RQ-CIN-003** Cancellation of outdated checks | DEC-CIN-002 | `.github/workflows/ci.yml` | `structure/IntegrationWorkflowTests.cpp` |
-| **RQ-CIN-004** Refusal of skipped tests | DEC-CIN-006 | `.github/workflows/ci.yml` | `structure/IntegrationWorkflowTests.cpp` |
-| **RQ-CIN-005** Failure details in the check log | DEC-CIN-001 | — | — |
-| **RQ-CIN-006** Highest price of a check | DEC-CIN-003, DEC-CIN-007 | `.github/workflows/ci.yml` | `structure/IntegrationWorkflowTests.cpp` |
-| **RQ-CIN-007** Rights of the checks | DEC-CIN-009 | `.github/workflows/ci.yml` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-001** Build check at each push | DEC-CIN-001, DEC-CIN-002, DEC-CIN-003, DEC-CIN-017 | `.github/actions/build-app/action.yml`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-002** Check of the lower layers by hand | DEC-CIN-001, DEC-CIN-002 | `.github/workflows/linux-headless-release.yml` | `PendingMessages.cpp`, `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-003** Cancellation of outdated checks | DEC-CIN-002, DEC-CIN-017 | `.github/workflows/linux-headless-release.yml`, `.github/workflows/linux-x64-debug-canary.yml`, `.github/workflows/linux-x64-debug-preprod.yml`, `.github/workflows/linux-x64-release-canary.yml`, `.github/workflows/linux-x64-release-preprod.yml`, `.github/workflows/macos-arm64-debug-canary.yml`, `.github/workflows/macos-arm64-debug-preprod.yml`, `.github/workflows/macos-arm64-release-canary.yml`, `.github/workflows/macos-arm64-release-preprod.yml`, `.github/workflows/windows-x64-debug-canary.yml`, `.github/workflows/windows-x64-debug-preprod.yml`, `.github/workflows/windows-x64-release-canary.yml`, `.github/workflows/windows-x64-release-preprod.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-004** Refusal of skipped tests | DEC-CIN-006 | `.github/actions/build-app/action.yml`, `.github/workflows/linux-headless-release.yml` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-005** Failure details in the check log | DEC-CIN-001 | `.github/actions/build-app/action.yml` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-008** Pre-release at each change of dev | DEC-CIN-013, DEC-CIN-018 | `.github/actions/publish-deployment/action.yml`, `.github/actions/publish-deployment/publish-deployment.sh`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `structure/IntegrationWorkflowTests.cpp`, `workflows/PublishDeploymentTests.sh` |
+| **RQ-CIN-009** Production release from main on request | DEC-CIN-018 | `.github/actions/publish-deployment/action.yml`, `.github/actions/publish-deployment/publish-deployment.sh`, `.github/workflows/cut-deployment.yml`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `structure/IntegrationWorkflowTests.cpp`, `workflows/PublishDeploymentTests.sh` |
+| **RQ-CIN-010** Content of a delivery archive | DEC-CIN-016 | `.github/actions/package-deployment/action.yml`, `.github/actions/package-deployment/package-deployment.sh` | `CMakeLists.txt`, `workflows/PackageDeploymentTests.sh` |
+| **RQ-CIN-011** Notes of a release | — | `.github/actions/publish-deployment/action.yml`, `.github/actions/publish-deployment/publish-deployment.sh`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `workflows/PublishDeploymentTests.sh` |
+| **RQ-CIN-012** Provenance of a published archive | DEC-CIN-015 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-013** Start check of the macOS program | — | `.github/actions/screenshot-macos-app/action.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-006** Highest price of a check | DEC-CIN-003, DEC-CIN-007 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-007** Rights of the workflows | DEC-CIN-009, DEC-CIN-015 | `.github/workflows/cut-deployment.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 
 </details>
 
@@ -843,24 +874,24 @@ Source: [FTR-DSN-001-design-system.md](../agnos-process/1.requirements/FTR-DSN-0
 |---|---|---|---|
 | **RQ-DSN-001** Single source of visual values | DEC-DSN-001 | `.claude/skills/linux-checks/scripts/checks.sh` | `design/TokensTests.cpp` |
 | **RQ-DSN-002** Separation of token tiers | DEC-DSN-002 | `cmake/DesignTokens.cmake` | `design/TokenScriptTest.cmake`, `design/TokensTests.cpp` |
-| **RQ-DSN-003** Token names in the source code | DEC-DSN-003 | `cmake/DesignTokens.cmake`, `design/CMakeLists.txt`, `design/Colour.hpp`, `plugin/ui/Colours.hpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/SettingsView.cpp` | `design/TokenScriptTest.cmake`, `design/TokensTests.cpp`, `ui/CommandStripTests.cpp`, `ui/SegmentDisplayTests.cpp` |
+| **RQ-DSN-003** Token names in the source code | DEC-DSN-003 | `cmake/DesignTokens.cmake`, `design/CMakeLists.txt`, `design/Colour.hpp`, `plugin/ui/AboutView.cpp`, `plugin/ui/Colours.hpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/DependenciesView.cpp`, `plugin/ui/SettingsView.cpp` | `design/TokenScriptTest.cmake`, `design/TokensTests.cpp`, `ui/CommandStripTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-004** Rejection of an invalid token | DEC-DSN-003 | `cmake/DesignTokens.cmake` | `CMakeLists.txt`, `design/TokenScriptTest.cmake` |
-| **RQ-DSN-005** Shared control states | DEC-DSN-005 | `plugin/ui/AlphaDial.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/MainMenuTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/SegmentDisplayTests.cpp` |
+| **RQ-DSN-005** Shared control states | DEC-DSN-005 | `plugin/ui/AboutView.cpp`, `plugin/ui/AlphaDial.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/MainMenuTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-006** Visual identity of each Tone | — | `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/ControlsTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-DSN-007** Appearance of the fluorescent display | DEC-DSN-008 | `data/design-tokens.json`, `plugin/ui/Blur.cpp`, `plugin/ui/CharacterPainter.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp` | `design/LayoutTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-008** Uniform scaling of the window | DEC-DSN-007, DEC-DSN-008, DEC-STA-003 | `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Blur.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CharacterPainter.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Panel.cpp`, `plugin/ui/PixelImage.cpp`, `plugin/ui/SegmentDisplay.cpp` | `design/LayoutTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SegmentDisplayTests.cpp` |
-| **RQ-DSN-009** Typeface independent of the system | DEC-DSN-009 | `.claude/skills/linux-checks/scripts/checks.sh`, `.claude/skills/linux-checks/scripts/compare_edges.py`, `plugin/CMakeLists.txt`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/SettingsView.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/FontsTests.cpp` |
-| **RQ-DSN-013** Appearance of the JX-10 panel | DEC-DSN-010 | `data/design-tokens.json`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/Grain.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/Panel.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/Wordmark.cpp` | `ui/EditorWindowTests.cpp`, `ui/SegmentDisplayTests.cpp` |
+| **RQ-DSN-009** Typeface independent of the system | DEC-DSN-009 | `.claude/skills/linux-checks/scripts/checks.sh`, `.claude/skills/linux-checks/scripts/compare_edges.py`, `plugin/CMakeLists.txt`, `plugin/ui/AboutView.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/SettingsView.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/FontsTests.cpp` |
+| **RQ-DSN-013** Appearance of the JX-10 panel | DEC-DSN-010 | `data/design-tokens.json`, `plugin/ui/AboutView.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/Grain.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/Panel.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/Wordmark.cpp` | `ui/EditorWindowTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/WordmarkTests.cpp` |
 | **RQ-DSN-014** Distinction between controls and marks | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/ToneColumn.cpp` | `design/LayoutTests.cpp`, `ui/AlphaDialTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-DSN-010** Raw visual value count | DEC-DSN-006 | `plugin/ui/Colours.hpp` | `design/RawValues.{cpp,hpp}`, `design/RawValuesTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-011** Contrast ratio of the texts | DEC-DSN-006 | `data/design-tokens.json` | `design/Contrast.{cpp,hpp}`, `design/ContrastTests.cpp` |
-| **RQ-DSN-012** Pointer target size | DEC-DSN-006 | `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp` | `design/LayoutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlLayoutTests.cpp`, `ui/ControlsTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-DSN-012** Pointer target size | DEC-DSN-006 | `plugin/ui/AboutView.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp` | `design/LayoutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlLayoutTests.cpp`, `ui/ControlsTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-DSN-015** Menu text size | — | `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Fonts.cpp` | `ui/MainMenuTests.cpp` |
 
 </details>
 
 <details>
-<summary><b>FTR-GUI-001</b> Editor window (21 requirements)</summary>
+<summary><b>FTR-GUI-001</b> Editor window (23 requirements)</summary>
 
 Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-001-editor-window.md)
 
@@ -881,11 +912,13 @@ Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-0
 | **RQ-GUI-011** Name entry on the display | DEC-GUI-006 | `plugin/ui/Canvas.cpp`, `plugin/ui/NameEntry.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/NameEntryTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-012** Connection state | DEC-GUI-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/component_sheet/Main.cpp` | `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-013** Unavailable functions greyed | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/CommandStripTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
-| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
-| **RQ-GUI-015** Language of the interface | ADR-GUI-001 | `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-GUI-015** Language of the interface | ADR-GUI-001, ADR-GUI-002 | `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-017** Value change with the alpha dial | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/ControlsTests.cpp` |
 | **RQ-GUI-018** Choice of the transport | — | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionPanel.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-021** Warning of a blocked sending | DEC-GUI-005, DEC-GUI-007 | `plugin/SessionRelay.cpp`, `plugin/ui/Canvas.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/DisplaysTests.cpp` |
+| **RQ-GUI-022** About window | DEC-GUI-009 | `plugin/ui/AboutView.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/InfoWindow.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/Wordmark.cpp` | `ui/AboutTests.cpp`, `ui/WordmarkTests.cpp` |
+| **RQ-GUI-023** List of the third-party components | ADR-GUI-002 | `plugin/ComponentList.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/DependenciesView.cpp`, `plugin/ui/InfoWindow.cpp` | `ui/AboutTests.cpp`, `ui/ComponentListTests.cpp` |
 | **RQ-GUI-016** Update time of the window | DEC-DSN-010, DEC-GUI-004 | `plugin/ui/CharacterPainter.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/EnvelopeDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/window_timing/CMakeLists.txt`, `tools/window_timing/Main.cpp` | `ui/EditorWindowTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/WindowBench.{cpp,hpp}` |
 
 </details>
@@ -969,7 +1002,7 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 | **RQ-STA-012** Release of held notes | DEC-STA-015 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp` | `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp`, `plugin/ControllerSettingsTests.cpp` |
 | **RQ-STA-013** MIDI settings window | ADR-STA-001 | `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/SettingsView.cpp` | `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-STA-014** Display of the port activity | DEC-STA-016 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/Light.cpp` | `ui/ConnectionPanelTests.cpp` |
-| **RQ-STA-016** Menu bar of the application | DEC-STA-014 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp` | `editor/EditorSessionTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-STA-016** Menu bar of the application | DEC-STA-014 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp` | `editor/EditorSessionTests.cpp`, `ui/AboutTests.cpp`, `ui/JuceLifetime.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-017** Absence of audio | ADR-STA-001 | `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp` | `ui/MainMenuTests.cpp` |
 | **RQ-STA-018** Separation from the hosted plugin | DEC-GUI-005, DEC-STA-005, DEC-STA-013 | `plugin/CMakeLists.txt`, `plugin/SessionRelay.cpp`, `plugin/SettingsFile.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/SettingsView.cpp` | `CMakeLists.txt`, `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-019** Restoration of the window size | DEC-STA-006 | `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp` | `ui/SettingsTests.cpp` |
