@@ -4,6 +4,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <algorithm>
+#include <chrono>
 #include <optional>
 #include <vector>
 
@@ -65,6 +67,45 @@ struct LoadedBench : OpenBench
     [[nodiscard]] std::vector<bool> losses() const
     {
         return {core.wouldLoseEdits(Target::patch), core.wouldLoseEdits(Target::toneA), core.wouldLoseEdits(Target::toneB)};
+    }
+};
+
+/// Time left to the JX-10 for its whole answer to a Patch chosen in the window (RQ-SYC-007).
+constexpr std::chrono::milliseconds answerLimit{500};
+constexpr std::chrono::milliseconds instant{1};
+
+/// Core that has just sent the program change of a Patch chosen in the window (RQ-SYC-007).
+struct AskingBench : LoadedBench
+{
+    // RQ-SYC-007
+    AskingBench() { choose(patchA3); }
+
+    /// Chooses a Patch and sends its program change, whose time starts the limit (RQ-SYC-007).
+    void choose(int number)
+    {
+        REQUIRE_FALSE(core.choosePatch(number).empty());
+        REQUIRE(startSending() == Messages{programChange(number)});
+        endSending();
+        REQUIRE(core.next(now).messages.empty());
+    }
+
+    /// Receives the beginning of the answer: all but the values of Tone B (FACT-HWT-204).
+    void receiveCutAnswer(int number)
+    {
+        for (const auto& message : {pgr(Target::patch, number), apr(Target::patch, soundValue), pgr(Target::toneA, 10),
+                                    apr(Target::toneA, soundValue), pgr(Target::toneB, numberOfToneB)})
+            receive(message);
+        (void)apply();
+    }
+
+    /// Messages that leave when the limit is reached (RQ-SYC-007).
+    [[nodiscard]] Messages sentAtLimit()
+    {
+        now += answerLimit;
+        auto messages = core.next(now).messages;
+        if (!messages.empty())
+            endSending();
+        return messages;
     }
 };
 
@@ -371,6 +412,154 @@ SCENARIO("The session knows what a choice would lose", "[RQ-SYC-005][DEC-SYC-003
             THEN("each choice would lose a part of it")
             {
                 CHECK(bench.losses() == Flags{true, true, true});
+            }
+        }
+    }
+}
+
+SCENARIO("A Patch whose answer is cut is asked a second time", "[RQ-SYC-007][DEC-SYC-006]")
+{
+    GIVEN("a Patch chosen in the window")
+    {
+        AskingBench bench;
+        WHEN("its answer is cut")
+        {
+            bench.receiveCutAnswer(patchA3);
+            THEN("nothing leaves before the limit, for which the sending thread is told when to ask again")
+            {
+                const auto limit = bench.now + answerLimit;
+                const auto answer = bench.core.next(limit - instant);
+                CHECK(answer.messages.empty());
+                CHECK(answer.askAgainAt == limit);
+            }
+            THEN("its program change leaves again at the limit, once only")
+            {
+                CHECK(bench.sentAtLimit() == Messages{programChange(patchA3)});
+                bench.receiveCutAnswer(patchA3);
+                CHECK(bench.sendAll().empty());
+            }
+            THEN("the second answer confirms the whole sound")
+            {
+                REQUIRE(bench.sentAtLimit().size() == 1);
+                bench.load(patchA3);
+                CHECK(bench.numbers() == Numbers{patchA3, 10, numberOfToneB});
+                CHECK(bench.unconfirmed() == Flags{false, false, false});
+                CHECK(bench.losses() == Flags{false, false, false});
+            }
+        }
+        WHEN("its number alone arrives")
+        {
+            bench.receive(pgr(Target::patch, patchA3));
+            (void)bench.apply();
+            THEN("its program change leaves again")
+            {
+                CHECK(bench.sentAtLimit() == Messages{programChange(patchA3)});
+            }
+        }
+        WHEN("its answer is whole")
+        {
+            bench.load(patchA3);
+            THEN("nothing leaves")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("nothing arrives")
+        {
+            THEN("nothing leaves, even if a cut answer comes later")
+            {
+                CHECK(bench.sentAtLimit().empty());
+                bench.receiveCutAnswer(patchA3);
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("the rest of the answer still waits for the message thread at the limit")
+        {
+            bench.receiveCutAnswer(patchA3);
+            bench.receive(apr(Target::toneB, soundValue));
+            THEN("nothing leaves, then nor once it is applied")
+            {
+                CHECK(bench.sentAtLimit().empty());
+                (void)bench.apply();
+                CHECK(bench.sendAll().empty());
+            }
+        }
+    }
+}
+
+SCENARIO("A Patch is not asked again after another action", "[RQ-SYC-007]")
+{
+    GIVEN("a Patch chosen in the window, whose answer is cut")
+    {
+        AskingBench bench;
+        bench.receiveCutAnswer(patchA3);
+        const auto isAskedAgain = [&]
+        {
+            const auto messages = bench.sendAll();
+            return std::ranges::find(messages, programChange(patchA3)) != messages.end();
+        };
+        WHEN("a parameter is edited in the window")
+        {
+            bench.userSets(cutoffA, editedValue);
+            THEN("it is not sent again")
+            {
+                CHECK_FALSE(isAskedAgain());
+            }
+        }
+        WHEN("a parameter is edited on the panel")
+        {
+            bench.receive(ipr(cutoffA, editedValue));
+            (void)bench.apply();
+            THEN("it is not sent again")
+            {
+                CHECK_FALSE(isAskedAgain());
+            }
+        }
+        WHEN("a Tone is chosen")
+        {
+            REQUIRE_FALSE(bench.core.chooseTone(Target::toneA, tone18).empty());
+            THEN("it is not sent again")
+            {
+                CHECK_FALSE(isAskedAgain());
+            }
+        }
+        WHEN("another Patch is chosen in the window, with a cut answer too")
+        {
+            bench.choose(patchA3 + 1);
+            bench.receiveCutAnswer(patchA3 + 1);
+            THEN("only the last one is sent again")
+            {
+                CHECK(bench.sendAll() == Messages{programChange(patchA3 + 1)});
+            }
+        }
+        WHEN("another Patch is chosen on the panel, with a cut answer too")
+        {
+            bench.receiveCutAnswer(patchA3 + 1);
+            THEN("nothing leaves")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("another Patch is chosen by the controller, with a cut answer too")
+        {
+            const auto controller = bench.core.startController();
+            bench.core.receiveController(controller, programChange(patchA3 + 1));
+            (void)bench.apply();
+            REQUIRE(bench.startSending() == Messages{programChange(patchA3 + 1)});
+            bench.endSending();
+            bench.receiveCutAnswer(patchA3 + 1);
+            THEN("nothing leaves")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("the output is closed, then opened")
+        {
+            bench.core.stopOutput();
+            bench.core.startOutput();
+            THEN("nothing leaves")
+            {
+                CHECK(bench.sendAll().empty());
             }
         }
     }
