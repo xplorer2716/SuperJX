@@ -10,6 +10,10 @@
 
 #include "design/Tokens.hpp"
 
+#if JUCE_LINUX
+#include "IconData.h"
+#endif
+
 #include <memory>
 
 namespace superjx::plugin
@@ -21,6 +25,18 @@ namespace
 constexpr int quitRetryMilliseconds = 100;
 constexpr auto acknowledge = "OK";
 constexpr auto settingsTitle = "MIDI settings";
+
+/// Gives the icon of the program to a window on Linux; on the other systems, it comes from the file (RQ-BLD-012, DEC-BLD-012).
+void showIcon([[maybe_unused]] const juce::Component& window)
+{
+#if JUCE_LINUX
+    constexpr int side = 128;
+    if (auto* const peer = window.getPeer())
+        peer->setIcon(juce::ImageFileFormat::loadFrom(superjx_icondata::superjx_png,
+                                                      static_cast<std::size_t>(superjx_icondata::superjx_pngSize))
+                          .rescaled(side, side, juce::Graphics::highResamplingQuality));
+#endif
+}
 
 /// Window of the MIDI settings, which is not modal (RQ-STA-013, DEC-STA-014).
 class SettingsWindow final : public juce::DocumentWindow
@@ -70,6 +86,7 @@ public:
             content.restoreWidth(*width);
         centreWithSize(getWidth(), getHeight());
         setVisible(true);
+        showIcon(*this);
         content.menu().onSettings = [this, &processor] { openSettings(processor.sessionRelay()); };
         content.onWidthChange([&keeper](int width) { keeper.chooseWindowWidth(width); });
     }

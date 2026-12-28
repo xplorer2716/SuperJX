@@ -79,6 +79,9 @@ FetchContent_MakeAvailable(JUCE)
 set(SUPERJX_Arimo_REVISION 903d46673260c1f4c7f7ef67f5190fb03eab5042)
 set(SUPERJX_Arimo_FOLDER third_party/arimo)
 
+# Icon of the program, for the three systems (RQ-BLD-012, DEC-BLD-012)
+set(SUPERJX_ICON "${PROJECT_SOURCE_DIR}/src/plugin/icon/superjx.png")
+
 # Inventory of the components, placed in the plugin and in the program (RQ-BLD-011, DEC-BLD-010)
 foreach(component IN ITEMS JUCE Catch2 VST3Validator)
     string(REGEX REPLACE "^v" "" SUPERJX_${component}_VERSION "${SUPERJX_${component}_TAG}")

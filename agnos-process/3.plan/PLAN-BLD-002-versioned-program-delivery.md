@@ -52,15 +52,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-010: Draw the program icon
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: SVG drawing in the look of the window, its PNG, and its use by JUCE. The owner approves the drawing before it is used.
 - **Requirement refs**: RQ-BLD-012
 - **ADR refs**: ADR-BLD-002 (DEC-BLD-012), ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-BLD-012.
 - **Dependencies**: None
 - **Assignee**: AI, except the approval of the drawing
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: "Windows icon" seen failing (difference 93, at most 12), then passed on `SuperJX.exe`; looked at in 16, 32 and 256 pixels. The owner approved the drawing (variant A) on 2026-12-28. Window icon on Linux and file icon on macOS: not tried, no such system here.
+- **Assumptions**: The VST3 bundle has the icon too, since JUCE sets it for all the formats.
 
 ### TASK-DSN-017: Refine the wordmark letters
 - **Tier**: M

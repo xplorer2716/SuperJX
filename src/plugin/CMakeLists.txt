@@ -14,6 +14,7 @@ juce_add_plugin(SuperJX
     IS_MIDI_EFFECT FALSE
     VST3_CATEGORIES Instrument External
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
+    ICON_BIG "${SUPERJX_ICON}"
     NEEDS_WINDOWS_MIDI_SERVICES FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
@@ -102,6 +103,15 @@ set(SUPERJX_STANDALONE_SOURCES
     "${CMAKE_CURRENT_SOURCE_DIR}/ui/SettingsView.cpp")
 target_sources(SuperJX_Standalone PRIVATE ${SUPERJX_STANDALONE_SOURCES})
 target_compile_definitions(SuperJX_Standalone PRIVATE JUCE_USE_CUSTOM_PLUGIN_STANDALONE_APP=1)
+
+# On Linux, a file has no icon: the program gives it to its window (RQ-BLD-012, DEC-BLD-012)
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    juce_add_binary_data(superjx_icondata
+        HEADER_NAME IconData.h
+        NAMESPACE superjx_icondata
+        SOURCES "${SUPERJX_ICON}")
+    target_link_libraries(SuperJX_Standalone PRIVATE superjx_icondata)
+endif()
 
 # The sources of the JUCE modules are compiled in this target: strict warnings go to our files only (DEC-BLD-004)
 get_target_property(SUPERJX_WARNING_OPTIONS superjx_warnings INTERFACE_COMPILE_OPTIONS)
