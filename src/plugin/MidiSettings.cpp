@@ -22,6 +22,7 @@ constexpr auto outputKey = "output";
 constexpr auto channelKey = "channel";
 constexpr auto transportKey = "transport";
 constexpr auto delayKey = "delayMs";
+constexpr auto lossKey = "confirmLoss";
 constexpr auto sysExName = "sysEx";
 constexpr auto nrpnName = "nrpn";
 constexpr int firstChannel = 1;
@@ -32,7 +33,7 @@ constexpr Milliseconds longestDelay{1000};
 
 } // namespace
 
-// RQ-STA-003, DEC-STA-004
+// RQ-STA-003, RQ-SYC-006, DEC-STA-004, DEC-SYC-005
 std::string toJson(const MidiSettings& settings)
 {
     auto* const object = new juce::DynamicObject();
@@ -43,10 +44,11 @@ std::string toJson(const MidiSettings& settings)
     object->setProperty(channelKey, settings.channel);
     object->setProperty(transportKey, settings.transport == Transport::sysEx ? sysExName : nrpnName);
     object->setProperty(delayKey, static_cast<int>(std::chrono::duration_cast<Milliseconds>(settings.delay).count()));
+    object->setProperty(lossKey, settings.confirmsLoss);
     return juce::JSON::toString(root).toStdString();
 }
 
-// RQ-STA-003, RQ-STA-004, DEC-STA-004
+// RQ-STA-003, RQ-STA-004, RQ-SYC-006, DEC-STA-004, DEC-SYC-005
 std::variant<MidiSettings, SettingsRefusal> midiSettingsFromJson(std::string_view text)
 {
     const auto read = jsonObject(text, formatNumber);
@@ -71,6 +73,12 @@ std::variant<MidiSettings, SettingsRefusal> midiSettingsFromJson(std::string_vie
     if (!delay)
         return SettingsRefusal{wrongValue(delayKey)};
     settings.delay = Milliseconds{*delay};
+    if (root.hasProperty(lossKey)) // a text of an earlier version has none
+    {
+        if (!root[lossKey].isBool())
+            return SettingsRefusal{wrongValue(lossKey)};
+        settings.confirmsLoss = root[lossKey];
+    }
     return settings;
 }
 

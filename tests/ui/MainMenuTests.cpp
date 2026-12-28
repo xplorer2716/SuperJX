@@ -176,7 +176,7 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
             CHECK(bench.menu->getMenuBarNames() == juce::StringArray{"MIDI", "Options"});
             CHECK(textsOf(bench.menu->getMenuForIndex(midiIndex, "MIDI")) ==
                   Texts{"Input", "Output", "Control channel", "Transport", "Delay between messages", "Settings..."});
-            CHECK(textsOf(bench.menu->getMenuForIndex(optionsIndex, "Options")) == Texts{"Window size"});
+            CHECK(textsOf(bench.menu->getMenuForIndex(optionsIndex, "Options")) == Texts{"Window size", "Confirm the loss of edits"});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Input")) == Texts{"None", input.name});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Output")) == Texts{"None", output.name, otherOutput.name});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Control channel")).size() == 16);

@@ -15,6 +15,9 @@ namespace
 using editor::Target;
 
 constexpr char space = ' ';
+constexpr auto unknownNumber = "--";
+constexpr char firstBank = 'A';
+constexpr int patchesInBank = 8;
 
 } // namespace
 
@@ -31,10 +34,28 @@ std::string nameOf(const editor::EditorSession& session, const jx10::ParameterSe
     return name;
 }
 
+// RQ-SYC-001, FACT-VEC-027, FACT-HWT-203
+std::string numberText(Target target, std::optional<int> number)
+{
+    const bool isPatch = target == Target::patch;
+    if (!number || *number < 0 || *number > (isPatch ? editor::highestPatchNumber : editor::highestToneNumber))
+        return unknownNumber;
+    if (!isPatch)
+        return std::to_string(*number + 1);
+    return static_cast<char>(firstBank + *number / patchesInBank) + std::to_string(*number % patchesInBank + 1);
+}
+
 // RQ-GUI-013, RQ-MID-004
 bool isNameAvailable(const editor::EditorSession& session, const jx10::ParameterSet& descriptions, Target target)
 {
     return !session.unavailability({target, descriptions.nameField(editor::levelOf(target)).firstSysexNumber}).has_value();
+}
+
+// RQ-GUI-011: one message or gesture changes one value, a few of them or the name alone; only a whole sound holds more values than the
+// name. The values edited since then are not in it, so that their exact count cannot be expected.
+bool isWholeSound(const editor::SoundChange& change, const jx10::ParameterSet& descriptions)
+{
+    return change.numbers.size() > static_cast<std::size_t>(descriptions.nameField(editor::levelOf(change.target)).length);
 }
 
 // RQ-GUI-009, RQ-TON-003

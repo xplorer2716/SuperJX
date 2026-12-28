@@ -20,6 +20,7 @@ and you can move anything in it.
 
 - Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
 - Works in both directions: what you change on the synthesizer moves in the window too.
+- Patch and Tones chosen in the window or on the synthesizer: their numbers follow in both directions.
 - Changes sent by SysEx, or by NRPN for the Tones only.
 - Copy of a Tone to the other one, and link to edit both together.
 - Envelopes drawn as curves, wave shapes on their keys, fluorescent displays, alpha dial for fine steps.
@@ -32,8 +33,8 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
 ## State of the project
 
-- **Real JX-10**: a test program moved the LPF cutoff of both Tones and sent a complete Patch. The editor itself was only tried
-  with simulated MIDI ports.
+- **Real JX-10**: a test program moved the LPF cutoff of both Tones and sent a complete Patch. The standalone program was tried
+  with one JX-10: choice of the Patch and of the Tones, and changes in both directions.
 - **Windows**: main target. **Linux**: built and tested, without a MIDI device. **macOS**: intended, never tried.
 - **VST3**: built, not tried in a host yet.
 
@@ -86,6 +87,10 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 
 In the standalone program, "MIDI > Settings..." chooses the port of a keyboard or of a controller, and the controllers that move the
 parameters. This port must be another one than the input from the JX-10.
+
+To load another Patch or Tone, click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX asks
+before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of
+the answer of the JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
 
 To rename the Patch or a Tone, double-click on its name. The standalone program remembers its MIDI settings.
 

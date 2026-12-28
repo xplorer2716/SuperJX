@@ -489,7 +489,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.toneTitleHeight` | 28 | Height of the title of a column; value of the mockup |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
-  118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
+  118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1275 of 1408;
   the rest is shared between the sections. No caption is cut.
 - **Scaling model**: one uniform factor for the whole canvas (RQ-DSN-008). Nothing stays fixed in pixels, except the
   character cells of the display, rounded down to whole pixels (ADR-DSN-001).
@@ -572,7 +572,7 @@ place and this size are close to those measured on the larger photograph (FACT-P
 | `display.hazeLevel` | 0.42 | Strength of the haze |
 
 Lines are centred in the height of their glass. Widths follow: main display 2 x (7 + 16 + 13) + 32 x 15 = 552, Tone name
-2 x 13 + 10 x 15 = 176.
+2 x 13 + 14 x 15 = 236.
 
 Deviations from the JX-10, all intended:
 - **Unlit segments**: on a lit JX-10 display they reflect the light of the room, grey or reddish (FACT-PHO-012,
@@ -700,8 +700,8 @@ A component token refers to the semantic token shown.
 | Anatomy | glass, its texture (main display), unlit segments and points, haze, glow, lit segments, lit point of an edited cell; bevelled frame and strips for the main display only; while a name is typed, bar of the cursor at the bottom of a cell, in `display.phosphorCore`, as thick as a segment |
 | States implemented | idle, hover (names), focused (name entry), disabled |
 | Tokens used | tokens of section 2.7, `display.phosphor`, `display.phosphorCore`, `display.unlitSegment`, `display.glass`, `material.dust`, `material.smear` |
-| Variants | main display, raised, of two lines of 32 characters; small flat display: Tone name of one line of 10 characters |
-| Behaviour owner | RQ-GUI-008 to RQ-GUI-012 |
+| Variants | main display, raised, of two lines of 32 characters; small flat display: Tone name of one line of 14 characters. The program number is at the right of the first line, on 2 characters for the Patch and 3 for a Tone; under the pointer, a bar at the bottom of its cells, as that of the cursor, says that a click opens its list |
+| Behaviour owner | RQ-GUI-008 to RQ-GUI-012, RQ-SYC-001 |
 
 ### Connection state
 | Field | Value |

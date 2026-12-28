@@ -1010,12 +1010,12 @@ SCENARIO("Each display has the size of the design system", "[RQ-DSN-007][RQ-DSN-
         {
             const auto boundsOf = [](DisplayKind kind) { return SegmentDisplay(kind).getLocalBounds(); };
             CHECK(boundsOf(DisplayKind::main) == juce::Rectangle<int>(552, 70 + 2 * 7));
-            CHECK(boundsOf(DisplayKind::toneName) == juce::Rectangle<int>(176, 28));
+            CHECK(boundsOf(DisplayKind::toneName) == juce::Rectangle<int>(236, 28));
         }
-        THEN("they have 2 lines of 32 and 1 of 10 characters")
+        THEN("they have 2 lines of 32 and 1 of 14 characters")
         {
             CHECK(measuresOf(DisplayKind::main).rows * measuresOf(DisplayKind::main).columns == 2 * 32);
-            CHECK(measuresOf(DisplayKind::toneName).rows * measuresOf(DisplayKind::toneName).columns == 10);
+            CHECK(measuresOf(DisplayKind::toneName).rows * measuresOf(DisplayKind::toneName).columns == 14);
         }
     }
 }
@@ -1338,8 +1338,8 @@ SCENARIO("A text is shown from the first cell of its line", "[RQ-GUI-008][RQ-GUI
     {
         THEN("what goes beyond its last cell is not shown")
         {
-            CHECK(distance(drawnText(DisplayKind::toneName, "SOFT BRASS", fullScale),
-                           drawnText(DisplayKind::toneName, "SOFT BRASS 2", fullScale)) == 0);
+            CHECK(distance(drawnText(DisplayKind::toneName, "SOFT BRASS PAD", fullScale),
+                           drawnText(DisplayKind::toneName, "SOFT BRASS PAD 2", fullScale)) == 0);
         }
         THEN("a character that a display cannot draw leaves its cell unlit, and the others at their place")
         {

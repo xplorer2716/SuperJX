@@ -28,7 +28,7 @@ constexpr auto bendRange = "patch.common.bendRange";
 constexpr auto bendRangeExtension = "patch.common.bendRangeExtension";
 constexpr auto shift = "patch.upper.chromaticShift";
 constexpr auto portamentoTime = "patch.common.portamentoTime";
-constexpr std::size_t patchControls = 31;
+constexpr std::size_t patchControls = 29;
 constexpr std::size_t patchSize = 53;
 constexpr std::size_t oldPatchSize = 51;
 
@@ -142,7 +142,7 @@ SCENARIO("A Patch without its last two values shows what the others give", "[RQ-
 
 SCENARIO("Each control of the Patch changes its own parameter", "[RQ-GUI-007][RQ-PAT-001][RQ-GUI-003]")
 {
-    GIVEN("the 31 controls")
+    GIVEN("the 29 controls")
     {
         const WindowBench bench;
         const auto& controls = bench.canvas().patch().controls();

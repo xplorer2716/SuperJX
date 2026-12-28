@@ -127,6 +127,29 @@ juce::String name(const midi::PortInfo& port)
 
 } // namespace
 
+SCENARIO("The choice of the confirmation is kept between two runs", "[RQ-SYC-006][DEC-SYC-005]")
+{
+    GIVEN("the confirmation turned off during a first run")
+    {
+        const juce::ScopedJuceInitialiser_GUI gui;
+        const Folder folder;
+        {
+            Run first;
+            first.start(folder.file);
+            first.relay->chooseLossConfirmation(false);
+        }
+        WHEN("a second run starts")
+        {
+            Run second;
+            second.start(folder.file);
+            THEN("it is still off")
+            {
+                CHECK_FALSE(second.relay->confirmsLoss());
+            }
+        }
+    }
+}
+
 SCENARIO("The settings are kept between two runs", "[RQ-STA-003][DEC-STA-004]")
 {
     GIVEN("settings chosen during a first run, which ends without any other step")

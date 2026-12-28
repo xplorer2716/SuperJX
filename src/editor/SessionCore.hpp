@@ -13,6 +13,7 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -32,6 +33,10 @@ namespace superjx::editor
 inline constexpr int lowestChannel = 1;
 inline constexpr int highestChannel = 16;
 
+/// Last numbers, counted from 0, of the internal Patches and of the Tones of the JX-10.
+inline constexpr int highestPatchNumber = 63;
+inline constexpr int highestToneNumber = 99;
+
 /// Received messages that can wait for the message thread. A MIDI cable gives at most 312 useful messages per second (10 bytes
 /// at 31250 baud): this is more than 13 seconds without the message thread, for less than 1 MB. Beyond, the oldest message is
 /// lost, since the last value of a parameter is the one that counts, and the whole sound becomes unconfirmed.
@@ -40,6 +45,10 @@ inline constexpr std::size_t maximumInboxSize = 4096;
 /// Entries of played messages that can wait for the sending thread. Beyond, the output blocks: they are all lost, and "all
 /// notes off" replaces them.
 inline constexpr std::size_t maximumPlayedCount = 4096;
+
+/// Time left to the JX-10 for its whole answer to a Patch chosen in the window. It takes 160 ms, and up to 360 ms after choices in
+/// quick succession.
+inline constexpr std::chrono::milliseconds longestAnswer{500};
 
 /// Values of the sound being edited, with what waits to be sent and to be applied, under one lock. It has no port, no thread
 /// and no clock: the time is an argument. The state changes on the message thread only; what the other threads bring waits
@@ -102,10 +111,23 @@ public:
     /// what to tell. Nothing at all if the transport or the lack of an output prevents it.
     [[nodiscard]] std::optional<std::vector<SoundChange>> sendSound();
 
+    /// Makes the synthesizer load a Patch, forgets what waits to be sent, and gives what to tell: the whole sound is unconfirmed
+    /// until it arrives. Refuses, with nothing to tell, a number that is not from 0 to 63, or without an open output.
+    [[nodiscard]] std::vector<SoundChange> choosePatch(int number);
+
+    /// Makes the synthesizer load a Tone, by its number in the Patch, forgets what waits to be sent for this Tone, and gives
+    /// what to tell. Refuses, with nothing to tell, a target that is not a Tone, a number that is not from 0 to 99, or if the
+    /// transport or the lack of an output prevents it.
+    [[nodiscard]] std::vector<SoundChange> chooseTone(Target tone, int number);
+
+    /// Tells whether this choice of a Patch or of a Tone would lose a change made since the loading, on any side. The Patch comes
+    /// with both Tones.
+    [[nodiscard]] bool wouldLoseEdits(Target chosen) const;
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 
-    /// Last program number received for this target, counted from 0.
+    /// Number of the place loaded last for this target, counted from 0, or nothing if it is not known.
     [[nodiscard]] std::optional<int> program(Target target) const;
 
     /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: at
@@ -211,6 +233,7 @@ private:
         std::vector<Cell> cells; ///< One for each SysEx number.
         std::optional<int> program;
         bool isUnconfirmed = true;
+        bool isEdited = false; ///< Something may have changed since the loading.
     };
 
     /// Change received by NRPN, on a channel from 0 to 15.
@@ -223,6 +246,16 @@ private:
     /// Choice of a Patch by the controller, whose number was sent.
     struct PatchSelection
     {
+        int number = 0;
+    };
+
+    /// Answer expected from the JX-10 to a program change.
+    struct AwaitedAnswer
+    {
+        int number = 0;
+        bool canAskAgain = false;               ///< The Patch was chosen in the window, and asked once only.
+        bool hasBegun = false;                  ///< The number of this Patch has come back.
+        std::optional<midi::TimePoint> limit{}; ///< Unknown until the program change has left.
     };
 
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
@@ -258,10 +291,14 @@ private:
     void play(std::vector<midi::Bytes> together);
     void releaseNotes();
     void selectPatch(int number);
+    [[nodiscard]] std::vector<SoundChange> forgetEarlierPatch(std::optional<int> number, Moment loadedAt);
+    void judgeEdits(Target target, Moment loadedAt) noexcept;
     [[nodiscard]] bool isAssigned(int controller) const noexcept;
     [[nodiscard]] bool isHeld(const SoundChoice& choice) const noexcept;
     [[nodiscard]] std::vector<SoundChange> write(ParameterId parameter, int value, Origin origin);
     void applyHost();
+    void judgeAnswer(midi::TimePoint now);
+    [[nodiscard]] bool isAnswerCut(const AwaitedAnswer& answer) const noexcept;
     [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
     [[nodiscard]] const Sound& soundOf(Target target) const noexcept;
@@ -326,7 +363,8 @@ private:
     NrpnReader controllerNumbers;
     std::vector<ControllerAssignment> assignments;
     std::optional<ParameterId> heldParameter;
-    Moment patchSelectedAt = 0; ///< Reception of the last program change of the controller.
+    std::optional<AwaitedAnswer> awaitedAnswer; ///< Until its limit.
+    Moment patchSelectedAt = 0; ///< Last program change sent, of the window or of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
     bool isMessageLost = false;

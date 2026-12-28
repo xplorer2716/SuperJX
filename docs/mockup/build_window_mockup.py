@@ -35,6 +35,7 @@ CELL, LINE_PITCH, NAME_HEIGHT = (TOKENS["display." + n] for n in ("cellWidth", "
 PORT_LABEL, PORT_NAME, PORT_TOP = (TOKENS["layout." + n] for n in ("portLabelInset", "portNameInset", "stateOffset"))
 GROOVE, EDGE_LIGHT, EDGE_SHADOW = TOKENS["stroke.groove"], TOKENS["material.edgeLight"], TOKENS["material.edgeShadow"]
 GROOVE_EDGE, COLUMN = TOKENS["stroke.grooveEdge"], TOKENS["layout.columnWidth"]
+NAME_COLUMNS = 14  # name and number of a Tone (RQ-GUI-008)
 ROW, ENVELOPE_LINE = TOKENS["layout.rowHeight"], TOKENS["stroke.envelope"]
 FIRST_ROW = TOKENS["layout.headerHeight"] + TOKENS["layout.toneHeaderHeight"]
 out = []
@@ -311,9 +312,11 @@ def is_signed(p):
 
 
 def controls_of(section, level):
-    """Controls of a section; key mode and bend range join their two parameters (RQ-GUI-007)."""
+    """Controls of a section; key mode and bend range join their two parameters, the Tone numbers are beside the names (RQ-GUI-007, RQ-SYC-001)."""
     found, extra = [], {}
     for p in (p for p in DATA if p["section"] == section and p["level"] == level):
+        if p["id"].endswith(".toneNumber"):
+            continue
         if p["id"].endswith("Extension"):
             extra[p["id"].removesuffix("Extension")] = [s["label"] for s in p["steps"][1:]]
         else:
@@ -406,23 +409,23 @@ TONE_B = TONE_A | t(dco1__range=0, dco1__waveform=2, dco1__lfoDepth=80 / 99, dco
 PATCH = {"patch." + k: v for k, v in {
     "common.keyMode": 0, "common.balance": .5, "common.dualDetune": .56, "common.upperSplitPoint": .47, "common.lowerSplitPoint": .46,
     "common.totalVolume": 1, "common.portamentoTime": .1, "common.bendRange": 0, "aftertouch.vibrato": .3, "aftertouch.brilliance": .45,
-    "aftertouch.volume": .1, "upper.toneNumber": .12, "upper.chromaticShift": .5, "upper.keyAssign": 0, "upper.unisonDetune": .5,
-    "upper.hold": 1, "upper.lfoModDepth": .4, "upper.portamento": 0, "upper.bender": 1, "lower.toneNumber": .33,
+    "aftertouch.volume": .1, "upper.chromaticShift": .5, "upper.keyAssign": 0, "upper.unisonDetune": .5,
+    "upper.hold": 1, "upper.lfoModDepth": .4, "upper.portamento": 0, "upper.bender": 1,
     "lower.chromaticShift": .5, "lower.keyAssign": 0, "lower.unisonDetune": .5, "lower.hold": 1, "lower.lfoModDepth": .4,
     "lower.portamento": 0, "lower.bender": 1, "chase.level": .7, "chase.mode": 0, "chase.time": .35, "chase.play": 0}.items()}
 
 
-def tone(x, letter, side, name, colour, values):
-    """Column of a Tone: title, letter, name, sections (RQ-GUI-001, RQ-GUI-002, RQ-DSN-006)."""
+def tone(x, letter, side, name, number, colour, values):
+    """Column of a Tone: title, letter, name, number, sections (RQ-GUI-001, RQ-GUI-002, RQ-DSN-006, RQ-SYC-001)."""
     y = 128
     add(f'<g id="tone-{letter.lower()}">')
     name_of_tone = f"{side} [{letter}]"
     text(x + 9, y + 23.5, name_of_tone, 18, colour, "start", 700, 0)
     line = x + 9 + width_of(name_of_tone, 18) + 1 + TOKENS["layout.titleGap"]
-    left = x + COLUMN - 12 - 2 * PADDING - 10 * CELL
-    window(left, y + 3, 2 * PADDING + 10 * CELL, NAME_HEIGHT)
-    vfd(left + PADDING, y + 7, name, 10, CELL)
-    add(f'<path d="M{line:.1f} {y + 17}H{x + 452}" stroke="{colour}" stroke-width="1"/>')
+    left = x + COLUMN - 12 - 2 * PADDING - NAME_COLUMNS * CELL
+    window(left, y + 3, 2 * PADDING + NAME_COLUMNS * CELL, NAME_HEIGHT)
+    vfd(left + PADDING, y + 7, f"{name:<12}{number:02}", NAME_COLUMNS, CELL)
+    add(f'<path d="M{line:.1f} {y + 17}H{left - 16}" stroke="{colour}" stroke-width="1"/>')
     colours = {"": colour}
     shapes = {f"ENV-{i}": [values[f"tone.env{i}.{k}"] for k in ("attack", "decay", "sustain", "release")] for i in (1, 2)}
     row(x, COLUMN, FIRST_ROW, ["DCO-1", "DCO-2", "DCO MOD"], "tone", values, colours)
@@ -451,7 +454,7 @@ def header():
     side, width = BEVEL + STRIP + PADDING, 2 * (BEVEL + STRIP + PADDING) + 32 * CELL
     x, y = 648 - width // 2, 24 - BEVEL
     bezel(x, y, width, GLASS_HEIGHT + 2 * BEVEL, BEVEL, STRIP)
-    vfd(x + side, 36, "STEREO POLYSYNTH 2", 32, CELL)
+    vfd(x + side, 36, f"{'STEREO POLYSYNTH 2':<30}A1", 32, CELL)
     vfd(x + side, 36 + LINE_PITCH, f"{'B DCO1 LFO MOD DEPTH':<30}80", 32, CELL)
     cx, cy = 1016, 60
     add(f'<ellipse cx="{cx + 2}" cy="{cy + 4}" rx="48" ry="47" fill="$surface.groove$" opacity="{SHADOW}" filter="url(#soft)"/>'
@@ -531,8 +534,8 @@ def build():
     groove(118)
     groove(670)
     header()
-    tone(16, "B", "LOWER", "WARM PAD", BLUE, TONE_B)
-    tone(768, "A", "UPPER", "SOFT BRASS", ORANGE, TONE_A)
+    tone(16, "B", "LOWER", "WARM PAD", 34, BLUE, TONE_B)
+    tone(768, "A", "UPPER", "SOFT BRASS", 13, ORANGE, TONE_A)
     commands()
     add('<g id="patch">')
     row(16, 1408, 682, ["KEYS", "LOWER [B]", "UPPER [A]", "PERFORMANCE", "CHASE PLAY"], "patch", PATCH,

@@ -87,7 +87,7 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN the host gives back a saved state, SuperJX SHALL select the MIDI input, the MIDI output, the control channel and the transport that were saved with it.
-- **Rationale**: Without a port and a channel, the sound cannot be sent on reload (D3). The system identifier of a port can change with the USB socket or the computer, so its name is saved too.
+- **Rationale**: Without a port and a channel, the sound cannot be sent on reload (D3). The system identifier of a port can change with the USB socket or the computer, so its name is saved too. The choice of the confirmation is saved with them (RQ-SYC-006).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a state saved with an output and channel 5, When it is loaded, Then this output is opened and the messages use channel 5.

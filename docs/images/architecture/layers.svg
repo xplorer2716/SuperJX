@@ -1518,28 +1518,8 @@ z
     </g>
    </g>
    <g id="text_16">
-    <!-- 74 files -->
+    <!-- 76 files -->
     <g style="fill: #52606d" transform="translate(148.335742 85.948535) scale(0.075 -0.075)">
-     <use xlink:href="#DejaVuSans-1a"/>
-     <use xlink:href="#DejaVuSans-17" transform="translate(63.625 0)"/>
-     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
-     <use xlink:href="#DejaVuSans-13af" transform="translate(159.03125 0)"/>
-     <use xlink:href="#DejaVuSans-4f" transform="translate(222.015625 0)"/>
-     <use xlink:href="#DejaVuSans-48" transform="translate(249.796875 0)"/>
-     <use xlink:href="#DejaVuSans-56" transform="translate(311.328125 0)"/>
-    </g>
-   </g>
-   <g id="text_17">
-    <g id="patch_9">
-     <path d="M 91.526953 382.725 
-L 98.248828 382.725 
-L 98.248828 373.275 
-L 91.526953 373.275 
-z
-" style="fill: #ffffff"/>
-    </g>
-    <!-- 6 -->
-    <g style="fill: #1f2933" transform="translate(92.501953 379.948242) scale(0.075 -0.075)">
      <defs>
       <path id="DejaVuSans-19" d="M 2113 2584 
 Q 1688 2584 1439 2293 
@@ -1572,6 +1552,26 @@ Q 3103 4656 3366 4563
 z
 " transform="scale(0.015625)"/>
      </defs>
+     <use xlink:href="#DejaVuSans-1a"/>
+     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(127.25 0)"/>
+     <use xlink:href="#DejaVuSans-13af" transform="translate(159.03125 0)"/>
+     <use xlink:href="#DejaVuSans-4f" transform="translate(222.015625 0)"/>
+     <use xlink:href="#DejaVuSans-48" transform="translate(249.796875 0)"/>
+     <use xlink:href="#DejaVuSans-56" transform="translate(311.328125 0)"/>
+    </g>
+   </g>
+   <g id="text_17">
+    <g id="patch_9">
+     <path d="M 91.526953 382.725 
+L 98.248828 382.725 
+L 98.248828 373.275 
+L 91.526953 373.275 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- 6 -->
+    <g style="fill: #1f2933" transform="translate(92.501953 379.948242) scale(0.075 -0.075)">
      <use xlink:href="#DejaVuSans-19"/>
     </g>
    </g>
@@ -1776,17 +1776,17 @@ z
    </g>
    <g id="text_26">
     <g id="patch_18">
-     <path d="M 272.514062 199.725 
-L 284.007812 199.725 
-L 284.007812 190.275 
-L 272.514062 190.275 
+     <path d="M 272.429687 199.725 
+L 283.923437 199.725 
+L 283.923437 190.275 
+L 272.429687 190.275 
 z
 " style="fill: #ffffff"/>
     </g>
-    <!-- 26 -->
-    <g style="fill: #1f2933" transform="translate(273.489062 196.948242) scale(0.075 -0.075)">
+    <!-- 27 -->
+    <g style="fill: #1f2933" transform="translate(273.404687 196.948242) scale(0.075 -0.075)">
      <use xlink:href="#DejaVuSans-15"/>
-     <use xlink:href="#DejaVuSans-19" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-1a" transform="translate(63.625 0)"/>
     </g>
    </g>
    <g id="text_27">
@@ -1819,40 +1819,17 @@ z
    </g>
    <g id="text_29">
     <g id="patch_21">
-     <path d="M 148.364063 140.725 
-L 159.857813 140.725 
-L 159.857813 131.275 
-L 148.364063 131.275 
+     <path d="M 148.266797 140.725 
+L 159.760547 140.725 
+L 159.760547 131.275 
+L 148.266797 131.275 
 z
 " style="fill: #ffffff"/>
     </g>
-    <!-- 10 -->
-    <g style="fill: #1f2933" transform="translate(149.339063 137.948242) scale(0.075 -0.075)">
-     <defs>
-      <path id="DejaVuSans-13" d="M 2034 4250 
-Q 1547 4250 1301 3770 
-Q 1056 3291 1056 2328 
-Q 1056 1369 1301 889 
-Q 1547 409 2034 409 
-Q 2525 409 2770 889 
-Q 3016 1369 3016 2328 
-Q 3016 3291 2770 3770 
-Q 2525 4250 2034 4250 
-z
-M 2034 4750 
-Q 2819 4750 3233 4129 
-Q 3647 3509 3647 2328 
-Q 3647 1150 3233 529 
-Q 2819 -91 2034 -91 
-Q 1250 -91 836 529 
-Q 422 1150 422 2328 
-Q 422 3509 836 4129 
-Q 1250 4750 2034 4750 
-z
-" transform="scale(0.015625)"/>
-     </defs>
+    <!-- 11 -->
+    <g style="fill: #1f2933" transform="translate(149.241797 137.948242) scale(0.075 -0.075)">
      <use xlink:href="#DejaVuSans-14"/>
-     <use xlink:href="#DejaVuSans-13" transform="translate(63.625 0)"/>
+     <use xlink:href="#DejaVuSans-14" transform="translate(63.625 0)"/>
     </g>
    </g>
   </g>

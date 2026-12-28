@@ -42,17 +42,20 @@ Added to the AGNOS process.
   end or by running something.
 - Correct blocking defects before the merge. Tell the owner of the others, and of any correction not verified again.
 
-## Windows (RQ-BLD-001, TASK-PRC-001)
+## Windows (RQ-BLD-001, TASK-PRC-001, TASK-PRC-007)
 
 - Git Bash turns an argument or a variable that starts with `/` into a path: write `-MP4`, not `/MP4`.
 - Never name a source or test folder `build`: `.gitignore` excludes it.
 - A `cd` stays in effect: use `( cd <folder> && ... )`.
+- Set `PYTHONUTF8=1` for the Python scripts, which spoil « » otherwise. A whole file changed in `git diff --stat` has CRLF line ends: put LF back.
+- Clean copy: the path of JUCE is `FETCHCONTENT_SOURCE_DIR_JUCE` in `build/core/CMakeCache.txt`.
 
-## C++ and JUCE traps (RQ-BLD-005, TASK-PRC-002, TASK-PRC-004)
+## C++ and JUCE traps (RQ-BLD-005, TASK-PRC-002, TASK-PRC-004, TASK-PRC-007)
 
 - `std::back_inserter` needs `<iterator>`. Deprecated functions are errors, such as `AffineTransform::getScaleFactor()`.
 - Write `juce::Slider::SliderLayout` in full in a `LookAndFeel`.
 - Cast the difference of two colour channels, an `int`, before it becomes a `float`.
+- Before naming a constant in a header, search the name in `tests/`: the same name there is ambiguous.
 - RQ-DSN-010 refuses `x / 2` inside a drawing call: name the result first.
 - "File not found" in the editor on a new C++ file is a wrong error: only the build counts.
 - GCC refuses what MSVC accepts: give a new aggregate member an explicit default, such as `wave{}`; write a loop on pairs

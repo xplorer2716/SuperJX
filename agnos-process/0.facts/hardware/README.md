@@ -84,3 +84,43 @@ The standalone program was given about 550 changes per second for 28 s, on 8 sli
 stopped at once on known values; it sent them by SysEx with its delay of 20 ms, the last value of each parameter only. The JX-10, on which
 nobody played, then showed the last value of all 8: VCF cutoff 99, 77 and 70, 54; VCF envelope 29, 22; LFO rate 47, 36; ENV 2 decay 81, 63;
 VCF resonance 17, 13; ENV 1 decay 52, 40; DCO2 level 88, 68. The owner compared them with the window, a gap of one being accepted.
+
+## Trial of the program numbers on 2026-12-28
+JX-10 of the owner through "Babyface Midi Port 1", control channel 1. A small program outside of the project sent the messages below and
+wrote down the answers; the owner read the display.
+
+## Program change sent to the JX-10
+- A program change from 0 to 63 on the control channel (`C0H` for channel 1) loads the internal Patch. About 80 ms later, the JX-10
+  answers as when a Patch is chosen on the panel: controller 7, then PGR and APR of the Patch, of Tone A and of Tone B, complete
+  160 ms after the sending. It does not send the program change back, whereas a choice on the panel ends with it.
+- The program change of the Patch already in use gives the same whole answer, and loads the Patch again: Tone A, changed before by its
+  number, came back to the Tone of the Patch.
+- In Patch edit mode, the answer is the same; the JX-10 shows the new Patch, A3, and stays in edit mode.
+- Three program changes sent 50 ms apart were all answered, in order. The answer to the second began 180 ms after its sending, and that to
+  the third 280 ms after its own: an answer can therefore arrive after a later program change was sent.
+- The number 64, first Patch of the cartridge, had no answer. Whether a cartridge was present was not noted.
+
+## Tone numbers sent to the JX-10
+- An IPR message of the Patch with `1DH` (Tone A) or `26H` (Tone B) loads this Tone. The JX-10 answers with its PGR about 40 ms later, then
+  its APR, complete after 65 ms. The other Tone and the Patch are not sent.
+- The value 99 loads the Tone 99, counted from 0. The values 100 and 127 are answered with the number 99 and the same Tone.
+
+## Program numbers in PGR messages sent to the JX-10
+A PGR message of 10 bytes, for the Patch then for Tone A, had no answer within 2 s with the normal display; its effect on the display was not
+read. The number of the Patch and that of the Tones are therefore chosen by the two ways above.
+
+## Bank and number of a Patch
+The number 0 is shown as A1 and the number 2 as A3.
+
+## Answers cut by the computer or the interface
+- On the same day, the answer to a program change was sometimes cut before it reached SuperJX: the rest came at the next choice, or never.
+  A small program without a window received 100 whole answers out of 100, with 0.3 s between them. SuperJX, which chose the Patches itself, received 97 whole
+  answers out of 99; with choices made in its menus, 4 of 33 were cut.
+- The receiving function of SuperJX took 0.7 ms at most. In most of the cut answers, the first messages came together, about 25 ms late.
+- In the small program, cut answers appeared when its receiving function was held for 30 ms or more, not for 15 ms or less. A limit of the
+  memory of the interface or of its driver is supposed, not proved.
+- Later on the same day, no answer was cut in 231 choices made by SuperJX itself, 71 of them while its window was captured without pause, and 60 with a
+  receiving function held for 60 ms at one number message in four. The hold is thus not enough to cut an answer, and the cause is not known.
+- The computer was a VMware virtual machine, to which the USB interface, an RME Babyface Pro, was given. The owner supposes that this sharing
+  causes the delay. No trial was made on a computer without a virtual machine.
+- The choice of the same Patch again gave the whole answer.

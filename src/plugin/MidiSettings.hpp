@@ -19,6 +19,7 @@ struct MidiSettings
     int channel = 1;
     editor::Transport transport = editor::Transport::sysEx;
     midi::Duration delay = midi::defaultDelay;
+    bool confirmsLoss = true; ///< Asks before a choice of a Patch or of a Tone that loses edits.
 
     bool operator==(const MidiSettings&) const = default;
 };

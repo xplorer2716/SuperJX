@@ -108,20 +108,20 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-007: Patch area
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show every Patch parameter below the columns, in the sections KEYS, LOWER [B], UPPER [A], PERFORMANCE and CHASE PLAY, from left to right, with one control for the key mode and one for the bend range.
-- **Rationale**: Specification P1. The key mode and the bend range are each spread over two parameters (FACT-VEC-246, FACT-VEC-218, FACT-VEC-219), a detail of the messages that the user must not see: the 33 parameters give 31 controls. Order and names of the sections chosen by the owner on 2026-12-28, with the captions SPLU and SPLL for the split points of the Upper and Lower parts.
+- **Statement**: SuperJX SHALL show every Patch parameter below the columns, in the sections KEYS, LOWER [B], UPPER [A], PERFORMANCE and CHASE PLAY, from left to right, except the Tone numbers, with one control for the key mode and one for the bend range.
+- **Rationale**: Specification P1. The key mode and the bend range are each spread over two parameters (FACT-VEC-246, FACT-VEC-218, FACT-VEC-219), a detail of the messages that the user must not see: with the Tone numbers beside the Tone names (RQ-SYC-003), the 33 parameters give 29 controls. Order and names of the sections chosen by the owner on 2026-12-28, with the captions SPLU and SPLL for the split points of the Upper and Lower parts.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the parameter descriptions, When the window is built, Then the area holds 31 controls that cover the 33 Patch parameters.
+  - Given the parameter descriptions, When the window is built, Then the area holds 29 controls that cover the Patch parameters other than the two Tone numbers.
   - Given the key mode control, When it is shown, Then it offers Dual, Split, Whole Upper, Whole Lower, X-Fade and T-Voice.
   - Given the split points, When they are shown, Then that of the Lower part has the caption SPLL and that of the Upper part, on its right, SPLU.
   - Given the area, When it is drawn, Then the key captions of PERFORMANCE use `accent.patch`, those of KEYS and CHASE PLAY `accent.function`, those of UPPER [A] `accent.toneA` and those of LOWER [B] `accent.toneB`.
-- **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-DSN-003, ADR-DSN-001
+- **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-SYC-003, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-008: Names on the fluorescent display
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show the Patch name on the first line of a fluorescent display of two lines of 32 characters, and each Tone name on a fluorescent display of 10 characters in the header of its column.
+- **Statement**: SuperJX SHALL show the Patch name on the first line of a fluorescent display of two lines of 32 characters, and each Tone name on a fluorescent display of 14 characters in the header of its column, the last characters of these lines being those of the program numbers (RQ-SYC-001).
 - **Rationale**: The JX-10 has one line of 32 characters (FACT-VEC-308), where the names and the edited parameter replace each other (FACT-VEC-139, FACT-VEC-107). A second line avoids it, and the Tone name stays next to what it names.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -163,6 +163,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given a Tone name being typed, When an eleventh character or a character outside `20H` to `7EH` is typed, Then it is not added.
   - Given a name being typed, When a lower case letter is typed, Then its capital is added (FACT-VEC-119).
   - Given a name being typed, When Escape is pressed, Then the earlier name is shown and nothing is sent.
+  - Given a name being typed, When the whole Tone or Patch that has this name is replaced, by the JX-10 or in SuperJX, Then the entry is given up, the new name is shown and nothing typed is sent.
 - **Dependencies**: RQ-TON-004, RQ-PAT-005, RQ-GUI-008, RQ-DSN-005, ADR-DSN-001
 
 ### RQ-GUI-012: Connection state

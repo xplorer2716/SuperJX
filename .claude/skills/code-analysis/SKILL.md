@@ -37,4 +37,5 @@ cmake --build <folder> -j3 && ctest --test-dir <folder> -j4
 ## Known limits
 
 - The headers of JUCE and Catch2 are not read: Cppcheck 2.13 stops at their macros. A fault that depends on them is not seen.
+- Cppcheck 2.23 gives 13 wrong `uninitMemberVarNoCtor` findings, on aggregates always created with all their values; 2.13 does not.
 - With the project's compilation database, six test files were skipped for this reason: the script does not use it.
