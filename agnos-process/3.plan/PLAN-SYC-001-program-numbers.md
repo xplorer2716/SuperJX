@@ -51,7 +51,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-004: Try the numbers on the JX-10
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: The standalone program and the JX-10 of the owner, connected by the Babyface: choices in the window, then on the panel.
 - **Requirement refs**: RQ-SYC-001 to RQ-SYC-005
 - **ADR refs**: ADR-SYC-001
@@ -60,5 +60,5 @@ This plan implements the tasks in the format specified below.
   - Given a Patch chosen on the panel, When the window is read, Then it shows the number and the names of the JX-10.
 - **Dependencies**: TASK-SYC-003
 - **Assignee**: AI, with the owner for the panel
-- **Verification**: 2026-12-28, standalone program and JX-10, SysEx: `--` at the start; Patch A2, then Tone 12 for A, shown with the names, numbers and values received; after an edit, the question comes, "Cancel" keeps all, "Load Patch A1" loads; without the confirmation, no question. NRPN: names greyed, Patch list open. Some answers of the JX-10 are cut before SuperJX (FACT-HWT-204); the same choice again repairs it. Left: a Patch chosen on the panel, by the owner.
+- **Verification**: 2026-12-28, standalone program and JX-10, SysEx: `--` at the start; Patch A2, then Tone 12 for A, shown with the names, numbers and values received; after an edit, the question comes, "Cancel" keeps all, "Load Patch A1" loads; without the confirmation, no question. NRPN: names greyed, Patch list open. Some answers of the JX-10 are cut before SuperJX (FACT-HWT-204); the same choice again repairs it. Patch A3 chosen on the panel by the owner: the owner reports that the window shows it.
 - **Assumptions**: No automatic second request after a cut answer: it would load the sound again, which the owner has to decide.
