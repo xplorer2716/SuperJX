@@ -284,7 +284,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 ### RQ-STA-018: Separation from the hosted plugin
 - **Category**: Functional
 - **EARS Type**: State-driven
-- **Statement**: WHILE SuperJX runs in a VST3 host, it SHALL neither read nor write the settings of the standalone application, show its menu bar, open a port that neither the user nor the project has chosen, nor open a window of its own.
+- **Statement**: WHILE SuperJX runs in a VST3 host, it SHALL neither read nor write the settings of the standalone application, show its menu bar, open a port that neither the user nor the project has chosen, nor open a window of its own, except those that the user asks for in RQ-GUI-022 and RQ-GUI-023.
 - **Rationale**: Asked by the owner on 2026-12-24: what is made for the application must respect the constraints of a plugin. A host creates plugins to scan them, several at a time in one process, on a computer that may not be that of the project: settings shared between them would open the same port twice, or a port that the project does not name. In a host, these settings belong to the project (RQ-DAW-007), and a modal window can freeze it (DEC-GUI-005).
 - **Priority**: Must
 - **Acceptance Criteria**:

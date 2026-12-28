@@ -23,6 +23,7 @@ configure_file(Version.cpp.in "${CMAKE_CURRENT_BINARY_DIR}/Version.cpp" @ONLY)
 
 set(SUPERJX_PLUGIN_SOURCES
     "${CMAKE_CURRENT_BINARY_DIR}/Version.cpp"
+    ComponentList.cpp
     ControllerSettings.cpp
     HostMailbox.cpp
     HostParameters.cpp
@@ -32,6 +33,8 @@ set(SUPERJX_PLUGIN_SOURCES
     Processor.cpp
     ProjectState.cpp
     SessionRelay.cpp
+    ui/AboutView.cpp
+    ui/AboutWindow.cpp
     ui/AlphaDial.cpp
     ui/Blur.cpp
     ui/Canvas.cpp
@@ -45,10 +48,12 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/ControlSections.cpp
     ui/Controls.cpp
     ui/CopyMenu.cpp
+    ui/DependenciesView.cpp
     ui/DisplayLayout.cpp
     ui/EditorWindow.cpp
     ui/EnvelopeDisplay.cpp
     ui/EnvelopeShape.cpp
+    ui/InfoWindow.cpp
     ui/MainMenu.cpp
     ui/PlotDisplay.cpp
     ui/Fonts.cpp

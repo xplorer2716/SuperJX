@@ -366,7 +366,7 @@ TASK-BLD-008|29-40|Done|Link the static Windows runtime
 TASK-BLD-009|41-52|Done|Generate the component inventory
 TASK-BLD-010|53-64|Done|Draw the program icon
 TASK-DSN-017|65-76|Done|Refine the wordmark letters
-TASK-GUI-016|77-88|Not Started|Add the About window
+TASK-GUI-016|77-88|In Progress|Add the About window
 TASK-CIN-004|89-100|Not Started|Write the delivery actions
 TASK-CIN-005|101-112|Not Started|Generate the delivery workflows
 TASK-DOC-007|113-124|Not Started|Document the release procedure

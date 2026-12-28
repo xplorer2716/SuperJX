@@ -726,7 +726,7 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | About: wordmark with the line below it; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
 | States implemented | idle, hover, pressed, focused (addresses and key) |
-| Tokens used | `surface.panel`, `surface.key`, `surface.keyLight`, `surface.keyEdge`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, the tokens of the component "Wordmark", `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
+| Tokens used | `surface.panelDark` for the background, where the addresses have the contrast of a text, `surface.key`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, `stroke.focus` for the line below an address pointed at or focused, the tokens of the component "Wordmark", `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
 | Variants | none; the same in a host and in the standalone application. Not scaled with the canvas, like the settings window |
 | Behaviour owner | RQ-GUI-022, RQ-GUI-023 |
 
@@ -765,6 +765,7 @@ A component token refers to the semantic token shown.
 | `accent.toneA` / `accent.toneB` / `accent.patch` / `accent.transfer` | `surface.key` | 4.5 | 6.7 / 6.8 / 10.4 / 5.4 |
 | `accent.toneA` | `surface.panel` | 3 | 3.6 |
 | `accent.toneB` | `surface.panelLight` / `surface.panel` | 3 | 3.0 / 3.6 |
+| `accent.toneB` | `surface.panelDark` | 4.5 | 4.6 |
 | `display.phosphorCore` | `display.glass` | 4.5 | 15.4 |
 | `border.control` | `surface.panelLight` / `surface.panel` / `surface.groove` | 3 | 3.1 / 3.7 / 10.9 |
 | `text.disabled` | `surface.panelLight` / `surface.panel` | 3 | 3.1 / 3.7 |

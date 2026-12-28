@@ -44,6 +44,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Controller input in the standalone program, for a keyboard, a controller or a DAW: notes, controllers, program changes and
   clock are sent to the JX-10 at once, on a channel of their own if needed. The SysEx and NRPN parameter messages of a controller
   change the sound, the window and the JX-10.
+- About window, from the menu "Help" of the standalone program and from the end of the menu of the connection state: version,
+  addresses, licence, and the list of the third-party components.
+- Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
+- Icon of the standalone program.
+- On Windows, no Microsoft runtime to install.
 - Window "MIDI > Settings..." in the standalone program: the three ports, the channels, the transport, the delay, "all notes off"
   before what would leave a note held, and a controller for each of the 117 parameters.
 - The changes made on the JX-10 are followed by NRPN too.
