@@ -349,6 +349,47 @@ SCENARIO("A choice that would lose an edit is confirmed first", "[RQ-SYC-005][RQ
     }
 }
 
+SCENARIO("A number picked in the list opens the question", "[RQ-SYC-005][DEC-SYC-004]")
+{
+    GIVEN("an edit, and the list of the Patches open")
+    {
+        NumberBench bench;
+        bench.edit(Target::toneB);
+        const auto last = [&] { return bench.canvas().getChildComponent(bench.canvas().getNumChildComponents() - 1); };
+        const int children = bench.canvas().getNumChildComponents();
+        auto& display = bench.display(Target::patch);
+        click(display, display.numberArea().toFloat().getCentre());
+        REQUIRE(bench.canvas().getNumChildComponents() == children + 1);
+        // The second Patch of the first bank
+        const auto press = [](juce::Component* menu, int key) { menu->keyPressed(juce::KeyPress(key)); };
+        auto* const list = last();
+        press(list, juce::KeyPress::downKey);
+        press(list, juce::KeyPress::rightKey);
+        auto* const bank = last();
+        REQUIRE(bank != list);
+        press(bank, juce::KeyPress::downKey);
+        press(bank, juce::KeyPress::returnKey);
+        WHEN("the choice is applied")
+        {
+            WindowBench::runPending();
+            THEN("the question is shown, and nothing changes")
+            {
+                CHECK(bench.canvas().getNumChildComponents() == children + 1);
+                CHECK(bench.numbers() == Texts{"A1", "11", "10"});
+            }
+        }
+        WHEN("the window closes before")
+        {
+            bench.window.reset();
+            WindowBench::runPending();
+            THEN("nothing changes")
+            {
+                CHECK(bench.relay->session().program(Target::patch) == 0);
+            }
+        }
+    }
+}
+
 SCENARIO("The choice of the confirmation is kept with the settings", "[RQ-SYC-006][DEC-SYC-005]")
 {
     GIVEN("the confirmation turned off")

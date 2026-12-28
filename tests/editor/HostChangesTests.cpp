@@ -286,6 +286,19 @@ SCENARIO("The session holds the changes of the host with or without an output", 
                 CHECK(recorder.changes == told);
             }
         }
+        WHEN("the host has changed a value that is not read yet, while an output is blocked")
+        {
+            ports.blockSending(output.identifier);
+            session.chooseOutput(output.identifier);
+            host.changes(HostValue{resonanceB, 80});
+            REQUIRE(ports.waitUntilSendBlocked(output.identifier, timeLimit));
+            host.changes(HostValue{cutoffA, 81});
+            THEN("the choice of a Tone A would lose it (RQ-SYC-005)")
+            {
+                CHECK(session.wouldLoseEdits(Target::toneA));
+            }
+            ports.releaseSending(output.identifier);
+        }
         WHEN("the message thread reads while an output is blocked")
         {
             ports.blockSending(output.identifier);
@@ -301,6 +314,31 @@ SCENARIO("The session holds the changes of the host with or without an output", 
                 CHECK_FALSE(isRead);
                 CHECK(ports.waitUntilSent(output.identifier, 2, timeLimit));
                 CHECK(ports.sent(output.identifier) == std::vector<midi::Bytes>{ipr(resonanceB, 80), ipr(resonanceB, 81)});
+            }
+        }
+    }
+}
+
+SCENARIO("A Patch chosen drops the changes of the host that are not read yet", "[RQ-SYC-002][RQ-SYC-005]")
+{
+    GIVEN("a change of the host for a Tone")
+    {
+        HostBench bench;
+        bench.host.changes(HostValue{resonanceB, 80});
+        WHEN("a Patch is chosen")
+        {
+            REQUIRE_FALSE(bench.core.choosePatch(2).empty());
+            THEN("its program change leaves alone")
+            {
+                CHECK(bench.sendAll() == std::vector<midi::Bytes>{{0xC0, 2}});
+            }
+        }
+        WHEN("this Tone is chosen")
+        {
+            REQUIRE_FALSE(bench.core.chooseTone(Target::toneB, 17).empty());
+            THEN("its number leaves alone")
+            {
+                CHECK(bench.sendAll() == std::vector<midi::Bytes>{ipr({Target::patch, 0x26}, 17)});
             }
         }
     }

@@ -398,6 +398,16 @@ SCENARIO("The session knows what a choice would lose", "[RQ-SYC-005][DEC-SYC-003
                 CHECK(bench.losses() == Flags{true, true, false});
             }
         }
+        WHEN("a Tone alone is chosen on the panel")
+        {
+            bench.receive(pgr(Target::toneA, tone18));
+            bench.receive(apr(Target::toneA, soundValue));
+            (void)bench.apply();
+            THEN("the Patch was edited, since it holds the number")
+            {
+                CHECK(bench.losses() == Flags{true, false, false});
+            }
+        }
         WHEN("a name is entered")
         {
             REQUIRE_FALSE(bench.core.setName(Target::patch, "MY PATCH").empty());
@@ -487,6 +497,76 @@ SCENARIO("A Patch whose answer is cut is asked a second time", "[RQ-SYC-007][DEC
     }
 }
 
+SCENARIO("An edit made before the answer of the JX-10 is not forgotten", "[RQ-SYC-005][RQ-SYC-007][DEC-SYC-003]")
+{
+    GIVEN("a Patch just chosen, in the window or by the controller")
+    {
+        AskingBench bench;
+        const bool isChosenHere = GENERATE(true, false);
+        CAPTURE(isChosenHere);
+        if (!isChosenHere)
+        {
+            bench.core.receiveController(bench.core.startController(), programChange(patchA3));
+            (void)bench.apply();
+            REQUIRE(bench.startSending() == Messages{programChange(patchA3)});
+            bench.endSending();
+        }
+        WHEN("a value is edited and sent, then the answer arrives whole")
+        {
+            bench.userSets(cutoffA, editedValue);
+            REQUIRE(bench.core.next(bench.now).messages == Messages{ipr(cutoffA, editedValue)});
+            bench.endSending();
+            bench.load(patchA3);
+            THEN("the next choice would lose it")
+            {
+                CHECK(bench.losses() == Flags{true, true, false});
+            }
+        }
+        WHEN("a value is edited and sent, then the answer is cut")
+        {
+            bench.userSets(cutoffA, editedValue);
+            REQUIRE(bench.core.next(bench.now).messages == Messages{ipr(cutoffA, editedValue)});
+            bench.endSending();
+            bench.receiveCutAnswer(patchA3);
+            THEN("the Patch is not asked again")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("a Tone is chosen, then the answer is cut")
+        {
+            REQUIRE_FALSE(bench.core.chooseTone(Target::toneA, tone18).empty());
+            REQUIRE(bench.core.next(bench.now).messages == Messages{ipr(upperTone, tone18)});
+            bench.endSending();
+            bench.receiveCutAnswer(patchA3);
+            THEN("the Patch is not asked again")
+            {
+                CHECK(bench.sendAll().empty());
+            }
+        }
+    }
+}
+
+SCENARIO("A choice of the controller without an output does not keep later edits", "[RQ-SYC-005]")
+{
+    GIVEN("a Patch chosen by the controller while no output is open, then an edit")
+    {
+        LoadedBench bench;
+        bench.core.stopOutput();
+        bench.core.receiveController(bench.core.startController(), programChange(patchA3));
+        (void)bench.apply();
+        bench.userSets(cutoffA, editedValue);
+        WHEN("a whole Patch is received")
+        {
+            bench.load(patchA3);
+            THEN("nothing would be lost")
+            {
+                CHECK(bench.losses() == Flags{false, false, false});
+            }
+        }
+    }
+}
+
 SCENARIO("A Patch is not asked again after another action", "[RQ-SYC-007]")
 {
     GIVEN("a Patch chosen in the window, whose answer is cut")
@@ -551,6 +631,14 @@ SCENARIO("A Patch is not asked again after another action", "[RQ-SYC-007]")
             THEN("nothing leaves")
             {
                 CHECK(bench.sendAll().empty());
+            }
+        }
+        WHEN("the whole sound is sent")
+        {
+            REQUIRE(bench.core.sendSound().has_value());
+            THEN("it is not sent again")
+            {
+                CHECK_FALSE(isAskedAgain());
             }
         }
         WHEN("the output is closed, then opened")
