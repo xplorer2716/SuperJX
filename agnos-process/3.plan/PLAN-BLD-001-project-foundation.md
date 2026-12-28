@@ -160,3 +160,19 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI, except the reading on the JX-10
 - **Verification**: 3 tests failed before the code; then `plugin` 361 of 361, clean copy of `core` 204 of 204, none skipped. In a first run beside another build, the test of the 5 ms delay failed; alone, it passed 5 times of 5. On the JX-10 of the owner: 44 and 31 sent from the window are read F4 and E3; I-H2 chosen again gives 7 and 38 in the window, whose texts E1 and B3 are proved by `ParameterSetTests.cpp`.
 - **Assumptions**: The range keeps the notes of the MKS-70, A0 to C8, wider than the E1 to G7 of the keyboard of the JX-10 (FACT-VEC-067): what the JX-10 does with a note outside its keyboard is not known. A project saved by an earlier build keeps its numbers, now read as other notes. For the same reason, two lines of `tests/plugin/host_parameters.txt` change (RQ-DAW-003): no version is published.
+
+### TASK-PRM-003: Correct the DCO waveform values
+- **Tier**: M
+- **Status**: Done
+- **Description**: The values `20H` and `60H` of the waveform of both DCOs are Square and Saw, not the reverse, in the description, on the keys, in the host and in the starting sound. Defect found by the owner, who approved the task on 2026-12-28.
+- **Requirement refs**: RQ-PRM-002, RQ-GUI-003, RQ-GUI-020, RQ-MID-014, RQ-DAW-003
+- **ADR refs**: ADR-PRM-001 (DEC-PRM-001, DEC-PRM-006)
+- **Acceptance Criteria**:
+  - Given the waveform of either DCO, When its value is `20H` or `60H`, Then Square or Saw is shown.
+  - Given the JX-8P files of SAWTONE, SAWBASS and O.B.SAWS, When the bytes `0CH` and `11H` of their Tone are shown, Then both their DCOs are Saw.
+  - Given the starting sound, When its waveforms are read, Then they are still Saw, hence `60H`.
+  - Given SAW chosen in the window, When it is sent to the JX-10, Then its display gives SAWT.
+- **Dependencies**: TASK-PRM-001
+- **Assignee**: AI, except the reading on the JX-10
+- **Verification**: 5 tests failed before the data; the one on the JX-8P files, corrected since, was seen failing again on the old data ("Square" instead of "Saw"). Then `plugin` 363 of 363, clean copy of `core` 206 of 206, none skipped. On the JX-10 of the owner (2026-12-28), SAW and SQUARE chosen in the window are read SAWT and SQUA. The picture of the README still shows the old order of the keys.
+- **Assumptions**: The keys follow the order of the values: Noise, Square, Pulse, Saw. A saved project keeps its values and its sound; only the names shown change. Four lines of `tests/plugin/host_parameters.txt` change (RQ-DAW-003): no version is published.

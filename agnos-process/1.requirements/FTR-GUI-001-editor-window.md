@@ -44,7 +44,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given "LPF Cutoff", When the window is built, Then its control is a slider, and the main display shows `00` and `99` at its ends (RQ-PRM-006, RQ-GUI-009).
-  - Given "DCO1 Waveform", When the window is built, Then its control shows Noise, Saw, Pulse and Square, and the current one uses the selected state.
+  - Given "DCO1 Waveform", When the window is built, Then its control shows Noise, Square, Pulse and Saw, and the current one uses the selected state.
   - Given a step renamed in the data file only, When SuperJX is rebuilt, Then the window shows the new name.
 - **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-DSN-005, RQ-DSN-012, ADR-PRM-001, ADR-DSN-001
 
@@ -70,7 +70,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: SuperJX SHALL draw, on each key of the waveform of DCO-1, of DCO-2 and of the LFO, the shape of its wave above its name.
-- **Rationale**: Asked by the owner on 2026-12-25, who chose this layout on mockups: a shape is found faster than a word, and the name stays for PULSE and SQUARE, which look alike. The keys of the LFO are drawn too, so that SQUARE has the same look everywhere; they replace the display of the LFO (RQ-GUI-019). The waves of the DCOs are Noise, Saw, Pulse and Square (FACT-VEC-251, FACT-VEC-256), those of the LFO Random, Square and Triangle (FACT-VEC-282). The shapes are the usual ones of these waves, drawn for SuperJX: no document gives their exact form.
+- **Rationale**: Asked by the owner on 2026-12-25, who chose this layout on mockups: a shape is found faster than a word, and the name stays for PULSE and SQUARE, which look alike. The keys of the LFO are drawn too, so that SQUARE has the same look everywhere; they replace the display of the LFO (RQ-GUI-019). The waves of the DCOs are Noise, Square, Pulse and Saw (FACT-VEC-251, FACT-VEC-256, in the order of RQ-PRM-002), those of the LFO Random, Square and Triangle (FACT-VEC-282). The shapes are the usual ones of these waves, drawn for SuperJX: no document gives their exact form.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the seven keys of the DCO-1 and of the LFO, When they are drawn, Then each has a shape above its name, and two keys have the same shape only when they have the same name.

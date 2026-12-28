@@ -25,12 +25,14 @@ that knows parameter numbers, ranges and value names. Source: `spec_jx10_editor_
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
 - **Statement**: The data file SHALL describe the 44 Tone parameters of the Vecoven 3.x ROM and the Tone name of 10 characters.
-- **Rationale**: SysEx numbers and values: FACT-VEC-249 to FACT-VEC-294, confirmed by FACT-FRA-007 to FACT-FRA-050. Control numbers: decimal columns of FACT-NRS-002 to FACT-NRS-045; the hexadecimal values of the Lower column are wrong in FACT-NRS-012 and FACT-NRS-013 (`9A` and `9B` for 138 and 139).
+- **Rationale**: SysEx numbers and values: FACT-VEC-249 to FACT-VEC-294, confirmed by FACT-FRA-007 to FACT-FRA-050. Control numbers: decimal columns of FACT-NRS-002 to FACT-NRS-045; the hexadecimal values of the Lower column are wrong in FACT-NRS-012 and FACT-NRS-013 (`9A` and `9B` for 138 and 139). Waves of both DCOs: `20H` is Square and `60H` is Saw. FACT-VEC-251, FACT-VEC-256, FACT-MKF-085 and FACT-MKF-086 (the last two, OCR text) say the reverse, but the owner saw both waves exchanged on the JX-10 (2026-12-28), and real files agree. These are files of the JX-8P (format `21`), whose Tones have the same bytes: SAWTONE, "pure sawtooth bleep" (FACT-SXN-012, FACT-SXN-019), SAWBASS (FACT-SXN-017, FACT-SXN-018) and O.B.SAWS (FACT-SXJ-033) hold `60H` for both DCOs. No file in format `24` proves it alone, but the JX-10 does: `60H` and `20H` sent by SuperJX are read SAWT and SQUA (owner, 2026-12-28).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the data file, When the Tone parameters are listed, Then there are 44, each with one SysEx number and one control number, all different.
   - Given "LPF Cutoff", When it is read, Then its SysEx number is `22H` and its control number is 23.
   - Given "VCA Env Mode", When it is read, Then its SysEx number is `3AH` and its control number is 47.
+  - Given the waveform of either DCO, When its value is `00H`, `20H`, `40H` or `60H`, Then it is Noise, Square, Pulse or Saw.
+  - Given the JX-8P files of SAWTONE, SAWBASS and O.B.SAWS, When the bytes `0CH` and `11H` of their Tone are shown, Then both their DCOs are Saw.
 - **Dependencies**: RQ-PRM-001
 
 ### RQ-PRM-003: Patch parameter coverage
