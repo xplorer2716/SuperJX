@@ -124,12 +124,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Follow the first canary, preprod and prod runs, correct what the three systems refuse, and replace the estimated prices of ADR-CIN-002 by the real ones.
 - **Requirement refs**: RQ-CIN-001 to RQ-CIN-013, RQ-BLD-010, RQ-BLD-013
 - **ADR refs**: ADR-CIN-002
 - **Acceptance Criteria**: those of RQ-CIN-001, RQ-CIN-003, RQ-CIN-008, RQ-CIN-009, RQ-CIN-011 and RQ-CIN-013, seen on GitHub; and, Given the archive of each system, When its program is started, Then its window opens.
 - **Dependencies**: TASK-CIN-005, TASK-DOC-007
 - **Assignee**: AI, except the secret `CUT_DEPLOYMENT`, the merges and the start of `cut-deployment` (owner)
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: First canary, 2026-12-28 (413bd08): the code compiles on the three systems, GCC 11 included, but the six workflows failed in the tests. Corrected: raw strings that Visual Studio 2022 misreads inside `CHECK`; exact comparison of smoothed edges in the test of the wordmark (1 pixel on macOS, 11 on Linux); menu bar that JUCE makes once for each process on macOS, whereas the tests start JUCE several times; assertion of JUCE on the options of the font. Then, on Windows: 413 of 413 in Release and in Debug, clean copy of `core` 228 of 228, 0 skipped. Not yet seen: the archives and the start on macOS, a pre-release, a release.
+- **Assumptions**: The test of the wordmark now accepts a difference of 8 out of 255 on the edges, which nobody sees: it still refuses a shift of a quarter of a pixel (612 pixels, up to 64).

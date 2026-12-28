@@ -370,7 +370,7 @@ TASK-GUI-016|77-88|In Progress|Add the About window
 TASK-CIN-004|89-100|Done|Write the delivery actions
 TASK-CIN-005|101-112|Done|Generate the delivery workflows
 TASK-DOC-007|113-124|Done|Document the release procedure
-TASK-CIN-006|125-135|Not Started|Check the deliveries on GitHub
+TASK-CIN-006|125-135|In Progress|Check the deliveries on GitHub
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-77||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow

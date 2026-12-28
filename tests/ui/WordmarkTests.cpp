@@ -6,6 +6,9 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include <algorithm>
+#include <cstdlib>
+
 namespace design = superjx::design;
 using namespace superjx::plugin::ui;
 
@@ -16,6 +19,8 @@ constexpr int width = 300;
 constexpr int height = 70;
 /// Pixels for each unit of the letters, enough to see their corners (RQ-DSN-013).
 constexpr int detail = 10;
+/// Difference of the edges, out of 255, that nobody sees: a place changes the rounding of their smoothing (RQ-DSN-013).
+constexpr int edgeRounding = 8;
 
 /// The wordmark drawn alone with its corner at a place (RQ-DSN-013).
 juce::Image drawnAt(juce::Point<int> corner)
@@ -53,17 +58,23 @@ SCENARIO("The wordmark is the same wherever it is drawn", "[RQ-DSN-013][RQ-GUI-0
         constexpr juce::Point<int> second{31, 17};
         const auto one = drawnAt(first);
         const auto other = drawnAt(second);
-        THEN("each pixel is the same")
+        THEN("each pixel is the same, except the rounding of the edges")
         {
             int inked = 0;
             int different = 0;
+            int largest = 0;
             for (int y = 0; y < height; ++y)
                 for (int x = 0; x < width; ++x)
                 {
                     const auto colour = one.getPixelAt(first.x + x, first.y + y);
                     inked += colour.getAlpha() > 0 ? 1 : 0;
-                    different += colour == other.getPixelAt(second.x + x, second.y + y) ? 0 : 1;
+                    const auto otherColour = other.getPixelAt(second.x + x, second.y + y);
+                    const int difference = std::abs(colour.getAlpha() - otherColour.getAlpha());
+                    largest = std::max(largest, difference);
+                    const bool bothOpaque = colour.isOpaque() && otherColour.isOpaque();
+                    different += difference > edgeRounding || (bothOpaque && colour != otherColour) ? 1 : 0;
                 }
+            INFO("largest difference " << largest);
             CHECK(inked > 0);
             CHECK(different == 0);
         }

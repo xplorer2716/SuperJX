@@ -194,6 +194,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/EnvelopeDisplayTests.cpp
         ui/MainMenuTests.cpp
         ui/FontsTests.cpp
+        ui/JuceLifetime.cpp
         ui/NameEntryTests.cpp
         ui/NumberMenuTests.cpp
         ui/DisplaysTests.cpp

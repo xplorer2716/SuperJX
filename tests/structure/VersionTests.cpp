@@ -28,9 +28,12 @@ SCENARIO("No file of the build holds a product version", "[RQ-BLD-009][DEC-BLD-0
 
         THEN("the version of the project is a variable, 0.0.0.0-local unless the build is given one")
         {
+            // Outside of CHECK: Visual Studio 2022 misreads there a raw string that holds quotes
+            const std::regex numeric{R"re(set\(SUPERJX_VERSION_NUMERIC "0\.0\.0\.0" CACHE STRING)re"};
+            const std::regex full{R"re(set\(SUPERJX_VERSION_FULL "0\.0\.0\.0-local" CACHE STRING)re"};
             CHECK(std::regex_search(text, std::regex{R"(project\(SuperJX VERSION \$\{SUPERJX_VERSION_NUMERIC\})"}));
-            CHECK(std::regex_search(text, std::regex{R"re(set\(SUPERJX_VERSION_NUMERIC "0\.0\.0\.0" CACHE STRING)re"}));
-            CHECK(std::regex_search(text, std::regex{R"re(set\(SUPERJX_VERSION_FULL "0\.0\.0\.0-local" CACHE STRING)re"}));
+            CHECK(std::regex_search(text, numeric));
+            CHECK(std::regex_search(text, full));
         }
     }
     GIVEN("the files that receive the version")
