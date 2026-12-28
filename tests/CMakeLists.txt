@@ -171,8 +171,10 @@ if(SUPERJX_BUILD_PLUGIN)
     add_executable(superjx_tests_ui
         PendingMessages.cpp
         editor/SoundMessages.cpp
+        ui/AboutTests.cpp
         ui/AlphaDialTests.cpp
         ui/CommandStripTests.cpp
+        ui/ComponentListTests.cpp
         ui/ConnectionPanelTests.cpp
         ui/ControlLayoutTests.cpp
         ui/ControlsTests.cpp
