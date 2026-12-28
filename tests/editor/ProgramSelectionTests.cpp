@@ -547,6 +547,36 @@ SCENARIO("An edit made before the answer of the JX-10 is not forgotten", "[RQ-SY
     }
 }
 
+SCENARIO("A name entered does not stay over that of the next Patch", "[RQ-SYC-004][RQ-MID-007]")
+{
+    GIVEN("a name given to Tone A")
+    {
+        LoadedBench bench;
+        const auto characters = bench.core.setName(Target::toneA, "NEW NAME").front().numbers;
+        const auto isReceivedName = [&bench](int number) { return bench.core.value({Target::toneA, number}) == soundValue; };
+        REQUIRE(std::ranges::none_of(characters, isReceivedName));
+        WHEN("it is sent, then another Patch is chosen on the panel")
+        {
+            REQUIRE(bench.sendAll().size() == characters.size());
+            bench.load(patchA3);
+            THEN("the name received replaces it")
+            {
+                CHECK(std::ranges::all_of(characters, isReceivedName));
+            }
+        }
+        WHEN("another Patch is chosen in the window before it is sent")
+        {
+            REQUIRE_FALSE(bench.core.choosePatch(patchA3).empty());
+            CHECK(bench.sendAll() == Messages{programChange(patchA3)});
+            bench.load(patchA3);
+            THEN("the name received replaces it")
+            {
+                CHECK(std::ranges::all_of(characters, isReceivedName));
+            }
+        }
+    }
+}
+
 SCENARIO("A choice of the controller without an output does not keep later edits", "[RQ-SYC-005]")
 {
     GIVEN("a Patch chosen by the controller while no output is open, then an edit")

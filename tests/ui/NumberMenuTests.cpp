@@ -30,6 +30,7 @@ namespace
 constexpr auto confirmation = "Confirm the loss of edits";
 constexpr int soundValue = 5;
 constexpr int editedValue = 64;
+constexpr int otherNumber = 20;
 
 using Messages = std::vector<midi::Bytes>;
 
@@ -172,6 +173,47 @@ SCENARIO("The numbers are at the right of the names", "[RQ-SYC-001][RQ-GUI-008]"
             THEN("no number is known")
             {
                 CHECK(bench.numbers() == Texts{"--", "--", "--"});
+            }
+        }
+    }
+}
+
+SCENARIO("A sound that is replaced closes the entry of its name", "[RQ-GUI-011][RQ-GUI-008][RQ-SYC-004]")
+{
+    GIVEN("a name typed on its display")
+    {
+        NumberBench bench;
+        const auto target = GENERATE(Target::toneA, Target::toneB, Target::patch);
+        auto& display = bench.display(target);
+        click(display, {display.getWidth() / 3.0F, display.getHeight() / 4.0F}, true);
+        REQUIRE(display.entry().has_value());
+        display.keyPressed(juce::KeyPress('X', {}, 'X'));
+        REQUIRE(display.shownLine(0).startsWith("X"));
+        const auto receivePatch = [&bench]
+        {
+            for (const auto each : {Target::patch, Target::toneA, Target::toneB})
+            {
+                REQUIRE(bench.ports.receive(WindowBench::input.identifier, pgr(each, otherNumber)));
+                REQUIRE(bench.ports.receive(WindowBench::input.identifier, apr(each, 'Z')));
+            }
+            bench.relay->session().dispatch();
+        };
+        WHEN("another Patch is received before the Enter key")
+        {
+            receivePatch();
+            THEN("the entry is given up, the name received is shown and nothing typed is sent")
+            {
+                CHECK_FALSE(display.entry().has_value());
+                CHECK(display.shownLine(0).startsWith("ZZZZZZZZZZ"));
+                CHECK(bench.ports.sent(WindowBench::output.identifier).empty());
+            }
+        }
+        WHEN("a project is loaded")
+        {
+            REQUIRE(bench.relay->loadProject(bench.relay->projectText()));
+            THEN("the entry is given up")
+            {
+                CHECK_FALSE(display.entry().has_value());
             }
         }
     }
