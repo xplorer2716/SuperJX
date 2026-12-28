@@ -122,6 +122,18 @@ This plan implements the tasks in the format specified below.
 - **Verification**: `check_document.py`: no fault. The 16 Mermaid diagrams drawn by Edge without a fault, the new one and the view of the window looked at. Links and anchors of the 5 documents followed: none broken. The procedure of `CONTRIBUTING.md` is followed for real by the owner in TASK-CIN-006.
 - **Assumptions**: The form of a bug report asks for the version of the About window. `traceability.py` now reads the local actions. The picture of the README still shows the earlier wordmark: making it again moves the real pointer, so the owner is asked first.
 
+### TASK-CIN-007: Limit the storage of the run archives
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Retention of 7 days in the steps that keep a file with a run, written by the generator.
+- **Requirement refs**: RQ-CIN-001, RQ-CIN-013
+- **ADR refs**: ADR-CIN-002 (DEC-CIN-018)
+- **Acceptance Criteria**: Given the workflows, When each step that keeps a file is read, Then it has a retention of 7 days.
+- **Dependencies**: TASK-CIN-005
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: None
+
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
 - **Status**: In Progress

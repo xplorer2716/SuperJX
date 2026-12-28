@@ -62,6 +62,10 @@ extended by DEC-CIN-015. The files of Xplorer are cited by path, at commit 33453
 - **Statement**: The workflows SHALL use the push for the canary, the push and the pull request to `dev` for the preprod, and the tag for the prod, with a concurrency group that cancels only what publishes nothing, for starting each stream.
 - **Rationale**: Same events as Xplorer (FACT-XPR-019). A push to a branch with an open pull request starts twelve workflows: they check the branch and the merged code (RQ-CIN-001, RQ-CIN-003).
 
+### DEC-CIN-018: Seven days of storage for the run archives
+- **Statement**: The workflows SHALL use a retention of 7 days for the files that they keep with a run, for not filling the storage of the account.
+- **Rationale**: Asked by the owner (2026-12-28). GitHub keeps them 90 days otherwise. A push keeps about 60 MB, and a private repository shares 500 MB with the others of the account: once it was full, every check failed (TASK-CIN-006). The archives of a release are not concerned (RQ-CIN-008, RQ-CIN-009).
+
 ## Consequences
 - **Easier**: trying a change on the three systems; giving a tester a program; publishing in one click.
 - **Harder**: 17 workflow files instead of one, though only the script and the actions are edited by hand.
