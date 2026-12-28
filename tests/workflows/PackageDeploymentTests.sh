@@ -58,8 +58,14 @@ package() { # <system> <architecture> <configuration> <folder of the build>
 # RQ-CIN-010: an output of the script
 output() { sed -n "s/^$1=//p" "$work/outputs"; }
 
-# RQ-CIN-010: names at the top of the archive, on one line
-top_of_archive() { unzip -Z1 "$(output archive)" | cut -d/ -f1 | LC_ALL=C sort -u | paste -sd ' ' -; }
+# RQ-CIN-010: opens the archive in an empty folder, with CMake: the Windows computers of GitHub do not have unzip
+open_archive() {
+    rm -rf "$work/opened" && mkdir "$work/opened"
+    (cd "$work/opened" && cmake -E tar xf "$(output archive)")
+}
+
+# RQ-CIN-010: names at the top of the opened archive, hidden ones included, on one line
+top_of_archive() { (cd "$work/opened" && find . -mindepth 1 -maxdepth 1 | cut -c3- | LC_ALL=C sort | paste -sd ' ' -); }
 
 while read -r system architecture program; do
     echo "GIVEN a build for $system"
@@ -73,13 +79,14 @@ while read -r system architecture program; do
     if command -v cygpath >/dev/null; then
         check "THEN every program understands its path" "$(cygpath -m "$(output archive)")" "$(output archive)"
     fi
+    open_archive
     check "THEN it holds the plugin, the program and the licence only" \
         "$(printf '%s\n' LICENSE SuperJX.vst3 "$program" | LC_ALL=C sort | paste -sd ' ' -)" "$(top_of_archive)"
-    check "THEN the plugin is whole" plugin "$(unzip -p "$(output archive)" SuperJX.vst3/Contents/plugin)"
+    check "THEN the plugin is whole" plugin "$(cat "$work/opened/SuperJX.vst3/Contents/plugin")"
     if [ "$system" = linux ]; then
         check "THEN the AppImage has the program, its icon and its description" \
             './.DirIcon ./AppRun ./superjx.desktop ./superjx.png ./usr/bin/SuperJX' \
-            "$(unzip -p "$(output archive)" "$program" | paste -sd ' ' -)"
+            "$(paste -sd ' ' "$work/opened/$program")"
     fi
 
     for part in "Standalone/${program/-$version-x86_64.AppImage/}" VST3/SuperJX.vst3; do
