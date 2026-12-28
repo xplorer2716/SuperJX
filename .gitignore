@@ -43,6 +43,8 @@
 build/
 Build/
 build-*/
+# A local action, not a build directory (DEC-CIN-011)
+!.github/actions/build-app/
 
 # CMake generated files
 CMakeFiles/
