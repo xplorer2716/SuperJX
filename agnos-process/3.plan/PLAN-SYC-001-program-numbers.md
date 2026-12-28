@@ -89,12 +89,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-007: Close a name entry when its sound is replaced
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Fault reported by the owner: a Tone name typed without the Enter key stayed on the display after another Patch was loaded, over the name received. The controls and the menus do not take the keyboard, so the entry stayed open.
 - **Requirement refs**: RQ-GUI-011, RQ-GUI-008, RQ-SYC-004
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-006), ADR-SYC-001
 - **Acceptance Criteria**: that added to RQ-GUI-011; and given a name entered with the Enter key, When another Patch is received, Then its names are shown.
 - **Dependencies**: TASK-SYC-003
 - **Assignee**: AI
-- **Verification**: To be done.
+- **Verification**: Before the code, the new scenario of the window failed for the three displays (9 assertions); that of the session already passed: with the Enter key, the name received was shown. After it, `ctest` core 217 of 217, also in a clean copy; plugin 385 of 385; none skipped. Not tried on the JX-10.
 - **Assumptions**: The typed text is given up, as with Escape: it was meant for the earlier sound. A name alone received during the entry does not close it, as before.
