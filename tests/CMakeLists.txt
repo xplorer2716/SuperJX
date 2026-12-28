@@ -222,14 +222,20 @@ if(SUPERJX_BUILD_PLUGIN)
                 "$<TARGET_GENEX_EVAL:SuperJX_VST3,$<TARGET_PROPERTY:SuperJX_VST3,JUCE_PLUGIN_ARTEFACT_FILE>>")
     set_tests_properties("VST3 validator [RQ-DAW-016]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
-    # Version fields of both deliverables (RQ-BLD-010, DEC-BLD-009)
+    # Version fields of both deliverables, and libraries that they need (RQ-BLD-010, RQ-BLD-013, DEC-BLD-009, DEC-BLD-011)
     if(WIN32)
+        get_filename_component(SUPERJX_LINKER_FOLDER "${CMAKE_LINKER}" DIRECTORY)
+        find_program(SUPERJX_DUMPBIN dumpbin REQUIRED HINTS "${SUPERJX_LINKER_FOLDER}")
         foreach(format IN ITEMS VST3 Standalone)
             add_test(NAME "Windows version: ${format} [RQ-BLD-010]"
                 COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsVersionTest.ps1"
                         -File "$<TARGET_FILE:SuperJX_${format}>"
                         -Numeric "${SUPERJX_VERSION_NUMERIC}" -Full "${SUPERJX_VERSION_FULL}")
             set_tests_properties("Windows version: ${format} [RQ-BLD-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+            add_test(NAME "Windows imports: ${format} [RQ-BLD-013]"
+                COMMAND "${CMAKE_COMMAND}" "-DDUMPBIN=${SUPERJX_DUMPBIN}" "-DFILE=$<TARGET_FILE:SuperJX_${format}>"
+                        -P "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsImportsTest.cmake")
+            set_tests_properties("Windows imports: ${format} [RQ-BLD-013]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
         endforeach()
     endif()
 endif()
