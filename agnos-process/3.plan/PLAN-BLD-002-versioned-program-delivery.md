@@ -100,15 +100,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-005: Generate the delivery workflows
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Generator with its 15 files, `cut-deployment`, `linux-headless-release`, removal of `ci.yml`, and `IntegrationWorkflowTests.cpp` written again for the amended requirements.
 - **Requirement refs**: RQ-CIN-001 to RQ-CIN-009, RQ-CIN-012, RQ-CIN-013
 - **ADR refs**: ADR-CIN-002 (DEC-CIN-010, DEC-CIN-012, DEC-CIN-014, DEC-CIN-015, DEC-CIN-017)
 - **Acceptance Criteria**: Given the tests, When a generated file is changed by hand, an action is given by a tag or a canary gets the right to write, Then one fails; and, Given `actionlint`, When it reads the files, Then there is no finding.
 - **Dependencies**: TASK-CIN-004
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: The tests of ADR-CIN-001 change because their requirements change, not to make them pass.
+- **Verification**: Tests seen failing (12 of 12), then passed. Right to write in a canary, action given by a tag, file changed by hand: each refused. `actionlint` 1.7.12 on the 17 workflows and ShellCheck on the 10 commands of the actions: no finding. Clean copy of `core`: 228 of 228, 0 skipped; the first one failed, since `.gitignore` hid `build-app`, corrected. Nothing run on GitHub before TASK-CIN-006.
+- **Assumptions**: The tests of ADR-CIN-001 change because their requirements change, not to make them pass. One new test was wrong and was corrected: it counted steps among the ignored files. Configuring the tests now needs Python 3.
 
 ### TASK-DOC-007: Document the release procedure
 - **Tier**: M

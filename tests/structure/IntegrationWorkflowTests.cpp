@@ -119,6 +119,17 @@ bool isIgnored(const std::vector<std::regex>& patterns, const std::string& path)
     return false;
 }
 
+/// Files that a workflow ignores, as written: the other lists of a workflow hold a space (RQ-CIN-001, DEC-CIN-003).
+Names ignoredFiles(const std::string& name)
+{
+    static const std::regex entry{R"(^      - \S+$)"};
+    Names files;
+    for (const auto& line : linesOf(workflow(name)))
+        if (std::regex_search(line, entry))
+            files.insert(line);
+    return files;
+}
+
 } // namespace
 
 SCENARIO("Each workflow builds one system in one configuration", "[RQ-CIN-001][RQ-CIN-008][RQ-CIN-009][DEC-CIN-010]")
@@ -504,9 +515,13 @@ SCENARIO("Only files without effect start no check", "[RQ-CIN-001][DEC-CIN-003]"
     {
         THEN("all ignore the same files, for a pull request too")
         {
-            const auto one = linesWith(workflow(*canary.begin()), R"(^      - )");
-            for (const auto& name : canary)
-                CHECK(linesWith(workflow(name), R"(^      - \S+$)") >= one);
+            const auto expected = ignoredFiles(*canary.begin());
+            REQUIRE_FALSE(expected.empty());
+            for (const auto& name : allOf({canary, preprod}))
+            {
+                INFO(name);
+                CHECK(ignoredFiles(name) == expected);
+            }
             for (const auto& name : preprod)
             {
                 INFO(name);

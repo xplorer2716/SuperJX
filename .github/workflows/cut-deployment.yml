@@ -1,0 +1,62 @@
+# Sets the tag of a release on the last commit of main, which starts the three prod workflows (RQ-CIN-009, DEC-CIN-012).
+# Started by hand by the owner. Adapted from the Xplorer editor, same owner and licence: .github/workflows/cut-deployment.yml
+# of XplorerEditor, commit 3345327.
+name: cut-deployment
+
+on:
+  workflow_dispatch:
+
+# The tag is pushed with the token of the owner, not with that of the workflow (RQ-CIN-007)
+permissions:
+  contents: read
+
+# Two starts at once would set the same tag
+concurrency:
+  group: cut-deployment
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  cut-deployment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Refuse another branch or a missing secret
+        env:
+          REFERENCE: ${{ github.ref }}
+          TOKEN: ${{ secrets.CUT_DEPLOYMENT }}
+        run: |
+          if [ "$REFERENCE" != refs/heads/main ]; then
+            echo "::error::A release is cut from main, not from $REFERENCE"
+            exit 1
+          fi
+          if [ -z "$TOKEN" ]; then
+            echo "::error::The secret CUT_DEPLOYMENT is missing: see CONTRIBUTING.md"
+            exit 1
+          fi
+
+      # GitHub starts no workflow for a tag pushed with the ordinary token
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.CUT_DEPLOYMENT }}
+
+      - id: version
+        uses: ./.github/actions/resolve-version
+
+      # The version comes from the commit: a commit already released has its tag
+      - name: Set the tag
+        env:
+          VERSION: ${{ steps.version.outputs.display }}
+        run: |
+          if git rev-parse --quiet --verify "refs/tags/$VERSION" >/dev/null; then
+            echo "::error::This commit is already released as $VERSION"
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag --annotate "$VERSION" --message "SuperJX $VERSION"
+          git push origin "refs/tags/$VERSION"
+          echo "Release $VERSION started" >>"$GITHUB_STEP_SUMMARY"
