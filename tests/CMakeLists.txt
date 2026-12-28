@@ -7,14 +7,22 @@ add_executable(superjx_tests_structure
     structure/Dependencies.cpp
     structure/DependenciesTests.cpp
     structure/IntegrationWorkflowTests.cpp
+    structure/InventoryTests.cpp
     structure/LayerIncludes.cpp
     structure/LayerIncludesTests.cpp
     structure/StandaloneSourcesTests.cpp
     structure/VersionTests.cpp)
 target_compile_definitions(superjx_tests_structure PRIVATE
     SUPERJX_ROOT_DIR="${PROJECT_SOURCE_DIR}"
-    SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src")
-target_link_libraries(superjx_tests_structure PRIVATE superjx_warnings Catch2::Catch2WithMain)
+    SUPERJX_SOURCE_DIR="${PROJECT_SOURCE_DIR}/src"
+    $<TARGET_PROPERTY:juce::juce_core,INTERFACE_COMPILE_DEFINITIONS>)
+# For its test only (RQ-BLD-011)
+set_source_files_properties(structure/InventoryTests.cpp PROPERTIES COMPILE_DEFINITIONS
+    "SUPERJX_INVENTORY=\"${SUPERJX_INVENTORY}\";SUPERJX_EXPECTED_VERSION_FULL=\"${SUPERJX_VERSION_FULL}\";SUPERJX_EXPECTED_TIMESTAMP=\"${SUPERJX_VERSION_TIMESTAMP}\"")
+target_include_directories(superjx_tests_structure SYSTEM PRIVATE
+    $<TARGET_PROPERTY:juce::juce_core,INTERFACE_INCLUDE_DIRECTORIES>)
+target_link_libraries(superjx_tests_structure PRIVATE
+    superjx_juce_core superjx_juce_options superjx_warnings Catch2::Catch2WithMain)
 catch_discover_tests(superjx_tests_structure PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 # The script that derives the version (RQ-BLD-009, DEC-BLD-007). On Windows, the Bash of Git: the one of the system starts Linux
@@ -140,6 +148,7 @@ if(SUPERJX_BUILD_PLUGIN)
         plugin/HostAutomationTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
+        plugin/InventoryTests.cpp
         plugin/ProcessorTests.cpp
         plugin/ProjectSendingTests.cpp
         plugin/ProjectStateTests.cpp
@@ -149,7 +158,8 @@ if(SUPERJX_BUILD_PLUGIN)
     target_include_directories(superjx_tests_plugin SYSTEM PRIVATE $<TARGET_PROPERTY:SuperJX,INCLUDE_DIRECTORIES>)
     target_compile_definitions(superjx_tests_plugin PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
-        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt")
+        SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt"
+        SUPERJX_INVENTORY="${SUPERJX_INVENTORY}")
     # For its test only (RQ-BLD-009)
     set_source_files_properties(plugin/VersionTests.cpp PROPERTIES COMPILE_DEFINITIONS
         "SUPERJX_EXPECTED_VERSION_NUMERIC=\"${SUPERJX_VERSION_NUMERIC}\";SUPERJX_EXPECTED_VERSION_FULL=\"${SUPERJX_VERSION_FULL}\"")

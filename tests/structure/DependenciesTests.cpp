@@ -36,6 +36,12 @@ SCENARIO("Names and versions are read in both files", "[RQ-BLD-006]")
                                          "FetchContent_Declare(Catch2\n    GIT_REPOSITORY https://b\n    GIT_TAG v3.16.1\n    SYSTEM)\n")
                   == expected);
         }
+        THEN("a tag held by a variable is found too")
+        {
+            const std::map<std::string, std::string> expected{{"Catch2", "3.16.1"}};
+            CHECK(downloadedDependencies("set(CATCH2_TAG v3.16.1)\nFetchContent_Declare(Catch2\n    GIT_TAG ${CATCH2_TAG}\n    SYSTEM)\n")
+                  == expected);
+        }
     }
     GIVEN("a Markdown table")
     {
@@ -43,6 +49,13 @@ SCENARIO("Names and versions are read in both files", "[RQ-BLD-006]")
         {
             const std::map<std::string, std::string> expected{{"JUCE", "9.0.7"}};
             CHECK(listedDependencies("Text | with a bar\n\n| Name | Version | Licence |\n|---|---|---|\n| JUCE | 9.0.7 | AGPL |\n")
+                  == expected);
+        }
+        THEN("its licences are read, without what follows them in brackets")
+        {
+            const std::map<std::string, std::string> expected{{"JUCE", "AGPL"}, {"zlib", "Zlib"}};
+            CHECK(listedLicences("| Name | Version | Licence | Use |\n|---|---|---|---|\n| JUCE | 9.0.7 | AGPL (or other) | All |\n"
+                                 "| zlib | 1 | Zlib |\n")
                   == expected);
         }
     }
