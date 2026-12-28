@@ -17,10 +17,10 @@ Added to the AGNOS process.
 - Reused code goes into SuperJX namespaces and include paths, never `xplorer`, `midiapp`, `common::midi` nor `xpl`. It cites
   `FACT-XPC-NNN` and the SuperJX requirement fulfilled, never Xplorer's own `RQ-`, `ADR-` or `DEC-`.
 
-## Before a task is done (RQ-BLD-001, RQ-SYX-010, TASK-PRC-001)
+## Before a task is done (RQ-BLD-001, RQ-SYX-010, TASK-PRC-001, TASK-PRC-006)
 
 - **Clean copy**, before the commit, if code, tests or build files change: stage, `git checkout-index -a --prefix=<empty folder>/`, then configure,
-  build and test `core` there. It shows the files missing from Git. `-DFETCHCONTENT_SOURCE_DIR_JUCE=<path>` and
+  build and test `core` there. Use a new folder each time, and change no file in it. It shows the files missing from Git. `-DFETCHCONTENT_SOURCE_DIR_JUCE=<path>` and
   `-DFETCHCONTENT_SOURCE_DIR_CATCH2=<path>` reuse the downloaded sources.
 - **Real files**: compare a requirement on a message, file or value with all the files of `0.facts/` that hold it,
   before presenting it. Write a gap with a manual in the `Rationale`; without a real file, write "to be validated on the hardware".
