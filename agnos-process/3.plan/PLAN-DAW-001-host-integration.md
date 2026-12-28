@@ -64,7 +64,7 @@ This plan implements the tasks in the format specified below.
   - Given the second trial, When automation is played after one minute of silence, then the project is saved, closed and opened again, Then the monitor shows the automated values, then the three messages of the sound.
 - **Dependencies**: TASK-DAW-002; TASK-DAW-007 for the last criterion
 - **Assignee**: Human (procedure written by the AI)
-- **Verification**: Procedure written: `docs/host-trial.md`. The trial itself waits for the owner.
+- **Verification**: Procedure written: `docs/host-trial.md`. 2026-12-28: the owner reports that the plugin works in FL Studio 20.8 Producer Edition on Windows, with the JX-10, once FL Studio does not use the MIDI ports of SuperJX, and that FL Studio sees the moves made in its window. The rest of the procedure, Cubase included, waits for the owner.
 - **Assumptions**: The tasks of the code being done, one trial replaces both. The owner has both hosts on Windows. A virtual port is shared by several programs, which a real one may not be: the port taken by the host is not covered.
 
 ### TASK-DAW-004: Send the changes of the host
