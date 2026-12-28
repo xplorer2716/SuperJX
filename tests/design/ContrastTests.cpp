@@ -23,7 +23,7 @@ namespace
 {
 
 /// Pairs of the table of section 6: update it with the table, so that no row is lost unnoticed (RQ-DSN-011).
-constexpr std::size_t documentedPairs = 17;
+constexpr std::size_t documentedPairs = 18;
 /// Tenths in one unit: the precision of the "Computed" column (RQ-DSN-011).
 constexpr double computedSteps = 10.0;
 

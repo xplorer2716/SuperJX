@@ -80,3 +80,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `target=agnos-process/project-rules.md ceiling=100 lines=59 left=41`. Compared rule by rule with the earlier text by another agent, whose seven findings, none blocking, are corrected.
 - **Assumptions**: The verification also covers the specification, as in the session CTR.
+
+### TASK-PRC-006: Require a new folder for each clean copy
+- **Tier**: S
+- **Status**: Done
+- **Description**: The clean copy rule asks for a new folder each time, without a change in it. In TASK-PRM-003, a file exchanged in a copy already built left an outdated test program, and three false failures.
+- **Requirement refs**: RQ-BLD-001
+- **ADR refs**: None
+- **Acceptance Criteria**: Given the project rules, When a clean copy is made, Then they ask for a new folder.
+- **Dependencies**: TASK-PRC-001
+- **Assignee**: AI
+- **Verification**: N/A (Tier S)
+- **Assumptions**: None

@@ -22,11 +22,11 @@ constexpr int units(float length)
     return static_cast<int>(length);
 }
 
-/// Key of a copy, with an arrow between both letters. Tone A is on the left as in the window, so the arrow of the copy of B
+/// Key of a copy, with an arrow between both letters. Tone B is on the left as in the window, so the arrow of the copy of A
 /// points left (RQ-GUI-006).
 KeyFigure copyFigure(Target source)
 {
-    return {"A", "B", design::accentTransfer, LightPlace::none, false, true, source == Target::toneB};
+    return {"B", "A", design::accentTransfer, LightPlace::none, false, true, source == Target::toneA};
 }
 
 /// Title in the middle of a line at a height of the strip (RQ-GUI-005, RQ-GUI-006).
@@ -41,7 +41,7 @@ juce::Rectangle<float> titleArea(float y)
 // RQ-GUI-005, RQ-GUI-006, section 2.3 of FTR-DSN-001
 CommandStrip::CommandStrip(SessionRelay& sessionRelay)
     : relay(sessionRelay), copyFromA(copyFigure(Target::toneA)), copyFromB(copyFigure(Target::toneB)),
-      link({linkLabel, {}, design::accentFunction, LightPlace::above, sessionRelay.session().isLinked(), true})
+      link({linkLabel, {}, design::accentTransfer, LightPlace::above, sessionRelay.session().isLinked(), true})
 {
     setBounds(units(design::spaceLoose + design::layoutColumnWidth + design::spaceDefault), units(design::layoutHeaderHeight),
               units(design::layoutCommandWidth),

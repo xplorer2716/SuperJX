@@ -13,26 +13,13 @@ namespace
 
 using editor::Target;
 
-/// What tells a Tone from the other one, besides its colour (RQ-GUI-001, RQ-DSN-006).
-struct Identity
-{
-    const char* letter;
-    const char* title;
-};
-
 /// The controls of the Tone stay available: only its name is not (RQ-GUI-013).
 constexpr auto unavailableName = "NAME: ";
 
-constexpr Identity identityA{"A", "UPPER"};
-constexpr Identity identityB{"B", "LOWER"};
+constexpr auto titleA = "UPPER [A]";
+constexpr auto titleB = "LOWER [B]";
 
-/// Identity of a Tone (RQ-GUI-001, RQ-DSN-006).
-const Identity& identityOf(Target tone)
-{
-    return tone == Target::toneA ? identityA : identityB;
-}
-
-/// Area of the column of Tone A on the canvas (RQ-GUI-001, section 2.3 of FTR-DSN-001).
+/// Area of the left column on the canvas (RQ-GUI-001, section 2.3 of FTR-DSN-001).
 juce::Rectangle<int> firstColumn()
 {
     return juce::Rectangle<float>{design::spaceLoose, design::layoutHeaderHeight, design::layoutColumnWidth,
@@ -47,9 +34,9 @@ ToneColumn::ToneColumn(SessionRelay& sessionRelay, Target tone)
     : relay(sessionRelay), shownTone(tone),
       sections(*this, sessionRelay, tone, toneSections(sessionRelay.descriptions()), firstColumn().getPosition())
 {
-    setBounds(firstColumn().translated(tone == Target::toneA ? 0 : columnDistance(), 0));
+    setBounds(firstColumn().translated(tone == Target::toneB ? 0 : columnDistance(), 0));
     name.setTopRightPosition(getWidth() - static_cast<int>(design::layoutNameInset),
-                             static_cast<int>(design::layoutLetterOffset));
+                             static_cast<int>(design::layoutToneTitleOffset));
     addAndMakeVisible(name);
     showName();
     name.allowEntry(static_cast<std::size_t>(relay.descriptions().nameField(jx10::Level::tone).length),
@@ -97,25 +84,22 @@ void ToneColumn::refreshAvailability()
     repaint();
 }
 
-// RQ-GUI-001, RQ-GUI-002, RQ-GUI-013, RQ-DSN-006, RQ-DSN-014: the letter is a mark, so it is flat.
+// RQ-GUI-001, RQ-GUI-002, RQ-GUI-013, RQ-DSN-006, RQ-DSN-014: the title is a mark, so it is flat.
 void ToneColumn::paint(juce::Graphics& g)
 {
-    const auto& identity = identityOf(shownTone);
-    const juce::Rectangle<float> plate{design::layoutLetterInset, design::layoutLetterOffset, design::sizeLetterPlate,
-                                       design::sizeLetterPlate};
-    look->drawLetter(g, identity.letter, plate, accentOf(shownTone));
-
+    const juce::String text{shownTone == Target::toneA ? titleA : titleB};
     const auto font = fonts->title();
+    const float width = juce::GlyphArrangement::getStringWidth(font, text);
+    const juce::Rectangle<float> title{design::layoutToneTitleInset, design::layoutToneTitleOffset, width + design::strokeBorder,
+                                       design::sizeToneTitleHeight};
     g.setFont(font);
-    const float titleWidth = juce::GlyphArrangement::getStringWidth(font, identity.title);
-    const auto title = plate.withX(plate.getRight() + design::layoutTitleGap).withWidth(titleWidth + design::strokeBorder);
-    g.setColour(toJuce(design::textPrimary));
-    g.drawText(identity.title, title, juce::Justification::centredLeft, false);
+    g.setColour(toJuce(accentOf(shownTone)));
+    g.drawText(text, title, juce::Justification::centredLeft, false);
 
     // The line goes from the title to the name of the Tone, and holds the reason why this name cannot be changed
     const float lineStart = title.getRight() + design::layoutTitleGap;
     const float lineEnd = static_cast<float>(name.getX()) - design::spaceLoose;
-    const auto line = plate.withLeft(lineStart).withRight(lineEnd);
+    const auto line = title.withLeft(lineStart).withRight(lineEnd);
     if (name.isEnabled())
         g.fillRect(line.withSizeKeepingCentre(line.getWidth(), design::strokeBorder));
     else

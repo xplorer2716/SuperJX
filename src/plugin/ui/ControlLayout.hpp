@@ -82,7 +82,7 @@ struct SectionPlace
 /// Number of units between the same control in both Tones.
 [[nodiscard]] int columnDistance() noexcept;
 
-/// Sections of Tone A. Those of Tone B are the same, moved by columnDistance(). The descriptions must live longer.
+/// Sections of the left column, that of Tone B. Those of Tone A are the same, moved by columnDistance(). The descriptions must live longer.
 [[nodiscard]] std::vector<SectionPlace> toneSections(const jx10::ParameterSet& descriptions);
 
 /// Sections of the Patch area. The descriptions must live longer.

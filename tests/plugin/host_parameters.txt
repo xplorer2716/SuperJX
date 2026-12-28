@@ -2,12 +2,12 @@
 # A published line never changes: the automation of the saved projects depends on it. A new parameter gets a new line.
 
 a.tone.dco1.range: 16' | 8' | 4' | 2'
-a.tone.dco1.waveform: Noise | Saw | Pulse | Square
+a.tone.dco1.waveform: Noise | Square | Pulse | Saw
 a.tone.dco1.tune: 0 to 127
 a.tone.dco1.lfoDepth: 0 to 127
 a.tone.dco1.envDepth: 0 to 127
 a.tone.dco2.range: 16' | 8' | 4' | 2'
-a.tone.dco2.waveform: Noise | Saw | Pulse | Square
+a.tone.dco2.waveform: Noise | Square | Pulse | Saw
 a.tone.dco2.crossMod: Off | Sync 1 | Sync 2 | X-Mod
 a.tone.dco2.tune: 0 to 127
 a.tone.dco2.fineTune: 0 to 127
@@ -46,12 +46,12 @@ a.tone.env2.release: 0 to 127
 a.tone.env2.keyFollow: Off | 1 | 2 | 3
 a.tone.vca.envMode: Gate | Env2+
 b.tone.dco1.range: 16' | 8' | 4' | 2'
-b.tone.dco1.waveform: Noise | Saw | Pulse | Square
+b.tone.dco1.waveform: Noise | Square | Pulse | Saw
 b.tone.dco1.tune: 0 to 127
 b.tone.dco1.lfoDepth: 0 to 127
 b.tone.dco1.envDepth: 0 to 127
 b.tone.dco2.range: 16' | 8' | 4' | 2'
-b.tone.dco2.waveform: Noise | Saw | Pulse | Square
+b.tone.dco2.waveform: Noise | Square | Pulse | Saw
 b.tone.dco2.crossMod: Off | Sync 1 | Sync 2 | X-Mod
 b.tone.dco2.tune: 0 to 127
 b.tone.dco2.fineTune: 0 to 127
@@ -91,8 +91,8 @@ b.tone.env2.keyFollow: Off | 1 | 2 | 3
 b.tone.vca.envMode: Gate | Env2+
 patch.common.balance: 0 to 127
 patch.common.dualDetune: 0 to 127
-patch.common.upperSplitPoint: 21 to 108
-patch.common.lowerSplitPoint: 21 to 108
+patch.common.lowerSplitPoint: 0 to 87
+patch.common.upperSplitPoint: 0 to 87
 patch.common.portamentoTime: 0 to 127
 patch.common.bendRange: 2 | 3 | 4 | 7 | 12
 patch.common.keyMode: Dual | Split | Whole Upper | Whole Lower | X-Fade | T-Voice

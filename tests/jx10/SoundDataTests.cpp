@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+#include "jx10/ParameterSet.hpp"
 #include "jx10/SysEx.hpp"
 
 #include <catch2/catch_test_macros.hpp>
+#include <catch2/generators/catch_generators.hpp>
 
 #include <algorithm>
 #include <cctype>
@@ -117,6 +119,27 @@ SCENARIO("A whole Tone is converted in both directions", "[RQ-SYX-003][RQ-SYX-00
             CHECK(message.valueOf(0x17) == 0x55);
             CHECK(message.valueOf(0x22) == 0x22);
             CHECK(encode(message) == bytes);
+        }
+    }
+}
+
+SCENARIO("The real Tones made of saws are read as saws", "[RQ-PRM-002]")
+{
+    GIVEN("the first message of a JX-8P file named after its saws, whose format the codec refuses")
+    {
+        constexpr std::size_t headerSize = 7;
+        const auto* const name = GENERATE("SAWTONE.SYX", "SAWBASS.SYX", "SAWBASS2.SYX", "OBSAWS.SYX");
+        INFO(name);
+        const auto bytes = patchFile(name);
+        THEN("both DCOs are Saw")
+        {
+            for (const auto* identifier : {"tone.dco1.waveform", "tone.dco2.waveform"})
+            {
+                const auto* const waveform = ParameterSet::vecoven3().find(identifier);
+                REQUIRE(waveform != nullptr);
+                const auto value = bytes.at(headerSize + static_cast<std::size_t>(waveform->sysexNumber));
+                CHECK(waveform->displayText(value) == "Saw");
+            }
         }
     }
 }

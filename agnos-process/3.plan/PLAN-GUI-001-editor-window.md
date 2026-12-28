@@ -91,7 +91,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-005: Connect the Tone columns
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Both columns with their letter, title, section titles and 44 controls each, which read and change the session. The place of the envelopes stays empty until TASK-GUI-010.
 - **Requirement refs**: RQ-GUI-001, RQ-GUI-002, RQ-GUI-003, RQ-DSN-006, RQ-DSN-014, RQ-TON-001
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-003, DEC-GUI-004), ADR-DSN-001 (DEC-DSN-005)
@@ -103,7 +103,7 @@ This plan implements the tasks in the format specified below.
   - Given the standalone program and the JX-10, When the owner moves controls on both sides, Then each side follows the other.
 - **Dependencies**: TASK-GUI-003, TASK-GUI-004
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. **The last criterion, the trial on the JX-10, is still to be done by the owner.**
+- **Verification**: `ctest`: `plugin` 232 of 232 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports on the 88 controls (`ToneColumnTests.cpp`). Image of the window compared by eye with the mockup: same places, texts and colours. Last criterion, on the JX-10 of the owner on 2026-12-27 (standalone program, SysEx): a Patch chosen on the panel gives its three names, its lit keys and 70 of its 71 slider values; 5 Tone controls moved on the panel are followed; 4 moved in the window, of both Tones, are read on the JX-10. About 550 changes per second on 8 sliders for 28 s: the JX-10 has the last value of each (FACT-HWT-198); not tried while notes are played. Gaps, outside this task: split points shifted by 21 notes, and resonance 32 shown as 25 for 24 on the JX-10 (RQ-PRM-003, RQ-PRM-006).
 - **Assumptions**: New tokens with the values of the mockup: `layout.letterInset`, `layout.letterOffset`, `layout.titleGap`, `layout.nameInset`, `size.letterPlate`. The next tasks started before the trial, since the owner asked on 2026-12-24 to go on without them.
 
 ### TASK-GUI-006: Connect the Patch area
@@ -123,7 +123,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-007: Fill the fluorescent displays
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Patch name and last edited value on the main display, name of each Tone in its column, and measure of the time between a change and the end of its drawing.
 - **Requirement refs**: RQ-GUI-008, RQ-GUI-009, RQ-GUI-016, RQ-PRM-006
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-004), ADR-DSN-001 (DEC-DSN-008)
@@ -135,7 +135,7 @@ This plan implements the tasks in the format specified below.
   - Given 50 changes per second for 60 seconds from a simulated input in the standalone program, When the times are read, Then 95 % are at most 100 ms.
 - **Dependencies**: TASK-GUI-005, TASK-GUI-006
 - **Assignee**: AI
-- **Verification**: `ctest`: `plugin` 242 of 242 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports (`DisplaysTests.cpp`), the fourth with every value of the 77 parameters. **The last criterion is not verified**: `superjx_window_timing` (new, not distributed) answers that it cannot measure, since an empty window was drawn 3.9 times per second only on the unattended virtual machine (4 s try: 95 % at 690 ms). To run on a screen in use: `build/plugin/tools/window_timing/Release/superjx_window_timing.exe`. As an indication, JUCE by software needs 3 ms on average to draw one change, 17 ms at most.
+- **Verification**: `ctest`: `plugin` 242 of 242 passed, `core` 165 of 165, clean copy of `core` 165 of 165, none skipped. The first four criteria are checked with simulated ports (`DisplaysTests.cpp`), the fourth with every value of the 77 parameters. Last criterion, on 2026-12-28 with `superjx_window_timing`, 60 s on the screen in use of the virtual machine: 3000 changes of 3000 drawn, median 12.9 ms, 95 % at 19.3 ms, longest 34.2 ms, last value shown (55, hence 42); an empty window was drawn 61.6 times per second. The first try, on an unattended screen, could not measure. As an indication, JUCE by software needs 3 ms on average to draw one change, 17 ms at most.
 - **Assumptions**: New tokens with the values of the mockup: `size.372`, `layout.displayInset`, `layout.displayOffset`. The value is at the right end of the line. A key mode or a bend range is shown as one parameter. The time is counted from the reception, a little before the notification.
 
 ### TASK-GUI-008: Enter names on the displays
@@ -231,3 +231,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: GCC on Linux. New scenario seen failing (3 drawings for 2 in each column), then `plugin` 284 of 284 and `core` 166 of 166 passed, `core` in a clean copy, 0 skipped; 287 tests before, less the four of the LFO drawing. Capture read at 100 %: no display above the LFO. Not built with MSVC.
 - **Assumptions**: The controls of the LFO keep their place, so that the third row stays aligned. `PlotDisplay` stays apart from `EnvelopeDisplay`, its only use now.
+
+### TASK-GUI-015: Reorder the Lower and Upper parts
+- **Tier**: M
+- **Status**: Done
+- **Description**: LOWER [B] is on the left and UPPER [A] on the right, as on the JX-10, and the Patch area reads KEYS, LOWER [B], UPPER [A], PERFORMANCE, CHASE PLAY. The copy keys follow the columns. Corrections of the owner on the first look: whole titles in the accent of their Tone, without a plate; caption of the link as those of the copies; split points SPLL then SPLU, in the order of the columns. Asked and approved by the owner on 2026-12-28.
+- **Requirement refs**: RQ-GUI-001, RQ-GUI-005, RQ-GUI-006, RQ-GUI-007, RQ-DSN-006, RQ-DSN-011, RQ-DSN-014
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-003), ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-GUI-001, RQ-GUI-005, RQ-GUI-006, RQ-GUI-007 and RQ-DSN-006.
+- **Dependencies**: TASK-GUI-014
+- **Assignee**: AI
+- **Verification**: 5 tests failed before the code, 4 before the first corrections of the owner and 1 before the order of the split points; then `plugin` 364 of 364, clean copy of `core` 206 of 206, none skipped. Window of the standalone program and component sheet read at 100 %. `set_example_sound.sh` follows the new places, but was not run: the picture of the README is to be made again on Linux.
+- **Assumptions**: The colours follow their Tone. The text "A + B", the short names of the main display and of the copy question, the host parameters and the messages do not change. The upper copy key still copies A to B.

@@ -102,6 +102,24 @@ SCENARIO("The data file describes the whole JX-10", "[RQ-PRM-001][RQ-PRM-002][RQ
     }
 }
 
+SCENARIO("The waves of the DCOs have the values of the JX-10", "[RQ-PRM-002]")
+{
+    GIVEN("the waveform of either DCO")
+    {
+        for (const auto* identifier : {"tone.dco1.waveform", "tone.dco2.waveform"})
+        {
+            const auto& waveform = parameter(identifier);
+            THEN(std::string(identifier) + " is Noise, Square, Pulse then Saw")
+            {
+                CHECK(waveform.displayText(0x00) == "Noise");
+                CHECK(waveform.displayText(0x20) == "Square");
+                CHECK(waveform.displayText(0x40) == "Pulse");
+                CHECK(waveform.displayText(0x60) == "Saw");
+            }
+        }
+    }
+}
+
 SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-006]")
 {
     GIVEN("the file placed in the library")
@@ -158,7 +176,7 @@ SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-
         {
             const std::map<std::string, int> raw{
                 {"tone.dco1.range", 32},              {"tone.dco2.range", 32},
-                {"tone.dco1.waveform", 32},           {"tone.dco2.waveform", 32},
+                {"tone.dco1.waveform", 96},           {"tone.dco2.waveform", 96},
                 {"tone.dco1.tune", 64},               {"tone.dco2.tune", 64},
                 {"tone.dco2.fineTune", 64},           {"tone.mixer.dco1Level", 127},
                 {"tone.dco.envMode", 32},             {"tone.mixer.envMode", 32},
@@ -169,7 +187,7 @@ SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-
                 {"tone.env1.sustain", 127},           {"tone.env2.sustain", 127},
                 {"tone.env1.release", 13},            {"tone.env2.release", 13},
                 {"patch.common.balance", 64},         {"patch.common.dualDetune", 64},
-                {"patch.common.upperSplitPoint", 60}, {"patch.common.lowerSplitPoint", 59},
+                {"patch.common.upperSplitPoint", 39}, {"patch.common.lowerSplitPoint", 38},
                 {"patch.common.totalVolume", 127},    {"patch.lower.toneNumber", 1},
                 {"patch.upper.unisonDetune", 64},     {"patch.lower.unisonDetune", 64},
                 {"patch.upper.hold", 1},              {"patch.lower.hold", 1},
@@ -303,17 +321,29 @@ SCENARIO("A value is shown as on the JX-10", "[RQ-PRM-006][DEC-PRM-005]")
     GIVEN("a split point")
     {
         const auto& split = parameter("patch.common.upperSplitPoint");
-        THEN("it is a note, with + for a sharp")
+        THEN("it is a note numbered as on the JX-10, with + for a sharp") // FACT-HWT-196
         {
-            CHECK(split.displayText(60) == "C4");
-            CHECK(split.displayText(61) == "C+4");
-            CHECK(split.displayText(28) == "E1");
-            CHECK(split.displayText(103) == "G7");
+            CHECK(split.displayText(7) == "E1");
+            CHECK(split.displayText(38) == "B3");
+            CHECK(split.displayText(39) == "C4");
+            CHECK(split.displayText(40) == "C+4");
+            CHECK(split.displayText(82) == "G7");
+        }
+        THEN("both split points go from A0 to C8")
+        {
+            for (const auto* identifier : {"patch.common.upperSplitPoint", "patch.common.lowerSplitPoint"})
+            {
+                INFO(identifier);
+                const auto& described = parameter(identifier);
+                CHECK(described.minimum == 0);
+                CHECK(described.maximum == 87);
+                CHECK(described.displayText(0) == "A0");
+                CHECK(described.displayText(87) == "C8");
+            }
         }
         THEN("a value outside its range shows the nearest bound")
         {
-            CHECK(split.displayText(0) == split.displayText(21));
-            CHECK(split.displayText(127) == split.displayText(108));
+            CHECK(split.displayText(127) == split.displayText(87));
         }
     }
     GIVEN("scales that start at 1")

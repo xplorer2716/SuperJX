@@ -253,9 +253,9 @@ std::vector<SectionPlace> patchSections(const jx10::ParameterSet& descriptions)
                    units(design::layoutPatchHeight - design::layoutPatchOffset)};
     return rowOf(descriptions, Level::patch,
                  {{"KEYS", Accent::function, true},
+                  {"LOWER [B]", Accent::toneB},
+                  {"UPPER [A]", Accent::toneA},
                   {"PERFORMANCE", Accent::patch, true},
-                  {"PART A", Accent::toneA},
-                  {"PART B", Accent::toneB},
                   {"CHASE PLAY", Accent::function, true}},
                  row, 0);
 }

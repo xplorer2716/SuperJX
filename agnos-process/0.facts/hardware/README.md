@@ -63,3 +63,24 @@ The name of a Tone, `E.GRAND 1`, holds the character `2EH`: the full stop is sto
 A PGR message of 10 bytes, sent alone with the number of the first Patch while the JX-10 was in Patch edit mode, did not bring this Patch
 back: 41 s later, the first step of the bend range on the panel went from 12 to 7, whereas the stored Patch has 2. The same message
 was not tried with the normal display, nor a program change (`CFH`) in its place.
+
+## Trial of the standalone program on 2026-12-27
+TASK-GUI-005: standalone program and JX-10 through "Babyface Midi Port 1", control channel 1. The messages of the JX-10 were read by a
+second program that listened to the same port; the owner read the display of the JX-10.
+
+## Numbering of the split points
+The Patch I-H2, "SYNTH BASS / CLAV", is sent with `14H` = 7 and `15H` = 38. The JX-10 shows E1 for its parameter 13 (upper split point) and
+B3 for its parameter 14 (lower split point). E1 is the note 28 and B3 the note 59: the value sent is the number of the note less 21, and not
+the number of the note from 21 to 108 that the MKS-70 manual gives (FACT-MKE-081). The Patches of the reports of 2026-12-24 agree: they
+all have 39 and 38, hence C4 and B3.
+In the other direction, `14H` = 44 and `15H` = 31, sent by IPR, are shown as F4 and E3 on the JX-10.
+
+## Displayed values of the Tone parameters
+Raw value, then value read on the JX-10: VCF cutoff 64, 50 and 127, 99; VCF resonance 32, 24 and 103, 80; DCO1 range 48, 8', 64, 4' and 127, 2';
+chorus 16, OFF and 64, 2.
+
+## Changes sent in quick succession
+The standalone program was given about 550 changes per second for 28 s, on 8 sliders of Tones A and B, one at a time then all together,
+stopped at once on known values; it sent them by SysEx with its delay of 20 ms, the last value of each parameter only. The JX-10, on which
+nobody played, then showed the last value of all 8: VCF cutoff 99, 77 and 70, 54; VCF envelope 29, 22; LFO rate 47, 36; ENV 2 decay 81, 63;
+VCF resonance 17, 13; ENV 1 decay 52, 40; DCO2 level 88, 68. The owner compared them with the window, a gap of one being accepted.

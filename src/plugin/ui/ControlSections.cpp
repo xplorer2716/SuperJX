@@ -142,8 +142,7 @@ void ControlSections::paintSurroundings(juce::Graphics& g, const juce::String& r
         if (!reason.isEmpty())
             look->drawSectionTitle(g, titleWith(reason, section), area, false);
         else if (section.accent == Accent::toneA || section.accent == Accent::toneB)
-            look->drawPartTitle(g, title.upToLastOccurrenceOf(" ", false, false), title.getLastCharacters(1), area,
-                                colourOf(section.accent, shownTarget));
+            look->drawPartTitle(g, title, area, colourOf(section.accent, shownTarget));
         else
             look->drawSectionTitle(g, title, area, true);
     }

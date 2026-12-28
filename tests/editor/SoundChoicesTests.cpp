@@ -58,13 +58,13 @@ SCENARIO("The choices of the sound are the parameters of both Tones and of the P
 
 SCENARIO("The values of a controller are spread over a parameter", "[RQ-STA-008]")
 {
-    GIVEN("a split point, from 21 to 108")
+    GIVEN("a split point, from 0 to 87")
     {
         const auto choice = choiceNamed("patch.common.upperSplitPoint");
         THEN("0 and 127 give its limits, and every value is one of its own")
         {
-            CHECK(valueFor(choice, 0) == 21);
-            CHECK(valueFor(choice, 127) == 108);
+            CHECK(valueFor(choice, 0) == 0);
+            CHECK(valueFor(choice, 127) == 87);
             for (int value = 1; value < 128; ++value)
                 CHECK(valueFor(choice, value) - valueFor(choice, value - 1) <= 1);
         }
