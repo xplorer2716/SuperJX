@@ -74,3 +74,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Both new scenarios failed before the code (5 assertions). `ctest` core 213 of 213, also in a clean copy; plugin 378 of 378; none skipped. JX-10, 2026-12-28: 100 choices then 71, none cut, none repeated; in a trial build that dropped one APR message in eight, 14 answers cut out of 41 choices, 14 second requests, no third one, all sounds whole before the next choice. Cppcheck not run: it is not installed on this computer.
 - **Assumptions**: 500 ms, from the 360 ms measured at most. An answer of which nothing about the Patch arrives is not asked again.
+
+### TASK-SYC-006: Correct the findings of the verification
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: Verification of the branch by an agent that wrote none of it: no blocking defect, two to correct, five minor. Edits made before the answer of the JX-10, Tone chosen on the panel, host changes not read yet, whole sound sent within the limit, window closed before the question, and the text of the requirements.
+- **Requirement refs**: RQ-SYC-002, RQ-SYC-005, RQ-SYC-006, RQ-SYC-007, RQ-STA-003, RQ-DAW-007
+- **ADR refs**: ADR-SYC-001 (DEC-SYC-003, DEC-SYC-004, DEC-SYC-006)
+- **Acceptance Criteria**: those added to RQ-SYC-005 and RQ-SYC-007; and given a number picked, When the window closes before the question, Then nothing is shown nor sent.
+- **Dependencies**: TASK-SYC-003, TASK-SYC-005
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: 

@@ -20,7 +20,7 @@ change of a controller (RQ-STA-006, ADR-STA-002) and applies the answer (RQ-MID-
 
 ### DEC-SYC-003: Edit mark kept for each part of the sound
 - **Statement**: The session SHALL use one mark for the Patch and one for each Tone, set by each change and computed again at each program number and whole sound received, for knowing what a selection loses (RQ-SYC-005).
-- **Rationale**: Every change made on this side already goes through one function. After a reception, a part stays marked only if one of its values is newer than the message (DEC-MID-007): an edit made meanwhile is not forgotten. Comparing the values with those of the loading would need a second copy of the sound, and would not see an edit that comes back to its value, which is no loss.
+- **Rationale**: Every change made on this side already goes through one function. After a reception, a part stays marked only if one of its values is newer than the message (DEC-MID-007): an edit made meanwhile is not forgotten. While the answer to a program change sent here is expected, the loading counts from its sending, not from the reception. The PGR message of a Tone whose values were confirmed is a choice made on the panel: it marks the Patch. Comparing the values with those of the loading would need a second copy of the sound, and would not see an edit that comes back to its value, which is no loss.
 
 ### DEC-SYC-004: Second menu as the question
 - **Statement**: The window SHALL use a second asynchronous menu, opened by the choice of a number, for asking the confirmation (RQ-SYC-005).

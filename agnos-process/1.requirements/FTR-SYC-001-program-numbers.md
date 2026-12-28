@@ -30,7 +30,7 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
 ### RQ-SYC-002: Patch selection from the window
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the number of the Patch and chooses another one from A1 to H8, SuperJX SHALL send its program change on the control channel, drop the changes that wait, show this number, and report the values of the Patch and of both Tones as unconfirmed until their APR messages arrive.
+- **Statement**: WHEN the user clicks the number of the Patch and chooses one from A1 to H8, SuperJX SHALL send its program change on the control channel, drop the changes that wait, show this number, and report the values of the Patch and of both Tones as unconfirmed until their APR messages arrive.
 - **Rationale**: A program change loads the Patch, in edit mode too, and the JX-10 then sends the whole sound within 160 ms (FACT-HWT-200). A PGR message has no such effect (FACT-HWT-135, FACT-HWT-202). What waits belongs to the earlier Patch, as in RQ-STA-006. The program change of the present Patch loads it again, which is a way to come back to the stored sound. It is not a SysEx message, so NRPN allows it. The 64 numbers of the cartridge are not offered: the one tried had no answer. A JX-10 whose function 15 is on OFF ignores the message (FACT-VEC-147): the values then stay unconfirmed.
 - **Priority**: Must
 - **Acceptance Criteria**:
@@ -73,7 +73,7 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
 - **Category**: Functional
 - **EARS Type**: Complex
 - **Statement**: WHILE the confirmation is on, WHEN the user chooses in the window a Patch after an edit of the Patch or of a Tone, or a Tone after an edit of this Tone, SuperJX SHALL ask before sending anything.
-- **Rationale**: Asked by the owner on 2026-12-28. The JX-10 forgets the edits that were not written into its memory (FACT-VEC-114). An edit is any change since the loading, made in the window, by the host, by the controller, or on the panel of the JX-10. The sound of a project counts as an edit, since the memory of the JX-10 may not hold it. A sound written into the memory still counts as edited, because no document says what the JX-10 sends then: a question too many is better than a loss. Edits made before SuperJX was started are unknown to it. A choice made on the JX-10 or by the controller asks nothing.
+- **Rationale**: Asked by the owner on 2026-12-28. The JX-10 forgets the edits that were not written into its memory (FACT-VEC-114). An edit is any change since the loading, made in the window, by the host, by the controller, or on the panel of the JX-10. The sound of a project counts as an edit, since the memory of the JX-10 may not hold it. A sound written into the memory still counts as edited, because no document says what the JX-10 sends then: a question too many is better than a loss. Edits made before SuperJX was started are unknown to it. A choice made on the JX-10 or by the controller asks nothing. A Tone chosen on the panel edits the Patch, which holds its number, as in the window. The answer to a program change comes 80 to 280 ms after it (FACT-HWT-200): an edit sent meanwhile reaches the JX-10 after the loading.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a sound just received whole, When a Patch is chosen, Then it is sent without a question.
@@ -82,6 +82,9 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
   - Given the question shown, When the user accepts, Then the choice is applied.
   - Given an edited sound, When another Patch is received whole, Then the next choice asks nothing.
   - Given a project loaded, When a Patch is chosen, Then the question is shown.
+  - Given a Patch just chosen, When a parameter is edited before the answer of the JX-10 arrives, Then the next choice shows the question.
+  - Given a known sound, When a Tone alone is chosen on the panel, Then the next choice of a Patch shows the question.
+  - Given a change made by the host and not read yet, When a Patch is chosen, Then the question is shown; and once accepted, this change is not sent.
 - **Dependencies**: RQ-SYC-002, RQ-SYC-003, RQ-SYC-006, RQ-GUI-015, RQ-DSN-003, ADR-SYC-001, ADR-DSN-001
 
 ### RQ-SYC-006: Choice of the confirmation
@@ -101,12 +104,12 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
 ### RQ-SYC-007: Second request after a cut answer
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
-- **Statement**: IF the answer of the JX-10 to a Patch chosen in the window has begun but is not whole 500 ms after the sending, THEN SuperJX SHALL send the program change of this Patch a second time, once only, unless the sound was edited or another choice was made meanwhile.
-- **Rationale**: Asked by the owner on 2026-12-28. Answers were cut between the JX-10 and SuperJX, and the same choice again gave the whole answer (FACT-HWT-204). A whole answer takes 160 ms, and up to 360 ms after choices in quick succession (FACT-HWT-200). The second request loads the sound again, which can be heard: it is therefore made once, and never for a choice made on the panel or by the controller. Without any PGR message of this Patch, the JX-10 may be connected in one direction only, or its menus 21 and 22 off: a second request would be useless.
+- **Statement**: IF the PGR message of a Patch chosen in the window has come back but the answer is not whole 500 ms after the sending, THEN SuperJX SHALL send the program change of this Patch a second time, once only, unless the sound was edited or sent whole, or another choice was made meanwhile.
+- **Rationale**: Asked by the owner on 2026-12-28. Answers were cut between the JX-10 and SuperJX, and the same choice again gave the whole answer (FACT-HWT-204). A whole answer takes 160 ms, and up to 360 ms after choices in quick succession (FACT-HWT-200). The second request loads the sound again, which can be heard: it is therefore made once, and never for a choice made on the panel or by the controller. Without any PGR message of this Patch, the JX-10 may be connected in one direction only, or its menus 21 and 22 off: a second request would be useless. If received messages are not applied yet at the limit, it is put off by 500 ms, since they may complete the answer.
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given a Patch chosen in the window, When its PGR message arrives but not the APR message of Tone B, Then the program change is sent again 500 ms after the first sending, and never a third time.
   - Given a Patch chosen in the window, When the answer is whole, or when nothing arrives, Then nothing is sent again.
-  - Given a cut answer, When a parameter is edited, a Tone chosen, or another Patch chosen in the window, on the panel or by the controller within the 500 ms, Then the first Patch is not sent again.
+  - Given a cut answer, When a parameter is edited, a Tone chosen, the whole sound sent, or another Patch chosen in the window, on the panel or by the controller within the 500 ms, before or after the beginning of the answer, Then the first Patch is not sent again.
   - Given a Patch chosen on the panel or by the controller, When the answer is cut, Then nothing is sent again.
 - **Dependencies**: RQ-SYC-002, RQ-SYC-005, RQ-MID-013, ADR-SYC-001
