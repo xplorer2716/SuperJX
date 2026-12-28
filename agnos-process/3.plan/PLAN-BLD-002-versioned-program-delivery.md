@@ -158,6 +158,18 @@ This plan implements the tasks in the format specified below.
 - **Verification**: Files read as YAML and checked against the rules of the forms. No check started by the branch `docs/issue-forms` nor by its pull request. Display on GitHub: to be looked at once on `dev`.
 - **Assumptions**: The forms existed, with general examples. The third one, "Documentation", stays as it was.
 
+### TASK-DOC-010: Remove the version typed in the changelog
+- **Tier**: M
+- **Status**: Done
+- **Description**: The release procedure no longer asks for a version in `CHANGELOG.md`, which holds none.
+- **Requirement refs**: RQ-BLD-009, RQ-CIN-009, RQ-CIN-011
+- **ADR refs**: ADR-BLD-002, ADR-CIN-002
+- **Acceptance Criteria**: Given the procedure of `CONTRIBUTING.md`, When a release is cut, Then nobody types a version.
+- **Dependencies**: TASK-DOC-007
+- **Assignee**: AI
+- **Verification**: `[Unreleased]` is left in no document in use. The notes of a release are already written from the commits, as in Xplorer, which has no changelog. No code changed.
+- **Assumptions**: The version comes from the merge commit: a version written before it could not be right.
+
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
 - **Status**: In Progress

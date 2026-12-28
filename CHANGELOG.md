@@ -2,13 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and the version of a release is the date and the time of its commit, in UTC, such as `2026.12.28-0930`.
+It holds no version: the notes of each [release](https://github.com/xplorer2716/SuperJX/releases), written by GitHub from the commits,
+tell what changed since the previous one.
 
-## [Unreleased]
-
-## 2026.12.29-0045
-### Added
+## Added
 
 - Initial project structure.
 - CMake build with strict warnings and tests that need no MIDI device.
@@ -58,20 +55,18 @@ and the version of a release is the date and the time of its commit, in UTC, suc
   of a port brightens when a message passes. A click on these lines opens the menu of the ports, that of the controller included
   in the standalone program.
 
-### Fixed
+## Fixed
 
 - The keys SAW and SQUARE of both DCOs show and send the wave of their name: they were exchanged.
 - The split points show and send the notes of the JX-10, instead of notes 21 semitones away.
 - The single program of the plugin has a name, which the VST3 validator asks for.
 
 <!--
-Sections to use under each version (only those that apply):
-### Added       for new features.
-### Changed     for changes in existing functionality.
-### Deprecated  for soon-to-be removed features.
-### Removed     for now removed features.
-### Fixed       for any bug fixes.
-### Security    in case of vulnerabilities.
+Sections to use (only those that apply):
+## Added       for new features.
+## Changed     for changes in existing functionality.
+## Deprecated  for soon-to-be removed features.
+## Removed     for now removed features.
+## Fixed       for any bug fixes.
+## Security    in case of vulnerabilities.
 -->
-
-[Unreleased]: https://github.com/xplorer2716/SuperJX/commits/dev

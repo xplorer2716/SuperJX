@@ -146,8 +146,7 @@ Without an assistant, write the same documents by hand: take a file of the same 
 3. **Make focused changes.** One pull request = one logical change.
 4. **Write the requirement, the decision and the plan**, as [AGNOS](#the-agnos-process) asks.
 5. **Add or update tests** for any behavior change.
-6. **Update the documentation** (README, code comments, `CHANGELOG.md` under
-   `[Unreleased]`) when behavior visible to users changes.
+6. **Update the documentation** (README, code comments, `CHANGELOG.md`) when behavior visible to users changes.
 7. **Commit** following the commit convention below.
 8. **Open a pull request** and fill in every section of the template.
 
@@ -183,12 +182,11 @@ Once:
 For each release:
 
 1. Try the last pre-release of `dev`.
-2. In `CHANGELOG.md`, on `dev`, rename `[Unreleased]` to the date of the release, and add an empty `[Unreleased]` above.
-3. Open a pull request from `dev` to `main`, and merge it with a merge commit: the notes of the release then name the pre-release that
+2. Open a pull request from `dev` to `main`, and merge it with a merge commit: the notes of the release then name the pre-release that
    you tried. Nothing is published yet.
-4. In the tab "Actions", choose `cut-deployment`, then "Run workflow" on the branch `main`. It sets the tag, which starts the three `prod`
+3. In the tab "Actions", choose `cut-deployment`, then "Run workflow" on the branch `main`. It sets the tag, which starts the three `prod`
    workflows.
-5. When they have ended, check that the release holds three archives. If one failed, use "Re-run failed jobs" on its page.
+4. When they have ended, check that the release holds three archives. If one failed, use "Re-run failed jobs" on its page.
 
 `cut-deployment` refuses another branch, a missing secret and a commit already released, and says which. GitHub shows it in the tab
 "Actions" only once it is on `dev`, and runs it on `main` only once it is there too.

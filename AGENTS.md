@@ -59,7 +59,7 @@ Run the build and test commands before proposing a commit.
 - Default branch: `dev` (pull request target); `main` only holds releases
 - Branch naming: `type/short-description`
 - Commit messages: [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
-- Versioning: the date and the time of the commit in UTC, never typed (`CONTRIBUTING.md`, "Versions"). Record user-facing changes in `CHANGELOG.md` under `[Unreleased]`.
+- Versioning: the date and the time of the commit in UTC, never typed (`CONTRIBUTING.md`, "Versions"). Record user-facing changes in `CHANGELOG.md`, without a version.
 
 ## Working with issues and pull requests
 

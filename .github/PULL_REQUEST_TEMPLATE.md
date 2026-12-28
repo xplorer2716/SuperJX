@@ -68,6 +68,6 @@ Closes #
 - [ ] The build has no warning and the tests pass locally (`cmake --build --preset core`, `ctest --preset core`).
 - [ ] I added or updated tests covering this change.
 - [ ] I updated the documentation (README, comments, ...) if needed.
-- [ ] I added an entry to `CHANGELOG.md` under `[Unreleased]` if the change is user-visible.
+- [ ] I added an entry to `CHANGELOG.md` if the change is user-visible.
 - [ ] My commits follow the project's commit convention.
 - [ ] This PR contains no secrets, credentials or personal data.
