@@ -20,13 +20,15 @@ body:
           required: true
         - label: I am using the latest version, or I checked that the bug still exists in it.
           required: false
+        - label: I agree to follow the [Code of Conduct](https://github.com/xplorer2716/SuperJX/blob/dev/CODE_OF_CONDUCT.md).
+          required: true
 
   - type: textarea
     id: summary
     attributes:
       label: What happened?
       description: Describe the problem in one or two sentences. What is wrong, and where?
-      placeholder: "Example: Exporting a report with an empty title crashes the application."
+      placeholder: "Example: when I move the CUT slider of the Lower Tone, the sound of the JX-10 does not change."
     validations:
       required: true
 
@@ -44,12 +46,12 @@ body:
       label: How can we reproduce it?
       description: |
         List the exact steps, starting from a clean state. Can you reproduce it every time, or only sometimes?
-        A minimal example (code, config, file) helps a lot.
+        If a sound is needed to see the problem, name it or attach its .syx file.
       placeholder: |
-        1. Run `...`
-        2. Open `...`
-        3. Click on `...`
-        4. See error
+        1. Start the standalone program
+        2. Choose the input and the output of the JX-10
+        3. Move the CUT slider of the Lower Tone
+        4. ...
     validations:
       required: true
 
@@ -68,28 +70,74 @@ body:
   - type: textarea
     id: logs
     attributes:
-      label: Error messages and logs
-      description: Paste the full error message, stack trace or relevant log output. Remove any secrets or personal data first.
-      render: shell
+      label: Messages and screenshots
+      description: |
+        Copy the exact text shown by SuperJX, on its main display or in the menu of the MIDI lines, or drop screenshots here.
+        Remove any personal data first.
 
   - type: input
     id: version
     attributes:
       label: Version
-      description: Which version of SuperJX are you using? (release number or commit hash)
-      placeholder: "e.g. 1.4.2 or a1b2c3d"
+      description: Which version of SuperJX are you using? (shown by the window "About SuperJX")
+      placeholder: "e.g. 2026.12.28-0930"
     validations:
       required: true
+
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: form
+    attributes:
+      label: Plugin or standalone program?
+      options:
+        - Standalone program
+        - VST3 plugin in a DAW
+        - Both
+    validations:
+      required: true
+
+  - type: dropdown
+    id: synthesizer
+    attributes:
+      label: Synthesizer
+      description: Which synthesizer was connected when the problem occurred?
+      options:
+        - Roland JX-10 with the Vecoven 3.x ROM
+        - Another ROM or synthesizer (not supported)
+        - None
+        - I don't know
+    validations:
+      required: true
+
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      description: Which one is chosen in the MIDI lines, at the top right of the window?
+      options:
+        - SysEx
+        - NRPN
+        - I don't know
 
   - type: textarea
     id: environment
     attributes:
       label: Environment
-      description: Where does it happen? Include every detail that could matter.
+      description: Include every detail that could matter.
       value: |
-        - OS:
-        - DAW and version (or standalone):
-        - JX-10 ROM version:
+        - Version of the system:
+        - DAW and its version (for the plugin):
         - MIDI interface:
     validations:
       required: true
@@ -98,11 +146,14 @@ body:
     id: component
     attributes:
       label: Affected component
-      description: Which part of the project is affected? (if you know)
+      description: Which part of SuperJX is affected? (if you know)
       options:
-        - Editor
-        - MIDI
-        - Librarian
+        - Window and controls
+        - MIDI communication with the JX-10
+        - Plugin in a DAW
+        - Controller input of the standalone program
+        - Installation and start
+        - Loading, saving and backup of sounds
         - Other
         - I don't know
 
