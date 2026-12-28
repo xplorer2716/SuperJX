@@ -13,6 +13,7 @@
 
 #include <array>
 #include <atomic>
+#include <chrono>
 #include <condition_variable>
 #include <cstddef>
 #include <cstdint>
@@ -44,6 +45,10 @@ inline constexpr std::size_t maximumInboxSize = 4096;
 /// Entries of played messages that can wait for the sending thread. Beyond, the output blocks: they are all lost, and "all
 /// notes off" replaces them.
 inline constexpr std::size_t maximumPlayedCount = 4096;
+
+/// Time left to the JX-10 for its whole answer to a Patch chosen in the window. It takes 160 ms, and up to 360 ms after choices in
+/// quick succession.
+inline constexpr std::chrono::milliseconds longestAnswer{500};
 
 /// Values of the sound being edited, with what waits to be sent and to be applied, under one lock. It has no port, no thread
 /// and no clock: the time is an argument. The state changes on the message thread only; what the other threads bring waits
@@ -244,6 +249,14 @@ private:
         int number = 0;
     };
 
+    /// Answer expected from the JX-10 to a Patch chosen in the window.
+    struct AwaitedAnswer
+    {
+        int number = 0;
+        bool hasBegun = false;                 ///< The number of this Patch has come back.
+        std::optional<midi::TimePoint> limit{}; ///< Unknown until the program change has left.
+    };
+
     /// Messages about the sound being edited; a bulk dump is about the memory of the synthesizer.
     using SoundEdit = std::variant<jx10::ParameterMessage, jx10::ProgramMessage, jx10::SoundMessage, NrpnMessage>;
 
@@ -283,6 +296,8 @@ private:
     [[nodiscard]] bool isHeld(const SoundChoice& choice) const noexcept;
     [[nodiscard]] std::vector<SoundChange> write(ParameterId parameter, int value, Origin origin);
     void applyHost();
+    void judgeAnswer(midi::TimePoint now);
+    [[nodiscard]] bool isAnswerCut(const AwaitedAnswer& answer) const noexcept;
     [[nodiscard]] midi::NextMessages nextQueued(midi::TimePoint now);
     [[nodiscard]] Sound& soundOf(Target target) noexcept;
     [[nodiscard]] const Sound& soundOf(Target target) const noexcept;
@@ -347,6 +362,7 @@ private:
     NrpnReader controllerNumbers;
     std::vector<ControllerAssignment> assignments;
     std::optional<ParameterId> heldParameter;
+    std::optional<AwaitedAnswer> awaitedAnswer; ///< Until its limit, or another program change.
     Moment patchSelectedAt = 0; ///< Last program change sent, of the window or of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;

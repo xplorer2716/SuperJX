@@ -323,13 +323,14 @@ std::optional<int> SessionCore::value(ParameterId parameter) const
     return soundOf(parameter.target).cells[static_cast<std::size_t>(parameter.number)].value;
 }
 
-// RQ-SYC-002, DEC-SYC-001
+// RQ-SYC-002, RQ-SYC-007, DEC-SYC-001
 std::vector<SoundChange> SessionCore::choosePatch(int number)
 {
     const std::lock_guard lock(mutex);
     if (number < 0 || number > highestPatchNumber || !acceptsPlayed)
         return {};
     selectPatch(number);
+    awaitedAnswer = AwaitedAnswer{number};
     return forgetEarlierPatch(number, patchSelectedAt);
 }
 
@@ -514,13 +515,14 @@ void SessionCore::finishOutput(midi::Duration limit)
     playedHasLeft.wait_for(lock, limit, [this] { return played.empty() && !isPlayedLeaving; });
 }
 
-// RQ-MID-001, RQ-MID-009, RQ-STA-005: the thread to wake is about to end
+// RQ-MID-001, RQ-MID-009, RQ-STA-005, RQ-SYC-007: the thread to wake is about to end
 void SessionCore::stopOutput()
 {
     const std::lock_guard lock(mutex);
     isOutputOpen = false;
     acceptsPlayed = false;
     wake = {};
+    awaitedAnswer.reset();
     played.clear();
     isPlayedLeaving = false;
     queue.removeIf([](const midi::Key&) { return true; });
@@ -699,12 +701,13 @@ void SessionCore::receiveController(std::uint64_t opening, std::span<const std::
     play({std::move(message)});
 }
 
-// RQ-DAW-004, RQ-DAW-015, RQ-STA-015, DEC-DAW-005, DEC-DAW-012, DEC-STA-007: the audio thread wakes nobody, so that the host is
+// RQ-DAW-004, RQ-DAW-015, RQ-STA-015, RQ-SYC-007, DEC-DAW-005, DEC-DAW-012, DEC-STA-007, DEC-SYC-006: the audio thread wakes nobody, so that the host is
 // read again after one delay at most. What is played goes before the changes, without a pause.
 midi::NextMessages SessionCore::next(midi::TimePoint now)
 {
     std::unique_lock lock(mutex);
     applyHost();
+    judgeAnswer(now);
     midi::NextMessages answer;
     if (played.empty())
         answer = nextQueued(now);
@@ -715,6 +718,8 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
         isPlayedLeaving = true;
     }
     isLeavingCounted = !answer.messages.empty() && !isActiveSensing(answer.messages.front());
+    if (awaitedAnswer && awaitedAnswer->limit)
+        answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), *awaitedAnswer->limit);
     if (host != nullptr)
         answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), now + queue.delay());
     if (!untoldHostChanges.empty())
@@ -834,13 +839,37 @@ bool SessionCore::isHeld(const SoundChoice& choice) const noexcept
     return choice.target == heldParameter->target || isForBoth;
 }
 
-// RQ-STA-006, RQ-STA-012, RQ-SYC-002, DEC-STA-011, DEC-SYC-001: what waits belongs to the earlier Patch
+// RQ-STA-006, RQ-STA-012, RQ-SYC-002, RQ-SYC-007, DEC-STA-011, DEC-SYC-001: what waits belongs to the earlier Patch
 void SessionCore::selectPatch(int number)
 {
+    awaitedAnswer.reset();
     releaseNotes();
     queue.removeIf([](const midi::Key&) { return true; });
     play({{static_cast<std::uint8_t>(programChange | channel), static_cast<std::uint8_t>(number)}});
     patchSelectedAt = ++lastMoment;
+}
+
+// RQ-SYC-007, DEC-SYC-006: called by the sending thread. The limit counts from the first question that follows the program change. The
+// messages that wait for the message thread may complete the answer.
+void SessionCore::judgeAnswer(midi::TimePoint now)
+{
+    if (!awaitedAnswer || !played.empty())
+        return;
+    auto& limit = awaitedAnswer->limit;
+    if (!limit || (now >= *limit && !inbox.empty()))
+        limit = now + longestAnswer;
+    if (now < *limit)
+        return;
+    const auto answer = *std::exchange(awaitedAnswer, std::nullopt);
+    if (isAnswerCut(answer))
+        selectPatch(answer.number);
+}
+
+// RQ-SYC-007: false after an edit, which a second loading would lose, and after the choice of another Patch
+bool SessionCore::isAnswerCut(const AwaitedAnswer& answer) const noexcept
+{
+    return answer.hasBegun && soundOf(Target::patch).program == answer.number && std::ranges::none_of(sounds, &Sound::isEdited)
+           && std::ranges::any_of(sounds, &Sound::isUnconfirmed);
 }
 
 // RQ-SYC-002, RQ-SYC-004, RQ-SYC-005, RQ-STA-006, RQ-MID-013: the Tones of another Patch have other numbers. Without a number, whether
@@ -1127,14 +1156,18 @@ std::vector<SoundChange> SessionCore::apply(const jx10::SoundMessage& message, M
 }
 
 // RQ-MID-013: a PGR message says which sound was loaded, not its values. With a Patch, the JX-10 loads both Tones too
-// (FACT-VEC-158, FACT-VEC-203), RQ-SYC-004.
+// (FACT-VEC-158, FACT-VEC-203), RQ-SYC-004, RQ-SYC-007.
 std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message, Moment receivedAt)
 {
     if (message.address.channel != channel)
         return {};
     const auto target = targetOf(message.address);
     if (target == Target::patch)
+    {
+        if (awaitedAnswer && awaitedAnswer->number == message.number)
+            awaitedAnswer->hasBegun = true;
         return forgetEarlierPatch(message.number, receivedAt);
+    }
     soundOf(target).program = message.number;
     judgeEdits(target, receivedAt);
     soundOf(target).isUnconfirmed = true;
