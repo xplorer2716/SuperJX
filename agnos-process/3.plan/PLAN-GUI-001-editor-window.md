@@ -231,3 +231,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: GCC on Linux. New scenario seen failing (3 drawings for 2 in each column), then `plugin` 284 of 284 and `core` 166 of 166 passed, `core` in a clean copy, 0 skipped; 287 tests before, less the four of the LFO drawing. Capture read at 100 %: no display above the LFO. Not built with MSVC.
 - **Assumptions**: The controls of the LFO keep their place, so that the third row stays aligned. `PlotDisplay` stays apart from `EnvelopeDisplay`, its only use now.
+
+### TASK-GUI-015: Reorder the Lower and Upper parts
+- **Tier**: M
+- **Status**: Done
+- **Description**: LOWER [B] is on the left and UPPER [A] on the right, as on the JX-10, and the Patch area reads KEYS, LOWER [B], UPPER [A], PERFORMANCE, CHASE PLAY. The copy keys follow the columns. Corrections of the owner on the first look: whole titles in the accent of their Tone, without a plate; caption of the link as those of the copies; split points SPLL then SPLU, in the order of the columns. Asked and approved by the owner on 2026-12-28.
+- **Requirement refs**: RQ-GUI-001, RQ-GUI-005, RQ-GUI-006, RQ-GUI-007, RQ-DSN-006, RQ-DSN-011, RQ-DSN-014
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-003), ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-GUI-001, RQ-GUI-005, RQ-GUI-006, RQ-GUI-007 and RQ-DSN-006.
+- **Dependencies**: TASK-GUI-014
+- **Assignee**: AI
+- **Verification**: 5 tests failed before the code, 4 before the first corrections of the owner and 1 before the order of the split points; then `plugin` 364 of 364, clean copy of `core` 206 of 206, none skipped. Window of the standalone program and component sheet read at 100 %. `set_example_sound.sh` follows the new places, but was not run: the picture of the README is to be made again on Linux.
+- **Assumptions**: The colours follow their Tone. The text "A + B", the short names of the main display and of the copy question, the host parameters and the messages do not change. The upper copy key still copies A to B.

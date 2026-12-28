@@ -64,12 +64,12 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 ### RQ-DSN-006: Visual identity of each Tone
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL print the key captions of Tone A and of PART A in `accent.toneA`, those of Tone B and of PART B in `accent.toneB`, and show the letter A or B on a flat plate at the head of each column and in the title of each part.
-- **Rationale**: With the same sections on both sides, editing the wrong Tone is the main risk of the window. Both colours are those of key captions of the JX-10 (FACT-PHO-018). Amber and blue stay distinct for the most common colour vision deficiencies, and the letter does not depend on colour.
+- **Statement**: SuperJX SHALL print the key captions of Tone A and of its part of the Patch in `accent.toneA`, those of Tone B and of its part in `accent.toneB`, and title each column and each part of the Patch LOWER [B] or UPPER [A], in one typeface and wholly in the accent of its Tone.
+- **Rationale**: With the same sections on both sides, editing the wrong Tone is the main risk of the window. Both colours are those of key captions of the JX-10 (FACT-PHO-018). Amber and blue stay distinct for the most common colour vision deficiencies, and the word and the letter do not depend on colour. Brackets, colour and absence of a plate chosen by the owner on 2026-12-28: a coloured title tells both Tones apart at a glance, for a contrast on the metal of 3:1 instead of 4.5:1 (RQ-DSN-011).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given both columns, When they are drawn, Then the key captions of the left one use `accent.toneA`, those of the right one `accent.toneB`, and the plates at their heads show A and B.
-  - Given the Patch area, When it is drawn, Then the letter, the line of the title and the key captions of PART A use `accent.toneA`, those of PART B `accent.toneB`, and no other section of the area uses one of them.
+  - Given both columns, When they are drawn, Then the key captions of the left one use `accent.toneB`, those of the right one `accent.toneA`, and their heads read LOWER [B] and UPPER [A], in the same accents.
+  - Given the Patch area, When it is drawn, Then the title, its line and the key captions of UPPER [A] use `accent.toneA`, those of LOWER [B] `accent.toneB`, and no other section of the area uses one of them.
   - Given the window shown in shades of grey, When a user looks at a column, Then its letter and its title tell which Tone it holds.
 - **Dependencies**: RQ-DSN-003
 
@@ -151,7 +151,7 @@ requirements come first; sections 0 to 10 instantiate the AGNOS design system te
 - **NFR Type**: Accessibility
 - **EARS Type**: Ubiquitous
 - **Statement**: SuperJX SHALL give each text, and each boundary of a control, at least the contrast ratio of its row in section 6.
-- **Metric**: 4.5:1 for texts, 3:1 for control boundaries and unavailable texts, by the WCAG 2 formula
+- **Metric**: 4.5:1 for texts, 3:1 for control boundaries, unavailable texts and the titles in the accent of a Tone, by the WCAG 2 formula
 - **Measurement Method**: Automated test that computes the ratio of each pair of section 6 from the generated constants
 - **Priority**: Must
 - **Acceptance Criteria**: Given `text.primary` darkened to 4:1 on `surface.panel`, When the tests run, Then one fails and names the pair and its ratio.
@@ -346,7 +346,6 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `surface.keyDark` | `black.800` | Cap, lower right |
 | `surface.keyEdge` | `black.850` | Edge of a cap |
 | `surface.groove` | `black.950` | Grooves, frame of the keys, slot of a slider, shadows |
-| `surface.plate` | `black.850` | Flat plate of a Tone letter |
 | `surface.bezelTop` | `black.800` | Bevel of the main display, top |
 | `surface.bezelSide` | `black.850` | Bevel, left |
 | `surface.bezelBottom` | `black.900` | Bevel, right and bottom |
@@ -360,11 +359,11 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `text.primary` | `metal.100` | Titles, captions, scales |
 | `text.disabled` | `metal.150` | Captions of an unavailable control on the panel |
 | `text.disabledKey` | `metal.200` | Captions of an unavailable key |
-| `accent.toneA` | `amber.400` | Keys of Tone A (Upper) and of PART A |
-| `accent.toneB` | `sky.400` | Keys of Tone B (Lower) and of PART B |
+| `accent.toneA` | `amber.400` | Keys of Tone A and of the part UPPER [A] |
+| `accent.toneB` | `sky.400` | Keys of Tone B and of the part LOWER [B] |
 | `accent.patch` | `metal.100` | Keys of the Patch |
-| `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY, link and transport |
-| `accent.transfer` | `coral.400` | Keys that copy a Tone |
+| `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY and transport |
+| `accent.transfer` | `coral.400` | Keys that copy a Tone, and link |
 | `light.off` | `metal.700` | Light off |
 | `light.on` | `red.500` | Light of a chosen step |
 | `light.onCore` | `red.200` | Its bright centre |
@@ -441,9 +440,9 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.titleOffset` | 9 | From the top of a row to the line of its titles; value of the mockup |
 | `layout.controlOffset` | 33 | From the top of a row to its sliders and keys; value of the mockup |
 | `layout.envelopeSpace` | 48 | Added above the controls of the row with the envelopes; value of the mockup |
-| `layout.letterInset` | 9 | From the left of a column to the plate of its letter; value of the mockup |
-| `layout.letterOffset` | 13 | From the top of a column to the plate of its letter; value of the mockup |
-| `layout.titleGap` | 15 | Between the plate, the title of a column and the start of its line; value of the mockup |
+| `layout.toneTitleInset` | 9 | From the left of a column to its title; value of the mockup |
+| `layout.toneTitleOffset` | 13 | From the top of a column to its title; value of the mockup |
+| `layout.titleGap` | 15 | Between the title of a column and the start of its line; value of the mockup |
 | `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
 | `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
 | `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
@@ -487,8 +486,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
 | `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
-| `size.letterPlate` | 28 | Side of the plate of a Tone letter; value of the mockup |
-| `size.partPlate` | 14 | Side of the plate of the letter in the title of PART A or PART B; chosen in TASK-DSN-012, approved by the owner |
+| `size.toneTitleHeight` | 28 | Height of the title of a column; value of the mockup |
 
 - **Check of the grid**, made on the mockup with the real captions: width 16 + 656 + 8 + 80 + 8 + 656 + 16 = 1440; height
   118 + 52 + 146 + 146 + 208 + 178 = 848. The fullest row of a column takes 603 of 656 units, the Patch row 1333 of 1408;
@@ -656,8 +654,8 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | title in the middle of a thin line, as the groups of keys of the JX-10 (FACT-PHO-016); no frame |
 | States implemented | idle, disabled |
-| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary`; for a part of the Patch, `surface.plate`, `size.partPlate`, `accent.toneA`, `accent.toneB` |
-| Variants | with or without an envelope; PART A and PART B: the letter on a small flat plate, the letter and the line in the accent of the Tone |
+| Tokens used | `section.title` = `text.primary`; `section.line` = `text.primary`; for a part of the Patch, `accent.toneA`, `accent.toneB` |
+| Variants | with or without an envelope; UPPER [A] and LOWER [B]: title and line in the accent of the Tone |
 | Behaviour owner | RQ-GUI-002, RQ-GUI-007, RQ-GUI-013 |
 
 ### Envelope display
@@ -674,7 +672,7 @@ A component token refers to the semantic token shown.
 |---|---|
 | Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B |
 | States implemented | idle, hover, pressed, focused, selected (link only), disabled |
-| Tokens used | those of the step selector; caption = `accent.transfer` for a copy, `accent.function` for the link |
+| Tokens used | those of the step selector; caption = `accent.transfer` |
 | Variants | none |
 | Behaviour owner | RQ-GUI-005, RQ-GUI-006 |
 
@@ -687,12 +685,12 @@ A component token refers to the semantic token shown.
 | Variants | none |
 | Behaviour owner | RQ-GUI-017 |
 
-### Tone letter
+### Tone title
 | Field | Value |
 |---|---|
-| Anatomy | flat square plate with the letter A or B; no edge, gradient, shadow nor light |
+| Anatomy | LOWER [B] or UPPER [A], then a thin line up to the name; no edge, gradient, shadow nor light |
 | States implemented | idle |
-| Tokens used | `surface.plate`, `radius.control`, `size.letterPlate`, `layout.letterInset`, `layout.letterOffset`, `type.title`, `accent.toneA`, `accent.toneB` |
+| Tokens used | `size.toneTitleHeight`, `layout.toneTitleInset`, `layout.toneTitleOffset`, `type.title`, `accent.toneA`, `accent.toneB` |
 | Variants | none |
 | Behaviour owner | none: it is a mark (RQ-DSN-006, RQ-DSN-014) |
 
@@ -734,7 +732,7 @@ A component token refers to the semantic token shown.
 
 ## 5. Layout Patterns
 
-- **Twin columns**: Tone A on the left, Tone B on the right, built by the same code from the same description; the strip
+- **Twin columns**: Tone B on the left, Tone A on the right, built by the same code from the same description; the strip
   between them holds the commands that concern both.
 - **Row of sections**: the sections of a row share the free width in proportion to their content, so that the row always
   fills its column.
@@ -746,7 +744,7 @@ A component token refers to the semantic token shown.
 | Tone 1 | DCO-1, DCO-2, DCO MOD |
 | Tone 2 | MIXER, VCF, VCA |
 | Tone 3 | LFO, ENV-1, ENV-2, CHORUS |
-| Patch | KEYS, PERFORMANCE, PART A, PART B, CHASE PLAY |
+| Patch | KEYS, LOWER [B], UPPER [A], PERFORMANCE, CHASE PLAY |
 
 ## 6. Accessibility and Ergonomics
 
@@ -756,14 +754,16 @@ A component token refers to the semantic token shown.
 |---|---|---|---|
 | `text.primary` | `surface.panelLight` / `surface.panel` / `surface.panelDark` | 4.5 | 4.6 / 5.5 / 7.0 |
 | `accent.toneA` / `accent.toneB` / `accent.patch` / `accent.transfer` | `surface.key` | 4.5 | 6.7 / 6.8 / 10.4 / 5.4 |
-| `accent.toneA` / `accent.toneB` | `surface.plate` | 4.5 | 9.0 / 9.1 |
+| `accent.toneA` | `surface.panel` | 3 | 3.6 |
+| `accent.toneB` | `surface.panelLight` / `surface.panel` | 3 | 3.0 / 3.6 |
 | `display.phosphorCore` | `display.glass` | 4.5 | 15.4 |
 | `border.control` | `surface.panelLight` / `surface.panel` / `surface.groove` | 3 | 3.1 / 3.7 / 10.9 |
 | `text.disabled` | `surface.panelLight` / `surface.panel` | 3 | 3.1 / 3.7 |
 | `text.disabledKey` | `surface.key` | 3 | 4.7 |
 | `slider.dot` | `surface.key` | 3 | 4.1 |
 
-  Captions of keys are measured on the middle of the gradient, where they are printed. Accents that share a value with
+  Captions of keys are measured on the middle of the gradient, where they are printed. The title UPPER [A] is on the right, where the
+  metal is close to `surface.panel`. Accents that share a value with
   another one are not repeated.
   An unlit segment has 1.3:1 on the glass and 11:1 with a lit one: just visible, and never read as a character.
 - **Minimum hit target size**: `size.targetMinimum` (RQ-DSN-012).

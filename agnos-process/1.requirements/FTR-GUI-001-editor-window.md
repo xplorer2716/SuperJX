@@ -17,12 +17,13 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-001: Display of both Tones side by side
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show at the same time Tone A in a left column titled "A UPPER" and Tone B in a right column titled "B LOWER", each parameter at the same place in both columns.
-- **Rationale**: Specification E1. The same place allows a comparison without reading the captions. The JX-10 shows the Lower Tone on the left of its display (FACT-VEC-140); the order A then B of the specification is kept, confirmed by the owner (2026-12-23) as the natural one for a reader.
+- **Statement**: SuperJX SHALL show at the same time Tone B in a left column titled "LOWER [B]" and Tone A in a right column titled "UPPER [A]", each parameter at the same place in both columns.
+- **Rationale**: Specification E1. The same place allows a comparison without reading the captions. The JX-10 shows the Lower Tone on the left of its display (FACT-VEC-140) and has only the words LOWER and UPPER on its panel; the letters are those of the MKS-70, where A is the Upper Tone (FACT-MKE-025, OCR text, FACT-MKE-081, OCR text). Order and titles chosen by the owner on 2026-12-28, in place of the order A then B kept on 2026-12-23.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the window at any scale, When it is shown, Then both columns are complete, without tab or scrolling.
   - Given any parameter, When its positions in both columns are compared, Then they differ only by the horizontal distance between the columns.
+  - Given the window, When it is shown, Then the column of Tone B is on the left of that of Tone A.
 - **Dependencies**: RQ-TON-001, RQ-DSN-006, RQ-DSN-008, ADR-DSN-001
 
 ### RQ-GUI-002: Sections of a Tone
@@ -87,18 +88,19 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the link off, When the key is pressed, Then its light uses `light.on`, and no value changes.
+  - Given the key, When it is drawn, Then its caption uses `accent.transfer`, as those of the copy keys (owner, 2026-12-28).
   - Given the link on, When the Resonance of A is moved, Then the Resonance of B moves with it in the window.
 - **Dependencies**: RQ-TON-003, RQ-DSN-005, ADR-DSN-001
 
 ### RQ-GUI-006: Copy commands
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user presses the button "A > B" or "A < B" and confirms the replacement of the other Tone, SuperJX SHALL copy the Tone in this direction.
-- **Rationale**: Specification E3, and N1: no sound is lost without confirmation, and the replaced Tone cannot be recovered. Both keys read A then B, as the columns of the window, and the arrow gives the direction (owner, 2026-12-24).
+- **Statement**: WHEN the user presses the button "B > A" or "B < A" and confirms the replacement of the other Tone, SuperJX SHALL copy the Tone in this direction.
+- **Rationale**: Specification E3, and N1: no sound is lost without confirmation, and the replaced Tone cannot be recovered. Both keys read B then A, as the columns of the window (RQ-GUI-001), and the arrow gives the direction (owner, 2026-12-24).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given the copy keys, When they are read, Then both show A on the left and B on the right, and the arrow of the copy of B to A points left.
-  - Given "A > B" pressed, When the question is shown, Then it names the Tone that will be replaced.
+  - Given the copy keys, When they are read, Then both show B on the left and A on the right, and the arrow of the copy of A to B points left.
+  - Given "B > A" pressed, When the question is shown, Then it names the Tone that will be replaced.
   - Given the question shown, When the user refuses, Then no value changes and no message is sent.
   - Given the question shown, When the user accepts, Then the column B shows the values and the name of A.
 - **Dependencies**: RQ-TON-002, RQ-DSN-005, ADR-DSN-001
@@ -106,13 +108,14 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-007: Patch area
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show every Patch parameter below the columns, in the sections KEYS, PERFORMANCE, PART A, PART B and CHASE PLAY, with one control for the key mode and one for the bend range.
-- **Rationale**: Specification P1. The key mode and the bend range are each spread over two parameters (FACT-VEC-246, FACT-VEC-218, FACT-VEC-219), a detail of the messages that the user must not see: the 33 parameters give 31 controls.
+- **Statement**: SuperJX SHALL show every Patch parameter below the columns, in the sections KEYS, LOWER [B], UPPER [A], PERFORMANCE and CHASE PLAY, from left to right, with one control for the key mode and one for the bend range.
+- **Rationale**: Specification P1. The key mode and the bend range are each spread over two parameters (FACT-VEC-246, FACT-VEC-218, FACT-VEC-219), a detail of the messages that the user must not see: the 33 parameters give 31 controls. Order and names of the sections chosen by the owner on 2026-12-28, with the captions SPLU and SPLL for the split points of the Upper and Lower parts.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the parameter descriptions, When the window is built, Then the area holds 31 controls that cover the 33 Patch parameters.
   - Given the key mode control, When it is shown, Then it offers Dual, Split, Whole Upper, Whole Lower, X-Fade and T-Voice.
-  - Given the area, When it is drawn, Then the key captions of PERFORMANCE use `accent.patch`, those of KEYS and CHASE PLAY `accent.function`, those of PART A `accent.toneA` and those of PART B `accent.toneB`.
+  - Given the split points, When they are shown, Then that of the Lower part has the caption SPLL and that of the Upper part, on its right, SPLU.
+  - Given the area, When it is drawn, Then the key captions of PERFORMANCE use `accent.patch`, those of KEYS and CHASE PLAY `accent.function`, those of UPPER [A] `accent.toneA` and those of LOWER [B] `accent.toneB`.
 - **Dependencies**: RQ-PRM-003, RQ-PAT-001, RQ-PAT-002, RQ-PAT-003, RQ-GUI-003, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-008: Names on the fluorescent display
