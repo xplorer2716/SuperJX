@@ -92,3 +92,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: N/A (Tier S)
 - **Assumptions**: None
+
+### TASK-PRC-007: Add the traps of the session SYC
+- **Tier**: S
+- **Status**: Done
+- **Description**: Names of constants already used by the tests, encoding and line ends of the scripts on Windows, place of the sources of JUCE: chosen by the owner on 2026-12-28 among three themes (counters: 5 recoveries, 6 discrepancies).
+- **Requirement refs**: RQ-BLD-001, RQ-BLD-005
+- **ADR refs**: None
+- **Acceptance Criteria**: Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+- **Dependencies**: TASK-PRC-006
+- **Assignee**: AI
+- **Verification**: 62 lines. With `PYTHONUTF8=1`, `draw_views.py` writes « » as in the committed picture.
+- **Assumptions**: None
