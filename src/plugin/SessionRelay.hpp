@@ -8,6 +8,7 @@
 #include <juce_events/juce_events.h>
 
 #include <array>
+#include <atomic>
 #include <functional>
 #include <mutex>
 #include <optional>
@@ -96,6 +97,10 @@ public:
     /// Pause after each message. The listener is not told, since no window shows it.
     void chooseDelay(midi::Duration delay);
 
+    /// Tells whether a choice of a Patch or of a Tone that loses edits must be confirmed.
+    [[nodiscard]] bool confirmsLoss() const noexcept;
+    void chooseLossConfirmation(bool isOn);
+
     /// Channel from 1 to 16; another one is refused, with false.
     [[nodiscard]] bool chooseChannel(int channel);
 
@@ -117,7 +122,7 @@ public:
     /// uses is a failure.
     void applyController(const ControllerSettings& saved);
 
-    /// Takes the choices that the user has made together, and tells one choice. A port that stays the same is not closed. False,
+    /// Takes the choices that the user has made together, except that of the confirmation, and tells one choice. A port that stays the same is not closed. False,
     /// without any change, if both inputs have the same port.
     [[nodiscard]] bool accept(const MidiSettings& midi, const ControllerSettings& controller);
 
@@ -203,6 +208,7 @@ private:
     // The chosen ports are written by the message thread only, which needs the lock for this alone
     mutable std::mutex chosenMutex;
     std::array<Side, 3> sides;
+    std::atomic<bool> isLossConfirmed{true}; ///< Read by any thread, with the settings.
     bool isControllerOffered = false;
     ControllerSettings controllerChoices; ///< Without the port, which is that of its side.
     std::string refusedProject;

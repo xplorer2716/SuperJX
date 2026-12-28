@@ -157,6 +157,24 @@ bool EditorSession::sendSound()
     return true;
 }
 
+// RQ-SYC-002
+bool EditorSession::choosePatch(int number)
+{
+    return sendAndTell(core.choosePatch(number));
+}
+
+// RQ-SYC-003
+bool EditorSession::chooseTone(Target tone, int number)
+{
+    return sendAndTell(core.chooseTone(tone, number));
+}
+
+// RQ-SYC-005
+bool EditorSession::wouldLoseEdits(Target chosen) const
+{
+    return core.wouldLoseEdits(chosen);
+}
+
 // RQ-MID-013
 std::optional<int> EditorSession::program(Target target) const
 {

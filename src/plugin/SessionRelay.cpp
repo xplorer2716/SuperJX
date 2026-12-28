@@ -171,6 +171,19 @@ void SessionRelay::chooseDelay(midi::Duration delay)
     tellChoice();
 }
 
+// RQ-SYC-006, DEC-SYC-005
+bool SessionRelay::confirmsLoss() const noexcept
+{
+    return isLossConfirmed;
+}
+
+// RQ-SYC-006, DEC-SYC-005
+void SessionRelay::chooseLossConfirmation(bool isOn)
+{
+    isLossConfirmed = isOn;
+    tellChoice();
+}
+
 // RQ-MID-001, RQ-GUI-014, RQ-STA-003
 bool SessionRelay::chooseChannel(int channel)
 {
@@ -183,20 +196,22 @@ bool SessionRelay::chooseChannel(int channel)
     return isAccepted;
 }
 
-// RQ-STA-003, RQ-DAW-007, DEC-STA-005
+// RQ-STA-003, RQ-DAW-007, RQ-SYC-006, DEC-STA-005, DEC-SYC-005
 MidiSettings SessionRelay::settings() const
 {
     const std::lock_guard lock(chosenMutex);
-    return {sideOf(PortDirection::input).chosen, sideOf(PortDirection::output).chosen, editingSession.channel(), editingSession.transport(), editingSession.delay()};
+    return {sideOf(PortDirection::input).chosen, sideOf(PortDirection::output).chosen, editingSession.channel(), editingSession.transport(), editingSession.delay(),
+            isLossConfirmed};
 }
 
-// RQ-STA-003, RQ-STA-004, DEC-STA-005: the ports come last, so that they open with the other settings. Nothing is queued,
+// RQ-STA-003, RQ-STA-004, RQ-SYC-006, DEC-STA-005: the ports come last, so that they open with the other settings. Nothing is queued,
 // hence nothing is sent.
 void SessionRelay::applySettings(const MidiSettings& saved)
 {
     juce::ignoreUnused(editingSession.chooseChannel(saved.channel));
     editingSession.chooseTransport(saved.transport);
     editingSession.setDelay(saved.delay);
+    isLossConfirmed = saved.confirmsLoss;
     restore(PortDirection::input, saved.input);
     restore(PortDirection::output, saved.output);
     tellConnection();

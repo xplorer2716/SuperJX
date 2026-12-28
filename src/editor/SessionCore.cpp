@@ -17,6 +17,8 @@ namespace
 {
 
 // Parameters over which a choice is spread (RQ-PAT-002, RQ-PAT-003, DEC-PRM-003)
+constexpr auto upperToneId = "patch.upper.toneNumber";
+constexpr auto lowerToneId = "patch.lower.toneNumber";
 constexpr auto keyModeId = "patch.common.keyMode";
 constexpr auto keyModeExtensionId = "patch.common.keyModeExtension";
 constexpr auto bendRangeId = "patch.common.bendRange";
@@ -245,7 +247,8 @@ std::vector<SoundChange> SessionCore::takeHostChanges()
     return std::exchange(untoldHostChanges, {});
 }
 
-// RQ-DAW-006, DEC-DAW-009: the synthesizer has another sound, whose program number is not that of the project
+// RQ-DAW-006, RQ-SYC-005, DEC-DAW-009: the synthesizer has another sound, whose program number is not that of the project; its memory may
+// not hold that of the project
 std::vector<SoundChange> SessionCore::replaceSound(const SoundValues& values)
 {
     const std::lock_guard lock(mutex);
@@ -258,6 +261,7 @@ std::vector<SoundChange> SessionCore::replaceSound(const SoundValues& values)
     {
         auto& sound = soundOf(target);
         sound.isUnconfirmed = true;
+        sound.isEdited = true;
         sound.program.reset();
         SoundChange change{target, Origin::project, {}};
         for (ParameterId parameter{target, 0}; holds(parameter); ++parameter.number)
@@ -319,7 +323,45 @@ std::optional<int> SessionCore::value(ParameterId parameter) const
     return soundOf(parameter.target).cells[static_cast<std::size_t>(parameter.number)].value;
 }
 
-// RQ-MID-013
+// RQ-SYC-002, DEC-SYC-001
+std::vector<SoundChange> SessionCore::choosePatch(int number)
+{
+    const std::lock_guard lock(mutex);
+    if (number < 0 || number > highestPatchNumber || !acceptsPlayed)
+        return {};
+    selectPatch(number);
+    return forgetEarlierPatch(number, patchSelectedAt);
+}
+
+// RQ-SYC-003, DEC-SYC-002: what waits belongs to the earlier Tone. The Patch holds the number, so that it is edited.
+std::vector<SoundChange> SessionCore::chooseTone(Target tone, int number)
+{
+    if (levelOf(tone) != jx10::Level::tone || number < 0 || number > highestToneNumber)
+        return {};
+    const ParameterId holder{Target::patch, patchNumber(tone == Target::toneA ? upperToneId : lowerToneId)};
+    const std::lock_guard lock(mutex);
+    if (!isOutputOpen || chosenEncoder().unavailability(holder))
+        return {};
+    queue.removeIf([&](const midi::Key& key) { return key.target == wholeKeyOf(tone).target; });
+    std::vector changes{writeAndQueue(Target::patch, {{holder.number, number}}, Origin::user)};
+    auto& sound = soundOf(tone);
+    sound.program = number;
+    sound.isUnconfirmed = true;
+    judgeEdits(tone, lastMoment);
+    changes.push_back({tone, Origin::synth, {}});
+    return changes;
+}
+
+// RQ-SYC-005, DEC-SYC-003
+bool SessionCore::wouldLoseEdits(Target chosen) const
+{
+    const std::lock_guard lock(mutex);
+    if (chosen != Target::patch)
+        return soundOf(chosen).isEdited;
+    return std::ranges::any_of(sounds, &Sound::isEdited);
+}
+
+// RQ-MID-013, RQ-SYC-001
 std::optional<int> SessionCore::program(Target target) const
 {
     const std::lock_guard lock(mutex);
@@ -647,6 +689,7 @@ void SessionCore::receiveController(std::uint64_t opening, std::span<const std::
     if ((status & ~channelMask) == programChange)
     {
         selectPatch(bytes[1]);
+        keep(opening, ControllerEdit{PatchSelection{bytes[1]}});
         askDispatch(std::move(lock));
         return;
     }
@@ -791,14 +834,36 @@ bool SessionCore::isHeld(const SoundChoice& choice) const noexcept
     return choice.target == heldParameter->target || isForBoth;
 }
 
-// RQ-STA-006, RQ-STA-012, DEC-STA-011: what waits belongs to the earlier Patch
+// RQ-STA-006, RQ-STA-012, RQ-SYC-002, DEC-STA-011, DEC-SYC-001: what waits belongs to the earlier Patch
 void SessionCore::selectPatch(int number)
 {
     releaseNotes();
     queue.removeIf([](const midi::Key&) { return true; });
     play({{static_cast<std::uint8_t>(programChange | channel), static_cast<std::uint8_t>(number)}});
-    keep(controllerOpening, ControllerEdit{PatchSelection{}});
-    patchSelectedAt = lastMoment;
+    patchSelectedAt = ++lastMoment;
+}
+
+// RQ-SYC-002, RQ-SYC-004, RQ-SYC-005, RQ-STA-006, RQ-MID-013: the Tones of another Patch have other numbers. Without a number, whether
+// something was loaded is not known, so that the edits stay.
+std::vector<SoundChange> SessionCore::forgetEarlierPatch(std::optional<int> number, Moment loadedAt)
+{
+    for (const auto target : {Target::patch, Target::toneA, Target::toneB})
+    {
+        soundOf(target).program.reset();
+        if (number)
+            judgeEdits(target, loadedAt);
+    }
+    soundOf(Target::patch).program = number;
+    return doubtWholeSound();
+}
+
+// RQ-SYC-005, DEC-SYC-003: only a value that is newer than the loading is still an edit
+void SessionCore::judgeEdits(Target target, Moment loadedAt) noexcept
+{
+    bool isEdited = false;
+    for (ParameterId parameter{target, 0}; holds(parameter) && !isEdited; ++parameter.number)
+        isEdited = isNewerHere(parameter, loadedAt);
+    soundOf(target).isEdited = isEdited;
 }
 
 // RQ-MID-015, DEC-STA-009
@@ -856,9 +921,11 @@ const Encoder& SessionCore::chosenEncoder() const noexcept
     return sysExEncoder;
 }
 
-// RQ-MID-009, DEC-MID-007: value set on this side, which no message received before can replace, even if it is never sent
+// RQ-MID-009, RQ-SYC-005, DEC-MID-007, DEC-SYC-003: value set on this side, which no message received before can replace, even if it is never
+// sent
 void SessionCore::write(ParameterId parameter, int newValue) noexcept
 {
+    soundOf(parameter.target).isEdited = true;
     cellOf(parameter) = {newValue, ++lastMoment};
 }
 
@@ -1029,7 +1096,7 @@ bool SessionCore::assignReceived(ParameterId parameter, std::optional<int> newVa
     return true;
 }
 
-// RQ-MID-007: values of an IPR message
+// RQ-MID-007, RQ-SYC-005: values of an IPR message, which the panel gives when a parameter is edited
 std::vector<SoundChange> SessionCore::apply(const jx10::ParameterMessage& message, Moment receivedAt)
 {
     if (message.address.channel != channel)
@@ -1040,10 +1107,11 @@ std::vector<SoundChange> SessionCore::apply(const jx10::ParameterMessage& messag
             change.numbers.push_back(received.number);
     if (change.numbers.empty())
         return {};
+    soundOf(change.target).isEdited = true;
     return {change};
 }
 
-// RQ-MID-007, RQ-MID-013: whole Tone or Patch of an APR message; the values that it does not hold become unknown (RQ-SYX-004)
+// RQ-MID-007, RQ-MID-013, RQ-SYC-005: whole Tone or Patch of an APR message; the values that it does not hold become unknown (RQ-SYX-004)
 std::vector<SoundChange> SessionCore::apply(const jx10::SoundMessage& message, Moment receivedAt)
 {
     if (message.address.channel != channel)
@@ -1054,19 +1122,21 @@ std::vector<SoundChange> SessionCore::apply(const jx10::SoundMessage& message, M
         if (assignReceived({change.target, number}, message.valueOf(number), receivedAt))
             change.numbers.push_back(number);
     sound.isUnconfirmed = false;
+    judgeEdits(change.target, receivedAt);
     return {change};
 }
 
 // RQ-MID-013: a PGR message says which sound was loaded, not its values. With a Patch, the JX-10 loads both Tones too
-// (FACT-VEC-158, FACT-VEC-203).
-std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message, Moment)
+// (FACT-VEC-158, FACT-VEC-203), RQ-SYC-004.
+std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message, Moment receivedAt)
 {
     if (message.address.channel != channel)
         return {};
     const auto target = targetOf(message.address);
-    soundOf(target).program = message.number;
     if (target == Target::patch)
-        return doubtWholeSound();
+        return forgetEarlierPatch(message.number, receivedAt);
+    soundOf(target).program = message.number;
+    judgeEdits(target, receivedAt);
     soundOf(target).isUnconfirmed = true;
     return {{target, Origin::synth, {}}};
 }
@@ -1082,7 +1152,10 @@ std::vector<SoundChange> SessionCore::apply(const NrpnMessage& message, Moment r
         const ParameterId parameter{tone, message.change.number};
         if (message.change.tone.value_or(tone) == tone && cellOf(parameter).value != message.change.value
             && assignReceived(parameter, message.change.value, receivedAt))
+        {
+            soundOf(tone).isEdited = true;
             changes.push_back({tone, Origin::synth, {parameter.number}});
+        }
     }
     return changes;
 }
@@ -1132,10 +1205,10 @@ std::vector<SoundChange> SessionCore::take(const NrpnMessage& message)
     return changes;
 }
 
-// RQ-STA-006, RQ-MID-013: no document says whether the JX-10 then sends its values
-std::vector<SoundChange> SessionCore::take(const PatchSelection&)
+// RQ-STA-006, RQ-MID-013, RQ-SYC-004, DEC-SYC-001: whether a number of the cartridge has loaded something is not known
+std::vector<SoundChange> SessionCore::take(const PatchSelection& selection)
 {
-    return doubtWholeSound();
+    return forgetEarlierPatch(selection.number <= highestPatchNumber ? std::optional(selection.number) : std::nullopt, patchSelectedAt);
 }
 
 // RQ-STA-007, RQ-STA-008, RQ-STA-010, DEC-STA-010

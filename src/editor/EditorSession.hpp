@@ -112,10 +112,21 @@ public:
     /// told. False if the transport or the lack of an output prevents it.
     [[nodiscard]] bool sendSound();
 
+    /// Makes the synthesizer load a Patch, which it then sends, and tells that the whole sound is unconfirmed. Refuses, with false, a
+    /// number that is not from 0 to 63, or without an open output.
+    [[nodiscard]] bool choosePatch(int number);
+
+    /// Makes the synthesizer load a Tone, which it then sends, and tells it. Refuses, with false, a target that is not a Tone, a
+    /// number that is not from 0 to 99, or if the transport or the lack of an output prevents it.
+    [[nodiscard]] bool chooseTone(Target tone, int number);
+
+    /// Tells whether this choice of a Patch or of a Tone would lose a change made since the loading, on any side.
+    [[nodiscard]] bool wouldLoseEdits(Target chosen) const;
+
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;
 
-    /// Last program number received for this target, counted from 0.
+    /// Number of the place loaded last for this target, counted from 0, or nothing if it is not known.
     [[nodiscard]] std::optional<int> program(Target target) const;
 
     /// Tells whether the values may differ from those of the synthesizer, until its whole Tone or Patch is received: at
