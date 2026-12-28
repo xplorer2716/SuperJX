@@ -45,6 +45,12 @@ superjx_add_script_test("Archive script [RQ-CIN-010]" PackageDeploymentTests.sh 
 superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011]" PublishDeploymentTests.sh
     publish-deployment/publish-deployment.sh)
 
+# The workflows are those that their script writes (RQ-CIN-001, DEC-CIN-010)
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME "Generated workflows [DEC-CIN-010]"
+    COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/workflows/generate_workflows.py" --check)
+set_tests_properties("Generated workflows [DEC-CIN-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
 add_executable(superjx_tests_design
     design/Contrast.cpp
     design/ContrastTests.cpp
