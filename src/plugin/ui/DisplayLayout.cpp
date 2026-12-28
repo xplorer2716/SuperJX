@@ -40,16 +40,16 @@ float DisplayMeasures::height() const
     return 2 * bevel + glassHeight;
 }
 
-// RQ-DSN-007, RQ-GUI-008: only the main display is raised (RQ-DSN-013).
+// RQ-DSN-007, RQ-GUI-008, RQ-SYC-001: only the main display is raised (RQ-DSN-013).
 DisplayMeasures measuresOf(DisplayKind kind)
 {
-    constexpr DisplayMeasures toneName{1, 10, design::displayCellWidth, design::displayCellHeight, design::displayLinePitch,
-                                       design::displayPadding, design::displayNameHeight, 0, 0};
+    constexpr DisplayMeasures toneName{1, 14, design::displayCellWidth, design::displayCellHeight, design::displayLinePitch,
+                                       design::displayPadding, design::displayNameHeight, 0, 0, 3};
     switch (kind)
     {
     case DisplayKind::main:
         return {2, 32, design::displayCellWidth, design::displayCellHeight, design::displayLinePitch,
-                design::displayPadding, design::displayGlassHeight, design::displayBevel, design::displayStrip};
+                design::displayPadding, design::displayGlassHeight, design::displayBevel, design::displayStrip, 2};
     case DisplayKind::toneName:
         break;
     }

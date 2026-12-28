@@ -3,6 +3,7 @@
 
 #include "editor/EditorSession.hpp"
 
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -12,6 +13,9 @@ namespace superjx::plugin::ui
 /// Name of a Tone or of the Patch, with its final spaces. A character that is unknown is a space.
 [[nodiscard]] std::string nameOf(const editor::EditorSession& session, const jx10::ParameterSet& descriptions,
                                  editor::Target target);
+
+/// Number of a Patch, by its bank and its place, or of a Tone, counted from 0, as the JX-10 shows it; "--" if it is not known.
+[[nodiscard]] std::string numberText(editor::Target target, std::optional<int> number);
 
 /// Reason written beside what only SysEx can carry.
 inline constexpr auto unavailableWithNrpn = "NOT AVAILABLE WITH NRPN";

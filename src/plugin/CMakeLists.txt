@@ -50,6 +50,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/Grain.cpp
     ui/Light.cpp
     ui/NameEntry.cpp
+    ui/NumberMenu.cpp
     ui/Panel.cpp
     ui/ParameterControl.cpp
     ui/PatchArea.cpp

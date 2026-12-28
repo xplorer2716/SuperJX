@@ -2,6 +2,7 @@
 #include "plugin/ui/MainMenu.hpp"
 
 #include "plugin/ui/ConnectionMenu.hpp"
+#include "plugin/ui/NumberMenu.hpp"
 
 #include <array>
 #include <chrono>
@@ -77,7 +78,7 @@ juce::PopupMenu MainMenu::midiMenu() const
     return menu;
 }
 
-// RQ-STA-016, DEC-STA-002: a size that the screen cannot hold is listed but cannot be chosen.
+// RQ-STA-016, RQ-SYC-006, DEC-STA-002: a size that the screen cannot hold is listed but cannot be chosen.
 juce::PopupMenu MainMenu::optionsMenu() const
 {
     juce::PopupMenu choices;
@@ -86,6 +87,7 @@ juce::PopupMenu MainMenu::optionsMenu() const
                         [&target = windowSize, percent] { target.chooseSize(percent); });
     juce::PopupMenu menu;
     menu.addSubMenu(sizeTitle, choices);
+    addLossChoice(menu, relay);
     return menu;
 }
 

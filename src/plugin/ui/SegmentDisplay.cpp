@@ -61,6 +61,43 @@ juce::String SegmentDisplay::line(int line) const
     return lines[line];
 }
 
+// RQ-SYC-001, RQ-GUI-016: the same number again asks for no drawing.
+void SegmentDisplay::setNumber(const juce::String& text)
+{
+    if (programNumber == text)
+        return;
+    programNumber = text;
+    characters = {};
+    repaint();
+}
+
+// RQ-SYC-001
+const juce::String& SegmentDisplay::number() const noexcept
+{
+    return programNumber;
+}
+
+// RQ-SYC-002, RQ-SYC-003
+void SegmentDisplay::allowNumberChoice(std::function<void()> whenClicked)
+{
+    onNumberClick = std::move(whenClicked);
+}
+
+// RQ-SYC-002, RQ-SYC-003, RQ-DSN-012: the cells of the number, in the whole height that its line has.
+juce::Rectangle<int> SegmentDisplay::numberArea() const
+{
+    const float side = measures.bevel + measures.strip + measures.padding;
+    const float width = static_cast<float>(measures.numberColumns) * measures.cellWidth;
+    return juce::Rectangle<float>{measures.width() - side - width, 0, width, measures.height() / static_cast<float>(measures.rows)}
+        .toNearestInt();
+}
+
+// RQ-SYC-001
+juce::String SegmentDisplay::shownLine(int line) const
+{
+    return shownLines()[line];
+}
+
 // RQ-DSN-007, RQ-GUI-016, FACT-PHO-064
 void SegmentDisplay::setEditMark(int line, int column, bool isMarked)
 {
@@ -121,6 +158,8 @@ void SegmentDisplay::paint(juce::Graphics& g)
     else
         paintFlatFrame(g);
     paintCharacters(g, scale);
+    if (isPointerOnNumber && isEnabled())
+        paintBar(g, scale, measures.columns - measures.numberColumns, measures.numberColumns);
     if (!nameEntry)
         return;
     paintCursor(g, scale);
@@ -140,13 +179,27 @@ void SegmentDisplay::mouseEnter(const juce::MouseEvent&)
 void SegmentDisplay::mouseExit(const juce::MouseEvent&)
 {
     setPointerOver(false);
+    setPointerOnNumber(false);
 }
 
-// RQ-GUI-011
+// RQ-SYC-002, RQ-SYC-003, RQ-DSN-014
+void SegmentDisplay::mouseMove(const juce::MouseEvent& event)
+{
+    setPointerOnNumber(isOnNumber(event.position));
+}
+
+// RQ-SYC-002, RQ-SYC-003
+void SegmentDisplay::mouseUp(const juce::MouseEvent& event)
+{
+    if (isEnabled() && isOnNumber(event.position) && isOnNumber(event.mouseDownPosition))
+        onNumberClick();
+}
+
+// RQ-GUI-011, RQ-SYC-002
 void SegmentDisplay::mouseDoubleClick(const juce::MouseEvent& event)
 {
     const float firstLineEnd = measures.height() / static_cast<float>(measures.rows);
-    if (event.position.y < firstLineEnd)
+    if (event.position.y < firstLineEnd && !isOnNumber(event.position))
         startEntry();
 }
 
@@ -297,10 +350,15 @@ void SegmentDisplay::paintCharacters(juce::Graphics& g, float scale)
 // RQ-GUI-011, RQ-DSN-005: a bar at the bottom of the cell of the next character, on its last one when the name is full.
 void SegmentDisplay::paintCursor(juce::Graphics& g, float scale) const
 {
+    paintBar(g, scale, static_cast<int>(std::min(nameEntry->cursor(), greatestNameLength - 1)), 1);
+}
+
+// RQ-GUI-011, RQ-SYC-002, RQ-DSN-005, RQ-DSN-014: at the bottom of some cells of the first line.
+void SegmentDisplay::paintBar(juce::Graphics& g, float scale, int firstColumn, int count) const
+{
     const auto grid = gridAt(measures, scale);
-    const auto column = static_cast<int>(std::min(nameEntry->cursor(), greatestNameLength - 1));
     const float thickness = design::displaySegmentStroke * static_cast<float>(grid.cellWidth);
-    const juce::Rectangle<int> cell{grid.left + column * grid.cellWidth, grid.top, grid.cellWidth, grid.cellHeight};
+    const juce::Rectangle<int> cell{grid.left + firstColumn * grid.cellWidth, grid.top, count * grid.cellWidth, grid.cellHeight};
     const auto bar = cell.toFloat().withTop(static_cast<float>(cell.getBottom()) - thickness);
     g.setColour(toJuce(design::displayPhosphorCore));
     g.fillRect(bar / scale);
@@ -337,12 +395,18 @@ void SegmentDisplay::showEntry()
     repaint();
 }
 
-// RQ-GUI-011, DEC-GUI-006: the characters typed keep the place and the segments of the name.
+// RQ-GUI-011, RQ-SYC-001, DEC-GUI-006: the characters typed keep the place and the segments of the name, and the number its own.
 juce::StringArray SegmentDisplay::shownLines() const
 {
     auto shown = lines;
     if (nameEntry)
         shown.set(0, nameEntry->text());
+    if (programNumber.isNotEmpty())
+    {
+        const int columnsOfName = measures.columns - measures.numberColumns;
+        shown.set(0, shown[0].substring(0, columnsOfName).paddedRight(' ', columnsOfName)
+                         + programNumber.paddedLeft(' ', measures.numberColumns));
+    }
     return shown;
 }
 
@@ -351,6 +415,19 @@ void SegmentDisplay::setPointerOver(bool isOver)
 {
     isPointerOver = isOver;
     if (!isRaised())
+        repaint();
+}
+
+// RQ-SYC-002, RQ-SYC-003
+bool SegmentDisplay::isOnNumber(juce::Point<float> place) const
+{
+    return onNumberClick && numberArea().toFloat().contains(place);
+}
+
+// RQ-DSN-014
+void SegmentDisplay::setPointerOnNumber(bool isOn)
+{
+    if (std::exchange(isPointerOnNumber, isOn) != isOn)
         repaint();
 }
 

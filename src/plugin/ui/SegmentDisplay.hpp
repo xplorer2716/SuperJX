@@ -28,6 +28,19 @@ public:
     void setLine(int line, const juce::String& text);
     [[nodiscard]] juce::String line(int line) const;
 
+    /// Changes the program number, at the right end of the first line; an empty text for none.
+    void setNumber(const juce::String& text);
+    [[nodiscard]] const juce::String& number() const noexcept;
+
+    /// Lets the user click the number.
+    void allowNumberChoice(std::function<void()> whenClicked);
+
+    /// Area of the number, on the first line.
+    [[nodiscard]] juce::Rectangle<int> numberArea() const;
+
+    /// Line as it is drawn, with the number and the name being typed.
+    [[nodiscard]] juce::String shownLine(int line) const;
+
     /// Lights or not the point of a cell, whatever its character: the mark of an edited value on the JX-10.
     void setEditMark(int line, int column, bool isMarked);
 
@@ -47,6 +60,8 @@ public:
     void paint(juce::Graphics& g) override;
     void mouseEnter(const juce::MouseEvent& event) override;
     void mouseExit(const juce::MouseEvent& event) override;
+    void mouseMove(const juce::MouseEvent& event) override;
+    void mouseUp(const juce::MouseEvent& event) override;
     void mouseDoubleClick(const juce::MouseEvent& event) override;
     bool keyPressed(const juce::KeyPress& key) override;
     void focusLost(FocusChangeType cause) override;
@@ -60,6 +75,9 @@ private:
     void paintStrip(juce::Graphics& g, juce::Rectangle<float> area, float scale);
     void paintCharacters(juce::Graphics& g, float scale);
     void paintCursor(juce::Graphics& g, float scale) const;
+    void paintBar(juce::Graphics& g, float scale, int firstColumn, int count) const;
+    [[nodiscard]] bool isOnNumber(juce::Point<float> place) const;
+    void setPointerOnNumber(bool isOn);
     void setPointerOver(bool isOver);
     void startEntry();
     void endEntry(bool isAccepted);
@@ -70,6 +88,9 @@ private:
     juce::StringArray lines;
     std::vector<juce::Point<int>> editMarks;
     bool isPointerOver = false;
+    juce::String programNumber;
+    std::function<void()> onNumberClick;
+    bool isPointerOnNumber = false;
 
     std::optional<NameEntry> nameEntry;
     std::size_t greatestNameLength = 0;

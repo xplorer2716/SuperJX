@@ -2,6 +2,7 @@
 #include "plugin/ui/Canvas.hpp"
 
 #include "design/Tokens.hpp"
+#include "plugin/ui/NumberMenu.hpp"
 #include "plugin/ui/SoundText.hpp"
 #include "plugin/ui/Wordmark.hpp"
 
@@ -17,7 +18,7 @@ constexpr auto blockedSending = "NOT SENT: NEEDS SYSEX";
 
 } // namespace
 
-// DEC-DSN-007, RQ-DSN-008, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, RQ-GUI-017, DEC-DSN-010
+// DEC-DSN-007, RQ-DSN-008, RQ-SYC-002, RQ-GUI-001, RQ-GUI-005 to RQ-GUI-008, RQ-GUI-012, RQ-GUI-017, DEC-DSN-010
 Canvas::Canvas(SessionRelay& sessionRelay)
     : relay(sessionRelay), panel([this](juce::Graphics& g) { drawMarks(g); }), connectionPanel(sessionRelay),
       columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), commandStrip(sessionRelay),
@@ -28,6 +29,7 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     showPatchName();
     showEditedLine();
     refreshPatchNameEntry();
+    display.allowNumberChoice([this] { showNumberMenu(relay, editor::Target::patch, display, this); });
     addAndMakeVisible(panel);
     addAndMakeVisible(display);
     addAndMakeVisible(dial);
@@ -123,10 +125,11 @@ void Canvas::drawMarks(juce::Graphics& g) const
     drawWordmark(g);
 }
 
-// RQ-GUI-008: the same name again asks for no drawing.
+// RQ-GUI-008, RQ-SYC-001: the same name and number again ask for no drawing.
 void Canvas::showPatchName()
 {
     display.setLine(nameLine, nameOf(relay.session(), relay.descriptions(), editor::Target::patch));
+    display.setNumber(juce::String{numberText(editor::Target::patch, relay.session().program(editor::Target::patch))});
 }
 
 // RQ-GUI-011, RQ-GUI-013: the display goes on showing the edited values with NRPN, so only the entry is refused; the reason is

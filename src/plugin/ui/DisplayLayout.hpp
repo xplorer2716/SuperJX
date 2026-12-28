@@ -23,6 +23,7 @@ struct DisplayMeasures
     float glassHeight;
     float bevel;       ///< around the glass and the strips; 0 for a flat display
     float strip;       ///< on the left and on the right of the glass; 0 for a flat display
+    int numberColumns; ///< last characters of the first line, for the program number
 
     [[nodiscard]] float width() const;
     [[nodiscard]] float height() const;

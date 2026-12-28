@@ -15,6 +15,9 @@ namespace
 using editor::Target;
 
 constexpr char space = ' ';
+constexpr auto unknownNumber = "--";
+constexpr char firstBank = 'A';
+constexpr int patchesInBank = 8;
 
 } // namespace
 
@@ -29,6 +32,17 @@ std::string nameOf(const editor::EditorSession& session, const jx10::ParameterSe
         name += character >= firstCharacter && character <= lastCharacter ? static_cast<char>(character) : space;
     }
     return name;
+}
+
+// RQ-SYC-001, FACT-VEC-027, FACT-HWT-203
+std::string numberText(Target target, std::optional<int> number)
+{
+    const bool isPatch = target == Target::patch;
+    if (!number || *number < 0 || *number > (isPatch ? editor::highestPatchNumber : editor::highestToneNumber))
+        return unknownNumber;
+    if (!isPatch)
+        return std::to_string(*number + 1);
+    return static_cast<char>(firstBank + *number / patchesInBank) + std::to_string(*number % patchesInBank + 1);
 }
 
 // RQ-GUI-013, RQ-MID-004

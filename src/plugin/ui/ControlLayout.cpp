@@ -31,6 +31,8 @@ constexpr std::string_view attackSuffix = ".attack";
 constexpr std::string_view decaySuffix = ".decay";
 constexpr std::string_view sustainSuffix = ".sustain";
 constexpr std::string_view releaseSuffix = ".release";
+/// End of the identifiers of the numbers of the Tones, which are chosen beside their names (RQ-SYC-003).
+constexpr std::string_view toneNumberSuffix = ".toneNumber";
 /// Part of the free width on each side that the line of a title takes: that of the mockup (RQ-GUI-002).
 constexpr float titleOverhang = 0.22F;
 
@@ -120,13 +122,14 @@ int rankOf(const ControlPlace& control, bool isKeysFirst)
     return isKeysFirst && control.kind == ControlKind::slider ? 1 : 0;
 }
 
-/// Controls of a section, not placed yet; two parameters that belong together give one (RQ-GUI-002, RQ-GUI-007).
+/// Controls of a section, not placed yet; two parameters that belong together give one (RQ-GUI-002, RQ-GUI-007, RQ-SYC-003).
 std::vector<ControlPlace> controlsOf(const jx10::ParameterSet& descriptions, Level level, const SectionRule& rule)
 {
     std::vector<ControlPlace> controls;
     for (const auto& parameter : descriptions.parameters())
     {
-        if (parameter.level != level || parameter.section != rule.title || parameter.isExtension())
+        if (parameter.level != level || parameter.section != rule.title || parameter.isExtension()
+            || parameter.id.ends_with(toneNumberSuffix))
             continue;
         const auto* extension = descriptions.extensionOf(parameter);
         controls.push_back(controlOf(parameter, extension, rule.accent));

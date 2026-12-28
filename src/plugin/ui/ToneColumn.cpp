@@ -3,6 +3,7 @@
 
 #include "design/Tokens.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/NumberMenu.hpp"
 #include "plugin/ui/SoundText.hpp"
 
 namespace superjx::plugin::ui
@@ -41,6 +42,7 @@ ToneColumn::ToneColumn(SessionRelay& sessionRelay, Target tone)
     showName();
     name.allowEntry(static_cast<std::size_t>(relay.descriptions().nameField(jx10::Level::tone).length),
                     [this](const std::string& text) { static_cast<void>(relay.session().setName(shownTone, text)); });
+    name.allowNumberChoice([this] { showNumberMenu(relay, shownTone, name, getParentComponent()); });
     refreshAvailability();
 }
 
@@ -109,10 +111,11 @@ void ToneColumn::paint(juce::Graphics& g)
     sections.paintSurroundings(g, {});
 }
 
-// RQ-GUI-008: the same name again asks for no drawing.
+// RQ-GUI-008, RQ-SYC-001: the same name and number again ask for no drawing.
 void ToneColumn::showName()
 {
     name.setLine(0, nameOf(relay.session(), relay.descriptions(), shownTone));
+    name.setNumber(juce::String{numberText(shownTone, relay.session().program(shownTone))});
 }
 
 } // namespace superjx::plugin::ui
