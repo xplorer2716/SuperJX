@@ -307,6 +307,7 @@ std::optional<std::vector<SoundChange>> SessionCore::sendSound()
     const std::lock_guard lock(mutex);
     if (!isOutputOpen || chosenEncoder().wholeUnavailability())
         return std::nullopt;
+    awaitedAnswer.reset(); // RQ-SYC-007: the Patch asked again would replace this sound
     auto changes = completePatch(Origin::project);
     queue.removeIf([](const midi::Key&) { return true; });
     for (const auto target : {Target::patch, Target::toneA, Target::toneB})
@@ -323,14 +324,15 @@ std::optional<int> SessionCore::value(ParameterId parameter) const
     return soundOf(parameter.target).cells[static_cast<std::size_t>(parameter.number)].value;
 }
 
-// RQ-SYC-002, RQ-SYC-007, DEC-SYC-001
+// RQ-SYC-002, RQ-SYC-005, RQ-SYC-007, DEC-SYC-001: what the host has changed until now belongs to the earlier Patch
 std::vector<SoundChange> SessionCore::choosePatch(int number)
 {
     const std::lock_guard lock(mutex);
     if (number < 0 || number > highestPatchNumber || !acceptsPlayed)
         return {};
+    applyHost();
     selectPatch(number);
-    awaitedAnswer = AwaitedAnswer{number};
+    awaitedAnswer->canAskAgain = true;
     return forgetEarlierPatch(number, patchSelectedAt);
 }
 
@@ -343,6 +345,7 @@ std::vector<SoundChange> SessionCore::chooseTone(Target tone, int number)
     const std::lock_guard lock(mutex);
     if (!isOutputOpen || chosenEncoder().unavailability(holder))
         return {};
+    applyHost();
     queue.removeIf([&](const midi::Key& key) { return key.target == wholeKeyOf(tone).target; });
     std::vector changes{writeAndQueue(Target::patch, {{holder.number, number}}, Origin::user)};
     auto& sound = soundOf(tone);
@@ -842,7 +845,7 @@ bool SessionCore::isHeld(const SoundChoice& choice) const noexcept
 // RQ-STA-006, RQ-STA-012, RQ-SYC-002, RQ-SYC-007, DEC-STA-011, DEC-SYC-001: what waits belongs to the earlier Patch
 void SessionCore::selectPatch(int number)
 {
-    awaitedAnswer.reset();
+    awaitedAnswer = AwaitedAnswer{number};
     releaseNotes();
     queue.removeIf([](const midi::Key&) { return true; });
     play({{static_cast<std::uint8_t>(programChange | channel), static_cast<std::uint8_t>(number)}});
@@ -861,7 +864,7 @@ void SessionCore::judgeAnswer(midi::TimePoint now)
     if (now < *limit)
         return;
     const auto answer = *std::exchange(awaitedAnswer, std::nullopt);
-    if (isAnswerCut(answer))
+    if (answer.canAskAgain && isAnswerCut(answer))
         selectPatch(answer.number);
 }
 
@@ -886,9 +889,12 @@ std::vector<SoundChange> SessionCore::forgetEarlierPatch(std::optional<int> numb
     return doubtWholeSound();
 }
 
-// RQ-SYC-005, DEC-SYC-003: only a value that is newer than the loading is still an edit
+// RQ-SYC-005, DEC-SYC-003: only a value that is newer than the loading is still an edit. A Patch asked here was loaded at the program
+// change, long before its answer.
 void SessionCore::judgeEdits(Target target, Moment loadedAt) noexcept
 {
+    if (awaitedAnswer)
+        loadedAt = std::min(loadedAt, patchSelectedAt);
     bool isEdited = false;
     for (ParameterId parameter{target, 0}; holds(parameter) && !isEdited; ++parameter.number)
         isEdited = isNewerHere(parameter, loadedAt);
@@ -1168,6 +1174,9 @@ std::vector<SoundChange> SessionCore::apply(const jx10::ProgramMessage& message,
             awaitedAnswer->hasBegun = true;
         return forgetEarlierPatch(message.number, receivedAt);
     }
+    // RQ-SYC-005: a Tone that was not expected was chosen on the panel, and the Patch holds its number
+    if (!soundOf(target).isUnconfirmed)
+        soundOf(Target::patch).isEdited = true;
     soundOf(target).program = message.number;
     judgeEdits(target, receivedAt);
     soundOf(target).isUnconfirmed = true;

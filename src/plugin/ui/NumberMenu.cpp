@@ -121,12 +121,15 @@ void addLossChoice(juce::PopupMenu& menu, SessionRelay& relay)
     menu.addItem(confirmationTitle, true, relay.confirmsLoss(), [&relay] { relay.chooseLossConfirmation(!relay.confirmsLoss()); });
 }
 
-// RQ-SYC-002, RQ-SYC-003, RQ-SYC-005, DEC-GUI-005, DEC-SYC-004: the display is still there when the question is asked, since the list
-// checks it before it applies a choice
+// RQ-SYC-002, RQ-SYC-003, RQ-SYC-005, DEC-GUI-005, DEC-SYC-004: the list checks the display when a number is picked, but JUCE applies the
+// choice later, when the window may have gone
 void showNumberMenu(SessionRelay& relay, Target target, SegmentDisplay& display, juce::Component* parent)
 {
-    const auto ask = [&relay, target, &display, parent](int number)
-    { lossMenu(relay, target, number).showMenuAsync(optionsFor(display, parent)); };
+    const auto ask = [&relay, target, shown = juce::Component::SafePointer<SegmentDisplay>(&display), parent](int number)
+    {
+        if (shown != nullptr)
+            lossMenu(relay, target, number).showMenuAsync(optionsFor(*shown, parent));
+    };
     numberMenu(relay, target, ask).showMenuAsync(optionsFor(display, parent));
 }
 

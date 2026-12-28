@@ -170,8 +170,9 @@ bool EditorSession::chooseTone(Target tone, int number)
 }
 
 // RQ-SYC-005
-bool EditorSession::wouldLoseEdits(Target chosen) const
+bool EditorSession::wouldLoseEdits(Target chosen)
 {
+    core.readHost();
     return core.wouldLoseEdits(chosen);
 }
 

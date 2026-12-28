@@ -120,8 +120,9 @@ public:
     /// number that is not from 0 to 99, or if the transport or the lack of an output prevents it.
     [[nodiscard]] bool chooseTone(Target tone, int number);
 
-    /// Tells whether this choice of a Patch or of a Tone would lose a change made since the loading, on any side.
-    [[nodiscard]] bool wouldLoseEdits(Target chosen) const;
+    /// Tells whether this choice of a Patch or of a Tone would lose a change made since the loading, on any side, that of the host
+    /// included even if it waits to be read.
+    [[nodiscard]] bool wouldLoseEdits(Target chosen);
 
     /// Current value, or nothing if it is unknown.
     [[nodiscard]] std::optional<int> value(ParameterId parameter) const;

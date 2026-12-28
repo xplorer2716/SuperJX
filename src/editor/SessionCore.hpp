@@ -249,11 +249,12 @@ private:
         int number = 0;
     };
 
-    /// Answer expected from the JX-10 to a Patch chosen in the window.
+    /// Answer expected from the JX-10 to a program change.
     struct AwaitedAnswer
     {
         int number = 0;
-        bool hasBegun = false;                 ///< The number of this Patch has come back.
+        bool canAskAgain = false;               ///< The Patch was chosen in the window, and asked once only.
+        bool hasBegun = false;                  ///< The number of this Patch has come back.
         std::optional<midi::TimePoint> limit{}; ///< Unknown until the program change has left.
     };
 
@@ -362,7 +363,7 @@ private:
     NrpnReader controllerNumbers;
     std::vector<ControllerAssignment> assignments;
     std::optional<ParameterId> heldParameter;
-    std::optional<AwaitedAnswer> awaitedAnswer; ///< Until its limit, or another program change.
+    std::optional<AwaitedAnswer> awaitedAnswer; ///< Until its limit.
     Moment patchSelectedAt = 0; ///< Last program change sent, of the window or of the controller.
     Moment lastMoment = 0;
     std::deque<ReceivedMessage> inbox;
