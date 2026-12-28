@@ -24,6 +24,9 @@ inline constexpr auto unavailableWithNrpn = "NOT AVAILABLE WITH NRPN";
 [[nodiscard]] bool isNameAvailable(const editor::EditorSession& session, const jx10::ParameterSet& descriptions,
                                    editor::Target target);
 
+/// Tells whether a change replaces a whole Tone or Patch, and not only values or the name of it.
+[[nodiscard]] bool isWholeSound(const editor::SoundChange& change, const jx10::ParameterSet& descriptions);
+
 /// Short name of what a change concerns: A, B or P, and A+B for a change that the link gives to both Tones.
 [[nodiscard]] std::string_view labelOf(editor::Target target, bool isLinked);
 

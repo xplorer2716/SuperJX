@@ -70,12 +70,14 @@ SegmentDisplay& ToneColumn::nameDisplay() noexcept
     return name;
 }
 
-// DEC-GUI-004, RQ-GUI-008
+// DEC-GUI-004, RQ-GUI-008, RQ-GUI-011: a name typed for the earlier Tone would hide that of the new one.
 void ToneColumn::refresh(const editor::SoundChange& change)
 {
     if (change.target != shownTone)
         return;
     sections.refresh(change);
+    if (isWholeSound(change, relay.descriptions()))
+        name.giveUpEntry();
     showName();
 }
 

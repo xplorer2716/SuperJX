@@ -51,6 +51,13 @@ bool isNameAvailable(const editor::EditorSession& session, const jx10::Parameter
     return !session.unavailability({target, descriptions.nameField(editor::levelOf(target)).firstSysexNumber}).has_value();
 }
 
+// RQ-GUI-011: one message or gesture changes one value, a few of them or the name alone; only a whole sound holds more values than the
+// name. The values edited since then are not in it, so that their exact count cannot be expected.
+bool isWholeSound(const editor::SoundChange& change, const jx10::ParameterSet& descriptions)
+{
+    return change.numbers.size() > static_cast<std::size_t>(descriptions.nameField(editor::levelOf(change.target)).length);
+}
+
 // RQ-GUI-009, RQ-TON-003
 std::string_view labelOf(Target target, bool isLinked)
 {

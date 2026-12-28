@@ -24,7 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Alpha dial, which changes the last parameter moved in the window, step by step.
 - Fluorescent displays with the names of the Patch and of both Tones, and with the last edited value, in the look of a lit
   JX-10: blue-green light with a wide haze, visible unlit segments, dust on the glass.
-- Entry of the names on their displays, after a double click, in capitals as on the JX-10.
+- Entry of the names on their displays, after a double click, in capitals as on the JX-10. The Enter key applies the name; an entry
+  that is still open is given up when another Patch or Tone is loaded.
 - Numbers of the Patch and of both Tones at the right of their names, which follow the JX-10. A click opens the list, to load another
   Patch or Tone. A question comes first if an edit would be lost; the list, and the menu "Options" of the standalone program, can turn
   it off. If the answer of the JX-10 to a Patch chosen in the window is cut, SuperJX asks for this Patch a second time.

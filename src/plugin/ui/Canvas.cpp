@@ -48,14 +48,19 @@ Canvas::~Canvas()
     setLookAndFeel(nullptr);
 }
 
-// DEC-GUI-002, DEC-GUI-004: each part ignores a change of another target.
+// DEC-GUI-002, DEC-GUI-004, RQ-GUI-011: each part ignores a change of another target. A name typed for the earlier Patch would hide
+// that of the new one.
 void Canvas::soundChanged(const editor::SoundChange& change)
 {
     columnA.refresh(change);
     columnB.refresh(change);
     patchArea.refresh(change);
     if (change.target == editor::Target::patch)
+    {
+        if (isWholeSound(change, relay.descriptions()))
+            display.giveUpEntry();
         showPatchName();
+    }
     keepEditedValue(change);
     showEditedLine();
 }
