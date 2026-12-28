@@ -77,6 +77,7 @@ add_executable(superjx_tests_editor
     editor/NrpnReceptionTests.cpp
     editor/PatchEditingTests.cpp
     editor/PlayedMessagesTests.cpp
+    editor/ProgramSelectionTests.cpp
     editor/SessionCoreTests.cpp
     editor/SoundChoicesTests.cpp
     editor/SoundMessages.cpp
