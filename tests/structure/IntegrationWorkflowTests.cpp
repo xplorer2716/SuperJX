@@ -314,7 +314,7 @@ SCENARIO("A test that did not run is refused", "[RQ-CIN-004][DEC-CIN-006]")
     }
 }
 
-SCENARIO("Only a push publishes", "[RQ-CIN-001][RQ-CIN-007][RQ-CIN-008][RQ-CIN-009][RQ-CIN-012][DEC-CIN-013]")
+SCENARIO("Only a push publishes", "[RQ-CIN-001][RQ-CIN-007][RQ-CIN-008][RQ-CIN-009][RQ-CIN-012][DEC-CIN-013][DEC-CIN-018]")
 {
     GIVEN("the workflows")
     {
@@ -337,6 +337,15 @@ SCENARIO("Only a push publishes", "[RQ-CIN-001][RQ-CIN-007][RQ-CIN-008][RQ-CIN-0
                 REQUIRE(publication > 0);
                 const auto lines = linesOf(workflow(name));
                 CHECK(lines[static_cast<std::size_t>(publication) - 1] == "        if: github.event_name == 'push'");
+            }
+        }
+        THEN("each file kept with a run stays 7 days")
+        {
+            for (const auto& name : allOf({canary, preprod, prod, {cut, lowerLayers}}))
+            {
+                INFO(name);
+                CHECK(linesWith(workflow(name), "^          retention-days: 7$") ==
+                      linesWith(workflow(name), "actions/upload-artifact@"));
             }
         }
         THEN("the archives are attested as soon as the repository is public")
