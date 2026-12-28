@@ -34,10 +34,16 @@ if(WIN32)
 else()
     find_program(SUPERJX_BASH bash REQUIRED)
 endif()
-add_test(NAME "Version script [RQ-BLD-009]"
-    COMMAND "${SUPERJX_BASH}" "${CMAKE_CURRENT_SOURCE_DIR}/workflows/ResolveVersionTests.sh"
-            "${PROJECT_SOURCE_DIR}/.github/actions/resolve-version/resolve-version.sh")
-set_tests_properties("Version script [RQ-BLD-009]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+# Scripts of the local actions, each with its tests, which start nothing on GitHub (DEC-CIN-011)
+function(superjx_add_script_test name tests script)
+    add_test(NAME "${name}"
+        COMMAND "${SUPERJX_BASH}" "${CMAKE_CURRENT_SOURCE_DIR}/workflows/${tests}" "${PROJECT_SOURCE_DIR}/.github/actions/${script}")
+    set_tests_properties("${name}" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+endfunction()
+superjx_add_script_test("Version script [RQ-BLD-009]" ResolveVersionTests.sh resolve-version/resolve-version.sh)
+superjx_add_script_test("Archive script [RQ-CIN-010]" PackageDeploymentTests.sh package-deployment/package-deployment.sh)
+superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011]" PublishDeploymentTests.sh
+    publish-deployment/publish-deployment.sh)
 
 add_executable(superjx_tests_design
     design/Contrast.cpp
