@@ -86,3 +86,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Before the code, 5 scenarios of the session failed, and closing the window between the pick and the question stopped the test program (access violation). `ctest` core 216 of 216, also in a clean copy; plugin 383 of 383; none skipped. Cppcheck 2.23: 0 critical, 13 wrong major findings, all in earlier code. JX-10: 8 choices shown whole. These corrections were not verified by another agent.
 - **Assumptions**: The JX-10 sends the PGR message of a Tone chosen alone on the panel without its parent Patch; to be validated on the hardware. An action picked in a list while the host removes the whole plugin is not covered, as for the other menus.
+
+### TASK-SYC-007: Close a name entry when its sound is replaced
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: Fault reported by the owner: a Tone name typed without the Enter key stayed on the display after another Patch was loaded, over the name received. The controls and the menus do not take the keyboard, so the entry stayed open.
+- **Requirement refs**: RQ-GUI-011, RQ-GUI-008, RQ-SYC-004
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-006), ADR-SYC-001
+- **Acceptance Criteria**: that added to RQ-GUI-011; and given a name entered with the Enter key, When another Patch is received, Then its names are shown.
+- **Dependencies**: TASK-SYC-003
+- **Assignee**: AI
+- **Verification**: To be done.
+- **Assumptions**: The typed text is given up, as with Escape: it was meant for the earlier sound. A name alone received during the entry does not close it, as before.

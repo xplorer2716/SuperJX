@@ -163,6 +163,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given a Tone name being typed, When an eleventh character or a character outside `20H` to `7EH` is typed, Then it is not added.
   - Given a name being typed, When a lower case letter is typed, Then its capital is added (FACT-VEC-119).
   - Given a name being typed, When Escape is pressed, Then the earlier name is shown and nothing is sent.
+  - Given a name being typed, When the whole Tone or Patch that has this name is replaced, by the JX-10 or in SuperJX, Then the entry is given up, the new name is shown and nothing typed is sent.
 - **Dependencies**: RQ-TON-004, RQ-PAT-005, RQ-GUI-008, RQ-DSN-005, ADR-DSN-001
 
 ### RQ-GUI-012: Connection state
