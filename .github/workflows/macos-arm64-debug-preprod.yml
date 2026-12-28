@@ -94,6 +94,7 @@ jobs:
           path: ${{ steps.package.outputs.archive }}
           archive: false
           if-no-files-found: error
+          retention-days: 7
 
       - name: Attest the origin of the archive
         if: github.event_name == 'push' && !github.event.repository.private

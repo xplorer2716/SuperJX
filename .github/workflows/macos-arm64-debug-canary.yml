@@ -69,6 +69,7 @@ jobs:
           path: ${{ steps.package.outputs.archive }}
           archive: false
           if-no-files-found: error
+          retention-days: 7
 
       - id: start
         uses: ./.github/actions/screenshot-macos-app
@@ -81,3 +82,4 @@ jobs:
           path: ${{ steps.start.outputs.picture }}
           archive: false
           if-no-files-found: error
+          retention-days: 7

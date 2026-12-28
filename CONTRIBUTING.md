@@ -73,11 +73,12 @@ Each check builds SuperJX for one system in one configuration, runs all the test
 | `prod` | The tag of a [release](#release) | Release | Release on GitHub |
 
 - A push that only changes documentation starts nothing.
-- The archives of a run are at the bottom of its page, in the tab "Actions".
+- The archives of a run are at the bottom of its page, in the tab "Actions", for 7 days.
 - `linux-headless-release` checks the layers below the user interface on a Linux without any package. It is started by hand.
 - The 15 files of the streams are written by a script. Change `tools/workflows/generate_workflows.py`, never the files, then run
   `python tools/workflows/generate_workflows.py`: a test fails if they differ.
-- On a private repository, GitHub charges the minutes: about 1.10 USD for each push, twice as much with an open pull request to `dev`.
+- The checks are free on a public repository. On a private one, GitHub charges the minutes: about 1.10 USD for each push, twice as much
+  with an open pull request to `dev`.
 
 ### Check with a real JX-10
 

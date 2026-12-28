@@ -35,6 +35,9 @@ STREAMS = {
 # Highest price of a workflow (RQ-CIN-006, DEC-CIN-007)
 TIMEOUT_MINUTES = 40
 
+# GitHub would keep the files of a run 90 days, and fill the storage of the account (DEC-CIN-018)
+RETENTION_DAYS = 7
+
 # Actions of GitHub, at the commit of a release (RQ-CIN-007, DEC-CIN-015)
 CHECKOUT_ACTION = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1"
 UPLOAD_ACTION = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
@@ -136,6 +139,7 @@ KEEP = """
           path: ${{ steps.package.outputs.archive }}
           archive: false
           if-no-files-found: error
+          retention-days: @RETENTION@
 """
 PULL_REQUEST_ONLY = "        if: github.event_name == 'pull_request'\n"
 PUSH_ONLY = "        if: github.event_name == 'push'\n"
@@ -171,6 +175,7 @@ START = """
           path: ${{ steps.start.outputs.picture }}
           archive: false
           if-no-files-found: error
+          retention-days: @RETENTION@
 """
 
 
@@ -222,6 +227,7 @@ def workflow(system: str, architecture: str, image: str, configuration: str, sta
         "@ARCHITECTURE@": architecture,
         "@UPLOAD@": UPLOAD_ACTION,
         "@ATTEST@": ATTEST_ACTION,
+        "@RETENTION@": str(RETENTION_DAYS),
     }
     for mark, value in values.items():
         steps = steps.replace(mark, value)

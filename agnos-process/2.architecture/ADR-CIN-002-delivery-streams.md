@@ -81,7 +81,7 @@ extended by DEC-CIN-015. The files of Xplorer are cited by path, at commit 33453
 | Merge into `dev` | 6 | about 1.10 USD |
 | Production release | 3 | about 0.55 USD |
 
-The 12 USD per month of GitHub Free would pay about 11 pushes, or 5 with an open pull request. A public repository pays nothing.
+The 12 USD per month of GitHub Free would pay about 11 pushes, or 5 with an open pull request. A public repository pays nothing: the owner made it public on 2026-12-28.
 
 ## Alternatives Considered
 - **Release builds only, with the check of ADR-CIN-001 kept**: about 0.55 USD per publication; refused by the owner, who wants the same system as Xplorer.

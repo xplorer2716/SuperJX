@@ -124,14 +124,14 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-007: Limit the storage of the run archives
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Retention of 7 days in the steps that keep a file with a run, written by the generator.
 - **Requirement refs**: RQ-CIN-001, RQ-CIN-013
 - **ADR refs**: ADR-CIN-002 (DEC-CIN-018)
 - **Acceptance Criteria**: Given the workflows, When each step that keeps a file is read, Then it has a retention of 7 days.
 - **Dependencies**: TASK-CIN-005
 - **Assignee**: AI
-- **Verification**: 
+- **Verification**: Test seen failing (12 files), then passed. `actionlint`: no finding. Clean copy of `core`: 228 of 228, 0 skipped.
 - **Assumptions**: None
 
 ### TASK-CIN-006: Check the deliveries on GitHub
