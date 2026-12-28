@@ -43,18 +43,37 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
 ## Installation
 
-There is nothing to download yet: build SuperJX from its source code.
+You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected in both directions.
 
-### You need
+### Download
 
-- A Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected in both directions.
-- [Git](https://git-scm.com/) and [CMake](https://cmake.org/) 3.25 or later.
+The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
+standalone program. There is none yet: until the first one, [build SuperJX from its source code](#build).
+
+1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
+2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
+   your host:
+
+| System | VST3 folder |
+|---|---|
+| Windows | `C:\Program Files\Common Files\VST3` |
+| macOS | `~/Library/Audio/Plug-Ins/VST3` |
+| Linux | `~/.vst3` |
+
+SuperJX is not signed, so Windows and macOS ask you to confirm the first start: the text of each release says how.
+
+A release named "pre-release" is a build to be tried, made at each change of the development branch. The window "About SuperJX" shows
+your version, which is the date and the time of its source code in UTC, such as `2026.12.28-0930`.
+
+### Build
+
+You need:
+
+- [Git](https://git-scm.com/) and [CMake](https://cmake.org/) 3.25 or later, and [Python](https://www.python.org/) 3 for one of the tests.
 - A C++20 compiler:
   - **Windows** 10 or later: Visual Studio 2022 or later, with the workload "Desktop development with C++";
   - **macOS**: Xcode;
   - **Linux**: GCC and the [packages that JUCE needs](CONTRIBUTING.md#linux-packages).
-
-### Build
 
 ```bash
 git clone https://github.com/xplorer2716/SuperJX.git
@@ -70,13 +89,7 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 `build/plugin/src/plugin/SuperJX_artefacts/Release/`:
 
 - `Standalone/` holds the program. Run it from there, or copy it where you like.
-- `VST3/` holds `SuperJX.vst3`. Copy it whole to the VST3 folder of your system, then scan the plugins again in your host:
-
-| System | VST3 folder |
-|---|---|
-| Windows | `C:\Program Files\Common Files\VST3` |
-| macOS | `~/Library/Audio/Plug-Ins/VST3` |
-| Linux | `~/.vst3` |
+- `VST3/` holds `SuperJX.vst3`. Install it as [above](#download).
 
 ## Use
 

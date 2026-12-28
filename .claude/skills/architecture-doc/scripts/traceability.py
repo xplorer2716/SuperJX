@@ -13,8 +13,8 @@ END = "<!-- end of traceability -->"
 NONE = "—"
 # Features about the project itself, which the program does not implement
 PROCESS_FEATURES = {"FTR-DOC-001", "FTR-IDX-001"}
-TOOL_FILES = ("cmake", "tools", ".github/workflows", "CMakeLists.txt", "CMakePresets.json", "src/**/CMakeLists.txt", "data",
-              "third_party/**/*.cmake", ".claude/skills")
+TOOL_FILES = ("cmake", "tools", ".github/actions", ".github/workflows", "CMakeLists.txt", "CMakePresets.json",
+              "src/**/CMakeLists.txt", "data", "third_party/**/*.cmake", ".claude/skills")
 TEST_FILES = ("tests",)
 READABLE = {".cpp", ".hpp", ".cmake", ".txt", ".json", ".yml", ".yaml", ".py", ".sh", ".md", ".mjs", ".cjs"}
 OWN_FOLDER = ".claude/skills/architecture-doc/"

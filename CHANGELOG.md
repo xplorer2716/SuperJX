@@ -3,7 +3,7 @@
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+and the version of a release is the date and the time of its commit, in UTC, such as `2026.12.28-0930`.
 
 ## [Unreleased]
 
@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   addresses, licence, and the list of the third-party components.
 - Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
 - Icon of the standalone program.
+- Archives for Windows, macOS (Apple silicon) and Linux, with the plugin and the program, in the releases of GitHub.
 - On Windows, no Microsoft runtime to install.
 - Window "MIDI > Settings..." in the standalone program: the three ports, the channels, the transport, the delay, "all notes off"
   before what would leave a note held, and a controller for each of the 117 parameters.

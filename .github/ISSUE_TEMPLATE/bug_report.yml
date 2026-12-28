@@ -76,8 +76,8 @@ body:
     id: version
     attributes:
       label: Version
-      description: Which version of SuperJX are you using? (release number or commit hash)
-      placeholder: "e.g. 1.4.2 or a1b2c3d"
+      description: Which version of SuperJX are you using? (shown by the window "About SuperJX")
+      placeholder: "e.g. 2026.12.28-0930"
     validations:
       required: true
 

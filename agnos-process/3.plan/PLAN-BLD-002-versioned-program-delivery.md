@@ -112,15 +112,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DOC-007: Document the release procedure
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: `README.md` (download, installation, first start), `CONTRIBUTING.md` (streams, cut of a release, secret), `AGENTS.md` and `CHANGELOG.md` (version scheme), `SECURITY.md`, `docs/architecture.md`.
 - **Requirement refs**: RQ-DOC-001, RQ-DOC-004, RQ-DOC-006, RQ-BLD-009, RQ-CIN-009
 - **ADR refs**: ADR-BLD-002, ADR-CIN-002, ADR-GUI-002
 - **Acceptance Criteria**: Given `CONTRIBUTING.md`, When the owner follows it, Then a release is cut without any other help; and, Given `check_document.py`, When it reads `docs/architecture.md`, Then there is no fault.
 - **Dependencies**: TASK-GUI-016, TASK-CIN-005
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: `check_document.py`: no fault. The 16 Mermaid diagrams drawn by Edge without a fault, the new one and the view of the window looked at. Links and anchors of the 5 documents followed: none broken. The procedure of `CONTRIBUTING.md` is followed for real by the owner in TASK-CIN-006.
+- **Assumptions**: The form of a bug report asks for the version of the About window. `traceability.py` now reads the local actions. The picture of the README still shows the earlier wordmark: making it again moves the real pointer, so the owner is asked first.
 
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
