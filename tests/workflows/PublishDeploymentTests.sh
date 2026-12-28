@@ -3,6 +3,7 @@
 # Publication of an archive and notes of the release, on a repository made here and with a false `gh`, which only writes what it is
 # asked (RQ-CIN-008, RQ-CIN-009, RQ-CIN-011, DEC-CIN-013).
 # Usage: PublishDeploymentTests.sh <path of publish-deployment.sh>
+# shellcheck disable=SC2016 # The quotes of Markdown in the notes
 set -uo pipefail
 
 script="$1"
@@ -90,8 +91,8 @@ publish 2026.01.03-1000 preprod '' create
 check "THEN the archive is added all the same" "0 1" "$? $(asked 'release upload')"
 
 echo "GIVEN an archive that cannot be added"
-publish 2026.01.03-1000 preprod '' upload
-check "THEN it fails" yes "$([ $? -ne 0 ] && echo yes)"
+if publish 2026.01.03-1000 preprod '' upload; then result=succeeds; else result=fails; fi
+check "THEN it fails" fails "$result"
 
 echo "GIVEN the merge of dev into main"
 git tag 2026.01.03-1000-preprod

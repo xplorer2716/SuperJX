@@ -1,0 +1,31 @@
+# Adds an archive to the GitHub release of the commit (RQ-CIN-008, RQ-CIN-009, RQ-CIN-011, DEC-CIN-013). It needs all the
+# commits and the tags, for the changes since the previous release. The script is apart, so that it can be tested.
+name: Publish a delivery archive
+description: Makes the release of this commit if there is none, and adds one archive to it
+inputs:
+  archive:
+    description: Output archive of package-deployment
+    required: true
+  version-display:
+    description: Output display of resolve-version
+    required: true
+  version-full:
+    description: Output full of resolve-version, which is the tag of the release
+    required: true
+  stage:
+    description: Output stage of resolve-version
+    required: true
+  token:
+    description: Token with the right to write the contents
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        ARCHIVE: ${{ inputs.archive }}
+        DISPLAY_VERSION: ${{ inputs.version-display }}
+        FULL_VERSION: ${{ inputs.version-full }}
+        STAGE: ${{ inputs.stage }}
+      run: bash "$GITHUB_ACTION_PATH/publish-deployment.sh"

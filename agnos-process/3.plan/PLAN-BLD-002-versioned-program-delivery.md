@@ -88,15 +88,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-004: Write the delivery actions
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The five local actions: version, build, archive, publication with its notes, macOS capture.
 - **Requirement refs**: RQ-CIN-004, RQ-CIN-005, RQ-CIN-008, RQ-CIN-010 to RQ-CIN-013, RQ-BLD-010
 - **ADR refs**: ADR-CIN-002 (DEC-CIN-011, DEC-CIN-013, DEC-CIN-015, DEC-CIN-016)
 - **Acceptance Criteria**: Given the commands of the actions for Windows, When they are run on this computer without publishing, Then the archive has the content of RQ-CIN-010; and, Given `actionlint` and ShellCheck, When they read the files, Then there is no finding.
 - **Dependencies**: TASK-BLD-007, TASK-BLD-008, TASK-BLD-010
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: Tests of both scripts seen failing, then passed (0 failure), with a false `gh`. Archive made from the real Windows programs: `LICENSE`, `SuperJX.exe`, `SuperJX.vst3` only. AppImage made by the real `appimagetool` in WSL, with a small program in place of SuperJX, and started. ShellCheck 0.12.0: no finding in the 5 scripts. Commands of macOS: not run before TASK-CIN-006. `actionlint` reads the workflows only: run in TASK-CIN-005.
+- **Assumptions**: `*.sh` keep the end of line of Linux on every system (`.gitattributes`): Bash would refuse them on the Windows computers of GitHub.
 
 ### TASK-CIN-005: Generate the delivery workflows
 - **Tier**: L

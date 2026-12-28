@@ -41,7 +41,7 @@ TOOL
 if ! command -v ditto >/dev/null; then
     cat >"$work/tools/ditto" <<'TOOL'
 #!/usr/bin/env bash
-if [ "$1" = -c ]; then cd "$4" && cmake -E tar cf "$5" --format=zip -- *; else cp -R "$1" "$2"; fi
+if [ "$1" = -c ]; then cd "${@: -2:1}" && cmake -E tar cf "${@: -1}" --format=zip -- *; else cp -R "$1" "$2"; fi
 TOOL
 fi
 chmod +x "$work/tools/"*
@@ -69,6 +69,10 @@ while read -r system architecture program; do
     name="SuperJX-$version-$system-$architecture-release.zip"
     check "THEN its name tells the version, the system, the architecture and the configuration" "$name" "$(output name)"
     check "THEN its file has this name" "$name" "$(basename "$(output archive)")"
+    # On Windows, the next actions do not know the paths of Bash, such as /d/a
+    if command -v cygpath >/dev/null; then
+        check "THEN every program understands its path" "$(cygpath -m "$(output archive)")" "$(output archive)"
+    fi
     check "THEN it holds the plugin, the program and the licence only" \
         "$(printf '%s\n' LICENSE SuperJX.vst3 "$program" | LC_ALL=C sort | paste -sd ' ' -)" "$(top_of_archive)"
     check "THEN the plugin is whole" plugin "$(unzip -p "$(output archive)" SuperJX.vst3/Contents/plugin)"
