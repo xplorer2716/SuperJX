@@ -40,15 +40,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-009: Generate the component inventory
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: SPDX template, versions of the components in one place of the build files, embedded result, test against `DEPENDENCIES.md`.
 - **Requirement refs**: RQ-BLD-006, RQ-BLD-011
 - **ADR refs**: ADR-BLD-002 (DEC-BLD-010)
 - **Acceptance Criteria**: those of RQ-BLD-011.
 - **Dependencies**: TASK-BLD-007
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: Tests seen failing, then passed: same components, versions and licences as the three tables of `DEPENDENCIES.md`, date and version of the commit only; the text in the plugin is the file of the build. The comparison of two builds of the continuous integration waits for TASK-CIN-005.
+- **Assumptions**: The components of the tests are in the inventory, as RQ-BLD-011 asks, with a comment that says so.
 
 ### TASK-BLD-010: Draw the program icon
 - **Tier**: M

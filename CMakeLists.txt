@@ -57,13 +57,18 @@ endif()
 # Dependencies at fixed tags (RQ-BLD-001, DEC-BLD-001, DEC-BLD-006)
 include(FetchContent)
 
+# Their versions, in this place only, for the downloads and for the inventory (RQ-BLD-011, DEC-BLD-010)
+set(SUPERJX_JUCE_TAG 9.0.7)
+set(SUPERJX_Catch2_TAG v3.16.1)
+set(SUPERJX_VST3Validator_TAG v3.8.0_build_66)
+
 # Without the plugin, only the modules of JUCE are configured, not its tools (RQ-BLD-003, DEC-BLD-002)
 if(NOT SUPERJX_BUILD_PLUGIN)
     set(JUCE_MODULES_ONLY ON)
 endif()
 FetchContent_Declare(JUCE
     GIT_REPOSITORY https://github.com/juce-framework/JUCE.git
-    GIT_TAG 9.0.7
+    GIT_TAG ${SUPERJX_JUCE_TAG}
     GIT_SHALLOW TRUE
     SYSTEM
     EXCLUDE_FROM_ALL)
@@ -73,6 +78,13 @@ FetchContent_MakeAvailable(JUCE)
 # Arimo and its licence, from the folder ofl/arimo of https://github.com/google/fonts
 set(SUPERJX_Arimo_REVISION 903d46673260c1f4c7f7ef67f5190fb03eab5042)
 set(SUPERJX_Arimo_FOLDER third_party/arimo)
+
+# Inventory of the components, placed in the plugin and in the program (RQ-BLD-011, DEC-BLD-010)
+foreach(component IN ITEMS JUCE Catch2 VST3Validator)
+    string(REGEX REPLACE "^v" "" SUPERJX_${component}_VERSION "${SUPERJX_${component}_TAG}")
+endforeach()
+set(SUPERJX_INVENTORY "${PROJECT_BINARY_DIR}/superjx.spdx.json")
+configure_file(src/plugin/Inventory.spdx.json.in "${SUPERJX_INVENTORY}" @ONLY NEWLINE_STYLE UNIX)
 
 # Same JUCE options wherever its headers are read: no web access, no browser, no audio file codec
 add_library(superjx_juce_options INTERFACE)
@@ -87,7 +99,7 @@ target_compile_definitions(superjx_juce_options INTERFACE
 if(SUPERJX_BUILD_TESTS)
     FetchContent_Declare(Catch2
         GIT_REPOSITORY https://github.com/catchorg/Catch2.git
-        GIT_TAG v3.16.1
+        GIT_TAG ${SUPERJX_Catch2_TAG}
         GIT_SHALLOW TRUE
         SYSTEM)
     FetchContent_MakeAvailable(Catch2)
@@ -100,7 +112,7 @@ if(SUPERJX_BUILD_TESTS)
     if(SUPERJX_BUILD_PLUGIN)
         FetchContent_Declare(VST3Validator
             GIT_REPOSITORY https://github.com/steinbergmedia/vst3sdk.git
-            GIT_TAG v3.8.0_build_66
+            GIT_TAG ${SUPERJX_VST3Validator_TAG}
             GIT_SHALLOW TRUE
             GIT_SUBMODULES base cmake pluginterfaces public.sdk
             SOURCE_SUBDIR superjx-none)

@@ -25,6 +25,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ControllerSettings.cpp
     HostMailbox.cpp
     HostParameters.cpp
+    Inventory.cpp
     JsonText.cpp
     MidiSettings.cpp
     Processor.cpp
@@ -85,6 +86,13 @@ juce_add_binary_data(superjx_fontdata
     "${PROJECT_SOURCE_DIR}/${SUPERJX_Arimo_FOLDER}/OFL.txt")
 set_target_properties(superjx_fontdata PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
+# The inventory of the third-party components made by the main build file (RQ-BLD-011, DEC-BLD-010)
+juce_add_binary_data(superjx_inventorydata
+    HEADER_NAME InventoryData.h
+    NAMESPACE superjx_inventorydata
+    SOURCES "${SUPERJX_INVENTORY}")
+set_target_properties(superjx_inventorydata PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+
 # Application and window of the standalone program, which replace those of JUCE and their audio device (RQ-STA-016,
 # RQ-STA-017, RQ-STA-018, DEC-STA-001, DEC-STA-005): compiled in this format only, so the VST3 plugin has none of this code
 set(SUPERJX_STANDALONE_SOURCES
@@ -110,5 +118,6 @@ target_link_libraries(SuperJX
         superjx_design
         superjx_editor
         superjx_fontdata
+        superjx_inventorydata
         superjx_midi_juce
     PUBLIC superjx_juce_options)
