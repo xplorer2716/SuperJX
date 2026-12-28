@@ -146,6 +146,18 @@ This plan implements the tasks in the format specified below.
 - **Verification**: "Experimental" is left in no document of the project. Picture made by `picture.ps1` from the Release program and looked at: the menu "Help" was missing. The state agrees with the trials written in the plans (TASK-DAW-003, PLAN-SYC-001) and with the second canary for macOS and Linux. `check_document.py`: no fault. No code changed.
 - **Assumptions**: The status comes from the owner (2026-12-28). The advice to back up the memory stays, since SuperJX does not do it.
 
+### TASK-DOC-009: Adapt the issue forms
+- **Tier**: M
+- **Status**: Done
+- **Description**: Forms "Bug report" and "Feature request" with the questions and the examples of SuperJX, after those of the Xplorer editor.
+- **Requirement refs**: RQ-DOC-001
+- **ADR refs**: None
+- **Acceptance Criteria**: Given a user with a problem or a wish, When a form is filled in, Then the version, the system, the synthesizer and the part concerned are known; and, Given a push that changes the forms only, When it is received, Then no check starts.
+- **Dependencies**: TASK-DOC-007
+- **Assignee**: AI
+- **Verification**: Files read as YAML and checked against the rules of the forms. No check started by the branch `docs/issue-forms` nor by its pull request. Display on GitHub: to be looked at once on `dev`.
+- **Assumptions**: The forms existed, with general examples. The third one, "Documentation", stays as it was.
+
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
 - **Status**: In Progress
@@ -155,5 +167,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-CIN-001, RQ-CIN-003, RQ-CIN-008, RQ-CIN-009, RQ-CIN-011 and RQ-CIN-013, seen on GitHub; and, Given the archive of each system, When its program is started, Then its window opens.
 - **Dependencies**: TASK-CIN-005, TASK-DOC-007
 - **Assignee**: AI, except the secret `CUT_DEPLOYMENT`, the merges and the start of `cut-deployment` (owner)
-- **Verification**: First canary, 2026-12-28 (413bd08): the code compiles on the three systems, GCC 11 included, but the six workflows failed in the tests. Corrected: raw strings that Visual Studio 2022 misreads inside `CHECK`; exact comparison of smoothed edges in the test of the wordmark (1 pixel on macOS, 11 on Linux); menu bar that JUCE makes once for each process on macOS, whereas the tests start JUCE several times; assertion of JUCE on the options of the font. Then, on Windows: 413 of 413 in Release and in Debug, clean copy of `core` 228 of 228, 0 skipped. Second canary (5113cfa): all the tests pass on macOS and Linux, and their archives are made; not kept, since the storage of the account is full (856 MB of another private repository). On Windows, one test failed: it used `unzip`, absent there, replaced by CMake (clean copy 228 of 228). Not yet seen: the archives kept and the start on macOS, a pre-release, a release.
+- **Verification**: First canary, 2026-12-28 (413bd08): the code compiles on the three systems, GCC 11 included, but the six workflows failed in the tests. Corrected: raw strings that Visual Studio 2022 misreads inside `CHECK`; exact comparison of smoothed edges in the test of the wordmark (1 pixel on macOS, 11 on Linux); menu bar that JUCE makes once for each process on macOS, whereas the tests start JUCE several times; assertion of JUCE on the options of the font. Then, on Windows: 413 of 413 in Release and in Debug, clean copy of `core` 228 of 228, 0 skipped. Second canary (5113cfa): all the tests pass on macOS and Linux, and their archives are made; not kept, since the storage of the account is full (856 MB of another private repository). On Windows, one test failed: it used `unzip`, absent there, replaced by CMake (clean copy 228 of 228). Third canary (13551a3): the six workflows succeed, the six archives hold what RQ-CIN-010 asks, and SuperJX shows its window on macOS (picture looked at). In the pull request, Windows and Linux succeed; GitHub had no macOS computer free, started again. Not yet seen: the start of the programs taken from the archives, a pre-release, a release.
 - **Assumptions**: The test of the wordmark now accepts a difference of 8 out of 255 on the edges, which nobody sees: it still refuses a shift of a quarter of a pixel (612 pixels, up to 64).

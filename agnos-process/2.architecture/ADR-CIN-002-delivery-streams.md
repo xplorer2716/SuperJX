@@ -64,7 +64,7 @@ extended by DEC-CIN-015. The files of Xplorer are cited by path, at commit 33453
 
 ### DEC-CIN-018: Seven days of storage for the run archives
 - **Statement**: The workflows SHALL use a retention of 7 days for the files that they keep with a run, for not filling the storage of the account.
-- **Rationale**: Asked by the owner (2026-12-28). GitHub keeps them 90 days otherwise. A push keeps about 60 MB, and a private repository shares 500 MB with the others of the account: once it was full, every check failed (TASK-CIN-006). The archives of a release are not concerned (RQ-CIN-008, RQ-CIN-009).
+- **Rationale**: Asked by the owner (2026-12-28). GitHub keeps them 90 days otherwise. A push keeps about 140 MB, of which 79 for Linux in Debug, and a private repository shares 500 MB with the others of the account: once it was full, every check failed (TASK-CIN-006). The archives of a release are not concerned (RQ-CIN-008, RQ-CIN-009).
 
 ## Consequences
 - **Easier**: trying a change on the three systems; giving a tester a program; publishing in one click.
