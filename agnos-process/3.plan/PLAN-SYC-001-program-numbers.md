@@ -27,31 +27,31 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-002: Select programs from the session
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: The session selects a Patch or a Tone, keeps the numbers and the edit marks, and the relay keeps the choice of the confirmation with the MIDI settings.
 - **Requirement refs**: RQ-SYC-002 to RQ-SYC-006
 - **ADR refs**: ADR-SYC-001 (DEC-SYC-001, DEC-SYC-002, DEC-SYC-003, DEC-SYC-005)
 - **Acceptance Criteria**: those of RQ-SYC-002 to RQ-SYC-006 on messages, numbers, edits and settings.
 - **Dependencies**: TASK-SYC-001
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: 
+- **Verification**: `superjx_tests_editor`: 4 of the 5 scenarios of `ProgramSelectionTests.cpp` failed before the code; all 92 cases pass after it. `ctest` core: 211 of 211, also in a clean copy; plugin: 376 of 376; none skipped. Cppcheck not run: it is not installed on this computer.
+- **Assumptions**: A key pressed again on its present value counts as an edit, since it is sent. The choice of the confirmation is not changed by the acceptance of the settings window, which does not show it.
 
 ### TASK-SYC-003: Show the program numbers
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Numbers at the right of the names, lists that open at a click, question before a loss, entry in the menu Options; the two sliders of the Tone numbers leave the Patch area.
 - **Requirement refs**: RQ-SYC-001 to RQ-SYC-006, RQ-GUI-007, RQ-GUI-008, RQ-STA-016, RQ-DSN-005, RQ-DSN-012
 - **ADR refs**: ADR-SYC-001 (DEC-SYC-004), ADR-GUI-001, ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-SYC-001 to RQ-SYC-006 on the window, and those of RQ-GUI-007.
 - **Dependencies**: TASK-SYC-002
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: 
+- **Verification**: `superjx_tests_ui`: 11 scenarios failed before the code; 121 of 121 pass after it. The expectations of four older test files follow RQ-GUI-007, RQ-GUI-008 and RQ-STA-016 as changed by TASK-SYC-001. Mockup drawn again and looked at; `check_document.py`: no fault. The picture of the README is still the earlier one: it is made on Linux.
+- **Assumptions**: The Patches are listed by banks of 8 and the Tones by groups; the list may cover the dial while it is open.
 
 ### TASK-SYC-004: Try the numbers on the JX-10
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: The standalone program and the JX-10 of the owner, connected by the Babyface: choices in the window, then on the panel.
 - **Requirement refs**: RQ-SYC-001 to RQ-SYC-005
 - **ADR refs**: ADR-SYC-001
@@ -60,5 +60,5 @@ This plan implements the tasks in the format specified below.
   - Given a Patch chosen on the panel, When the window is read, Then it shows the number and the names of the JX-10.
 - **Dependencies**: TASK-SYC-003
 - **Assignee**: AI, with the owner for the panel
-- **Verification**: 
-- **Assumptions**: 
+- **Verification**: 2026-12-28, standalone program and JX-10, SysEx: `--` at the start; Patch A2, then Tone 12 for A, shown with the names, numbers and values received; after an edit, the question comes, "Cancel" keeps all, "Load Patch A1" loads; without the confirmation, no question. NRPN: names greyed, Patch list open. Some answers of the JX-10 are cut before SuperJX (FACT-HWT-204); the same choice again repairs it. Left: a Patch chosen on the panel, by the owner.
+- **Assumptions**: No automatic second request after a cut answer: it would load the sound again, which the owner has to decide.

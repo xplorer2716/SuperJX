@@ -75,8 +75,8 @@ slide 447 618 606
 slide 476 578 604
 
 # Patch, then the cutoff of Tone A, which stays on the main display
-slide 223 791 780
-slide 1177 832 800
+slide 228 791 780
+slide 1159 832 800
 slide "$((286 + upper))" 384 420
 point 720 640
 sleep 0.5

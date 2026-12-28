@@ -111,3 +111,12 @@ read. The number of the Patch and that of the Tones are therefore chosen by the 
 
 ## Bank and number of a Patch
 The number 0 is shown as A1 and the number 2 as A3.
+
+## Answers cut by the computer or the interface
+- On the same day, the answer to a program change was sometimes cut before it reached SuperJX: the rest came at the next choice, or never.
+  A small program without a window received 100 whole answers out of 100, with 0.3 s between them. SuperJX, which chose the Patches itself, received 97 whole
+  answers out of 99; with choices made in its menus, 4 of 33 were cut.
+- The receiving function of SuperJX took 0.7 ms at most. In most of the cut answers, the first messages came together, about 25 ms late.
+- In the small program, cut answers appeared when its receiving function was held for 30 ms or more, not for 15 ms or less. A limit of the
+  memory of the interface or of its driver is supposed, not proved.
+- The choice of the same Patch again gave the whole answer.
