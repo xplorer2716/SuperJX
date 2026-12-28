@@ -35,3 +35,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Run twice, picture looked at: same sound as the earlier picture, names and values. SHA-1 of `settings.json` the same before and after. Refusal seen while SuperJX runs.
 - **Assumptions**: The numbers are `--`, since no JX-10 is connected for the picture. No automatic test: the script moves the real pointer.
+
+### TASK-DOC-006: Complete the README with the present features
+- **Tier**: M
+- **Status**: Done
+- **Description**: The README tells the features that it left out, the first trial in a host and the setup of its MIDI ports, and leads to the repository of the AGNOS plugin.
+- **Requirement refs**: RQ-DOC-001, RQ-DOC-003
+- **ADR refs**: None
+- **Acceptance Criteria**: those of RQ-DOC-001; and given the word AGNOS in the README, When its link is followed, Then the repository of the plugin opens.
+- **Dependencies**: TASK-DOC-001, TASK-SYC-007
+- **Assignee**: AI
+- **Verification**: Each addition compared with `CHANGELOG.md`, the requirements and the texts of the menus in the code. The local links lead to files, and the AGNOS repository is public. No code changed, so no test was run again.
+- **Assumptions**: None. The owner said that the setup of the ports is for FL Studio only.

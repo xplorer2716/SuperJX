@@ -20,13 +20,16 @@ and you can move anything in it.
 
 - Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
 - Works in both directions: what you change on the synthesizer moves in the window too.
-- Patch and Tones chosen in the window or on the synthesizer: their numbers follow in both directions.
+- Patch and Tones chosen in the window or on the synthesizer: their numbers follow in both directions, and a question comes before
+  an edited sound is lost.
+- Names of the Patch and of the Tones typed on their displays.
 - Changes sent by SysEx, or by NRPN for the Tones only.
 - Copy of a Tone to the other one, and link to edit both together.
 - Envelopes drawn as curves, wave shapes on their keys, fluorescent displays, alpha dial for fine steps.
 - Window from 75 % to 200 %.
-- In a VST3 host: automation of the parameters, sound saved in the project.
-- In the standalone program: controller input that plays the JX-10 and moves its parameters.
+- In a VST3 host: automation of all the parameters; sound and MIDI settings saved in the project, and the sound sent to the JX-10 when
+  the project is opened.
+- In the standalone program: controller input that plays the JX-10, with a controller of your choice for each of the 117 parameters.
 
 **Not there yet**: loading, saving and backup of sounds. The stock ROM, the 4.x
 ROM, the Kiwi-SJX and the MKS-70 are not supported.
@@ -36,7 +39,7 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 - **Real JX-10**: a test program moved the LPF cutoff of both Tones and sent a complete Patch. The standalone program was tried
   with one JX-10: choice of the Patch and of the Tones, and changes in both directions.
 - **Windows**: main target. **Linux**: built and tested, without a MIDI device. **macOS**: intended, never tried.
-- **VST3**: built, not tried in a host yet.
+- **VST3**: works in FL Studio 20.8 Producer Edition on Windows, with a JX-10. No other host was tried.
 
 ## Installation
 
@@ -85,16 +88,35 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
    what is then not sent is written on the main display.
 4. Move a control. The main display shows the parameter and its value.
 
-In the standalone program, "MIDI > Settings..." chooses the port of a keyboard or of a controller, and the controllers that move the
-parameters. This port must be another one than the input from the JX-10.
-
-To load another Patch or Tone, click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX asks
-before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of
-the answer of the JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
-
-To rename the Patch or a Tone, double-click on its name. The standalone program remembers its MIDI settings.
-
 On Windows, a MIDI port may be used by one program at a time: if a port cannot be opened, close the others.
+
+### Edit the sound
+
+- **Load another Patch or Tone**: click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX
+  asks before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of the answer of the
+  JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
+- **Rename the Patch or a Tone**: double-click on its name, type, then press Enter. Escape gives up, and so does loading another sound
+  before Enter. Names need SysEx.
+- **Change a value step by step**: turn the alpha dial, which acts on the last parameter that you moved in the window.
+- **Send the whole sound again**: "Send sound", in the menu of the MIDI lines. It needs SysEx.
+
+### In a VST3 host
+
+SuperJX opens the MIDI ports of the JX-10 itself: its SysEx messages do not go through the host. The host sees the controls that you
+move in the window of SuperJX, and lists all the parameters, so that you can automate them.
+
+**FL Studio**: in its MIDI settings, turn off the ports that you choose in SuperJX. SuperJX then talks to the JX-10 directly, and FL Studio
+does not intercept the messages. This setup is for FL Studio only.
+
+Two SuperJX plugins cannot use the same MIDI output: the second one says that it is in use, and sends nothing.
+
+### In the standalone program
+
+- "MIDI > Settings..." chooses the port of a keyboard, of a controller or of a DAW, the channel that it plays, and the controller that moves
+  each parameter. This port must be another one than the input from the JX-10. "All notes off" can be sent before what would leave a note
+  held.
+- The menu "MIDI" also has the delay between messages, and the menu "Options" the size of the window and the confirmation.
+- The MIDI settings and the size of the window are kept for the next start.
 
 ## Contributing
 
@@ -103,7 +125,7 @@ Bug reports, trials on a real JX-10, ideas and code are welcome. Read [CONTRIBUT
 
 [docs/architecture.md](docs/architecture.md) shows how the program is built: layers, classes, threads and main scenarios.
 
-**The [AGNOS](https://github.com/spashx/agnos) process is mandatory for every change**, written by a person or with an AI
+**The [AGNOS](https://github.com/spashx/agnos-marketplace) process is mandatory for every change**, written by a person or with an AI
 assistant: requirement, decision and plan first, then tests, then code, each one naming the others.
 [CONTRIBUTING.md](CONTRIBUTING.md#the-agnos-process) explains it.
 
