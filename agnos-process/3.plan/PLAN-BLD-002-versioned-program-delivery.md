@@ -146,6 +146,18 @@ This plan implements the tasks in the format specified below.
 - **Verification**: "Experimental" is left in no document of the project. Picture made by `picture.ps1` from the Release program and looked at: the menu "Help" was missing. The state agrees with the trials written in the plans (TASK-DAW-003, PLAN-SYC-001) and with the second canary for macOS and Linux. `check_document.py`: no fault. No code changed.
 - **Assumptions**: The status comes from the owner (2026-12-28). The advice to back up the memory stays, since SuperJX does not do it.
 
+### TASK-DOC-009: Adapt the issue forms
+- **Tier**: M
+- **Status**: Done
+- **Description**: Forms "Bug report" and "Feature request" with the questions and the examples of SuperJX, after those of the Xplorer editor.
+- **Requirement refs**: RQ-DOC-001
+- **ADR refs**: None
+- **Acceptance Criteria**: Given a user with a problem or a wish, When a form is filled in, Then the version, the system, the synthesizer and the part concerned are known; and, Given a push that changes the forms only, When it is received, Then no check starts.
+- **Dependencies**: TASK-DOC-007
+- **Assignee**: AI
+- **Verification**: Files read as YAML and checked against the rules of the forms. No check started by the branch `docs/issue-forms` nor by its pull request. Display on GitHub: to be looked at once on `dev`.
+- **Assumptions**: The forms existed, with general examples. The third one, "Documentation", stays as it was.
+
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
 - **Status**: In Progress
