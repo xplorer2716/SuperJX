@@ -409,7 +409,7 @@ def t(**kw):
     return {"tone." + k.replace("__", "."): v for k, v in kw.items()}
 
 
-TONE_A = t(dco1__range=1, dco1__waveform=1, dco1__tune=.5, dco1__lfoDepth=.08, dco1__envDepth=0, dco2__range=1, dco2__waveform=1,
+TONE_A = t(dco1__range=1, dco1__waveform=3, dco1__tune=.5, dco1__lfoDepth=.08, dco1__envDepth=0, dco2__range=1, dco2__waveform=3,
            dco2__crossMod=0, dco2__tune=.5, dco2__fineTune=.56, dco2__lfoDepth=.08, dco2__envDepth=0, dco__dynamics=0, dco__envMode=1,
            mixer__dco1Level=1, mixer__dco2Level=.86, mixer__envDepth=0, mixer__dynamics=0, mixer__envMode=1, vcf__hpfCutoff=1,
            vcf__cutoff=.46, vcf__resonance=.18, vcf__lfoDepth=0, vcf__envDepth=.62, vcf__keyFollow=.5, vcf__dynamics=2, vcf__envMode=3,

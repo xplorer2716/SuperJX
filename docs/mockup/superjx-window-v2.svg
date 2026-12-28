@@ -381,18 +381,18 @@
 <path d="M95.50 211.60L97.49 209.80L99.51 213.10L101.50 208.90L103.49 212.20L105.51 210.40L107.50 214.60L109.49 211.30L111.51 212.80L113.50 208.60L115.49 213.70L117.51 210.70L119.50 211.90" fill="none" stroke="#F3B062" stroke-width="1.1"/>
 <text x="107.5" y="222.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">NOISE</text>
 <use href="#led" x="76.0" y="239.4"/>
-<use href="#led-red" x="76.0" y="239.4"/>
 <rect x="87.0" y="231.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="88.0" y="231.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M88.4 232.0H126.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M88.2 232.4V250.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M95.50 240.60L107.50 234.60L107.50 240.60L119.50 234.60L119.50 240.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
-<text x="107.5" y="248.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
+<path d="M95.50 240.60L95.50 234.60L101.50 234.60L101.50 240.60L107.50 240.60L107.50 234.60L113.50 234.60L113.50 240.60L119.50 240.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
+<text x="107.5" y="248.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
 <use href="#led" x="76.0" y="265.4"/>
 <rect x="87.0" y="257.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="88.0" y="257.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M88.4 258.0H126.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M88.2 258.4V276.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
 <path d="M95.50 266.60L95.50 260.60L98.86 260.60L98.86 266.60L107.50 266.60L107.50 260.60L110.86 260.60L110.86 266.60L119.50 266.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
 <text x="107.5" y="274.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">PULSE</text>
 <use href="#led" x="76.0" y="291.4"/>
+<use href="#led-red" x="76.0" y="291.4"/>
 <rect x="87.0" y="283.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="88.0" y="283.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M88.4 284.0H126.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M88.2 284.4V302.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M95.50 292.60L95.50 286.60L101.50 286.60L101.50 292.60L107.50 292.60L107.50 286.60L113.50 286.60L113.50 292.60L119.50 292.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
-<text x="107.5" y="300.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
+<path d="M95.50 292.60L107.50 286.60L107.50 292.60L119.50 286.60L119.50 292.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
+<text x="107.5" y="300.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
 <text x="146.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">TUNE</text>
 <text x="175.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">LFO</text>
 <text x="204.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">ENV</text>
@@ -425,18 +425,18 @@
 <path d="M314.50 211.60L316.49 209.80L318.51 213.10L320.50 208.90L322.49 212.20L324.51 210.40L326.50 214.60L328.49 211.30L330.51 212.80L332.50 208.60L334.49 213.70L336.51 210.70L338.50 211.90" fill="none" stroke="#F3B062" stroke-width="1.1"/>
 <text x="326.5" y="222.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">NOISE</text>
 <use href="#led" x="295.0" y="239.4"/>
-<use href="#led-red" x="295.0" y="239.4"/>
 <rect x="306.0" y="231.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="307.0" y="231.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M307.4 232.0H345.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M307.2 232.4V250.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M314.50 240.60L326.50 234.60L326.50 240.60L338.50 234.60L338.50 240.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
-<text x="326.5" y="248.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
+<path d="M314.50 240.60L314.50 234.60L320.50 234.60L320.50 240.60L326.50 240.60L326.50 234.60L332.50 234.60L332.50 240.60L338.50 240.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
+<text x="326.5" y="248.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
 <use href="#led" x="295.0" y="265.4"/>
 <rect x="306.0" y="257.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="307.0" y="257.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M307.4 258.0H345.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M307.2 258.4V276.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
 <path d="M314.50 266.60L314.50 260.60L317.86 260.60L317.86 266.60L326.50 266.60L326.50 260.60L329.86 260.60L329.86 266.60L338.50 266.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
 <text x="326.5" y="274.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">PULSE</text>
 <use href="#led" x="295.0" y="291.4"/>
+<use href="#led-red" x="295.0" y="291.4"/>
 <rect x="306.0" y="283.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="307.0" y="283.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M307.4 284.0H345.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M307.2 284.4V302.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M314.50 292.60L314.50 286.60L320.50 286.60L320.50 292.60L326.50 292.60L326.50 286.60L332.50 286.60L332.50 292.60L338.50 292.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
-<text x="326.5" y="300.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
+<path d="M314.50 292.60L326.50 286.60L326.50 292.60L338.50 286.60L338.50 292.60" fill="none" stroke="#F3B062" stroke-width="1.1"/>
+<text x="326.5" y="300.4" font-size="6.5" fill="#F3B062" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
 <text x="384.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">X-MOD</text>
 <rect x="362.0" y="203.0" width="45.0" height="104.0" rx="1.2" fill="#0B0B0C"/><path d="M362.5 307.6H407.0M407.5 204.0V307.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <use href="#led" x="353.0" y="213.4"/>
@@ -749,8 +749,8 @@
 <text x="859.5" y="222.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">NOISE</text>
 <use href="#led" x="828.0" y="239.4"/>
 <rect x="839.0" y="231.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="840.0" y="231.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M840.4 232.0H878.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M840.2 232.4V250.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M847.50 240.60L859.50 234.60L859.50 240.60L871.50 234.60L871.50 240.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
-<text x="859.5" y="248.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
+<path d="M847.50 240.60L847.50 234.60L853.50 234.60L853.50 240.60L859.50 240.60L859.50 234.60L865.50 234.60L865.50 240.60L871.50 240.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
+<text x="859.5" y="248.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
 <use href="#led" x="828.0" y="265.4"/>
 <use href="#led-red" x="828.0" y="265.4"/>
 <rect x="839.0" y="257.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="840.0" y="257.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M840.4 258.0H878.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M840.2 258.4V276.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
@@ -758,8 +758,8 @@
 <text x="859.5" y="274.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">PULSE</text>
 <use href="#led" x="828.0" y="291.4"/>
 <rect x="839.0" y="283.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="840.0" y="283.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M840.4 284.0H878.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M840.2 284.4V302.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M847.50 292.60L847.50 286.60L853.50 286.60L853.50 292.60L859.50 292.60L859.50 286.60L865.50 286.60L865.50 292.60L871.50 292.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
-<text x="859.5" y="300.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
+<path d="M847.50 292.60L859.50 286.60L859.50 292.60L871.50 286.60L871.50 292.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
+<text x="859.5" y="300.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
 <text x="898.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">TUNE</text>
 <text x="927.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">LFO</text>
 <text x="956.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">ENV</text>
@@ -793,8 +793,8 @@
 <text x="1078.5" y="222.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">NOISE</text>
 <use href="#led" x="1047.0" y="239.4"/>
 <rect x="1058.0" y="231.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1059.0" y="231.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1059.4 232.0H1097.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1059.2 232.4V250.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M1066.50 240.60L1078.50 234.60L1078.50 240.60L1090.50 234.60L1090.50 240.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
-<text x="1078.5" y="248.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
+<path d="M1066.50 240.60L1066.50 234.60L1072.50 234.60L1072.50 240.60L1078.50 240.60L1078.50 234.60L1084.50 234.60L1084.50 240.60L1090.50 240.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
+<text x="1078.5" y="248.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
 <use href="#led" x="1047.0" y="265.4"/>
 <use href="#led-red" x="1047.0" y="265.4"/>
 <rect x="1058.0" y="257.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1059.0" y="257.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1059.4 258.0H1097.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1059.2 258.4V276.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
@@ -802,8 +802,8 @@
 <text x="1078.5" y="274.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">PULSE</text>
 <use href="#led" x="1047.0" y="291.4"/>
 <rect x="1058.0" y="283.0" width="41.0" height="22.0" rx="1" fill="#1D1D1E"/><rect x="1059.0" y="283.8" width="38.6" height="19.0" rx=".8" fill="url(#cap)"/><path d="M1059.4 284.0H1097.2" stroke="#8B8A84" stroke-width=".7" opacity="0.5"/><path d="M1059.2 284.4V302.4" stroke="#8B8A84" stroke-width=".5" opacity=".4"/>
-<path d="M1066.50 292.60L1066.50 286.60L1072.50 286.60L1072.50 292.60L1078.50 292.60L1078.50 286.60L1084.50 286.60L1084.50 292.60L1090.50 292.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
-<text x="1078.5" y="300.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SQUARE</text>
+<path d="M1066.50 292.60L1078.50 286.60L1078.50 292.60L1090.50 286.60L1090.50 292.60" fill="none" stroke="#8CC4F6" stroke-width="1.1"/>
+<text x="1078.5" y="300.4" font-size="6.5" fill="#8CC4F6" text-anchor="middle" font-weight="700" letter-spacing="0">SAW</text>
 <text x="1136.5" y="198.0" font-size="8" fill="#ECE9E0" text-anchor="middle" font-weight="700" letter-spacing="0">X-MOD</text>
 <rect x="1114.0" y="203.0" width="45.0" height="104.0" rx="1.2" fill="#0B0B0C"/><path d="M1114.5 307.6H1159.0M1159.5 204.0V307.6" stroke="#C4C1B8" stroke-width=".8" opacity="0.55"/>
 <use href="#led" x="1105.0" y="213.4"/>
