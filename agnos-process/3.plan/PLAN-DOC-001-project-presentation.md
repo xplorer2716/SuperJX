@@ -46,4 +46,4 @@ This plan implements the tasks in the format specified below.
 - **Dependencies**: TASK-DOC-001, TASK-SYC-007
 - **Assignee**: AI
 - **Verification**: Each addition compared with `CHANGELOG.md`, the requirements and the texts of the menus in the code. The local links lead to files, and the AGNOS repository is public. No code changed, so no test was run again.
-- **Assumptions**: The setup in a host is that given by the owner for FL Studio; other hosts are taken to need the same.
+- **Assumptions**: None. The owner said that the setup of the ports is for FL Studio only.
