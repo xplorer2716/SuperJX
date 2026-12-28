@@ -119,17 +119,17 @@ SCENARIO("A control follows the synthesizer", "[RQ-MID-007][RQ-MID-008][RQ-PRM-0
         const auto& waveform = bench.control(Target::toneB, "tone.dco1.waveform");
         const auto& other = bench.control(Target::toneA, "tone.dco1.waveform");
         const int before = shownBy(other);
-        constexpr int betweenPulseAndSquare = 0x5F;
+        constexpr int betweenPulseAndSaw = 0x5F;
         constexpr int pulse = 2;
         WHEN("a value between two steps is received")
         {
             const auto message = jx10::encode(jx10::ParameterMessage{
-                {0, jx10::Level::tone, jx10::Group::lower}, {{waveform.parameter().sysexNumber, betweenPulseAndSquare}}});
+                {0, jx10::Level::tone, jx10::Group::lower}, {{waveform.parameter().sysexNumber, betweenPulseAndSaw}}});
             bench.receive(message);
             THEN("the light of the lower step is on, the value is kept, the other Tone does not change, and nothing is sent")
             {
                 CHECK(shownBy(waveform) == pulse);
-                CHECK(bench.relay->session().value({Target::toneB, waveform.parameter().sysexNumber}) == betweenPulseAndSquare);
+                CHECK(bench.relay->session().value({Target::toneB, waveform.parameter().sysexNumber}) == betweenPulseAndSaw);
                 CHECK(shownBy(other) == before);
                 CHECK(bench.ports.sent(WindowBench::output.identifier).empty());
             }

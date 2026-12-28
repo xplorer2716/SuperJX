@@ -201,7 +201,7 @@ SCENARIO("The description gives the kind of each control", "[RQ-GUI-003]")
         {
             const auto waveform = controlNamed("DCO1 Waveform");
             CHECK(waveform.kind == ControlKind::selector);
-            CHECK(waveform.steps == std::vector<std::string>{"Noise", "Saw", "Pulse", "Square"});
+            CHECK(waveform.steps == std::vector<std::string>{"Noise", "Square", "Pulse", "Saw"});
             CHECK(waveform.targets.front().x == waveform.targets.back().x);
             const auto keyMode = controlNamed("Key Mode");
             CHECK(keyMode.targets.front().y == keyMode.targets[3].y);

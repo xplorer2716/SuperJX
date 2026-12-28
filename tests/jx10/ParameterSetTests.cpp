@@ -102,6 +102,24 @@ SCENARIO("The data file describes the whole JX-10", "[RQ-PRM-001][RQ-PRM-002][RQ
     }
 }
 
+SCENARIO("The waves of the DCOs have the values of the JX-10", "[RQ-PRM-002]")
+{
+    GIVEN("the waveform of either DCO")
+    {
+        for (const auto* identifier : {"tone.dco1.waveform", "tone.dco2.waveform"})
+        {
+            const auto& waveform = parameter(identifier);
+            THEN(std::string(identifier) + " is Noise, Square, Pulse then Saw")
+            {
+                CHECK(waveform.displayText(0x00) == "Noise");
+                CHECK(waveform.displayText(0x20) == "Square");
+                CHECK(waveform.displayText(0x40) == "Pulse");
+                CHECK(waveform.displayText(0x60) == "Saw");
+            }
+        }
+    }
+}
+
 SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-006]")
 {
     GIVEN("the file placed in the library")
@@ -158,7 +176,7 @@ SCENARIO("The file gives the starting sound", "[RQ-MID-014][RQ-SYX-007][DEC-PRM-
         {
             const std::map<std::string, int> raw{
                 {"tone.dco1.range", 32},              {"tone.dco2.range", 32},
-                {"tone.dco1.waveform", 32},           {"tone.dco2.waveform", 32},
+                {"tone.dco1.waveform", 96},           {"tone.dco2.waveform", 96},
                 {"tone.dco1.tune", 64},               {"tone.dco2.tune", 64},
                 {"tone.dco2.fineTune", 64},           {"tone.mixer.dco1Level", 127},
                 {"tone.dco.envMode", 32},             {"tone.mixer.envMode", 32},
