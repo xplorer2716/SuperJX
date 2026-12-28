@@ -134,6 +134,18 @@ This plan implements the tasks in the format specified below.
 - **Verification**: Test seen failing (12 files), then passed. `actionlint`: no finding. Clean copy of `core`: 228 of 228, 0 skipped.
 - **Assumptions**: None
 
+### TASK-DOC-008: Correct the status of the program
+- **Tier**: M
+- **Status**: Done
+- **Description**: The README no longer calls the program experimental, says with what it was tested, and shows the present window.
+- **Requirement refs**: RQ-DOC-001, RQ-DOC-002
+- **ADR refs**: None
+- **Acceptance Criteria**: those of RQ-DOC-001 and RQ-DOC-002.
+- **Dependencies**: TASK-DOC-007
+- **Assignee**: AI
+- **Verification**: "Experimental" is left in no document of the project. Picture made by `picture.ps1` from the Release program and looked at: the menu "Help" was missing. The state agrees with the trials written in the plans (TASK-DAW-003, PLAN-SYC-001) and with the second canary for macOS and Linux. `check_document.py`: no fault. No code changed.
+- **Assumptions**: The status comes from the owner (2026-12-28). The advice to back up the memory stays, since SuperJX does not do it.
+
 ### TASK-CIN-006: Check the deliveries on GitHub
 - **Tier**: M
 - **Status**: In Progress

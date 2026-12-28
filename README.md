@@ -1,6 +1,6 @@
 # SuperJX
 
-![Status: experimental](https://img.shields.io/badge/status-experimental-orange)
+![Tested with a Roland JX-10](https://img.shields.io/badge/tested%20with-Roland%20JX--10-brightgreen)
 ![C++20 and JUCE](https://img.shields.io/badge/C%2B%2B20-JUCE-blue)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 
@@ -12,9 +12,9 @@ A JX-10 plays two Tones at once, but its panel has one alpha dial, not one contr
 Tones and the whole Patch in one window, with the sections in the order of the PG-800 programmer: you see the complete sound,
 and you can move anything in it.
 
-> [!WARNING]
-> **SuperJX is experimental and has no release yet.** Back up the memory of your JX-10 with another tool before
-> you use it. See [what was tried and what was not](#state-of-the-project).
+> [!NOTE]
+> SuperJX does not save the memory of your JX-10: back it up with another tool first. See
+> [with what SuperJX was tested](#state-of-the-project).
 
 ## Features
 
@@ -36,10 +36,10 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 
 ## State of the project
 
-- **Real JX-10**: a test program moved the LPF cutoff of both Tones and sent a complete Patch. The standalone program was tried
-  with one JX-10: choice of the Patch and of the Tones, and changes in both directions.
-- **Windows**: main target. **Linux**: built and tested, without a MIDI device. **macOS**: intended, never tried.
-- **VST3**: works in FL Studio 20.8 Producer Edition on Windows, with a JX-10. No other host was tried.
+- **Windows**: main target, tested with a real JX-10: choice of the Patch and of the Tones, and changes in both directions.
+- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10. No other host was tried.
+- **macOS and Linux**: built and checked by the automatic tests at each change, but not tried with a MIDI device.
+- **Releases**: none yet, see [Installation](#installation).
 
 ## Installation
 
