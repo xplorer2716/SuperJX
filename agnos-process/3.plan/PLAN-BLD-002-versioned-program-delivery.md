@@ -28,15 +28,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-008: Link the static Windows runtime
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Static runtime for all the targets, in Debug and in Release.
 - **Requirement refs**: RQ-BLD-013
 - **ADR refs**: ADR-BLD-002 (DEC-BLD-011)
 - **Acceptance Criteria**: those of RQ-BLD-013; and, Given both configurations, When all the tests run, Then they pass.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: Debug was never built here: a failed assertion of JUCE found by it gets its own task if its correction is larger than Tier S.
+- **Verification**: Both "Windows imports" tests seen failing (MSVCP140.DLL), then passed. Release 392/392, Debug 392/392, `core` in a clean copy passed; 0 skipped. Start on a computer without the runtime: not tried, the imports stand for it. Cppcheck not installed.
+- **Assumptions**: Debug was never built here: a failed assertion of JUCE found by it gets its own task if its correction is larger than Tier S. None failed; two faults of the tests seen only in Debug were corrected here: parameters read before `main()`, and code after `FAIL`.
 
 ### TASK-BLD-009: Generate the component inventory
 - **Tier**: M

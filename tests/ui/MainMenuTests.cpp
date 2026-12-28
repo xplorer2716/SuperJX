@@ -17,6 +17,7 @@
 #include <chrono>
 #include <memory>
 #include <set>
+#include <stdexcept>
 #include <string>
 #include <vector>
 
@@ -87,8 +88,7 @@ juce::PopupMenu submenu(MainMenu& menu, int index, const juce::String& title)
     while (iterator.next())
         if (iterator.getItem().text == title && iterator.getItem().subMenu != nullptr)
             return *iterator.getItem().subMenu;
-    FAIL("no submenu " << title);
-    return {};
+    throw std::logic_error(("no submenu " + title).toStdString());
 }
 
 /// Items of a menu without submenus (RQ-STA-016).

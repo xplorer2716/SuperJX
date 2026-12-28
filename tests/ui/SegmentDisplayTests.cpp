@@ -15,6 +15,7 @@
 #include <cmath>
 #include <cstdlib>
 #include <memory>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -146,8 +147,7 @@ float glowReach(float scale)
             const float part = (light[y - 1] - limit) / (light[y - 1] - light[y]);
             return static_cast<float>(y - 1) + part + 0.5F - axis;
         }
-    FAIL("the glow does not end");
-    return 0;
+    throw std::logic_error("the glow does not end");
 }
 
 /// Light of two layers, one over the other (RQ-DSN-007).

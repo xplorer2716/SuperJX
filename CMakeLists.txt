@@ -26,6 +26,10 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
+# The C++ runtime of Microsoft is placed in the files on Windows, so that there is none to install. Set before the
+# dependencies are obtained: a file cannot be linked with both kinds (RQ-BLD-013, DEC-BLD-011)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 # MSVC compiles the files of a project one by one unless told otherwise
 if(MSVC)
     add_compile_options(/MP)
