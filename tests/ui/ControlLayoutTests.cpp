@@ -19,7 +19,7 @@ namespace
 {
 
 constexpr std::size_t toneControls = 44;
-constexpr std::size_t patchControls = 31;
+constexpr std::size_t patchControls = 29;
 constexpr std::size_t patchParameters = 33;
 
 /// Every control of a table, whatever its section (RQ-GUI-002, RQ-GUI-007).
@@ -134,7 +134,7 @@ SCENARIO("The Patch area joins the parameters that belong together", "[RQ-GUI-00
         const auto sections = patchSections(ParameterSet::vecoven3());
         const auto controls = controlsOf(sections);
 
-        THEN("31 controls cover the 33 parameters")
+        THEN("29 controls cover the parameters other than the numbers of the Tones")
         {
             std::set<std::string> identifiers;
             for (const auto& control : controls)
@@ -145,7 +145,9 @@ SCENARIO("The Patch area joins the parameters that belong together", "[RQ-GUI-00
                     identifiers.insert(control.extension->id);
             }
             CHECK(controls.size() == patchControls);
-            CHECK(identifiers.size() == patchParameters);
+            CHECK(identifiers.size() == patchParameters - 2);
+            CHECK_FALSE(identifiers.contains("patch.upper.toneNumber"));
+            CHECK_FALSE(identifiers.contains("patch.lower.toneNumber"));
         }
         THEN("the key mode and the bend range offer all their steps")
         {

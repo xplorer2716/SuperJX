@@ -141,6 +141,7 @@ if(SUPERJX_BUILD_PLUGIN)
     # User interface of the plugin, tested through the same library and drawn into images, without a screen (RQ-BLD-003)
     add_executable(superjx_tests_ui
         PendingMessages.cpp
+        editor/SoundMessages.cpp
         ui/AlphaDialTests.cpp
         ui/CommandStripTests.cpp
         ui/ConnectionPanelTests.cpp
@@ -151,6 +152,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/MainMenuTests.cpp
         ui/FontsTests.cpp
         ui/NameEntryTests.cpp
+        ui/NumberMenuTests.cpp
         ui/DisplaysTests.cpp
         ui/PatchAreaTests.cpp
         ui/SegmentDisplayTests.cpp
