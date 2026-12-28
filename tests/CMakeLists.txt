@@ -247,5 +247,9 @@ if(SUPERJX_BUILD_PLUGIN)
                         -P "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsImportsTest.cmake")
             set_tests_properties("Windows imports: ${format} [RQ-BLD-013]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
         endforeach()
+        add_test(NAME "Windows icon [RQ-BLD-012]"
+            COMMAND powershell -NoProfile -ExecutionPolicy Bypass -File "${CMAKE_CURRENT_SOURCE_DIR}/plugin/WindowsIconTest.ps1"
+                    -File "$<TARGET_FILE:SuperJX_Standalone>" -Drawing "${SUPERJX_ICON}")
+        set_tests_properties("Windows icon [RQ-BLD-012]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
     endif()
 endif()
