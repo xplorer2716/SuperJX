@@ -189,6 +189,7 @@ if(SUPERJX_BUILD_PLUGIN)
         ui/SettingsViewTests.cpp
         ui/ToneColumnTests.cpp
         ui/WindowBench.cpp
+        ui/WordmarkTests.cpp
         # Code of the standalone program, which the shared library does not have (RQ-STA-018, DEC-STA-005)
         "${PROJECT_SOURCE_DIR}/src/plugin/SettingsFile.cpp"
         "${PROJECT_SOURCE_DIR}/src/plugin/ui/ApplicationContent.cpp"
