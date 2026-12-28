@@ -62,7 +62,7 @@ for a Patch.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a Tone or Patch number is sent or received, the codec SHALL convert it to or from a PGR message (`34`).
-- **Rationale**: The JX-10 sends 10 bytes (FACT-HWT-007), as the Vecoven manual shows (FACT-VEC-204, FACT-VEC-206, FACT-VEC-208). The MKS-70 manual (FACT-MKE-083, FACT-MKE-084, OCR text) and the 62 PGR messages of the supplied JX-8P files (FACT-SXJ-001) have 11, with `00` before the number. SuperJX sends 10 and accepts both. A number sent alone did not bring a Patch back on a JX-10 in Patch edit mode (FACT-HWT-135): the choice of a Patch from SuperJX, by this message or by a program change, is still to be validated on the hardware. The panel numbers the Tones from 1 to 100, the messages from 0 to 99 (FACT-MKE-079).
+- **Rationale**: The JX-10 sends 10 bytes (FACT-HWT-007), as the Vecoven manual shows (FACT-VEC-204, FACT-VEC-206, FACT-VEC-208). The MKS-70 manual (FACT-MKE-083, FACT-MKE-084, OCR text) and the 62 PGR messages of the supplied JX-8P files (FACT-SXJ-001) have 11, with `00` before the number. SuperJX sends 10 and accepts both. A number sent alone did not bring a Patch back on a JX-10 in Patch edit mode (FACT-HWT-135): nor did it have an answer with the normal display (FACT-HWT-202), so that SuperJX selects a Patch by a program change and a Tone by a parameter of the Patch (ADR-SYC-001). The panel numbers the Tones from 1 to 100, the messages from 0 to 99 (FACT-MKE-079).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the Tone number 12 for Tone B on control channel 1, When it is encoded, Then the message is `F0 41 34 00 24 20 02 0C 00 F7`.

@@ -102,7 +102,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Category**: Functional
 - **EARS Type**: Event-driven
 - **Statement**: WHEN a program change arrives on the controller input, SuperJX SHALL send it on the control channel and report the values of the Patch and of both Tones as unconfirmed until their APR messages arrive.
-- **Rationale**: In Xplorer, a program change of the controller chooses the edited patch (FACT-XPC-1484). On the JX-10, the control channel selects a Patch, and the Upper and Lower channels a Tone (FACT-VEC-147, FACT-MKE-058, OCR text), if the menu 16 allows it (FACT-VEC-158). If the control channel is also that of a section, the program change selects a Patch (FACT-VEC-147). Xplorer then asks for the patch; SuperJX can only wait for it, as in RQ-MID-013. **Hardware**: whether the JX-10 sends its three APR messages after a program change that it receives (FACT-VEC-157, FACT-VEC-158).
+- **Rationale**: In Xplorer, a program change of the controller chooses the edited patch (FACT-XPC-1484). On the JX-10, the control channel selects a Patch, and the Upper and Lower channels a Tone (FACT-VEC-147, FACT-MKE-058, OCR text), if the menu 16 allows it (FACT-VEC-158). If the control channel is also that of a section, the program change selects a Patch (FACT-VEC-147). Xplorer then asks for the patch; SuperJX can only wait for it, as in RQ-MID-013. The JX-10 of the owner then sends its three APR messages (FACT-HWT-200).
 - **Priority**: Should
 - **Acceptance Criteria**:
   - Given control channel 5, When program change 12 arrives on channel 1, Then program change 12 leaves on channel 5 and the values are kept and reported as unconfirmed.
@@ -252,6 +252,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Delay between messages | 20, 30, 50 or 100 ms |
 | MIDI | Settings... | Opens the window of RQ-STA-013 |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
+| Options | Confirm the loss of edits | On, off (RQ-SYC-006) |
 
 - **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must
