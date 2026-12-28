@@ -96,5 +96,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: that added to RQ-GUI-011; and given a name entered with the Enter key, When another Patch is received, Then its names are shown.
 - **Dependencies**: TASK-SYC-003
 - **Assignee**: AI
-- **Verification**: Before the code, the new scenario of the window failed for the three displays (9 assertions); that of the session already passed: with the Enter key, the name received was shown. After it, `ctest` core 217 of 217, also in a clean copy; plugin 385 of 385; none skipped. Not tried on the JX-10.
+- **Verification**: Before the code, the new scenario of the window failed for the three displays (9 assertions); that of the session already passed: with the Enter key, the name received was shown. After it, `ctest` core 217 of 217, also in a clean copy; plugin 385 of 385; none skipped. JX-10, 2026-12-28: the owner repeated the fault with the corrected program and reports that the name received is shown.
 - **Assumptions**: The typed text is given up, as with Escape: it was meant for the earlier sound. A name alone received during the entry does not close it, as before.
