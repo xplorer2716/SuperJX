@@ -622,6 +622,8 @@ sequenceDiagram
 - What waited for the earlier Patch must not change the new one (RQ-STA-006, DEC-STA-011).
 - A Patch chosen in the window takes the same way, from `choosePatch()` on (RQ-SYC-002, DEC-SYC-001). Its Tone numbers are unknown until the
   PGR messages of the answer (RQ-SYC-004). A Tone is chosen by a Patch parameter, through the queue (RQ-SYC-003, DEC-SYC-002).
+- The sending thread judges the answer to this choice 500 ms after the program change: begun but not whole, and without any edit, the Patch is
+  asked once more by `judgeAnswer()` (RQ-SYC-007, DEC-SYC-006).
 - An edit mark for each of the three parts says what a choice would lose; it is computed again at each PGR and APR (RQ-SYC-005, DEC-SYC-003).
 - A controller is looked for in the assignments first, then as a part of an NRPN change, else it is played (RQ-STA-007, RQ-STA-009, RQ-STA-021).
 - A SysEx or NRPN change keeps its Tone, whatever the link: origin `controller` (RQ-STA-020, DEC-STA-010).
@@ -904,7 +906,7 @@ Source: [FTR-MID-001-midi-communication.md](../agnos-process/1.requirements/FTR-
 | **RQ-MID-008** Loop prevention | DEC-GUI-004, DEC-MID-004 | `editor/Change.cpp`, `editor/SessionCore.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp` | `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `plugin/HostReportTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-MID-009** Operation without a synthesizer | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendingThread.cpp`, `plugin/SessionRelay.cpp` | `editor/EditorSessionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `midi/SendingThreadTests.cpp` |
 | **RQ-MID-010** Report of a port failure | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendingThread.cpp`, `midi/SimulatedPorts.cpp`, `midi_juce/JucePorts.cpp`, `midi_juce/ListWatch.cpp`, `midi_juce/Messages.cpp`, `midi_juce/Reservation.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/SettingsView.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp`, `tools/hardware_check/Main.cpp`, `tools/hardware_check/RecordingPorts.cpp`, `tools/hardware_check/StreamTerminal.cpp` | `editor/ControllerPortTests.cpp`, `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/SessionCoreTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp`, `midi_juce/JucePortsTests.cpp`, `midi_juce/ListWatchTests.cpp`, `midi_juce/MessagesTests.cpp`, `midi_juce/ReservationTests.cpp`, `plugin/ControllerSettingsTests.cpp`, `plugin/ProcessorTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp`, `ui/SettingsViewTests.cpp` |
-| **RQ-MID-013** Report of an unconfirmed program change | ADR-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp` | `editor/CoreBench.hpp`, `editor/ProgramSelectionTests.cpp`, `editor/SessionCoreTests.cpp` |
+| **RQ-MID-013** Report of an unconfirmed program change | DEC-SYC-006 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp` | `editor/CoreBench.hpp`, `editor/ProgramSelectionTests.cpp`, `editor/SessionCoreTests.cpp` |
 | **RQ-MID-014** Neutral starting sound | DEC-PRM-006 | `editor/SessionCore.cpp`, `jx10/ParameterSet.cpp` | `editor/SessionCoreTests.cpp`, `editor/SoundMessages.hpp`, `jx10/ParameterSetTests.cpp` |
 | **RQ-MID-015** Following of NRPN changes from the synthesizer | DEC-STA-009 | `editor/NrpnReader.cpp`, `editor/SessionCore.cpp`, `jx10/ParameterSet.cpp` | `editor/NrpnReaderTests.cpp`, `editor/NrpnReceptionTests.cpp` |
 | **RQ-MID-011** Duration of a change request | ADR-MID-001 | `editor/EditorSession.cpp`, `midi/SendingThread.cpp`, `midi/SimulatedPorts.cpp`, `plugin/SessionRelay.cpp` | `editor/EditorSessionTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendingThreadTests.cpp`, `midi/SimulatedPortsTests.cpp` |
@@ -975,7 +977,7 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 </details>
 
 <details>
-<summary><b>FTR-SYC-001</b> Program number synchronisation (6 requirements)</summary>
+<summary><b>FTR-SYC-001</b> Program number synchronisation (7 requirements)</summary>
 
 Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC-001-program-numbers.md)
 
@@ -987,6 +989,7 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | **RQ-SYC-004** Following of a selection made elsewhere | DEC-SYC-001 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
 
 </details>
 

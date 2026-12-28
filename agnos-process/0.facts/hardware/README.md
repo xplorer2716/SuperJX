@@ -119,6 +119,8 @@ The number 0 is shown as A1 and the number 2 as A3.
 - The receiving function of SuperJX took 0.7 ms at most. In most of the cut answers, the first messages came together, about 25 ms late.
 - In the small program, cut answers appeared when its receiving function was held for 30 ms or more, not for 15 ms or less. A limit of the
   memory of the interface or of its driver is supposed, not proved.
+- Later on the same day, no answer was cut in 231 choices made by SuperJX itself, 71 of them while its window was captured without pause, and 60 with a
+  receiving function held for 60 ms at one number message in four. The hold is thus not enough to cut an answer, and the cause is not known.
 - The computer was a VMware virtual machine, to which the USB interface, an RME Babyface Pro, was given. The owner supposes that this sharing
   causes the delay. No trial was made on a computer without a virtual machine.
 - The choice of the same Patch again gave the whole answer.

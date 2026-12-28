@@ -89,8 +89,8 @@ In the standalone program, "MIDI > Settings..." chooses the port of a keyboard o
 parameters. This port must be another one than the input from the JX-10.
 
 To load another Patch or Tone, click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX asks
-before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a name or a number has not followed,
-choose the same number again: a MIDI interface can lose a part of the answer.
+before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of
+the answer of the JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
 
 To rename the Patch or a Tone, double-click on its name. The standalone program remembers its MIDI settings.
 
