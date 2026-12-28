@@ -45,6 +45,14 @@ int move(ParameterControl& control)
     return parameter.steps[step].value;
 }
 
+/// Head of a column, from its left edge to the display of its name (RQ-GUI-001, RQ-DSN-006).
+juce::Rectangle<int> titleOf(ToneColumn& column)
+{
+    const int left = static_cast<int>(design::layoutToneTitleInset);
+    return {left, static_cast<int>(design::layoutToneTitleOffset), column.nameDisplay().getX() - left,
+            static_cast<int>(design::sizeToneTitleHeight)};
+}
+
 } // namespace
 
 SCENARIO("Both columns show the sound of the session", "[RQ-GUI-001][RQ-GUI-002][DEC-GUI-004]")
@@ -68,11 +76,11 @@ SCENARIO("Both columns show the sound of the session", "[RQ-GUI-001][RQ-GUI-002]
                 }
             }
         }
-        THEN("each control is at the same place in both columns, inside the window")
+        THEN("each control is at the same place in both columns, Tone B on the left, inside the window")
         {
             auto& canvas = bench.canvas();
-            const auto& first = canvas.column(Target::toneA).controls();
-            const auto& second = canvas.column(Target::toneB).controls();
+            const auto& first = canvas.column(Target::toneB).controls();
+            const auto& second = canvas.column(Target::toneA).controls();
             REQUIRE(first.size() == second.size());
             for (std::size_t index = 0; index < first.size(); ++index)
             {
@@ -137,7 +145,7 @@ SCENARIO("A control follows the synthesizer", "[RQ-MID-007][RQ-MID-008][RQ-PRM-0
     }
 }
 
-SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
+SCENARIO("The title of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
 {
     GIVEN("a column")
     {
@@ -146,12 +154,11 @@ SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
             GENERATE(std::tuple{Target::toneA, design::accentToneA, design::accentToneB},
                      std::tuple{Target::toneB, design::accentToneB, design::accentToneA});
         auto& column = bench.canvas().column(tone);
-        THEN("the plate holds the accent of its Tone only, and no component takes the pointer there")
+        THEN("the word and the letter have the accent of its Tone only, and no component takes the pointer there")
         {
             constexpr float scale = 4;
-            const juce::Rectangle<float> plate{design::layoutLetterInset, design::layoutLetterOffset, design::sizeLetterPlate,
-                                               design::sizeLetterPlate};
-            const auto image = column.createComponentSnapshot(plate.toNearestInt(), true, scale);
+            const auto title = titleOf(column);
+            const auto image = column.createComponentSnapshot(title, true, scale);
             const auto count = [&image](design::Colour colour)
             {
                 int found = 0;
@@ -162,14 +169,12 @@ SCENARIO("The letter of a Tone is a mark", "[RQ-DSN-006][RQ-DSN-014]")
             };
             CHECK(count(accent) > 0);
             CHECK(count(otherAccent) == 0);
-            CHECK(count(design::surfacePlate) > 0);
-            CHECK(column.getComponentAt(plate.getCentre().toInt()) == &column);
+            CHECK(count(design::textPrimary) == 0);
+            CHECK(column.getComponentAt(title.getCentre()) == &column);
         }
         THEN("the pointer over it, pressed or not, changes nothing")
         {
-            const auto area = juce::Rectangle<float>{design::layoutLetterInset, design::layoutLetterOffset,
-                                                     design::sizeLetterPlate, design::sizeLetterPlate}
-                                  .toNearestInt();
+            const auto area = titleOf(column);
             const auto idle = column.createComponentSnapshot(area);
             const auto place = area.getCentre().toFloat();
             const juce::MouseEvent event{juce::Desktop::getInstance().getMainMouseSource(), place,

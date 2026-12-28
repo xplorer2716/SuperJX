@@ -288,20 +288,20 @@ SCENARIO("Each part of the Patch has the colour of its Tone", "[RQ-DSN-006][RQ-G
                 INFO(section.title);
                 const int keysTop = section.controls.front().area.y;
                 const int titleTop = area.getY();
-                for (const auto& [part, accent] : {std::pair{"PART A", design::accentToneA}, {"PART B", design::accentToneB}})
+                for (const auto& [part, accent] : {std::pair{"UPPER [A]", design::accentToneA}, {"LOWER [B]", design::accentToneB}})
                 {
                     CHECK((countIn(section, titleTop, keysTop, accent) > 0) == (section.title == part));
                     CHECK((countIn(section, keysTop, area.getBottom(), accent) > 0) == (section.title == part));
                 }
             }
         }
-        THEN("the titles of the parts alone hold a letter plate")
+        THEN("the titles of the parts alone hold nothing in the colour of the other titles")
         {
             for (const auto& section : sections)
             {
                 INFO(section.title);
-                const bool isPart = section.title.starts_with("PART");
-                CHECK((countIn(section, area.getY(), section.controls.front().area.y, design::surfacePlate) > 0) == isPart);
+                const bool isPart = section.title.ends_with("]");
+                CHECK((countIn(section, area.getY(), section.controls.front().area.y, design::sectionTitle) == 0) == isPart);
             }
         }
     }

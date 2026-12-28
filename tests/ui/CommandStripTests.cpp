@@ -125,10 +125,29 @@ SCENARIO("A copy key shows its direction", "[RQ-GUI-006]")
             };
             return heightOf(middle - reach) > heightOf(middle + reach);
         };
-        THEN("A is on the left of both, and the arrow of the copy of B alone points left")
+        THEN("B is on the left of both, and the arrow of the copy of A alone points left")
         {
-            CHECK(baseIsLeft(Target::toneA));
-            CHECK_FALSE(baseIsLeft(Target::toneB));
+            CHECK(baseIsLeft(Target::toneB));
+            CHECK_FALSE(baseIsLeft(Target::toneA));
+        }
+    }
+}
+
+SCENARIO("The caption of the link has the colour of the copy keys", "[RQ-GUI-005][RQ-DSN-003]")
+{
+    GIVEN("the link key")
+    {
+        const WindowBench bench;
+        auto& key = bench.canvas().commands().linkKey();
+        THEN("its caption uses the accent of the transfers")
+        {
+            constexpr float scale = 2;
+            const auto image = key.createComponentSnapshot(key.getLocalBounds(), true, scale);
+            int found = 0;
+            for (int y = 0; y < image.getHeight(); ++y)
+                for (int x = 0; x < image.getWidth(); ++x)
+                    found += image.getPixelAt(x, y) == toJuce(design::accentTransfer) ? 1 : 0;
+            CHECK(found > 0);
         }
     }
 }
@@ -196,16 +215,17 @@ SCENARIO("The copies are unavailable with NRPN", "[RQ-GUI-013][RQ-MID-004]")
     {
         const WindowBench bench;
         auto& strip = bench.canvas().commands();
-        const auto shownPixels = [&strip](design::Colour colour)
+        const auto pixelsOf = [](juce::Component& component, design::Colour colour)
         {
             constexpr float scale = 2;
-            const auto image = strip.createComponentSnapshot(strip.getLocalBounds(), true, scale);
+            const auto image = component.createComponentSnapshot(component.getLocalBounds(), true, scale);
             int found = 0;
             for (int y = 0; y < image.getHeight(); ++y)
                 for (int x = 0; x < image.getWidth(); ++x)
                     found += image.getPixelAt(x, y) == toJuce(colour) ? 1 : 0;
             return found;
         };
+        const auto shownPixels = [&strip, &pixelsOf](design::Colour colour) { return pixelsOf(strip, colour); };
         // Painted pixels between the lower copy key and the title LINK, where no text is (RQ-GUI-013)
         const auto pixelsBelowCopies = [&strip]
         {
@@ -228,7 +248,8 @@ SCENARIO("The copies are unavailable with NRPN", "[RQ-GUI-013][RQ-MID-004]")
                 CHECK_FALSE(strip.copyKey(Target::toneA).isEnabled());
                 CHECK_FALSE(strip.copyKey(Target::toneB).isEnabled());
                 CHECK(strip.linkKey().isEnabled());
-                CHECK(shownPixels(design::accentTransfer) == 0);
+                CHECK(pixelsOf(strip.copyKey(Target::toneA), design::accentTransfer) == 0);
+                CHECK(pixelsOf(strip.copyKey(Target::toneB), design::accentTransfer) == 0);
                 CHECK(shownPixels(design::textDisabled) > 0);
                 CHECK(pixelsBelowCopies() == 0);
             }

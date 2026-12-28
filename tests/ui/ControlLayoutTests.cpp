@@ -164,12 +164,29 @@ SCENARIO("The Patch area joins the parameters that belong together", "[RQ-GUI-00
                                    static_cast<int>(design::canvasWidth - 2 * design::spaceLoose),
                                    static_cast<int>(design::layoutPatchHeight)});
         }
+        THEN("the sections are those of the requirement, from left to right")
+        {
+            std::vector<std::string> titles;
+            for (const auto& section : sections)
+                titles.push_back(section.title);
+            CHECK(titles == std::vector<std::string>{"KEYS", "LOWER [B]", "UPPER [A]", "PERFORMANCE", "CHASE PLAY"});
+            CHECK(std::ranges::is_sorted(sections, {}, [](const auto& section) { return section.titleLine.x; }));
+        }
+        THEN("the captions of the split points name the part that each one limits")
+        {
+            CHECK(controlNamed("Upper Split Point").parameter->caption == "SPLU");
+            CHECK(controlNamed("Lower Split Point").parameter->caption == "SPLL");
+        }
+        THEN("the split points are in the order of the columns, that of the Lower part first")
+        {
+            CHECK(controlNamed("Lower Split Point").area.right() == controlNamed("Upper Split Point").area.x);
+        }
         THEN("each section has its accent")
         {
             const std::map<std::string, Accent> expected{{"KEYS", Accent::function},
+                                                         {"LOWER [B]", Accent::toneB},
+                                                         {"UPPER [A]", Accent::toneA},
                                                          {"PERFORMANCE", Accent::patch},
-                                                         {"PART A", Accent::toneA},
-                                                         {"PART B", Accent::toneB},
                                                          {"CHASE PLAY", Accent::function}};
             CHECK(sections.size() == expected.size());
             for (const auto& section : sections)
