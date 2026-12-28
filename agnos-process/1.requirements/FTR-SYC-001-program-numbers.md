@@ -97,3 +97,16 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
   - Given a file or a project without this choice, When it is read, Then it is accepted and the confirmation is on.
   - Given a file where this choice is not true or false, When it is read, Then it is refused as a whole, as in RQ-STA-004.
 - **Dependencies**: RQ-SYC-005, RQ-STA-003, RQ-STA-004, RQ-STA-016, RQ-STA-018, RQ-DAW-007, RQ-DAW-012, ADR-SYC-001
+
+### RQ-SYC-007: Second request after a cut answer
+- **Category**: Functional
+- **EARS Type**: Unwanted-behavior
+- **Statement**: IF the answer of the JX-10 to a Patch chosen in the window has begun but is not whole 500 ms after the sending, THEN SuperJX SHALL send the program change of this Patch a second time, once only, unless the sound was edited or another choice was made meanwhile.
+- **Rationale**: Asked by the owner on 2026-12-28. Answers were cut between the JX-10 and SuperJX, and the same choice again gave the whole answer (FACT-HWT-204). A whole answer takes 160 ms, and up to 360 ms after choices in quick succession (FACT-HWT-200). The second request loads the sound again, which can be heard: it is therefore made once, and never for a choice made on the panel or by the controller. Without any PGR message of this Patch, the JX-10 may be connected in one direction only, or its menus 21 and 22 off: a second request would be useless.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given a Patch chosen in the window, When its PGR message arrives but not the APR message of Tone B, Then the program change is sent again 500 ms after the first sending, and never a third time.
+  - Given a Patch chosen in the window, When the answer is whole, or when nothing arrives, Then nothing is sent again.
+  - Given a cut answer, When a parameter is edited, a Tone chosen, or another Patch chosen in the window, on the panel or by the controller within the 500 ms, Then the first Patch is not sent again.
+  - Given a Patch chosen on the panel or by the controller, When the answer is cut, Then nothing is sent again.
+- **Dependencies**: RQ-SYC-002, RQ-SYC-005, RQ-MID-013, ADR-SYC-001

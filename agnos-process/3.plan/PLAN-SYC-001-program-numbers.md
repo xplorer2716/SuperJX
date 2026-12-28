@@ -5,7 +5,7 @@ Numbers of the Patch and of both Tones shown and chosen in the window, and follo
 of the owner, made first. The owner gave the choices on 2026-12-28, then asked for the work to go on without waiting for an approval.
 
 ## References
-- **Requirements**: RQ-SYC-001 to RQ-SYC-006
+- **Requirements**: RQ-SYC-001 to RQ-SYC-007
 - **ADRs**: ADR-SYC-001, ADR-STA-002, ADR-MID-001, ADR-GUI-001, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
@@ -62,3 +62,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI, with the owner for the panel
 - **Verification**: 2026-12-28, standalone program and JX-10, SysEx: `--` at the start; Patch A2, then Tone 12 for A, shown with the names, numbers and values received; after an edit, the question comes, "Cancel" keeps all, "Load Patch A1" loads; without the confirmation, no question. NRPN: names greyed, Patch list open. Some answers of the JX-10 are cut before SuperJX (FACT-HWT-204); the same choice again repairs it. Patch A3 chosen on the panel by the owner: the owner reports that the window shows it.
 - **Assumptions**: No automatic second request after a cut answer: it would load the sound again, which the owner has to decide.
+
+### TASK-SYC-005: Ask again after a cut answer
+- **Tier**: L
+- **Status**: Not Started
+- **Description**: The session sends the program change of a Patch chosen in the window a second time if its answer is cut.
+- **Requirement refs**: RQ-SYC-007
+- **ADR refs**: ADR-SYC-001 (DEC-SYC-006)
+- **Acceptance Criteria**: those of RQ-SYC-007, then a trial of 100 choices on the JX-10.
+- **Dependencies**: TASK-SYC-002
+- **Assignee**: AI
+- **Verification**: 
+- **Assumptions**: 
