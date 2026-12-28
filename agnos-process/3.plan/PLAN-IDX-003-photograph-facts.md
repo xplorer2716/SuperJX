@@ -99,3 +99,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 31 files deleted; left: `jx-10-back1.jpg`, `jx-10-display.jpg`, the folder `display` and the descriptions. Index: 31 facts retired, those of the files, 2 changed (FACT-PHO-005 for the rights, FACT-PHO-007), 0 lost; second run byte-identical. `git grep` finds no citation of the 31 outside of the index.
 - **Assumptions**: The history of Git still holds the photographs, on GitHub too: it is to be rewritten before any publication of the repository.
+
+### TASK-IDX-015: Retire the files removed by the owner
+- **Tier**: M
+- **Status**: Done
+- **Description**: The owner deleted `jx-10-back1.jpg`, and the manual and the program of the PG-8X, on 2026-12-28: the index follows. The description of the photograph stays.
+- **Requirement refs**: RQ-IDX-001, RQ-IDX-002, RQ-IDX-003
+- **ADR refs**: ADR-IDX-001 (DEC-IDX-003, DEC-IDX-008)
+- **Acceptance Criteria**: Given the index rebuilt, When the retired facts are read, Then they are those of the three files; and nothing cites them.
+- **Dependencies**: TASK-IDX-014
+- **Assignee**: AI
+- **Verification**: 23 facts retired (photograph 1, manual 21, program 1), 2 changed (FACT-PHO-005, FACT-PHO-007), 0 lost; second run identical; no file outside the facts cites a retired one.
+- **Assumptions**: The converted text of the manual stays in the index folder, as the descriptions of the photographs do.
