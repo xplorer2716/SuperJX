@@ -3,6 +3,7 @@
 // of JUCE, whose window and settings are about audio.
 #include "plugin/Processor.hpp"
 #include "plugin/SettingsFile.hpp"
+#include "plugin/Version.hpp"
 #include "plugin/ui/ApplicationContent.hpp"
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/SettingsView.hpp"
@@ -168,8 +169,8 @@ public:
     // RQ-BLD-002
     const juce::String getApplicationName() override { return juce::CharPointer_UTF8(JucePlugin_Name); }
 
-    // RQ-BLD-002
-    const juce::String getApplicationVersion() override { return JucePlugin_VersionString; }
+    // RQ-BLD-010
+    const juce::String getApplicationVersion() override { return fullVersion(); }
 
     // RQ-BLD-002: as before, several programs can run.
     bool moreThanOneInstanceAllowed() override { return true; }

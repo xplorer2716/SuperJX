@@ -17,7 +17,11 @@ juce_add_plugin(SuperJX
     NEEDS_WINDOWS_MIDI_SERVICES FALSE
     COPY_PLUGIN_AFTER_BUILD FALSE)
 
+# Version of the build (RQ-BLD-009, RQ-BLD-010, DEC-BLD-008)
+configure_file(Version.cpp.in "${CMAKE_CURRENT_BINARY_DIR}/Version.cpp" @ONLY)
+
 set(SUPERJX_PLUGIN_SOURCES
+    "${CMAKE_CURRENT_BINARY_DIR}/Version.cpp"
     ControllerSettings.cpp
     HostMailbox.cpp
     HostParameters.cpp
@@ -63,6 +67,14 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/Wordmark.cpp)
 target_sources(SuperJX PRIVATE ${SUPERJX_PLUGIN_SOURCES})
 target_include_directories(SuperJX PRIVATE "${PROJECT_SOURCE_DIR}/src")
+
+# Version block of the Windows files, one for both formats (RQ-BLD-010, DEC-BLD-009)
+if(WIN32)
+    string(REPLACE "." "," SUPERJX_VERSION_FIELDS "${SUPERJX_VERSION_NUMERIC}")
+    set(SUPERJX_VERSION_RESOURCE "${CMAKE_CURRENT_BINARY_DIR}/Version.rc")
+    configure_file(Version.rc.in "${SUPERJX_VERSION_RESOURCE}" @ONLY)
+    target_compile_definitions(SuperJX PRIVATE JUCE_USER_DEFINED_RC_FILE="${SUPERJX_VERSION_RESOURCE}")
+endif()
 
 # The typeface and its licence, placed in the program unchanged (RQ-DSN-009, RQ-BLD-006, DEC-DSN-009)
 juce_add_binary_data(superjx_fontdata

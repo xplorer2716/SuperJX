@@ -3,7 +3,14 @@
 #
 # Root build (RQ-BLD-001, RQ-BLD-003 to RQ-BLD-005, ADR-BLD-001).
 cmake_minimum_required(VERSION 3.25)
-project(SuperJX VERSION 0.1.0 LANGUAGES C CXX)
+
+# Version, derived from the commit by .github/actions/resolve-version and given on the command line: no file holds one. A
+# build by hand keeps these values (RQ-BLD-009, DEC-BLD-008)
+set(SUPERJX_VERSION_NUMERIC "0.0.0.0" CACHE STRING "Version in four numbers")
+set(SUPERJX_VERSION_FULL "0.0.0.0-local" CACHE STRING "Version with its stage")
+set(SUPERJX_VERSION_TIMESTAMP "1970-01-01T00:00:00Z" CACHE STRING "Date of the commit in UTC, ISO 8601")
+project(SuperJX VERSION ${SUPERJX_VERSION_NUMERIC} LANGUAGES C CXX)
+message(STATUS "SuperJX ${SUPERJX_VERSION_FULL} (${SUPERJX_VERSION_NUMERIC})")
 
 # Generators with a single configuration need one
 get_property(SUPERJX_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)

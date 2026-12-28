@@ -150,7 +150,7 @@ if(SUPERJX_BUILD_PLUGIN)
     target_compile_definitions(superjx_tests_plugin PRIVATE
         $<TARGET_PROPERTY:SuperJX,COMPILE_DEFINITIONS>
         SUPERJX_HOST_PARAMETERS="${CMAKE_CURRENT_SOURCE_DIR}/plugin/host_parameters.txt")
-    # For its test only, so that a new version does not compile the others again
+    # For its test only (RQ-BLD-009)
     set_source_files_properties(plugin/VersionTests.cpp PROPERTIES COMPILE_DEFINITIONS
         "SUPERJX_EXPECTED_VERSION_NUMERIC=\"${SUPERJX_VERSION_NUMERIC}\";SUPERJX_EXPECTED_VERSION_FULL=\"${SUPERJX_VERSION_FULL}\"")
     target_link_libraries(superjx_tests_plugin PRIVATE

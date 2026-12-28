@@ -24,7 +24,7 @@ copy of `0.facts/`, so they are cited by path, in `XplorerEditor` at commit 3345
 
 ### DEC-BLD-008: CMake cache variables for the version
 - **Statement**: The build SHALL use the cache variables `SUPERJX_VERSION_NUMERIC`, `SUPERJX_VERSION_FULL` and `SUPERJX_VERSION_TIMESTAMP`, with the local values `0.0.0.0`, `0.0.0.0-local` and the start of 1970, for receiving the version.
-- **Rationale**: No file then holds a version, and a build by hand says that it is one. The full form reaches the code in one generated source file, so that a new version compiles one file again and not all of them. JUCE packs only the first three numbers in its hexadecimal version code: they fit (`_juce_version_code`, JUCE 9.0.7).
+- **Rationale**: No file then holds a version, and a build by hand says that it is one. The full form reaches the code in one generated source file, read by the plugin and the program alike. JUCE writes the numeric form in the command line of each file, so a new version compiles all of them again: without effect on a delivery, always built from nothing. JUCE packs only the first three numbers in its hexadecimal version code: they fit (`_juce_version_code`, JUCE 9.0.7).
 
 ### DEC-BLD-009: Resource file for the Windows version
 - **Statement**: The build SHALL use the macro `JUCE_USER_DEFINED_RC_FILE` with a generated resource file for writing the full form in the product version of the VST3 plugin and of the program.

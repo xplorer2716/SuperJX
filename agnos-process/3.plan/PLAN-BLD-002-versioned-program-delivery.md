@@ -16,15 +16,15 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-BLD-007: Derive the product version
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: Done
 - **Description**: Script `resolve-version` with its tests, CMake variables, generated version source and Windows resource file.
 - **Requirement refs**: RQ-BLD-009, RQ-BLD-010
 - **ADR refs**: ADR-BLD-002 (DEC-BLD-007, DEC-BLD-008, DEC-BLD-009)
 - **Acceptance Criteria**: those of RQ-BLD-009, and of RQ-BLD-010 except the About window; and, Given the VST3 validator, When it reads a plugin with a delivery version, Then it succeeds.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: 
-- **Assumptions**: None
+- **Verification**: Tests seen failing before the code: 17 checks of the script and 1 scenario of the build files; those of the plugin could not be compiled yet. Then, with the version `2026.12.28-1740-preprod`, `plugin` 390 of 390, the VST3 validator included; both Windows files carry `2026.12.28.1740` and the full form. Back to `0.0.0.0-local` in the same folder: both files follow. `core` 219 of 219, and 219 of 219 in a clean copy. None skipped. Not run: Cppcheck, ShellCheck and `actionlint`, absent from this computer; the script on macOS and Linux (TASK-CIN-006).
+- **Assumptions**: The full form ends with `-local` when the script gets no reference, as for a build by hand.
 
 ### TASK-BLD-008: Link the static Windows runtime
 - **Tier**: M

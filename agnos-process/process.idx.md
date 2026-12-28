@@ -361,7 +361,7 @@ TASK-PRM-002|149-163|Done|Correct the split point numbering
 TASK-PRM-003|164-178|Done|Correct the DCO waveform values
 @agnos-process/3.plan/PLAN-BLD-002-versioned-program-delivery.md
 PLAN-BLD-002|1-135||Versioned program delivery
-TASK-BLD-007|17-28|Not Started|Derive the product version
+TASK-BLD-007|17-28|Done|Derive the product version
 TASK-BLD-008|29-40|Not Started|Link the static Windows runtime
 TASK-BLD-009|41-52|Not Started|Generate the component inventory
 TASK-BLD-010|53-64|Not Started|Draw the program icon
