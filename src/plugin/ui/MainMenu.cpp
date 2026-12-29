@@ -17,11 +17,7 @@ using editor::PortDirection;
 constexpr auto midiTitle = "MIDI";
 constexpr auto optionsTitle = "Options";
 constexpr auto helpTitle = "Help";
-constexpr auto inputTitle = "Input";
-constexpr auto outputTitle = "Output";
-constexpr auto channelTitle = "Control channel";
 constexpr auto transportTitle = "Transport";
-constexpr auto delayTitle = "Delay between messages";
 constexpr auto settingsTitle = "Settings...";
 constexpr auto sizeTitle = "Window size";
 constexpr auto sizeUnit = " %";
@@ -56,15 +52,15 @@ void MainMenu::menuItemSelected(int, int) {}
 juce::PopupMenu MainMenu::midiMenu() const
 {
     juce::PopupMenu menu;
-    for (const auto& [direction, title] : {std::pair{PortDirection::input, inputTitle}, {PortDirection::output, outputTitle}})
+    for (const auto& [direction, title] : {std::pair{PortDirection::input, inputLabel}, {PortDirection::output, outputLabel}})
     {
         juce::PopupMenu ports;
         addPortChoices(ports, relay, direction);
         menu.addSubMenu(title, ports);
     }
-    menu.addSubMenu(channelTitle, channelChoices(relay));
+    menu.addSubMenu(channelLabel, channelChoices(relay));
     menu.addSubMenu(transportTitle, transportChoices(relay));
-    menu.addSubMenu(delayTitle, delayChoices(relay));
+    menu.addSubMenu(delayLabel, delayChoices(relay));
     menu.addItem(settingsTitle, onSettings);
     return menu;
 }

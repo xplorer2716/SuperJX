@@ -12,6 +12,13 @@
 namespace superjx::plugin::ui
 {
 
+/// Names of the MIDI settings, the same in the menu of the connection state, in the menu bar and in the window of the settings.
+inline constexpr auto inputLabel = "Input";
+inline constexpr auto outputLabel = "Output";
+inline constexpr auto controllerLabel = "Controller input";
+inline constexpr auto channelLabel = "Control channel";
+inline constexpr auto delayLabel = "Delay between messages";
+
 /// Pauses between two messages that the user can choose. 20 ms, the initial one, is enough for a JX-10.
 inline constexpr std::array<std::chrono::milliseconds, 5> offeredDelays{
     midi::shortestDelay, std::chrono::milliseconds(20), std::chrono::milliseconds(30), std::chrono::milliseconds(50),

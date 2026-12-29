@@ -296,6 +296,25 @@ SCENARIO("The menu of the connection state offers the delay between messages", "
     }
 }
 
+SCENARIO("The menu of the connection state has the labels of the menu bar", "[RQ-GUI-014][RQ-STA-016]")
+{
+    GIVEN("the window of the application")
+    {
+        Bench bench;
+        bench.relay->offerController();
+        THEN("its settings are named as in the menu bar and in the window of the settings")
+        {
+            std::vector<juce::String> labels;
+            const auto menu = connectionMenu(*bench.relay); // the iterator keeps a reference to it
+            juce::PopupMenu::MenuItemIterator iterator(menu);
+            while (iterator.next())
+                if (iterator.getItem().isSectionHeader || iterator.getItem().subMenu != nullptr)
+                    labels.push_back(iterator.getItem().text);
+            CHECK(labels == std::vector<juce::String>{"Input", "Output", "Controller input", "Control channel", "Delay between messages"});
+        }
+    }
+}
+
 SCENARIO("Two keys choose the transport", "[RQ-GUI-018][RQ-MID-002]")
 {
     GIVEN("a window with SysEx chosen")
@@ -364,7 +383,7 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
         {
             CHECK_FALSE(isSendingEnabled(*bench.relay));
             CHECK(textsOf(*bench.relay).back() == "Send sound");
-            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "DELAY BETWEEN MESSAGES");
+            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "Delay between messages");
         }
         WHEN("a project whose output is refused is loaded, then the output is opened and the command chosen")
         {

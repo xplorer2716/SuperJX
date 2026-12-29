@@ -258,12 +258,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-018: Align the labels of the connection menu
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: The menu of the connection state uses the labels of the menu bar, "Input", "Output", "Control channel" and "Delay between messages", and "Controller input" as the window of the settings, in place of capitals. Both menus share the same constants. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-GUI-014, RQ-STA-016, RQ-GUI-015
 - **ADR refs**: ADR-STA-001 (DEC-STA-002), ADR-GUI-001 (DEC-GUI-005)
 - **Acceptance Criteria**: that of RQ-GUI-014 on the labels.
 - **Dependencies**: TASK-GUI-017
 - **Assignee**: AI
-- **Verification**: None yet
+- **Verification**: 2 tests seen failing before the code, then `plugin` 416 of 416 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault.
 - **Assumptions**: The capitals of the other menus, those of the numbers and of the copy, do not change: the owner only named this one.

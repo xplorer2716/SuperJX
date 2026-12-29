@@ -112,7 +112,7 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
   before Enter. Names need SysEx.
 - **Change a value step by step**: turn the alpha dial, which acts on the last parameter that you moved in the window.
 - **Send the whole sound again**: "Send sound", in the menu of the MIDI lines. It needs SysEx.
-- **Choose the delay between messages**: "DELAY BETWEEN MESSAGES", in the menu of the MIDI lines. 20 ms suits a JX-10; if a sound arrives
+- **Choose the delay between messages**: "Delay between messages", in the menu of the MIDI lines. 20 ms suits a JX-10; if a sound arrives
   damaged, choose a longer one.
 
 ### In a VST3 host

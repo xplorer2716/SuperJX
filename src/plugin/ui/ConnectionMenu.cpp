@@ -9,11 +9,6 @@ namespace
 
 using editor::PortDirection;
 
-constexpr auto inputTitle = "MIDI INPUT";
-constexpr auto outputTitle = "MIDI OUTPUT";
-constexpr auto controllerTitle = "CONTROLLER INPUT";
-constexpr auto channelTitle = "CONTROL CHANNEL";
-constexpr auto delayTitle = "DELAY BETWEEN MESSAGES";
 constexpr auto delayUnit = " ms";
 constexpr auto noPort = "None";
 constexpr int firstChannel = 1;
@@ -139,20 +134,20 @@ void addAboutEntry(juce::PopupMenu& menu, const std::function<void()>& showAbout
 juce::PopupMenu connectionMenu(SessionRelay& relay)
 {
     juce::PopupMenu menu;
-    menu.addSectionHeader(inputTitle);
+    menu.addSectionHeader(inputLabel);
     addPortChoices(menu, relay, PortDirection::input);
-    menu.addSectionHeader(outputTitle);
+    menu.addSectionHeader(outputLabel);
     addPortChoices(menu, relay, PortDirection::output);
     if (relay.offersController())
     {
-        menu.addSectionHeader(controllerTitle);
+        menu.addSectionHeader(controllerLabel);
         addPortChoices(menu, relay, PortDirection::controller);
     }
     if (const auto failure = relay.failure(PortDirection::controller))
         menu.addItem(controllerStart + textOf(*failure), false, false, {});
     menu.addSeparator();
-    menu.addSubMenu(channelTitle, channelChoices(relay));
-    menu.addSubMenu(delayTitle, delayChoices(relay));
+    menu.addSubMenu(channelLabel, channelChoices(relay));
+    menu.addSubMenu(delayLabel, delayChoices(relay));
     menu.addSeparator();
     addSending(menu, relay);
     return menu;
