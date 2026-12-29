@@ -38,6 +38,9 @@ public:
     /// Area of the number, on the first line.
     [[nodiscard]] juce::Rectangle<int> numberArea() const;
 
+    /// Area of the name, on the first line, up to the number.
+    [[nodiscard]] juce::Rectangle<int> nameArea() const;
+
     /// Line as it is drawn, with the number and the name being typed.
     [[nodiscard]] juce::String shownLine(int line) const;
 

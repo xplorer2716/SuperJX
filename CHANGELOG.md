@@ -48,6 +48,7 @@ tell what changed since the previous one.
 - About window, from the menu "Help" of the standalone program and from the end of the menu of the connection state: version,
   addresses, licence, and the list of the third-party components. It names the Vecoven 3.x firmware.
 - Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
+- Help texts on the captions, the names, the numbers and the lines of the ports, when the pointer rests on them for one second.
 - Icon of the standalone program.
 - Archives for Windows, macOS (Apple silicon) and Linux, with the plugin and the program, in the releases of GitHub.
 - On Windows, no Microsoft runtime to install.

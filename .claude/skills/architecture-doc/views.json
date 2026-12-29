@@ -25,7 +25,7 @@
     "title": "Window",
     "groups": {
       "plugin": ["StandaloneWindow", "SettingsWindow", "SessionRelay", "RelayListener"],
-      "plugin/ui": ["SettingsView", "ApplicationContent", "MainMenu", "WindowSize", "InfoWindow", "AboutWindow", "AboutView", "DependenciesView", "EditorWindow", "Canvas", "Panel", "AlphaDial", "ConnectionPanel", "CommandStrip", "PatchArea", "ToneColumn", "ControlSections", "ParameterControl", "ValueSlider", "StepSelector", "ControlPlace", "EnvelopeDisplay", "PlotDisplay", "SegmentDisplay", "NameEntry", "CharacterPainter"],
+      "plugin/ui": ["SettingsView", "ApplicationContent", "MainMenu", "WindowSize", "InfoWindow", "AboutWindow", "AboutView", "DependenciesView", "EditorWindow", "Canvas", "Panel", "AlphaDial", "ConnectionPanel", "CommandStrip", "PatchArea", "ToneColumn", "ControlSections", "HelpTip", "ParameterControl", "ValueSlider", "StepSelector", "ControlPlace", "EnvelopeDisplay", "PlotDisplay", "SegmentDisplay", "NameEntry", "CharacterPainter"],
       "editor": ["EditorSession"]
     }
   }

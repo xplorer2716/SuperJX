@@ -24,6 +24,7 @@ constexpr auto caption = "caption";
 constexpr auto control = "control";
 constexpr auto display = "display";
 constexpr auto from = "from";
+constexpr auto help = "help";
 constexpr auto id = "id";
 constexpr auto initial = "initial";
 constexpr auto kind = "kind";
@@ -59,6 +60,7 @@ constexpr int notesPerOctave = 12;
 constexpr int octaveOfNoteZero = -1; // The middle C, note 60 of MIDI, is C4 (FACT-VEC-067)
 constexpr int lowestNote = 21;       // A0, which the JX-10 numbers 0 in its split points (RQ-PRM-003, FACT-HWT-196)
 constexpr int highestTwoDigits = 99;
+constexpr int longestHelp = 220; // RQ-PRM-007
 
 // Characters of a name (RQ-TON-004, RQ-PAT-005, FACT-VEC-116)
 constexpr char firstCharacter = 0x20;
@@ -156,6 +158,17 @@ int readInitial(const juce::var& object, const Parameter& parameter)
     return initial;
 }
 
+/// Help text, which a parameter without a control of its own does not have (RQ-PRM-007).
+std::string readHelp(const juce::var& object, const std::string& entry)
+{
+    if (!object.hasProperty(field::help))
+        return {};
+    auto help = text(object, field::help, entry);
+    if (juce::String::fromUTF8(help.c_str()).length() > longestHelp)
+        refuse(entry, std::string("at most ") + std::to_string(longestHelp) + " characters expected in " + field::help);
+    return help;
+}
+
 /// One parameter of the file (RQ-PRM-001, DEC-PRM-004).
 Parameter readParameter(const juce::var& object, const std::string& position)
 {
@@ -165,6 +178,7 @@ Parameter readParameter(const juce::var& object, const std::string& position)
     parameter.name = text(object, field::name, entry);
     parameter.caption = text(object, field::caption, entry);
     parameter.section = text(object, field::section, entry);
+    parameter.help = readHelp(object, entry);
     parameter.level = level(object, entry);
     parameter.sysexNumber = dataNumber(object, field::sysex, entry);
     if (parameter.level == Level::tone)

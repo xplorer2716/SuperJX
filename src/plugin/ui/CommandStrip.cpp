@@ -22,6 +22,10 @@ constexpr auto downLabel = "DOWN";
 constexpr auto copyTitle = "COPY";
 constexpr auto linkTitle = "LINK";
 constexpr auto linkLabel = "A + B";
+constexpr auto downHelp = "Loads the previous Patch.";
+constexpr auto upHelp = "Loads the next Patch.";
+constexpr auto copyHelp = "Copies a Tone over the other one, in the way of the arrow, after a confirmation.";
+constexpr auto linkHelp = "While it is lit, a change made on a Tone is also made on the other one.";
 
 /// Whole units of a token (RQ-DSN-008).
 constexpr int units(float length)
@@ -49,6 +53,19 @@ juce::Rectangle<float> titleArea(float y)
 {
     return juce::Rectangle<float>{0, y - design::typeLabel / 2, design::layoutCommandWidth, design::typeLabel}.reduced(
         design::spaceDefault, 0);
+}
+
+/// Caption above a key of a step (RQ-SYC-008).
+juce::Rectangle<float> captionAbove(const KeyButton& key)
+{
+    const auto area = key.getBounds().toFloat();
+    return area.withY(area.getY() - design::spaceLoose).withHeight(design::spaceLoose);
+}
+
+/// Title that the pointer can reach, higher than its text (RQ-GUI-024).
+bool isOnTitle(float titleOffset, juce::Point<float> place)
+{
+    return titleArea(titleOffset).expanded(0, design::spaceTight).contains(place);
 }
 
 } // namespace
@@ -115,15 +132,25 @@ void CommandStrip::refreshAvailability()
     repaint();
 }
 
+// RQ-GUI-024, RQ-GUI-015
+juce::String CommandStrip::helpAt(juce::Point<int> place) const
+{
+    const auto point = place.toFloat();
+    if (captionAbove(stepDown).contains(point))
+        return downHelp;
+    if (captionAbove(stepUp).contains(point))
+        return upHelp;
+    if (isOnTitle(design::layoutCopyOffset, point))
+        return copyHelp;
+    return isOnTitle(design::layoutLinkOffset, point) ? linkHelp : "";
+}
+
 // RQ-GUI-005, RQ-GUI-006, RQ-GUI-013, RQ-SYC-008: unavailable copies and steps are greyed without a written reason.
 void CommandStrip::paint(juce::Graphics& g)
 {
     look->drawSectionTitle(g, stepTitle, titleArea(design::layoutStepOffset), isStepAvailable());
     for (const auto* const key : {&stepDown, &stepUp})
-    {
-        const auto area = key->getBounds().toFloat();
-        look->drawCaption(g, key->getName(), area.withY(area.getY() - design::spaceLoose).withHeight(design::spaceLoose), key->isEnabled());
-    }
+        look->drawCaption(g, key->getName(), captionAbove(*key), key->isEnabled());
     look->drawSectionTitle(g, copyTitle, titleArea(design::layoutCopyOffset), copyFromA.isEnabled());
     look->drawSectionTitle(g, linkTitle, titleArea(design::layoutLinkOffset), true);
 }

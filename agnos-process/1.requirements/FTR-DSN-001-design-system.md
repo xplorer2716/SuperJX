@@ -426,6 +426,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.patchHeight` | 178 | Patch area |
 | `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
 | `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
+| `layout.helpWidth` | 312 | Widest help text, with its frame; chosen for two to five lines, not on the mockup |
 | `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
 | `layout.stateOffset` | 38 | From the top of the window to the first line of the connection state; value of the mockup |
 | `layout.portLabelInset` | 20 | From the left of the connection state to the captions of its lines; mockup of 2026-12-26 |
@@ -714,6 +715,15 @@ A component token refers to the semantic token shown.
 | Tokens used | `light.open`, `light.off`, `light.failure`, `light.active`, `light.activeCore`, `text.primary`, `type.caption` for IN, OUT and CTRL, `type.label` for the rest, `layout.portLabelInset`, `layout.portNameInset`, `size.portPitch` |
 | Variants | two lines in a host, three in the standalone application; FAILED at the end of the line, in place of the channel. The port name alone is cut, by its width, with "…"; it is complete in the menu |
 | Behaviour owner | RQ-GUI-012, RQ-GUI-014, RQ-GUI-018, RQ-STA-014 |
+
+### Help text
+| Field | Value |
+|---|---|
+| Anatomy | text on one or more lines in a frame, below the pointer, or above it near the bottom of the window |
+| States implemented | shown after one second, hidden |
+| Tokens used | `surface.key`, `border.control`, `stroke.border`, `text.primary`, `type.menu`, `space.default` around the text, `size.targetMinimum` from the pointer, `layout.helpWidth` |
+| Variants | none; scaled with the canvas |
+| Behaviour owner | RQ-GUI-024 |
 
 ### Settings window
 | Field | Value |

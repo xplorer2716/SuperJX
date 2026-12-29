@@ -40,6 +40,7 @@ struct Parameter
     std::string name;
     std::string caption;
     std::string section;
+    std::string help; ///< What it does, in one or two sentences; empty for a parameter without a control of its own.
     Level level = Level::tone;
     int sysexNumber = 0;
     std::optional<int> controlNumber;

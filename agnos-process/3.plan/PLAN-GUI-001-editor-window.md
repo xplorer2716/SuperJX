@@ -301,5 +301,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-GUI-024 and RQ-PRM-007.
 - **Dependencies**: None
 - **Assignee**: AI, the texts being read by the owner
-- **Verification**: None yet
+- **Verification**: The 4 tests of the window fail when the code is disabled; `plugin` 424 of 424 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Text looked at in the component sheet. Left for the owner: the texts with a real pointer, in the standalone program and in a host.
 - **Assumptions**: The titles of the sections, such as VCF, have no text.

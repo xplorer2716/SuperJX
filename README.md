@@ -106,6 +106,7 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
 
 ### Edit the sound
 
+- **Know what a control does**: leave the pointer on its caption for one second.
 - **Load another Patch or Tone**: click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX
   asks before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of the answer of the
   JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.

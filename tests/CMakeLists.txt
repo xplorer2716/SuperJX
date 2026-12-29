@@ -185,6 +185,7 @@ if(SUPERJX_BUILD_PLUGIN)
         editor/SoundMessages.cpp
         ui/AboutTests.cpp
         ui/AlphaDialTests.cpp
+        ui/HelpTipTests.cpp
         ui/CommandStripTests.cpp
         ui/ComponentListTests.cpp
         ui/ConnectionPanelTests.cpp

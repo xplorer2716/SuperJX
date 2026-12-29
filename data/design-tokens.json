@@ -208,6 +208,7 @@
     "layout.patchHeight": {"ref": "size.178"},
     "layout.patchOffset": {"ref": "size.12"},
     "layout.connectionWidth": {"ref": "size.312"},
+    "layout.helpWidth": {"ref": "size.312"},
     "layout.headerTitleOffset": {"ref": "size.18"},
     "layout.stateOffset": {"ref": "size.38"},
     "layout.portLabelInset": {"ref": "size.20"},

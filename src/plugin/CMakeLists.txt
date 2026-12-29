@@ -36,6 +36,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/AboutView.cpp
     ui/AboutWindow.cpp
     ui/AlphaDial.cpp
+    ui/HelpTip.cpp
     ui/Blur.cpp
     ui/Canvas.cpp
     ui/CharacterPainter.cpp

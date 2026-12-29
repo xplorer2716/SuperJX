@@ -24,6 +24,8 @@ constexpr auto transportCaption = "TRANSPORT";
 constexpr auto sysExLabel = "SYSEX";
 constexpr auto nrpnLabel = "NRPN";
 constexpr auto channelStart = "CH ";
+constexpr auto portsHelp = "Click to choose the MIDI ports, the control channel and the delay, or to send the whole sound.";
+constexpr auto transportHelp = "Messages sent to the JX-10. SYSEX carries everything. NRPN carries the Tones only.";
 constexpr auto failedText = "FAILED";
 constexpr int readingsPerSecond = 25;
 /// Time during which a light stays bright after a message (RQ-STA-014).
@@ -172,11 +174,7 @@ void ConnectionPanel::paint(juce::Graphics& g)
         g.drawRoundedRectangle(menuArea().toFloat().reduced(halfEdge), design::radiusControl, design::strokeBorder);
     }
     const auto keys = keyColumn().toFloat();
-    look->drawCaption(g, transportCaption,
-                      keys.withTrimmedLeft(design::sizeLightSpace)
-                          .withY(keys.getY() - design::spaceLoose)
-                          .withHeight(design::spaceLoose),
-                      true);
+    look->drawCaption(g, transportCaption, captionOfKeys(), true);
     look->drawKeyFrame(g, keys);
 }
 
@@ -228,6 +226,21 @@ juce::Rectangle<float> ConnectionPanel::roomOf(const Line& line) const
     if (line.end.isNotEmpty())
         room = room.withTrimmedRight(juce::GlyphArrangement::getStringWidth(fonts->label(), line.end) + design::spaceDefault);
     return room;
+}
+
+// RQ-GUI-018, RQ-GUI-024
+juce::Rectangle<float> ConnectionPanel::captionOfKeys() const
+{
+    const auto keys = keyColumn().toFloat().withTrimmedLeft(design::sizeLightSpace);
+    return keys.withY(keys.getY() - design::spaceLoose).withHeight(design::spaceLoose);
+}
+
+// RQ-GUI-024, RQ-GUI-015
+juce::String ConnectionPanel::helpAt(juce::Point<int> place) const
+{
+    if (menuArea().contains(place))
+        return portsHelp;
+    return captionOfKeys().contains(place.toFloat()) ? transportHelp : "";
 }
 
 // RQ-GUI-014

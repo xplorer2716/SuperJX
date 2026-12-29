@@ -36,6 +36,9 @@ public:
     /// Greys the steps that lead nowhere, and both without an open output.
     void refreshSteps();
 
+    /// Help text of a place of the strip; empty if there is none.
+    [[nodiscard]] juce::String helpAt(juce::Point<int> place) const;
+
     void paint(juce::Graphics& g) override;
 
 private:
