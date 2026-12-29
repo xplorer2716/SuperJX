@@ -25,7 +25,7 @@ juce::PopupMenu copyMenu(SessionRelay& relay, editor::Target source)
     const auto from = letterOf(source);
     const auto to = letterOf(editor::otherTone(source));
     juce::PopupMenu menu;
-    menu.addSectionHeader("REPLACE TONE " + to + " WITH TONE " + from + "?");
+    menu.addSectionHeader("Replace Tone " + to + " with Tone " + from + "?");
     menu.addItem("Replace Tone " + to, [&relay, source] { static_cast<void>(relay.session().copyTone(source)); });
     menu.addItem(refuseLabel, [] {});
     return menu;

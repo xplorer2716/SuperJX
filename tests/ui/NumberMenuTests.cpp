@@ -305,6 +305,20 @@ SCENARIO("A list gives every number, and ticks the present one", "[RQ-SYC-002][R
     }
 }
 
+SCENARIO("The title of a list names its sound, without capitals", "[RQ-GUI-015][RQ-SYC-002][RQ-SYC-003]")
+{
+    GIVEN("the lists of the Patch and of both Tones")
+    {
+        const NumberBench bench;
+        const auto [target, title] =
+            GENERATE(std::tuple{Target::patch, "Patch"}, std::tuple{Target::toneA, "Tone A"}, std::tuple{Target::toneB, "Tone B"});
+        THEN("the title is that of the sound")
+        {
+            CHECK(itemNamed(numberMenu(*bench.relay, target, [](int) {}), title).isSectionHeader);
+        }
+    }
+}
+
 SCENARIO("A choice without an edit is applied at once", "[RQ-SYC-002][RQ-SYC-003][RQ-SYC-005]")
 {
     GIVEN("a known sound")
@@ -342,8 +356,8 @@ SCENARIO("A choice that would lose an edit is confirmed first", "[RQ-SYC-005][RQ
         bench.edit(Target::toneB);
         const auto earlier = bench.values();
         const auto [target, chosen, number, question, answer] =
-            GENERATE(std::tuple{Target::patch, "A3", 2, "LOSE THE EDITS OF THE SOUND?", "Load Patch A3"},
-                     std::tuple{Target::toneB, "18", 17, "LOSE THE EDITS OF TONE B?", "Load Tone 18"});
+            GENERATE(std::tuple{Target::patch, "A3", 2, "Lose the edits of the sound?", "Load Patch A3"},
+                     std::tuple{Target::toneB, "18", 17, "Lose the edits of Tone B?", "Load Tone 18"});
         std::optional<int> asked;
         const auto ask = [&asked](int each) { asked = each; };
         WHEN("a number is chosen")

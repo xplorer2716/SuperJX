@@ -437,7 +437,7 @@ TASK-GUI-014|223-234|Done|Remove the LFO drawings
 TASK-GUI-015|235-246|Done|Reorder the Lower and Upper parts
 TASK-GUI-017|247-258|Done|Offer the delay in the connection menu
 TASK-GUI-018|259-270|Done|Align the labels of the connection menu
-TASK-GUI-019|271-281|In Progress|Remove the capitals of the menu titles
+TASK-GUI-019|271-281|Done|Remove the capitals of the menu titles
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core
