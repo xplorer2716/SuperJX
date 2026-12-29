@@ -5,7 +5,9 @@ What a person who discovers the repository reads first, before it becomes public
 
 Since 2026-12-26, also the architecture of the program, for whoever changes its code. Asked by the owner.
 
-Out of scope: a user manual, a web site, and the removal of the material that cannot be published.
+Since 2026-12-30, also the user manual, for the musician who uses the program. Asked by the owner.
+
+Out of scope: a web site, and the removal of the material that cannot be published.
 
 ## Stakeholders
 - **Owner**: SuperJX maintainer
@@ -102,3 +104,28 @@ Out of scope: a user manual, a web site, and the removal of the material that ca
   - Given an unknown identifier, file or name written in the document, When the check is run, Then it names it and fails.
   - Given a requirement without any citation in the code or in the tests, When the check is run, Then it is listed, without a failure.
 - **Dependencies**: RQ-DOC-006, ADR-DOC-001
+
+### RQ-DOC-009: User manual
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The project SHALL hold in `docs/manual/` a user manual in English that leads a musician without technical knowledge from the prerequisites to a first edited sound, with the choice between the standalone program and the plugin, the installation, the MIDI ports in both modes, the main actions, the help by symptom and a glossary.
+- **Rationale**: Asked by the owner on 2026-12-29. The README describes the repository, for whoever discovers it; the manual goes with the program. The MIDI ports are the hardest part for a musician: the input of the computer is the output of the synthesizer, and SuperJX has up to three ports.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a text of the interface quoted in the manual, When the program is read, Then it is written in the same way.
+  - Given each MIDI port of SuperJX, When its chapter is read, Then its role, its cable and the mode that has it are given, with a drawing for each use.
+  - Given something that was not tried, such as macOS with a MIDI device, When the manual speaks of it, Then it says so.
+  - Given a message of failure that SuperJX can show, When the chapter of the symptoms is read, Then its meaning and what to do are there.
+  - Given a word such as SysEx, NRPN, channel or port, When it is used for the first time, Then it is explained there or in the glossary.
+- **Dependencies**: RQ-DOC-001, RQ-GUI-014, RQ-STA-001, RQ-STA-013, RQ-DAW-018
+
+### RQ-DOC-010: PDF of the user manual
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN its command is run with a version, the project SHALL make the PDF of the manual from its Markdown source, with the version on its cover, a table of contents, bookmarks, page numbers and its pictures, on Windows, macOS and Linux.
+- **Rationale**: Asked by the owner: an editable format first, then a conversion. Markdown is read and corrected on GitHub, and a change is readable in Git. The PDF is not versioned, since it can always be made again.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given the source, When the command is run, Then one PDF is written, whose text holds the version and the title of every chapter.
+  - Given a missing picture or a link to a missing chapter, When the command is run, Then it fails and names it.
+- **Dependencies**: RQ-DOC-009, ADR-DOC-002

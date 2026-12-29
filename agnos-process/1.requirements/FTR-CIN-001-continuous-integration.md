@@ -105,11 +105,11 @@ Out of scope: paid signature of the programs, installers, checks of pull request
 ### RQ-CIN-010: Content of a delivery archive
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: Each delivery archive SHALL be one `.zip` file named `SuperJX-<display version>-<system>-<architecture>-<configuration>.zip`, holding the VST3 plugin, the standalone program and the licence of SuperJX.
+- **Statement**: Each delivery archive SHALL be one `.zip` file named `SuperJX-<display version>-<system>-<architecture>-<configuration>.zip`, holding the VST3 plugin, the standalone program, the licence of SuperJX and its user manual in PDF.
 - **Rationale**: Xplorer delivers one archive per system and configuration (FACT-XPR-024); SuperJX has the plugin in addition. The program of Linux is an AppImage, which starts without installing libraries (FACT-XPR-030).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given each archive, When it is opened, Then it holds `SuperJX.vst3`, `LICENSE` and `SuperJX.exe`, `SuperJX.app` or `SuperJX-<display version>-x86_64.AppImage`, and nothing else.
+  - Given each archive, When it is opened, Then it holds `SuperJX.vst3`, `LICENSE`, `SuperJX-User-Manual.pdf` and `SuperJX.exe`, `SuperJX.app` or `SuperJX-<display version>-x86_64.AppImage`, and nothing else.
   - Given a missing part, When the archive is made, Then the workflow fails and names it.
   - Given the macOS archive, When it is extracted, Then both bundles start as they were built.
 - **Dependencies**: RQ-BLD-002, RQ-BLD-009, RQ-BLD-012
@@ -147,6 +147,18 @@ Out of scope: paid signature of the programs, installers, checks of pull request
   - Given a program that stops at its start, When it is checked, Then the workflow fails.
   - Given a program that starts, When the workflow ends, Then the picture can be downloaded.
 - **Dependencies**: RQ-CIN-001
+
+### RQ-CIN-014: User manual beside the archives
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN a pre-release or a release is published, the continuous integration SHALL add to it the PDF of the user manual, named `SuperJX-<display version>-User-Manual.pdf`, made from the same commit.
+- **Rationale**: Asked by the owner on 2026-12-29. A musician can read it before downloading a program; the copy of each archive (RQ-CIN-010) goes with the program. A manual that cannot be made stops the publication, as any missing part.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given a pre-release or a release, When its files are listed, Then it holds one PDF, whose cover has its version.
+  - Given a manual that cannot be made, When the workflow runs, Then it fails and publishes no archive.
+  - Given a change of the manual alone pushed to `dev`, When it is received, Then a pre-release is published.
+- **Dependencies**: RQ-CIN-008, RQ-CIN-009, RQ-CIN-010, RQ-DOC-010
 
 ---
 
