@@ -5,7 +5,7 @@ Numbers of the Patch and of both Tones shown and chosen in the window, and follo
 of the owner, made first. The owner gave the choices on 2026-12-28, then asked for the work to go on without waiting for an approval.
 
 ## References
-- **Requirements**: RQ-SYC-001 to RQ-SYC-008
+- **Requirements**: RQ-SYC-001 to RQ-SYC-009
 - **ADRs**: ADR-SYC-001, ADR-STA-002, ADR-MID-001, ADR-GUI-001, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
@@ -110,3 +110,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI, except the trial on the JX-10 (owner)
 - **Verification**: 2 tests seen failing before the code, then `plugin` 419 of 419 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: the three titles are on the lines of those of the rows. Left for the owner: the keys on the JX-10.
 - **Assumptions**: UP goes to the next number, as A1 to A2. A key that can do nothing is greyed, as the other unavailable keys. The picture of the README is made again.
+
+### TASK-SYC-009: Load A1 once both ports are open
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: The relay chooses the Patch A1 when a choice of the user opens the second of both ports, if the number is not known and nothing is edited. Limits chosen by the owner on 2026-12-29.
+- **Requirement refs**: RQ-SYC-009, RQ-SYC-002, RQ-SYC-005, RQ-DAW-010, RQ-STA-003
+- **ADR refs**: ADR-SYC-001 (DEC-SYC-001), ADR-GUI-001
+- **Acceptance Criteria**: those of RQ-SYC-009.
+- **Dependencies**: TASK-SYC-008
+- **Assignee**: AI, except the trial on the JX-10 (owner)
+- **Verification**: None yet
+- **Assumptions**: The confirmation turned off does not change the limits: an edited sound is never replaced by itself.

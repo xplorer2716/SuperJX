@@ -261,11 +261,12 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-022: About window
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user chooses "About SuperJX...", SuperJX SHALL open one window with the wordmark and the line below it, as drawn at the top left of the editor window, its full version, its copyright, the address of the project, the notice of the licence AGPL v3 with its address, and a key "Dependencies...".
-- **Rationale**: Asked by the owner on 2026-12-28, after the About window of Xplorer (FACT-XPR-225, FACT-XPR-227). Also offered in the plugin by choice of the owner: a user of the plugin must be able to give the version too. A host has no menu of SuperJX, hence the menu of the connection state. The owner chose the wordmark in place of an icon on 2026-12-28.
+- **Statement**: WHEN the user chooses "About SuperJX...", SuperJX SHALL open one window with the wordmark and the line below it, as drawn at the top left of the editor window, the line "for Vecoven 3.x firmware", its full version, its copyright, the address of the project, the notice of the licence AGPL v3 with its address, and a key "Dependencies...".
+- **Rationale**: Asked by the owner on 2026-12-28, after the About window of Xplorer (FACT-XPR-225, FACT-XPR-227). Also offered in the plugin by choice of the owner: a user of the plugin must be able to give the version too. A host has no menu of SuperJX, hence the menu of the connection state. The owner chose the wordmark in place of an icon on 2026-12-28, and on 2026-12-29 the line about the firmware, smaller, in this window only.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the About window, When its wordmark is compared with that of the editor window, Then the letters and the line below are the same.
+  - Given both windows, When they are read, Then "for Vecoven 3.x firmware" is below these lines in the About window, in `type.wordmarkNote`, and is not in the editor window.
   - Given the standalone application, When Help > "About SuperJX..." is chosen, Then the window is shown.
   - Given SuperJX in a host, When "About SuperJX..." is chosen at the end of the menu of the connection state, Then the same window is shown and the host goes on working.
   - Given a build of `dev`, When the window is read, Then the version is the full form of RQ-BLD-009.

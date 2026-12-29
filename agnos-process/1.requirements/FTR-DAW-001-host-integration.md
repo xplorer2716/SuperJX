@@ -121,12 +121,12 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 ### RQ-DAW-010: Silence without a saved state
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior
-- **Statement**: IF the plugin is created without a state given by a host, THEN SuperJX SHALL send no message to the synthesizer.
+- **Statement**: IF the plugin is created without a state given by a host, THEN SuperJX SHALL send no message to the synthesizer before an action of the user.
 - **Rationale**: A host creates the plugin to scan it, and a user adds it to an empty project: sending an initial sound would erase the unsaved edits of the JX-10. The standalone application is not a project: its start sends nothing either.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a new plugin, When it is created, its parameters are listed and it is deleted, Then no port is opened.
-  - Given a new plugin, When the user chooses an output, Then no message is sent before a change.
+  - Given a new plugin, When the user chooses an output without an input, Then no message is sent before a change; with both, RQ-SYC-009 applies.
   - Given the standalone application with a saved output, When it starts, Then no message is sent.
 - **Dependencies**: RQ-MID-009
 

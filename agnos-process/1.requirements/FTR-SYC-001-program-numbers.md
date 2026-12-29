@@ -130,3 +130,18 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
   - Given a Patch chosen in the list, on the JX-10 or by the controller, When a key is pressed, Then the step starts from this Patch.
   - Given the window, When it is drawn, Then the titles PATCH, COPY and LINK are on the lines of the titles of the first three rows of the Tones, and the keys have the size and the colour of the copy keys.
 - **Dependencies**: RQ-SYC-001, RQ-SYC-002, RQ-SYC-004, RQ-SYC-005, RQ-SYC-006, RQ-GUI-006, RQ-DSN-005, RQ-DSN-012, ADR-SYC-001, ADR-DSN-001
+
+### RQ-SYC-009: First Patch once both ports are open
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHILE the number of the Patch is not known and the sound is not edited, WHEN a choice of ports by the user makes both the input and the output of the synthesizer open, SuperJX SHALL choose the Patch A1, as in RQ-SYC-002.
+- **Rationale**: Asked by the owner on 2026-12-29, so that the window shows a real sound at once: the JX-10 answers with the whole Patch (FACT-HWT-200). It is an exception to RQ-DAW-010, limited by the owner to a choice made in the menus or in the window of the settings: ports restored at a start, given by a project or found again after a failure send nothing. The JX-10 loses an edit of its panel made before, which SuperJX cannot know. The sound of a project counts as an edit (RQ-SYC-005), so it is never replaced. The program change leaves on the control channel in use, which the user may set only afterwards: the window of the settings applies the channel first, the menus do not, and a JX-10 on another channel ignores it or changes the Tone of a part.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given no port, When an input then an output are chosen, or an output then an input, Then `C0 00` leaves once, after the second one, and the display holds `A1`.
+  - Given no port, When both ports and the channel 5 are accepted in the window of the settings, Then `C4 00` alone leaves.
+  - Given one port open, When the other one cannot be opened, Then nothing leaves; and when another one that opens is then chosen, Then `A1` is chosen.
+  - Given both ports open, When another output is chosen, Then nothing leaves.
+  - Given a known number, an edited sound or a loaded project, When both ports become open, Then nothing leaves.
+  - Given saved ports, When the application starts or a project is loaded, Then no program change leaves.
+- **Dependencies**: RQ-SYC-001, RQ-SYC-002, RQ-SYC-005, RQ-GUI-014, RQ-STA-003, RQ-STA-013, RQ-STA-016, RQ-MID-001, RQ-DAW-010, ADR-SYC-001
