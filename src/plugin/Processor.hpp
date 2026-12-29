@@ -2,6 +2,7 @@
 #pragma once
 
 #include "midi_juce/JucePorts.hpp"
+#include "plugin/HostNotes.hpp"
 #include "plugin/HostParameters.hpp"
 #include "plugin/SessionRelay.hpp"
 
@@ -49,6 +50,7 @@ private:
     // The relay closes the ports that it opened before their list goes
     midi_juce::JucePorts ports;
     HostParameters hostParameters;
+    HostNotes hostNotes;
     SessionRelay relay;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(Processor)

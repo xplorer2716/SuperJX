@@ -129,6 +129,10 @@ The host sees the controls that you move in the window of SuperJX, and lists all
 **FL Studio**: in its MIDI settings, turn off the ports that you choose in SuperJX. SuperJX then talks to the JX-10 directly, and FL Studio
 does not intercept the messages. This setup is for FL Studio only.
 
+**Play the JX-10 from a track**: SuperJX sends it at once the notes, the pedal, the pitch bend and the other controllers of its track, on the control
+channel. The channels of both parts of the JX-10 must therefore be the same as its control channel. A short audio buffer,
+such as 256 samples, gives the best timing.
+
 Two SuperJX plugins cannot use the same MIDI output: the second one says that it is in use, and sends nothing.
 
 ### In the standalone program

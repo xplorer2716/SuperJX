@@ -68,7 +68,7 @@ public:
     /// The descriptions, the ports and the host, if there is one, must live longer. No port is used before the first choice of
     /// one of them.
     SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr,
-                 std::function<midi::TimePoint()> clock = midi::Clock::now);
+                 std::function<midi::TimePoint()> clock = midi::Clock::now, editor::HostPlaying* hostPlaying = nullptr);
 
     /// Replaces the listener; null for none.
     void setListener(RelayListener* newListener);

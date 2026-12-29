@@ -39,6 +39,7 @@ tell what changed since the previous one.
 - The project of the host holds the whole sound and the MIDI settings, and gives them back: the sound is then
   sent to the JX-10. If its output cannot be opened, the menu of the connection state says why.
 - Delay between messages also in the menu of the connection state, hence in the plugin, with a choice of 10 ms in all the menus.
+- Notes, controllers, pitch bend and aftertouch of the track of the host sent to the JX-10 by the plugin.
 - Command "Send sound" in the menu of the connection state: sends the whole sound to the JX-10.
 - With NRPN chosen, no SysEx message leaves: what needs it, a project included, is kept and not sent. The main display then says
   "NOT SENT: NEEDS SYSEX", and the menu of the connection state gives the reason.

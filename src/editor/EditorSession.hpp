@@ -56,9 +56,9 @@ public:
     /// destructor returns; it must neither wait for the message thread, nor call dispatch() itself, nor throw. The owner must
     /// cancel a request still pending when it destroys the session: dispatch() must not be called on a destroyed session.
     ///
-    /// The host, if there is one, must live longer too. Its changes are read by another thread while an output is open.
+    /// The host, if there is one, must live longer too. Its changes and what it plays are read by another thread while an output is open.
     EditorSession(const jx10::ParameterSet& descriptions, midi::Ports& systemPorts, SessionObserver& sessionObserver,
-                  std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr);
+                  std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr, HostPlaying* hostPlaying = nullptr);
     EditorSession(const EditorSession&) = delete;
     EditorSession& operator=(const EditorSession&) = delete;
 

@@ -137,6 +137,7 @@ Four interfaces turn the dependencies around, so that the low layers know nothin
 | `Ports`, `InputPort`, `OutputPort` | `src/midi` | `JucePorts`, `SimulatedPorts` | Tests without a device (DEC-MID-001) |
 | `MessageSource` | `src/midi` | `SessionCore` | The thread does not know what it sends |
 | `HostChanges` | `src/editor` | `HostParameters` | The session does not know the host (DEC-DAW-005) |
+| `HostPlaying` | `src/editor` | `HostNotes` | The same for what the host plays (DEC-DAW-013) |
 | `SessionObserver`, `RelayListener` | `src/editor`, `src/plugin` | `SessionRelay`, `EditorWindow` | The window can come and go (DEC-GUI-002) |
 
 ### 3.2 Session, sending and ports
@@ -539,6 +540,10 @@ sequenceDiagram
 RQ-DAW-001 to RQ-DAW-005, RQ-DAW-014, RQ-DAW-015; DEC-DAW-005, DEC-DAW-010, DEC-DAW-012. A change that has no host parameter, such as a
 name, only marks the project as modified (`Processor::tellModified()`). Without an open output there is no sending thread: `SessionRelay::HostReader` calls `EditorSession::readHostChanges()` every 20 ms.
 
+The notes, controllers, pitch bend and aftertouch of the track take another way: `Processor::processBlock()` gives them to `HostNotes::add()`,
+a line without a lock, and `SessionCore::next()` reads it every millisecond on the sending thread. They then leave before the parameter
+changes, like what the controller input plays (RQ-DAW-018, RQ-DAW-020, DEC-DAW-013).
+
 ### 6.5 Reload of a project
 
 ```mermaid
@@ -839,7 +844,7 @@ Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/
 </details>
 
 <details>
-<summary><b>FTR-DAW-001</b> Host integration (17 requirements)</summary>
+<summary><b>FTR-DAW-001</b> Host integration (20 requirements)</summary>
 
 Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DAW-001-host-integration.md)
 
@@ -847,7 +852,7 @@ Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DA
 |---|---|---|---|
 | **RQ-DAW-001** Automation of Tone parameters | DEC-DAW-003, DEC-STA-012 | `editor/SoundChoices.cpp`, `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp` | `editor/SoundChoicesTests.cpp`, `jx10/ParameterSetTests.cpp`, `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp` |
 | **RQ-DAW-002** Automation of Patch parameters | DEC-DAW-003 | `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `editor/SoundChoicesTests.cpp`, `jx10/ParameterSetTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostParametersTests.cpp` |
-| **RQ-DAW-003** Permanence of automation identifiers | DEC-DAW-004 | `editor/SoundChoices.cpp` | `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp`, `plugin/host_parameters.txt` |
+| **RQ-DAW-003** Permanence of automation identifiers | DEC-DAW-004, DEC-DAW-014 | `editor/SoundChoices.cpp` | `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp`, `plugin/host_parameters.txt` |
 | **RQ-DAW-004** Sending of host changes | DEC-MID-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `plugin/HostParameters.cpp`, `plugin/SessionRelay.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostBench.hpp` |
 | **RQ-DAW-005** Report of changes to the host | DEC-DAW-010 | `editor/SoundChoices.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp` | `plugin/HostBench.hpp`, `plugin/HostReportTests.cpp`, `plugin/ProjectStateTests.cpp` |
 | **RQ-DAW-006** Sound saved in the project | DEC-DAW-006 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/ProjectStateTests.cpp` |
@@ -859,9 +864,12 @@ Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DA
 | **RQ-DAW-012** Rejection of an unreadable state | DEC-DAW-006 | `plugin/JsonText.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProcessorTests.cpp`, `plugin/ProjectStateTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-DAW-013** Single plugin per MIDI output | DEC-DAW-008 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProjectSendingTests.cpp` |
 | **RQ-DAW-017** Sound sending on request | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `ui/ConnectionPanelTests.cpp` |
-| **RQ-DAW-014** Audio thread load | DEC-DAW-005, DEC-DAW-012 | `plugin/HostMailbox.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp` |
+| **RQ-DAW-018** Transmission of the playing of the host | DEC-DAW-001, DEC-DAW-003 | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp`, `plugin/Processor.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostNotesTests.cpp` |
+| **RQ-DAW-019** End of the notes held by the host | DEC-DAW-013 | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostNotesTests.cpp` |
+| **RQ-DAW-014** Audio thread load | DEC-DAW-005, DEC-DAW-012 | `plugin/HostMailbox.cpp`, `plugin/HostNotes.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp` |
 | **RQ-DAW-015** Delay of automated changes | DEC-DAW-005, DEC-DAW-012 | `editor/SessionCore.cpp` | `editor/HostChangesTests.cpp` |
 | **RQ-DAW-016** Acceptance by VST3 hosts | DEC-DAW-001, DEC-DAW-011 | `CMakeLists.txt`, `plugin/Processor.cpp` | `CMakeLists.txt` |
+| **RQ-DAW-020** Delay of the playing of the host | — | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostNotesTests.cpp` |
 
 </details>
 

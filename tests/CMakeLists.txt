@@ -108,6 +108,7 @@ add_executable(superjx_tests_editor
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
     editor/HostChangesTests.cpp
+    editor/HostPlayingTests.cpp
     editor/NrpnReaderTests.cpp
     editor/NrpnReceptionTests.cpp
     editor/PatchEditingTests.cpp
@@ -158,6 +159,7 @@ if(SUPERJX_BUILD_PLUGIN)
         editor/SoundMessages.cpp
         plugin/ControllerSettingsTests.cpp
         plugin/HostAutomationTests.cpp
+        plugin/HostNotesTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
         plugin/InventoryTests.cpp

@@ -59,9 +59,9 @@ void SessionRelay::HostReader::timerCallback()
 
 // RQ-DAW-004, DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
 SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host,
-                           std::function<midi::TimePoint()> clock)
+                           std::function<midi::TimePoint()> clock, editor::HostPlaying* hostPlaying)
     : parameters(parameterSet), ports(systemPorts), now(std::move(clock)), dispatcher([this] { editingSession.dispatch(); }),
-      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host)
+      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host, hostPlaying)
 {
     if (host != nullptr)
         hostReader.emplace([this] { editingSession.readHostChanges(); });

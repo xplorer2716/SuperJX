@@ -4,9 +4,9 @@
   "classes-overview": {
     "title": "Main classes, from the program to the devices",
     "groups": {
-      "plugin": ["StandaloneApp", "SettingsKeeper", "SettingsFile", "Processor", "HostParameters", "HostMailbox", "SessionRelay", "RelayListener"],
+      "plugin": ["StandaloneApp", "SettingsKeeper", "SettingsFile", "Processor", "HostParameters", "HostMailbox", "HostNotes", "SessionRelay", "RelayListener"],
       "plugin/ui": ["ApplicationContent", "MainMenu", "EditorWindow", "Canvas"],
-      "editor": ["SessionObserver", "EditorSession", "SessionCore", "HostChanges"],
+      "editor": ["SessionObserver", "EditorSession", "SessionCore", "HostChanges", "HostPlaying"],
       "midi": ["MessageSource", "SendingThread", "SendQueue", "Ports"],
       "midi_juce": ["JucePorts", "ListWatch"],
       "jx10": ["ParameterSet"]

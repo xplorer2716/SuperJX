@@ -4,6 +4,7 @@
 #include "editor/Change.hpp"
 #include "editor/Encoder.hpp"
 #include "editor/HostChanges.hpp"
+#include "editor/HostPlaying.hpp"
 #include "editor/NrpnReader.hpp"
 #include "editor/SoundChoices.hpp"
 #include "jx10/ParameterSet.hpp"
@@ -13,6 +14,7 @@
 
 #include <array>
 #include <atomic>
+#include <bitset>
 #include <chrono>
 #include <condition_variable>
 #include <cstddef>
@@ -59,7 +61,8 @@ public:
     /// Holds the starting sound at first, which is unconfirmed and never sent by itself. The descriptions must live longer than this object. The function given asks for a
     /// dispatch on the message thread: any thread can call it, without a lock; it must neither wait for the message thread
     /// nor throw. It is not called again before the dispatch has started. The host, if there is one, must live longer too.
-    SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr);
+    SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges = nullptr,
+                HostPlaying* hostPlaying = nullptr);
 
     // Called by the message thread
 
@@ -290,6 +293,11 @@ private:
     [[nodiscard]] int usedPlayingChannel() const noexcept;
     void play(std::vector<midi::Bytes> together);
     void releaseNotes();
+
+    /// Moves what the host has played into the played line. Gives when to read it again, or nothing without a host that plays.
+    [[nodiscard]] std::optional<midi::TimePoint> playHost(midi::TimePoint now);
+    void followHostNote(const midi::Bytes& message);
+    void endHostNotes();
     void selectPatch(int number);
     [[nodiscard]] std::vector<SoundChange> forgetEarlierPatch(std::optional<int> number, Moment loadedAt);
     void judgeEdits(Target target, Moment loadedAt) noexcept;
@@ -334,6 +342,7 @@ private:
     const jx10::ParameterSet& parameters;
     const std::function<void()> requestDispatch;
     HostChanges* const host;
+    HostPlaying* const hostPlayer;
     const SysExEncoder sysExEncoder;
     const NrpnEncoder nrpnEncoder;
 
@@ -352,6 +361,8 @@ private:
     std::function<void()> wake;
     std::deque<std::vector<midi::Bytes>> played; // Messages that leave together, before the queue
     bool isPlayedLeaving = false;
+    std::bitset<128> notesOfHost; ///< Notes that the host holds, as the JX-10 has them.
+    bool isPedalOfHostDown = false;
     bool isLeavingCounted = false; ///< What is being sent is not an active sensing message.
     bool acceptsPlayed = false;
     std::condition_variable playedHasLeft;
