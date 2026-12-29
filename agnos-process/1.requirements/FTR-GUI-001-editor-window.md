@@ -290,6 +290,23 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given an inventory that cannot be read, When the window is opened, Then it says so instead of showing an empty list.
 - **Dependencies**: RQ-BLD-006, RQ-BLD-011, RQ-GUI-022, RQ-DSN-003, RQ-DSN-005, ADR-DSN-001
 
+### RQ-GUI-024: Help texts on the captions
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE the pointer has rested for 1 second on the caption of a control, on a key that holds its own caption, on the title or caption of a command, or on a name, a number or the lines of the ports, SuperJX SHALL show a short text that tells what the setting does or what a click does.
+- **Rationale**: Asked by the owner on 2026-12-29: many captions are short, such as BAL or DYN. The sliders and the keys below a caption show nothing, so that no text hides a value being changed. The texts of the parameters are those of RQ-PRM-007.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the pointer at rest on the caption CUT, When less than 1 second has passed, Then nothing is shown; and after 1 second, Then the text of the cutoff is shown.
+  - Given a text shown, When the pointer leaves the caption or a button is pressed, Then the text goes.
+  - Given the pointer on a slider or on a key below a caption, When 2 seconds pass, Then nothing is shown.
+  - Given the keys HOLD, PORTA, BEND and PLAY, which have no caption above, When the pointer rests on them, Then their text is shown.
+  - Given the names and the numbers of the Patch and of both Tones, When the pointer rests on them, Then the text gives the double click or the click that acts on them.
+  - Given a control that is greyed, When the pointer rests on its caption, Then its text is shown too.
+  - Given any text, at 75 %, 100 % and 200 %, When it is shown, Then it is whole, inside the window, with the colours and the size of the design system.
+  - Given SuperJX in a host, When a text is shown, Then it belongs to the window of SuperJX.
+- **Dependencies**: RQ-PRM-007, RQ-GUI-003, RQ-GUI-011, RQ-GUI-014, RQ-GUI-015, RQ-SYC-002, RQ-SYC-003, RQ-SYC-008, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009, ADR-DSN-001
+
 ---
 
 ## Non-Functional Requirements

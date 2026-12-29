@@ -291,3 +291,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: The test did not compile before the code, for want of the token; then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped.
 - **Assumptions**: None
+
+### TASK-GUI-021: Show help texts on the captions
+- **Tier**: L
+- **Status**: In Progress
+- **Description**: Help text of each parameter in the description file, with its facts; one component that shows them after 1 second, on the captions, the displays and the commands; its look from the design system.
+- **Requirement refs**: RQ-GUI-024, RQ-PRM-007
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-012), ADR-PRM-001, ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-GUI-024 and RQ-PRM-007.
+- **Dependencies**: None
+- **Assignee**: AI, the texts being read by the owner
+- **Verification**: None yet
+- **Assumptions**: The titles of the sections, such as VCF, have no text.
