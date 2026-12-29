@@ -766,8 +766,8 @@ Some names and details of the ADR diagrams, drawn before the code, are not those
 
 Points that the architecture leaves open:
 
-- **One host tried**: the plugin works with a JX-10 in FL Studio on Windows; the infinite tail, the keyboard focus and the other hosts are to be confirmed
-  (TASK-DAW-003, RQ-DAW-016).
+- **Two hosts tried**: the plugin works in FL Studio and in Cubase on Windows; the keyboard focus and the other hosts are to be confirmed
+  (TASK-DAW-003).
 - **Reservation inside one process only**: a host that gives each plugin its own process hides it (ADR-DAW-001).
 - **A device that leaves and comes back in less than about 500 ms** is not seen, and its ports stay dead until they are opened again (ADR-MID-001).
 

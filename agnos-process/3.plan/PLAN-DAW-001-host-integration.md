@@ -53,7 +53,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-003: Try the plugin in real hosts
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Short procedure for FL Studio and Cubase on Windows, without a JX-10: a virtual MIDI port and a MIDI monitor take its place. Done by the owner after TASK-DAW-002, then again after TASK-DAW-007.
 - **Requirement refs**: RQ-DAW-001, RQ-DAW-004 to RQ-DAW-007, RQ-DAW-013, RQ-DAW-016
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-001, DEC-DAW-002, DEC-DAW-007), ADR-MID-001 (DEC-MID-002)
@@ -64,7 +64,7 @@ This plan implements the tasks in the format specified below.
   - Given the second trial, When automation is played after one minute of silence, then the project is saved, closed and opened again, Then the monitor shows the automated values, then the three messages of the sound.
 - **Dependencies**: TASK-DAW-002; TASK-DAW-007 for the last criterion
 - **Assignee**: Human (procedure written by the AI)
-- **Verification**: Procedure written: `docs/host-trial.md`. 2026-12-28: the owner reports that the plugin works in FL Studio 20.8 Producer Edition on Windows, with the JX-10, once FL Studio does not use the MIDI ports of SuperJX, and that FL Studio sees the moves made in its window. The rest of the procedure, Cubase included, waits for the owner.
+- **Verification**: Procedure written: `docs/host-trial.md`. 2026-12-28: the owner reports that the plugin works in FL Studio 20.8 Producer Edition on Windows, with the JX-10, once FL Studio does not use the MIDI ports of SuperJX, and that FL Studio sees the moves made in its window. 2026-12-29: the owner reports the whole task done and correct.
 - **Assumptions**: The tasks of the code being done, one trial replaces both. The owner has both hosts on Windows. A virtual port is shared by several programs, which a real one may not be: the port taken by the host is not covered.
 
 ### TASK-DAW-004: Send the changes of the host
