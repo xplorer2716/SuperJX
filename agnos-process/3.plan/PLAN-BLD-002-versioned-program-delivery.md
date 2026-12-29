@@ -76,14 +76,14 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-016: Add the About window
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: About and dependencies windows, inventory reader, menu Help, entry in the menu of the connection state.
 - **Requirement refs**: RQ-GUI-014, RQ-GUI-022, RQ-GUI-023, RQ-STA-016, RQ-BLD-010
 - **ADR refs**: ADR-GUI-002, ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-GUI-022 and RQ-GUI-023.
 - **Dependencies**: TASK-BLD-007, TASK-BLD-009, TASK-DSN-017
 - **Assignee**: AI, except the trial in a host
-- **Verification**: Tests of the click on the background seen failing, then passed; those of the menus and of the windows were written before the code. Release 406/406, Debug 406/406, `core` in a clean copy 221/221, 0 skipped. Both windows looked at in captures. Left for the owner: trial in a host, and an address opened in the browser.
+- **Verification**: Tests of the click on the background seen failing, then passed; those of the menus and of the windows were written before the code. Release 406/406, Debug 406/406, `core` in a clean copy 221/221, 0 skipped. Both windows looked at in captures. 2026-12-29: the owner reports the trial in a host and the address opened in the browser done and correct.
 - **Assumptions**: Background `surface.panelDark` in place of `surface.panel`, whose contrast with the addresses is 3.6 (RQ-DSN-011). RQ-STA-018 forbade any window of its own to the plugin: the two windows asked for by the user are excepted, by the choice of the owner. The list shows the websites as texts.
 
 ### TASK-CIN-004: Write the delivery actions
