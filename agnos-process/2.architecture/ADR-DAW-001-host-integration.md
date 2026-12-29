@@ -35,7 +35,7 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 
 ### DEC-DAW-001: External instrument with silent output
 - **Statement**: The plugin SHALL use the VST3 category `Instrument|External`, with one event input and one silent stereo output, for being accepted by hosts as an instrument.
-- **Rationale**: An instrument with a stereo output is the most common form of plugin, and the category describes hardware. The event input is there for the host only: its notes are ignored. JUCE options: `IS_SYNTH TRUE`, `NEEDS_MIDI_INPUT TRUE`, `NEEDS_MIDI_OUTPUT FALSE`, `IS_MIDI_EFFECT FALSE`. To be confirmed in real hosts (RQ-DAW-016).
+- **Rationale**: An instrument with a stereo output is the most common form of plugin, and the category describes hardware. The notes of its event input go to the JX-10 (RQ-DAW-018, DEC-DAW-013). JUCE options: `IS_SYNTH TRUE`, `NEEDS_MIDI_INPUT TRUE`, `NEEDS_MIDI_OUTPUT FALSE`, `IS_MIDI_EFFECT FALSE`. To be confirmed in real hosts (RQ-DAW-016).
 
 ### DEC-DAW-002: Infinite tail for continuous processing
 - **Statement**: The plugin SHALL return an infinite tail length for keeping the host calling it during silence.
@@ -43,7 +43,7 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 
 ### DEC-DAW-003: JUCE parameters without value tree
 - **Statement**: The plugin SHALL use `juce::AudioParameterInt` and `juce::AudioParameterChoice` objects created from the parameter descriptions, without `AudioProcessorValueTreeState`, for exposing them to the host (RQ-DAW-001, RQ-DAW-002).
-- **Rationale**: The sound already lives in the `editor` layer, with bytes that no parameter describes; a value tree would be a second, incomplete copy. Its listeners also [take a lock](https://github.com/juce-framework/JUCE/blob/9.0.7/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp#L179-L190) on the audio thread. The attachments of JUCE to sliders and lists work without it. `JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0` is needed: otherwise the event input adds [2080 "MIDI CC" parameters](https://github.com/juce-framework/JUCE/blob/9.0.7/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp#L1793-L1810) (16 channels by 130) to the list of the host.
+- **Rationale**: The sound already lives in the `editor` layer, with bytes that no parameter describes; a value tree would be a second, incomplete copy. Its listeners also [take a lock](https://github.com/juce-framework/JUCE/blob/9.0.7/modules/juce_audio_processors/utilities/juce_AudioProcessorValueTreeState.cpp#L179-L190) on the audio thread. The attachments of JUCE to sliders and lists work without it. `JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS`, first set to 0, is 1 since RQ-DAW-018 (DEC-DAW-014): the event input adds [2080 "MIDI CC" parameters](https://github.com/juce-framework/JUCE/blob/9.0.7/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp#L1793-L1810) (16 channels by 130) to the list of the host.
 
 ### DEC-DAW-004: Host identifiers taken from descriptions
 - **Statement**: Each host parameter SHALL use as identifier the one of its description, preceded by `a.` or `b.` for a Tone, such as `a.tone.vcf.cutoff`, for staying valid in saved projects (RQ-DAW-003).
@@ -80,6 +80,14 @@ delaying the audio thread (RQ-DAW-014). Facts checked on 2026-12-23, in the sour
 ### DEC-DAW-012: Periodic reading of the mailbox
 - **Statement**: The sending thread SHALL use a wait of at most one delay while an output is open for reading the changes of the host without being woken by the audio thread.
 - **Rationale**: Waking a thread needs a lock or a call to the system, which RQ-DAW-014 excludes from the audio callback. A change waits at most one more delay, which RQ-DAW-015 allows. The cost is about 50 readings of 117 flags per second. Without an open output, a timer of the message thread reads the mailbox (DEC-DAW-005).
+
+### DEC-DAW-013: Lock-free line for the playing of the host
+- **Statement**: The plugin SHALL use a line of fixed size with one writer, the audio thread, and one reader, the sending thread, each message having the time at which it must leave, for transmitting the playing of the host.
+- **Rationale**: Unlike a parameter (DEC-DAW-005), a note must not replace another one. The reader puts what is due into the played line of DEC-STA-007, which goes before the parameter changes. As in DEC-DAW-012, the audio thread wakes nobody: the sending thread reads the line every 2 ms, and at the time of the next message, once the host has called the plugin; the standalone program, which has no such call, keeps its longer waits. JUCE sets the timer of Windows to 1 ms. A line that is full loses messages, thus ends of notes: RQ-DAW-019 then ends all the held ones.
+
+### DEC-DAW-014: MIDI controllers as parameters of JUCE
+- **Statement**: The build SHALL use `JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=1` for receiving the controllers, the pitch bend and the aftertouch of a VST3 host.
+- **Rationale**: VST3 gives a plugin its notes as events, but these as parameters that it must declare. JUCE declares 16 channels by 130 controllers, 2080 parameters that cannot be automated, after the 117 of SuperJX, whose identifiers do not change (RQ-DAW-003). Accepted by the owner on 2026-12-29: default choice of JUCE, without a change of its code. If the list of a host becomes unreadable, a table reduced to the useful controllers needs a change of the file of JUCE.
 
 ## Consequences
 - **Easier**: same behaviour in every host, whatever it does with SysEx; projects readable without SuperJX.

@@ -137,3 +137,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `ctest`: `plugin` 318 of 318 (VST3 validator included), `core` 181 of 181, clean copy of `core` 181 of 181, none skipped. `WholeSoundTests.cpp`, `ProjectSendingTests.cpp` and `ConnectionPanelTests.cpp` check each criterion with simulated ports, and failed before the code. Windows: 318 of 318 for `f105fdd`, VST3 validator included (run 51818915686), after two corrections of what MSVC refuses. Not checked on a JX-10 nor in a real host.
 - **Assumptions**: Unknown values of the Patch become 0 when it is sent, as in RQ-PAT-004. The menu uses the existing components and tokens. A project without an output reports nothing. If the output disappears while the three messages leave, the connection state says so, but the menu does not say that the sound is incomplete.
+
+### TASK-DAW-008: Send the playing of the host
+- **Tier**: L
+- **Status**: In Progress
+- **Description**: Notes, controllers, pitch bend and aftertouch of the host sent to the JX-10 at their place in the audio block, and end of the held notes. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-DAW-018, RQ-DAW-019, RQ-DAW-020, RQ-DAW-014, RQ-DAW-016
+- **ADR refs**: ADR-DAW-001 (DEC-DAW-013, DEC-DAW-014), ADR-STA-002 (DEC-STA-007)
+- **Acceptance Criteria**: those of RQ-DAW-018 to RQ-DAW-020.
+- **Dependencies**: TASK-DAW-003
+- **Assignee**: AI, except the trial in FL Studio and Cubase with the JX-10 (owner)
+- **Verification**: None yet
+- **Assumptions**: The program changes of the host are not sent. The control channel is used, as by the controller input at first.

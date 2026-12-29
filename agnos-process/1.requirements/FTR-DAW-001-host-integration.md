@@ -174,6 +174,34 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
   - Given a project whose sound was not sent, When the menu opens, Then a line gives the reason, with the name of the port if it is the cause, until the sound is sent.
 - **Dependencies**: RQ-MID-004, RQ-DAW-008, RQ-DAW-011, RQ-GUI-013, RQ-GUI-014, RQ-GUI-015, RQ-DSN-003, ADR-DSN-001
 
+### RQ-DAW-018: Transmission of the playing of the host
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the host gives the plugin a note, a pitch bend, an aftertouch or a controller other than 6, 38 and 96 to 101, SuperJX SHALL send it to the synthesizer output on the control channel, without any other change.
+- **Rationale**: Asked by the owner on 2026-12-29, who saw that the notes of the track do not reach the JX-10: a musician expects an instrument to play, and FL Studio cannot play the JX-10 itself, since its ports must be left to SuperJX. Same channel as the controller input at first (RQ-STA-005); the plugin has no playing channel of its own yet. The excluded controllers carry NRPN and RPN values, which would change the sound of the JX-10 without SuperJX. A program change is not sent: it would load a Patch without the question of RQ-SYC-005. The notes of an export faster than real time are dropped, since they could not be played in time.
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given control channel 5 and an open output, When the host gives a note 60 of velocity 100 on channel 1, then its end, Then both leave on channel 5.
+  - Given an open output, When the host gives controller 1, controller 64, a pitch bend and an aftertouch, Then they leave in the same order.
+  - Given an open output, When the host gives a program change, a SysEx message, a clock or controller 99, 98 or 6, Then nothing leaves.
+  - Given no open output, When the host gives notes and an output is then opened, Then none of them leaves.
+  - Given parameter changes that wait, When a note arrives, Then it leaves before them.
+  - Given an export faster than real time, When the host gives notes, Then none leaves.
+  - **Real host and hardware**: Given a track of FL Studio and of Cubase, When it is played, Then the JX-10 plays its notes, its pedal and its pitch bend.
+- **Dependencies**: RQ-STA-005, RQ-STA-015, RQ-MID-001, RQ-DAW-014, RQ-DAW-020, ADR-DAW-001, ADR-STA-002
+
+### RQ-DAW-019: End of the notes held by the host
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the output is closed or changed, the control channel changes, the plugin is removed, or messages of the host are lost, SuperJX SHALL first send the end of each note that the host holds, and release its hold pedal if it is down.
+- **Rationale**: The end given later by the host would go elsewhere, and the note would sound for ever. Each note is ended by its own message, since no readable document says that the JX-10 knows "all notes off" (FACT-VEC-165).
+- **Priority**: Must
+- **Acceptance Criteria**:
+  - Given notes 60 and 64 held and the pedal down, When the output is closed, Then both ends and the pedal at 0 leave before it is closed.
+  - Given a note held on channel 1, When channel 2 is chosen, Then its end leaves on channel 1.
+  - Given a note already ended, When the output is closed, Then nothing leaves for it.
+- **Dependencies**: RQ-DAW-018, RQ-STA-012, RQ-MID-001
+
 ---
 
 ## Non-Functional Requirements
@@ -182,7 +210,7 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 - **Category**: Non-Functional
 - **NFR Type**: Performance
 - **EARS Type**: Ubiquitous
-- **Statement**: The audio callback of the plugin SHALL hand over the changes of the host without allocating memory, waiting for a lock of SuperJX or calling a MIDI device.
+- **Statement**: The audio callback of the plugin SHALL hand over the changes and the playing of the host without allocating memory, waiting for a lock of SuperJX or calling a MIDI device.
 - **Metric**: 0 allocation, 0 lock and 0 device call during 10 000 callbacks with 117 changes each
 - **Measurement Method**: Automated test that counts the allocations and uses an output that blocks for 5 s; review of the code for the locks
 - **Priority**: Must
@@ -213,3 +241,15 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
   - Given the built plugin, When the validator runs, Then no test fails.
   - Given a host of the list, When it scans its plugins, Then SuperJX is found, can be added to a track and shows its window.
 - **Dependencies**: RQ-BLD-002
+
+### RQ-DAW-020: Timing of the playing of the host
+- **Category**: Non-Functional
+- **NFR Type**: Performance
+- **EARS Type**: State-driven
+- **Statement**: WHILE the host plays, SuperJX SHALL send each message at most 5 ms after its place in the audio block, counted from the call of the host, or after the end of the message being sent if it is later.
+- **Rationale**: Same limit as RQ-STA-015. Sent all at once at the start of a block, the notes of a block of 1024 samples would be moved by up to 23 ms. A whole Tone being sent holds the notes for 21 ms.
+- **Metric**: At most 5 ms at P99
+- **Measurement Method**: Automated test of the times asked for with a simulated clock; the regularity heard on the JX-10 is judged by ear
+- **Priority**: Must
+- **Acceptance Criteria**: Given a block of 480 samples at 48 kHz with notes at the samples 0 and 240, When the sending thread asks for its messages, Then the first one leaves at once, the second one 5 ms later and not before, and the thread asks again after 2 ms at most.
+- **Dependencies**: RQ-DAW-018, RQ-STA-015
