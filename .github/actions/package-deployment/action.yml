@@ -1,6 +1,6 @@
 # Makes the archive of one build (RQ-CIN-010, DEC-CIN-011, DEC-CIN-016). The script is apart, so that it can be tested.
 name: Make a delivery archive
-description: Puts the plugin, the program and the licence in one archive
+description: Puts the plugin, the program, the licence and the user manual in one archive
 inputs:
   artefacts:
     description: Output artefacts of build-app
@@ -16,6 +16,9 @@ inputs:
     required: true
   configuration:
     description: debug or release
+    required: true
+  manual:
+    description: Output manual of make-manual
     required: true
 outputs:
   archive:
@@ -53,4 +56,5 @@ runs:
         SYSTEM: ${{ inputs.system }}
         ARCHITECTURE: ${{ inputs.architecture }}
         CONFIGURATION: ${{ inputs.configuration }}
+        MANUAL: ${{ inputs.manual }}
       run: bash "$GITHUB_ACTION_PATH/package-deployment.sh"

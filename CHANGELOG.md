@@ -50,7 +50,7 @@ tell what changed since the previous one.
   addresses, licence, and the list of the third-party components. It names the Vecoven 3.x firmware.
 - Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
 - Help texts on the captions, the names, the numbers and the lines of the ports, when the pointer rests on them for one second.
-- User manual.
+- User manual, also as a PDF in each archive and beside the archives of each release.
 - Icon of the standalone program.
 - Archives for Windows, macOS (Apple silicon) and Linux, with the plugin and the program, in the releases of GitHub.
 - On Windows, no Microsoft runtime to install.

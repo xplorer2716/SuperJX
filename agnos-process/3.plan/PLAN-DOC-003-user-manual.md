@@ -40,12 +40,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-CIN-008: Deliver the manual
 - **Tier**: L
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: PDF in each archive and beside them in the pre-releases and releases; a change of the manual alone starts the workflows.
 - **Requirement refs**: RQ-CIN-010, RQ-CIN-014
 - **ADR refs**: ADR-DOC-002 (DEC-DOC-008), ADR-CIN-002
 - **Acceptance Criteria**: those of RQ-CIN-010 and RQ-CIN-014, seen on GitHub.
 - **Dependencies**: TASK-DOC-011, TASK-DOC-012
 - **Assignee**: AI, except the merges and the start of `cut-deployment` (owner)
-- **Verification**: None yet
+- **Verification**: Tests of both scripts seen failing on the earlier scripts (10 checks), then passed (0 failure), with a false `gh`. Script of the action `make-manual` run on Windows in 12 s, as GitHub runs it. Both packages are locked by their hashes. Not seen yet: the workflows on GitHub, macOS and Linux included, a pre-release and a release.
 - **Assumptions**: None

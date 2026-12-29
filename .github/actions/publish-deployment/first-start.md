@@ -1,6 +1,7 @@
 ## Installation and first start
 
-Each archive holds the VST3 plugin, the standalone program and the licence. Take the `release` one; the `debug` ones are slower,
+Each archive holds the VST3 plugin, the standalone program, the licence and the user manual, which you can also read first:
+`SuperJX-...-User-Manual.pdf`, below. Take the `release` one; the `debug` ones are slower,
 and are only for tests.
 
 SuperJX is not signed: it is a free program without a paid certificate. Each system asks you to confirm the first start.

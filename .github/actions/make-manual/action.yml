@@ -1,0 +1,31 @@
+# Makes the PDF of the user manual (RQ-DOC-010, RQ-CIN-014, DEC-DOC-007, DEC-DOC-008). Its tools go into a folder of their own: the
+# Python of macOS refuses packages beside its own.
+name: Make the user manual
+description: Makes the PDF of the user manual with the version on its cover
+inputs:
+  version:
+    description: Output full of resolve-version
+    required: true
+outputs:
+  manual:
+    description: Path of the PDF
+    value: ${{ steps.manual.outputs.manual }}
+runs:
+  using: composite
+  steps:
+    - id: manual
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        PYTHONUTF8: 1
+      run: |
+        temp="$RUNNER_TEMP"
+        # On Windows, D:/a is understood by Bash and by the actions that read the output
+        if command -v cygpath >/dev/null; then temp="$(cygpath -m "$temp")"; fi
+        python="$(command -v python3 || command -v python)"
+        "$python" -m venv "$temp/manual-tools"
+        tools="$temp/manual-tools/bin/python"
+        if [ ! -e "$tools" ]; then tools="$temp/manual-tools/Scripts/python.exe"; fi
+        "$tools" -m pip install --quiet --disable-pip-version-check --only-binary :all: -r tools/manual/requirements.txt
+        "$tools" tools/manual/build_manual.py --version "$VERSION" --output "$temp/SuperJX-User-Manual.pdf"
+        echo "manual=$temp/SuperJX-User-Manual.pdf" >>"$GITHUB_OUTPUT"

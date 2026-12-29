@@ -37,6 +37,11 @@ jobs:
             exit 1
           fi
 
+      - id: manual
+        uses: ./.github/actions/make-manual
+        with:
+          version: ${{ steps.version.outputs.full }}
+
       - id: build
         uses: ./.github/actions/build-app
         with:
@@ -53,6 +58,7 @@ jobs:
           system: windows
           architecture: x64
           configuration: release
+          manual: ${{ steps.manual.outputs.manual }}
 
       - name: Attest the origin of the archive
         if: github.event_name == 'push' && !github.event.repository.private

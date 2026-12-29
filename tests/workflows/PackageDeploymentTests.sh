@@ -48,10 +48,10 @@ chmod +x "$work/tools/"*
 export PATH="$work/tools:$PATH"
 
 # RQ-CIN-010: runs the script; gives its exit code, and its outputs in a file
-package() { # <system> <architecture> <configuration> <folder of the build>
+package() { # <system> <architecture> <configuration> <folder of the build> [manual]
     : >"$work/outputs"
     rm -rf "$work/temp" && mkdir "$work/temp"
-    ARTEFACTS="$4" VERSION="$version" SYSTEM="$1" ARCHITECTURE="$2" CONFIGURATION="$3" APPIMAGETOOL="$work/tools/appimagetool" \
+    MANUAL="${5-$work/manual.pdf}" ARTEFACTS="$4" VERSION="$version" SYSTEM="$1" ARCHITECTURE="$2" CONFIGURATION="$3" APPIMAGETOOL="$work/tools/appimagetool" \
         RUNNER_TEMP="$work/temp" GITHUB_OUTPUT="$work/outputs" bash "$script" >"$work/log" 2>&1
 }
 
@@ -67,6 +67,8 @@ open_archive() {
 # RQ-CIN-010: names at the top of the opened archive, hidden ones included, on one line
 top_of_archive() { (cd "$work/opened" && find . -mindepth 1 -maxdepth 1 | cut -c3- | LC_ALL=C sort | paste -sd ' ' -); }
 
+echo manual >"$work/manual.pdf"
+
 while read -r system architecture program; do
     echo "GIVEN a build for $system"
     build_for "$system" "$work/$system"
@@ -80,8 +82,9 @@ while read -r system architecture program; do
         check "THEN every program understands its path" "$(cygpath -m "$(output archive)")" "$(output archive)"
     fi
     open_archive
-    check "THEN it holds the plugin, the program and the licence only" \
-        "$(printf '%s\n' LICENSE SuperJX.vst3 "$program" | LC_ALL=C sort | paste -sd ' ' -)" "$(top_of_archive)"
+    check "THEN it holds the plugin, the program, the licence and the manual only" \
+        "$(printf '%s\n' LICENSE SuperJX-User-Manual.pdf SuperJX.vst3 "$program" | LC_ALL=C sort | paste -sd ' ' -)" "$(top_of_archive)"
+    check "THEN the manual is whole" manual "$(cat "$work/opened/SuperJX-User-Manual.pdf")"
     check "THEN the plugin is whole" plugin "$(cat "$work/opened/SuperJX.vst3/Contents/plugin")"
     if [ "$system" = linux ]; then
         check "THEN the AppImage has the program, its icon and its description" \
@@ -102,6 +105,11 @@ windows x64 SuperJX.exe
 macos arm64 SuperJX.app
 linux x64 SuperJX-$version-x86_64.AppImage
 LIST
+
+echo "GIVEN a build without a manual"
+package windows x64 release "$work/windows" "$work/none.pdf"
+check "THEN the archive is refused" 1 "$?"
+check "THEN the manual is named" 1 "$(grep -c '::error::.*none.pdf' "$work/log")"
 
 echo "GIVEN an unknown system"
 package plan9 x64 release "$work/windows"

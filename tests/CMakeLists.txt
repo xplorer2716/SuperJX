@@ -42,7 +42,7 @@ function(superjx_add_script_test name tests script)
 endfunction()
 superjx_add_script_test("Version script [RQ-BLD-009]" ResolveVersionTests.sh resolve-version/resolve-version.sh)
 superjx_add_script_test("Archive script [RQ-CIN-010]" PackageDeploymentTests.sh package-deployment/package-deployment.sh)
-superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011]" PublishDeploymentTests.sh
+superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011][RQ-CIN-014]" PublishDeploymentTests.sh
     publish-deployment/publish-deployment.sh)
 
 # The workflows are those that their script writes (RQ-CIN-001, DEC-CIN-010)
