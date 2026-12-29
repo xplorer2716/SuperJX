@@ -122,3 +122,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI, except the trial on the JX-10 (owner)
 - **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped; 88 tests on ports and settings passed 8 times each. Three tests that accept both ports now expect A1, or restore the ports before. `check_document.py`: no fault. Left for the owner: the trial on the JX-10.
 - **Assumptions**: The confirmation turned off does not change the limits: an edited sound is never replaced by itself.
+
+### TASK-SYC-010: Place the step keys side by side
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: DOWN on the left and UP on the right, on one line, with the arrow of the copy keys inside and the caption above. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-SYC-008, RQ-DSN-005, RQ-DSN-012
+- **ADR refs**: ADR-DSN-001
+- **Acceptance Criteria**: that of RQ-SYC-008 on the drawing.
+- **Dependencies**: TASK-SYC-008
+- **Assignee**: AI
+- **Verification**: None yet
+- **Assumptions**: Width of the on/off keys (`size.toggleWidth`), so that both fit in the strip, and height of the copy keys. Captions on the line of those of the first row.
