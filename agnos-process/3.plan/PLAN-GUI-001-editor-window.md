@@ -267,3 +267,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 2 tests seen failing before the code, then `plugin` 416 of 416 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault.
 - **Assumptions**: The capitals of the other menus, those of the numbers and of the copy, do not change: the owner only named this one.
+
+### TASK-GUI-019: Remove the capitals of the menu titles
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: The titles of the lists of the numbers, and the questions of a copy and of a loss of edits, are written as in a sentence. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-015, RQ-GUI-006, RQ-SYC-002, RQ-SYC-003, RQ-SYC-005
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-005), ADR-SYC-001 (DEC-SYC-004)
+- **Acceptance Criteria**: that of RQ-GUI-015 on the titles.
+- **Dependencies**: TASK-GUI-018
+- **Assignee**: AI
+- **Verification**: None yet
+- **Assumptions**: The question of the loss of edits, a menu of the same file as the list of the numbers, follows it.

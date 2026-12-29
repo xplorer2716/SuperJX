@@ -98,7 +98,7 @@ sequenceDiagram
     Display->>Menu: list of the numbers
     User->>Menu: A3
     opt edits, and confirmation on
-        Menu->>User: LOSE THE EDITS OF THE SOUND?
+        Menu->>User: Lose the edits of the sound?
         User->>Menu: Load Patch A3
     end
     Menu->>Session: choosePatch(2)

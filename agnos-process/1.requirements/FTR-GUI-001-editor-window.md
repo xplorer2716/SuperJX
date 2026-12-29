@@ -209,10 +209,12 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-015: Language of the interface
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show all its texts in English, whatever the language of the system.
-- **Rationale**: Specification N5.
+- **Statement**: SuperJX SHALL show all its texts in English, whatever the language of the system, and write those of its menus as in a sentence, not in capitals.
+- **Rationale**: Specification N5. The menus had both forms; the owner asked for a single one, without capitals, on 2026-12-29. The words "Tone" and "Patch" keep their capital letter, as in the rest of the texts.
 - **Priority**: Must
-- **Acceptance Criteria**: Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
+- **Acceptance Criteria**:
+  - Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
+  - Given the lists of the numbers and the questions of a copy or of a loss, When they are opened, Then their titles are "Patch", "Tone A", "Replace Tone B with Tone A?", "Lose the edits of the sound?" and "Lose the edits of Tone B?", with the letter of the Tone concerned.
 - **Dependencies**: None
 
 ### RQ-GUI-017: Value change with the alpha dial
