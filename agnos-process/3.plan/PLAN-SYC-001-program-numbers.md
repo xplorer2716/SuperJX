@@ -137,12 +137,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-011: Offer the confirmation in the connection menu
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Entry "Confirm the loss of edits" in the menu of the connection state, the same as in the lists of numbers and in the menu Options. Asked by the owner on 2026-12-30.
 - **Requirement refs**: RQ-SYC-006, RQ-SYC-005, RQ-GUI-014
 - **ADR refs**: ADR-SYC-001 (DEC-SYC-005), ADR-GUI-001 (DEC-GUI-005)
 - **Acceptance Criteria**: those of RQ-SYC-006 on this menu.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: None yet
+- **Verification**: 3 tests seen failing before the code, 2 of them for the new entry in lists that they already read; then `plugin` 434 of 434, the test of the user manual not committed yet included, and clean copy of `core` 231 of 231, none skipped. `check_document.py`: no fault. The menu was not looked at on the screen.
 - **Assumptions**: The entry is below the delay between messages, in both modes. The user manual, being read by the owner, is completed afterwards.

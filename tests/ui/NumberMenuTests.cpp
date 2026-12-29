@@ -6,6 +6,7 @@
 #include "plugin/MidiSettings.hpp"
 #include "plugin/ProjectState.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/ConnectionMenu.hpp"
 #include "plugin/ui/NumberMenu.hpp"
 #include "plugin/ui/SoundText.hpp"
 
@@ -612,6 +613,39 @@ SCENARIO("The keys of the steps look like those of the copies", "[RQ-SYC-008][RQ
             CHECK(design::layoutStepOffset == firstRow);
             CHECK(design::layoutCopyOffset == firstRow + design::layoutRowHeight);
             CHECK(design::layoutLinkOffset == firstRow + 2 * design::layoutRowHeight);
+        }
+    }
+}
+
+SCENARIO("The menu of the connection state has the choice of the confirmation", "[RQ-SYC-006][RQ-GUI-014]")
+{
+    GIVEN("the window of the plugin, with an edit of Tone B")
+    {
+        const NumberBench bench;
+        bench.edit(Target::toneB);
+        const auto isTicked = [&bench] { return itemNamed(connectionMenu(*bench.relay), confirmation).isTicked; };
+        REQUIRE(isTicked());
+        WHEN("the entry is chosen, then a Patch")
+        {
+            itemNamed(connectionMenu(*bench.relay), confirmation).action();
+            const auto patches = numberMenu(*bench.relay, Target::patch, [](int) { FAIL("the question is asked"); });
+            THEN("both menus show the choice, and the Patch is loaded without a question")
+            {
+                CHECK_FALSE(isTicked());
+                CHECK_FALSE(itemNamed(patches, confirmation).isTicked);
+                itemNamed(patches, "A3").action();
+                CHECK(bench.display(Target::patch).number() == "A3");
+            }
+        }
+        WHEN("the entry is chosen twice")
+        {
+            itemNamed(connectionMenu(*bench.relay), confirmation).action();
+            itemNamed(connectionMenu(*bench.relay), confirmation).action();
+            THEN("the confirmation is on again")
+            {
+                CHECK(isTicked());
+                CHECK(bench.relay->confirmsLoss());
+            }
         }
     }
 }

@@ -548,4 +548,4 @@ TASK-SYC-007|90-101|Done|Close a name entry when its sound is replaced
 TASK-SYC-008|102-113|Done|Add the Patch step keys
 TASK-SYC-009|114-125|Done|Load A1 once both ports are open
 TASK-SYC-010|126-137|Done|Place the step keys side by side
-TASK-SYC-011|138-148|In Progress|Offer the confirmation in the connection menu
+TASK-SYC-011|138-148|Done|Offer the confirmation in the connection menu

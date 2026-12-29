@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "plugin/ui/ConnectionMenu.hpp"
 
+#include "plugin/ui/NumberMenu.hpp"
+
 namespace superjx::plugin::ui
 {
 
@@ -130,7 +132,7 @@ void addAboutEntry(juce::PopupMenu& menu, const std::function<void()>& showAbout
     menu.addItem(aboutCommand, showAbout);
 }
 
-// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-MID-005, RQ-DAW-017, RQ-STA-001, DEC-GUI-005: only the application has a controller input
+// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-MID-005, RQ-DAW-017, RQ-STA-001, RQ-SYC-006, DEC-GUI-005: only the application has a controller input
 juce::PopupMenu connectionMenu(SessionRelay& relay)
 {
     juce::PopupMenu menu;
@@ -148,6 +150,7 @@ juce::PopupMenu connectionMenu(SessionRelay& relay)
     menu.addSeparator();
     menu.addSubMenu(channelLabel, channelChoices(relay));
     menu.addSubMenu(delayLabel, delayChoices(relay));
+    addLossChoice(menu, relay);
     menu.addSeparator();
     addSending(menu, relay);
     return menu;

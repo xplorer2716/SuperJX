@@ -214,7 +214,7 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
             {
                 CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT");
                 CHECK(bench.lightPixels(design::lightOpen) > 0);
-                CHECK(tickedItems(*bench.relay) == std::vector<juce::String>{"None", output.name, "1", "20 ms"});
+                CHECK(tickedItems(*bench.relay) == std::vector<juce::String>{"None", output.name, "1", "20 ms", "Confirm the loss of edits"});
             }
             AND_WHEN("the window is closed, then opened")
             {
@@ -383,7 +383,7 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
         {
             CHECK_FALSE(isSendingEnabled(*bench.relay));
             CHECK(textsOf(*bench.relay).back() == "Send sound");
-            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "Delay between messages");
+            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "Confirm the loss of edits");
         }
         WHEN("a project whose output is refused is loaded, then the output is opened and the command chosen")
         {

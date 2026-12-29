@@ -821,7 +821,7 @@ Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-0
 </details>
 
 <details>
-<summary><b>FTR-CIN-001</b> Continuous integration (13 requirements)</summary>
+<summary><b>FTR-CIN-001</b> Continuous integration (14 requirements)</summary>
 
 Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/FTR-CIN-001-continuous-integration.md)
 
@@ -838,6 +838,7 @@ Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/
 | **RQ-CIN-011** Notes of a release | — | `.github/actions/publish-deployment/action.yml`, `.github/actions/publish-deployment/publish-deployment.sh`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `workflows/PublishDeploymentTests.sh` |
 | **RQ-CIN-012** Provenance of a published archive | DEC-CIN-015 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 | **RQ-CIN-013** Start check of the macOS program | — | `.github/actions/screenshot-macos-app/action.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-014** User manual beside the archives | ADR-DOC-002 | — | — |
 | **RQ-CIN-006** Highest price of a check | DEC-CIN-003, DEC-CIN-007 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 | **RQ-CIN-007** Rights of the workflows | DEC-CIN-009, DEC-CIN-015 | `.github/workflows/cut-deployment.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 
@@ -920,7 +921,7 @@ Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-0
 | **RQ-GUI-011** Name entry on the display | DEC-GUI-006 | `plugin/ui/Canvas.cpp`, `plugin/ui/NameEntry.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/HelpTipTests.cpp`, `ui/NameEntryTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-012** Connection state | DEC-GUI-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/component_sheet/Main.cpp` | `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-013** Unavailable functions greyed | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/CommandStripTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
-| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `plugin/ProjectStateTests.cpp`, `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `plugin/ProjectStateTests.cpp`, `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-015** Language of the interface | ADR-GUI-001, ADR-GUI-002 | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-017** Value change with the alpha dial | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/ControlsTests.cpp` |
 | **RQ-GUI-018** Choice of the transport | — | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionPanel.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
@@ -1032,7 +1033,7 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | **RQ-SYC-003** Tone selection from the window | DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/HelpTipTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-004** Following of a selection made elsewhere | DEC-SYC-001 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
 | **RQ-SYC-008** Patch change by step | — | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp` | `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-009** First Patch once both ports are open | — | `plugin/SessionRelay.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/WindowBench.cpp` |
