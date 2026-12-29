@@ -242,14 +242,14 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
   - Given a host of the list, When it scans its plugins, Then SuperJX is found, can be added to a track and shows its window.
 - **Dependencies**: RQ-BLD-002
 
-### RQ-DAW-020: Timing of the playing of the host
+### RQ-DAW-020: Delay of the playing of the host
 - **Category**: Non-Functional
 - **NFR Type**: Performance
 - **EARS Type**: State-driven
-- **Statement**: WHILE the host plays, SuperJX SHALL send each message at most 5 ms after its place in the audio block, counted from the call of the host, or after the end of the message being sent if it is later.
-- **Rationale**: Same limit as RQ-STA-015. Sent all at once at the start of a block, the notes of a block of 1024 samples would be moved by up to 23 ms. A whole Tone being sent holds the notes for 21 ms.
-- **Metric**: At most 5 ms at P99
-- **Measurement Method**: Automated test of the times asked for with a simulated clock; the regularity heard on the JX-10 is judged by ear
+- **Statement**: WHILE the host plays, SuperJX SHALL send each message as soon as the host gives it, without waiting for its place in the audio block, at most 2 ms after the call of the host or after the end of the message being sent if it is later.
+- **Rationale**: Asked by the owner on 2026-12-29: no latency may be added to the notes, already late by one audio block of the host. Waiting for the place of each note in its block would keep the rhythm of a track exact, but would add up to one more block to what is played live. The notes of one block therefore leave together: with a long block, the rhythm is rounded to it, and a short one, such as 256 samples, is to be advised. A note lasts 1 ms on the cable, and a whole Tone being sent holds the notes for 21 ms.
+- **Metric**: At most 2 ms at P99
+- **Measurement Method**: Automated test of the times asked for with a simulated clock; the delay felt is judged on the JX-10
 - **Priority**: Must
-- **Acceptance Criteria**: Given a block of 480 samples at 48 kHz with notes at the samples 0 and 240, When the sending thread asks for its messages, Then the first one leaves at once, the second one 5 ms later and not before, and the thread asks again after 2 ms at most.
+- **Acceptance Criteria**: Given a block with notes at the samples 0 and 240, When the sending thread asks for its messages, Then both are given at once in their order, and the thread asks again after 1 ms at most.
 - **Dependencies**: RQ-DAW-018, RQ-STA-015

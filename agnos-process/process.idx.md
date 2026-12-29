@@ -52,7 +52,7 @@ RQ-DAW-019|193-206||End of the notes held by the host
 RQ-DAW-014|209-219||Audio thread load
 RQ-DAW-015|220-231||Delay of automated changes
 RQ-DAW-016|232-244||Acceptance by VST3 hosts
-RQ-DAW-020|245-255||Timing of the playing of the host
+RQ-DAW-020|245-255||Delay of the playing of the host
 @agnos-process/1.requirements/FTR-DOC-001-project-presentation.md
 FTR-DOC-001|1-104||Project presentation
 RQ-DOC-001|18-30||Presentation of the program in the README

@@ -141,7 +141,7 @@ This plan implements the tasks in the format specified below.
 ### TASK-DAW-008: Send the playing of the host
 - **Tier**: L
 - **Status**: In Progress
-- **Description**: Notes, controllers, pitch bend and aftertouch of the host sent to the JX-10 at their place in the audio block, and end of the held notes. Asked by the owner on 2026-12-29.
+- **Description**: Notes, controllers, pitch bend and aftertouch of the host sent to the JX-10 as soon as the host gives them, and end of the held notes. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-DAW-018, RQ-DAW-019, RQ-DAW-020, RQ-DAW-014, RQ-DAW-016
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-013, DEC-DAW-014), ADR-STA-002 (DEC-STA-007)
 - **Acceptance Criteria**: those of RQ-DAW-018 to RQ-DAW-020.
