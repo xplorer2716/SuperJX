@@ -17,7 +17,7 @@ This plan implements the tasks in the format specified below.
 ### TASK-DOC-011: Write the user manual
 - **Tier**: M
 - **Status**: In Progress
-- **Description**: Text of the manual and its drawings. What the owner still tries (playing from FL Studio and Cubase, port shared with Cubase) is completed after the trial. The README no longer says that there is no release.
+- **Description**: Text of the manual and its drawings. Pictures of the choice of the ports, made by a tool without a pointer nor a MIDI device, title and index: asked by the owner on 2026-12-30, after reading it. The README no longer says that there is no release.
 - **Requirement refs**: RQ-DOC-009, RQ-DOC-001
 - **ADR refs**: ADR-DOC-002 (DEC-DOC-006)
 - **Acceptance Criteria**: those of RQ-DOC-009.

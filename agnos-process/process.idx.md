@@ -55,7 +55,7 @@ RQ-DAW-015|220-231||Delay of automated changes
 RQ-DAW-016|232-244||Acceptance by VST3 hosts
 RQ-DAW-020|245-255||Delay of the playing of the host
 @agnos-process/1.requirements/FTR-DOC-001-project-presentation.md
-FTR-DOC-001|1-131||Project presentation
+FTR-DOC-001|1-134||Project presentation
 RQ-DOC-001|20-32||Presentation of the program in the README
 RQ-DOC-002|33-41||Picture of the window in the README
 RQ-DOC-003|42-50||Process of the contributions
@@ -64,8 +64,8 @@ RQ-DOC-005|63-73||Main scenarios of the architecture
 RQ-DOC-006|74-85||Traceability of the architecture document
 RQ-DOC-007|86-96||Static diagrams drawn from the code
 RQ-DOC-008|97-107||Check of the architecture document
-RQ-DOC-009|108-121||User manual
-RQ-DOC-010|122-131||PDF of the user manual
+RQ-DOC-009|108-123||User manual
+RQ-DOC-010|124-134||PDF of the user manual
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
 FTR-DSN-001|1-861||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
@@ -408,7 +408,7 @@ TASK-DAW-004|70-87|Done|Send the changes of the host
 TASK-DAW-005|88-105|Done|Report the changes to the host
 TASK-DAW-006|106-123|Done|Save the sound in the project
 TASK-DAW-007|124-140|Done|Send the reloaded sound
-TASK-DAW-008|141-151|In Progress|Send the playing of the host
+TASK-DAW-008|141-151|Done|Send the playing of the host
 @agnos-process/3.plan/PLAN-DOC-001-project-presentation.md
 PLAN-DOC-001|1-49||Project presentation
 TASK-DOC-001|15-26|Done|Write the public README

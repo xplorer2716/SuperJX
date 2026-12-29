@@ -140,12 +140,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-008: Send the playing of the host
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Notes, controllers, pitch bend and aftertouch of the host sent to the JX-10 as soon as the host gives them, and end of the held notes. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-DAW-018, RQ-DAW-019, RQ-DAW-020, RQ-DAW-014, RQ-DAW-016
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-013, DEC-DAW-014), ADR-STA-002 (DEC-STA-007)
 - **Acceptance Criteria**: those of RQ-DAW-018 to RQ-DAW-020.
 - **Dependencies**: TASK-DAW-003
 - **Assignee**: AI, except the trial in FL Studio and Cubase with the JX-10 (owner)
-- **Verification**: 7 tests seen failing before the code, then `plugin` 432 of 432, VST3 validator included, and clean copy of `core` 231 of 231, none skipped. The first run of the copy failed one test of a real delay (RQ-STA-015) while the plugin was being compiled; alone, it passed 15 times. `check_document.py`: no fault. 2026-12-30: the owner reports that the plugin plays the JX-10 with what it is given. Not reported yet: the pedal and the pitch bend, and the names of the hosts tried.
+- **Verification**: 7 tests seen failing before the code, then `plugin` 432 of 432, VST3 validator included, and clean copy of `core` 231 of 231, none skipped. The first run of the copy failed one test of a real delay (RQ-STA-015) while the plugin was being compiled; alone, it passed 15 times. `check_document.py`: no fault. 2026-12-30: the owner reports that the plugin plays the JX-10 with what it is given. Tried by the owner in FL Studio, the pedal and the pitch bend included. In Cubase, a port that Cubase uses is shown as FAILED in SuperJX; the playing from a track of Cubase was not reported.
 - **Assumptions**: The program changes of the host are not sent. The control channel is used, as by the controller input at first.

@@ -112,6 +112,8 @@ Out of scope: a web site, and the removal of the material that cannot be publish
 - **Rationale**: Asked by the owner on 2026-12-29. The README describes the repository, for whoever discovers it; the manual goes with the program. The MIDI ports are the hardest part for a musician: the input of the computer is the output of the synthesizer, and SuperJX has up to three ports.
 - **Priority**: Must
 - **Acceptance Criteria**:
+  - Given the manual, When it is opened, Then its title is its first line.
+  - Given the choice of the ports, When its chapters are read, Then pictures of the program show it in both modes, with ports named as those of a real interface, made by a command of the project.
   - Given a text of the interface quoted in the manual, When the program is read, Then it is written in the same way.
   - Given each MIDI port of SuperJX, When its chapter is read, Then its role, its cable and the mode that has it are given, with a drawing for each use.
   - Given something that was not tried, such as macOS with a MIDI device, When the manual speaks of it, Then it says so.
@@ -122,10 +124,11 @@ Out of scope: a web site, and the removal of the material that cannot be publish
 ### RQ-DOC-010: PDF of the user manual
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN its command is run with a version, the project SHALL make the PDF of the manual from its Markdown source, with the version on its cover, a table of contents, bookmarks, page numbers and its pictures, on Windows, macOS and Linux.
+- **Statement**: WHEN its command is run with a version, the project SHALL make the PDF of the manual from its Markdown source, with the version on its cover, a table of contents, bookmarks, page numbers, its pictures and an alphabetical index, on Windows, macOS and Linux.
 - **Rationale**: Asked by the owner: an editable format first, then a conversion. Markdown is read and corrected on GitHub, and a change is readable in Git. The PDF is not versioned, since it can always be made again.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the source, When the command is run, Then one PDF is written, whose text holds the version and the title of every chapter.
+  - Given a word of the index, When its pages are read, Then the word is on each of them.
   - Given a missing picture or a link to a missing chapter, When the command is run, Then it fails and names it.
 - **Dependencies**: RQ-DOC-009, ADR-DOC-002
