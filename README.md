@@ -16,6 +16,13 @@ and you can move anything in it.
 > SuperJX does not save the memory of your JX-10: back it up with another tool first. See
 > [with what SuperJX was tested](#state-of-the-project).
 
+## User manual
+
+**[Read the user manual](docs/manual/superjx-user-manual.md)**: installation, standalone program or plugin, MIDI ports step by step, first sounds, and
+help when something does not work.
+
+It is also given as a PDF with each release after `2026.12.28-2353`: in every archive, and alone as `SuperJX-<version>-User-Manual.pdf`.
+
 ## Features
 
 - Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
@@ -47,8 +54,8 @@ You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected
 
 ### Download
 
-The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
-standalone program. You can also [build SuperJX from its source code](#build).
+The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin, the
+standalone program and the [user manual](#user-manual). You can also [build SuperJX from its source code](#build).
 
 1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
 2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
@@ -93,7 +100,7 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 
 ## Use
 
-The [user manual](docs/manual/superjx-user-manual.md) explains the installation and the MIDI ports step by step. In short:
+In short; the [user manual](docs/manual/superjx-user-manual.md) explains each step:
 
 1. Connect the MIDI IN and the MIDI OUT of the JX-10 to your interface. In its MIDI menus, our trials had `17 TONE CC`,
    `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.
