@@ -243,3 +243,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 5 tests failed before the code, 4 before the first corrections of the owner and 1 before the order of the split points; then `plugin` 364 of 364, clean copy of `core` 206 of 206, none skipped. Window of the standalone program and component sheet read at 100 %. `set_example_sound.sh` follows the new places, but was not run: the picture of the README is to be made again on Linux.
 - **Assumptions**: The colours follow their Tone. The text "A + B", the short names of the main display and of the copy question, the host parameters and the messages do not change. The upper copy key still copies A to B.
+
+### TASK-GUI-017: Offer the delay in the connection menu
+- **Tier**: M
+- **Status**: Not Started
+- **Description**: Submenu of the delay between messages in the menu of the connection state, shared with the menu bar, and choice of 10 ms in both and in the window of the settings. A saved delay is accepted from 10 ms instead of 20 ms, or a project saved with 10 ms would be refused as a whole. The initial delay stays 20 ms. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-014, RQ-STA-016, RQ-STA-003, RQ-DAW-007, RQ-MID-005
+- **ADR refs**: ADR-STA-001 (DEC-STA-002, DEC-STA-004), ADR-GUI-001 (DEC-GUI-005)
+- **Acceptance Criteria**: those of RQ-GUI-014, and those on the delay in RQ-STA-016, RQ-STA-003 and RQ-DAW-007; and, Given a saved delay of 9 ms, When it is read, Then it is refused.
+- **Dependencies**: None
+- **Assignee**: AI, except the trial of 10 ms on the JX-10 (owner)
+- **Verification**: None yet
+- **Assumptions**: The submenu follows that of the control channel. A version older than this one refuses a project or a settings file saved with 10 ms.

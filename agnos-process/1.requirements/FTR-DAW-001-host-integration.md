@@ -86,11 +86,12 @@ A host is simulated in the automated tests. What only a real host or a real JX-1
 ### RQ-DAW-007: MIDI settings saved in the project
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the host gives back a saved state, SuperJX SHALL select the MIDI input, the MIDI output, the control channel and the transport that were saved with it.
+- **Statement**: WHEN the host gives back a saved state, SuperJX SHALL select the MIDI input, the MIDI output, the control channel, the transport and the delay between messages that were saved with it.
 - **Rationale**: Without a port and a channel, the sound cannot be sent on reload (D3). The system identifier of a port can change with the USB socket or the computer, so its name is saved too. The choice of the confirmation is saved with them (RQ-SYC-006).
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given a state saved with an output and channel 5, When it is loaded, Then this output is opened and the messages use channel 5.
+  - Given a state saved with a delay of 10 ms, When it is loaded, Then the session uses this delay.
   - Given a saved identifier that no longer exists and one port with the saved name, When the state is loaded, Then this port is opened.
 - **Dependencies**: RQ-MID-001, RQ-MID-002
 

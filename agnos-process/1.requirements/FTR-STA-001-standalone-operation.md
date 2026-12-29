@@ -62,7 +62,7 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 - **Rationale**: Xplorer keeps them in a settings file (FACT-XPR-451, FACT-XPR-452) and applies them at its start (FACT-XPC-652). The settings are those of the menu MIDI (RQ-STA-016): both ports of the synthesizer, the control channel, the transport and the delay, with the choice of the confirmation (RQ-SYC-006). The controller input, the playing channel, the choice of RQ-STA-012 and the controller assignments are kept with them (DEC-STA-013). A port is found by its identifier, then by its name, as in RQ-DAW-007. Each choice is saved at once, so that an abrupt end loses nothing. Xplorer then asks for the patch of the synthesizer (FACT-XPR-053); no document gives such a request for the JX-10, and sending a sound would erase its unsaved edits (RQ-DAW-010).
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same.
+  - Given chosen settings, When the application is closed then started, Then the same ports are open, and the channel, the transport and the delay are the same, a delay of 10 ms included.
   - Given a choice just made, When the application is stopped by the system, Then the next start restores this choice.
   - Given a saved identifier that no longer exists and one port with the saved name, When the application starts, Then this port is opened; and with several ports of this name, none is.
   - Given a saved input that is missing, When the application starts, Then its name is shown as FAILED, the output is open and the saved choice is kept for the next start.
@@ -249,13 +249,13 @@ What only a real JX-10 can prove is marked **Hardware** in the rationale.
 | MIDI | Output | None, or one of the outputs of the system |
 | MIDI | Control channel | 1 to 16 |
 | MIDI | Transport | SysEx, NRPN |
-| MIDI | Delay between messages | 20, 30, 50 or 100 ms |
+| MIDI | Delay between messages | 10, 20, 30, 50 or 100 ms |
 | MIDI | Settings... | Opens the window of RQ-STA-013 |
 | Options | Window size | 75, 100, 125, 150, 175 or 200 % |
 | Options | Confirm the loss of edits | On, off (RQ-SYC-006) |
 | Help | About SuperJX... | Opens the window of RQ-GUI-022 |
 
-- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet; the shortest one offered is the one that is enough for a JX-10, since 1 or 2 ms can freeze it (FACT-GBM-023). A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
+- **Rationale**: Asked by the owner on 2026-12-24: the settings must be found without knowing that the connection state can be clicked. That click still opens the menu of RQ-GUI-014, with the same choices. The delay had no control yet. 20 ms, the initial one, is enough for a JX-10, and 1 or 2 ms can freeze it (FACT-GBM-023); 10 ms was added at the request of the owner on 2026-12-29, for a quicker response, and is to be validated on the hardware. A host has its own menus: the VST3 plugin shows no menu bar. The settings of the controller input are in the window of RQ-STA-013 only, which this bar opens. Colours and texts come from the design system: `surface.panel`, `text.primary`, `text.disabled`, `type.menu` (RQ-DSN-015) and the control states.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given an input chosen in the menu of the connection state, When MIDI > Input is opened, Then this input alone is ticked.
