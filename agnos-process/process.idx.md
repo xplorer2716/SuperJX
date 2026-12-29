@@ -61,7 +61,7 @@ RQ-DOC-006|72-83||Traceability of the architecture document
 RQ-DOC-007|84-94||Static diagrams drawn from the code
 RQ-DOC-008|95-104||Check of the architecture document
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-848||SuperJX design system
+FTR-DSN-001|1-849||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code

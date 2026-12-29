@@ -27,6 +27,7 @@ tell what changed since the previous one.
 - Numbers of the Patch and of both Tones at the right of their names, which follow the JX-10. A click opens the list, to load another
   Patch or Tone. A question comes first if an edit would be lost; the list, and the menu "Options" of the standalone program, can turn
   it off. If the answer of the JX-10 to a Patch chosen in the window is cut, SuperJX asks for this Patch a second time.
+- Keys "UP" and "DOWN" of the group PATCH, between the Tones, which load the next and the previous Patch.
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 - Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,
   delay between messages and size of the window.

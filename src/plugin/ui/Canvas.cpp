@@ -130,11 +130,12 @@ void Canvas::drawMarks(juce::Graphics& g) const
     drawWordmark(g, {design::layoutWordmarkInset, design::layoutWordmarkOffset});
 }
 
-// RQ-GUI-008, RQ-SYC-001: the same name and number again ask for no drawing.
+// RQ-GUI-008, RQ-SYC-001, RQ-SYC-008: the same name and number again ask for no drawing.
 void Canvas::showPatchName()
 {
     display.setLine(nameLine, nameOf(relay.session(), relay.descriptions(), editor::Target::patch));
     display.setNumber(juce::String{numberText(editor::Target::patch, relay.session().program(editor::Target::patch))});
+    commandStrip.refreshSteps();
 }
 
 // RQ-GUI-011, RQ-GUI-013: the display goes on showing the edited values with NRPN, so only the entry is refused; the reason is

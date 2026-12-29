@@ -363,7 +363,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `accent.toneB` | `sky.400` | Keys of Tone B and of the part LOWER [B] |
 | `accent.patch` | `metal.100` | Keys of the Patch |
 | `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY and transport |
-| `accent.transfer` | `coral.400` | Keys that copy a Tone, and link |
+| `accent.transfer` | `coral.400` | Keys that copy a Tone, link, and step to another Patch |
 | `light.off` | `metal.700` | Light off |
 | `light.on` | `red.500` | Light of a chosen step |
 | `light.onCore` | `red.200` | Its bright centre |
@@ -444,9 +444,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.toneTitleOffset` | 13 | From the top of a column to its title; value of the mockup |
 | `layout.titleGap` | 15 | Between the title of a column and the start of its line; value of the mockup |
 | `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
-| `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
-| `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
-| `layout.linkOffset` | 291 | From the top of the strip of commands to the line of the title LINK; value of the mockup |
+| `layout.stepOffset` | 61 | From the top of the strip of commands to the line of the title PATCH, that of the titles of the first row; not on the mockup, accepted by the owner on 2026-12-29 |
+| `layout.copyOffset` | 207 | The same to the title COPY, that of the second row; 141 on the mockup, moved to make room for PATCH |
+| `layout.copyKeyOffset` | 15 | From the line of PATCH or of COPY to the first key below it; value of the mockup |
+| `layout.linkOffset` | 353 | The same to the title LINK, that of the third row; 291 on the mockup |
 | `layout.envelopeOffset` | 22 | From the top of a row to its envelopes; value of the mockup |
 | `layout.envelopeInset` | 2 | From each end of the controls of a section to its envelope; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
@@ -483,8 +484,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.envelopeHeight` | 42 | Envelope display |
 | `size.envelopeMargin` | 7 | Glass above and below the line of an envelope; value of the mockup |
 | `size.wordmarkHeight` | 22.8 | Letters of the wordmark; value of the mockup |
-| `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
-| `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
+| `size.commandKeyWidth` | 54 | Patch step key, copy key and link key with their frame; value of the mockup |
+| `size.copyKeyHeight` | 46 | Patch step key or copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
 | `size.toneTitleHeight` | 28 | Height of the title of a column; value of the mockup |
 
@@ -670,11 +671,11 @@ A component token refers to the semantic token shown.
 ### Command key
 | Field | Value |
 |---|---|
-| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B |
+| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B; a step of the Patch reads UP or DOWN |
 | States implemented | idle, hover, pressed, focused, selected (link only), disabled |
 | Tokens used | those of the step selector; caption = `accent.transfer` |
 | Variants | none |
-| Behaviour owner | RQ-GUI-005, RQ-GUI-006 |
+| Behaviour owner | RQ-GUI-005, RQ-GUI-006, RQ-SYC-008 |
 
 ### Alpha dial
 | Field | Value |

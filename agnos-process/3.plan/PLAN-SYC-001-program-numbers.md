@@ -108,5 +108,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-SYC-008.
 - **Dependencies**: None
 - **Assignee**: AI, except the trial on the JX-10 (owner)
-- **Verification**: None yet
+- **Verification**: 2 tests seen failing before the code, then `plugin` 419 of 419 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: the three titles are on the lines of those of the rows. Left for the owner: the keys on the JX-10.
 - **Assumptions**: UP goes to the next number, as A1 to A2. A key that can do nothing is greyed, as the other unavailable keys. The picture of the README is made again.

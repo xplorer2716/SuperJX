@@ -11,6 +11,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <chrono>
 #include <functional>
 #include <optional>
 #include <stdexcept>
@@ -32,6 +33,7 @@ constexpr auto confirmation = "Confirm the loss of edits";
 constexpr int soundValue = 5;
 constexpr int editedValue = 64;
 constexpr int otherNumber = 20;
+constexpr std::chrono::seconds sendingLimit{5};
 
 using Messages = std::vector<midi::Bytes>;
 
@@ -442,6 +444,151 @@ SCENARIO("A number picked in the list opens the question", "[RQ-SYC-005][DEC-SYC
             {
                 CHECK(bench.relay->session().program(Target::patch) == 0);
             }
+        }
+    }
+}
+
+SCENARIO("Two keys go through the Patches", "[RQ-SYC-008][RQ-SYC-002][RQ-SYC-004]")
+{
+    GIVEN("the Patch A1 of the JX-10")
+    {
+        NumberBench bench;
+        auto& up = bench.canvas().commands().stepKey(StepWay::up);
+        auto& down = bench.canvas().commands().stepKey(StepWay::down);
+        const auto press = [](KeyButton& key)
+        {
+            REQUIRE(key.onClick);
+            REQUIRE(key.isEnabled());
+            key.onClick();
+        };
+        const auto shown = [&bench] { return bench.display(Target::patch).number(); };
+        const auto sent = [&bench](std::size_t count)
+        {
+            REQUIRE(bench.ports.waitUntilSent(WindowBench::output.identifier, count, sendingLimit));
+            return bench.ports.sent(WindowBench::output.identifier);
+        };
+        THEN("the first Patch has a next one only")
+        {
+            CHECK(up.isEnabled());
+            CHECK_FALSE(down.isEnabled());
+        }
+        WHEN("UP is pressed three times before any answer")
+        {
+            for (int count = 0; count < 3; ++count)
+                press(up);
+            THEN("the display holds A4, and DOWN can be pressed")
+            {
+                CHECK(shown() == "A4");
+                CHECK(down.isEnabled());
+            }
+        }
+        WHEN("the JX-10 is on A8, and UP then DOWN are pressed")
+        {
+            bench.receive(pgr(Target::patch, 7));
+            press(up);
+            const auto after = shown();
+            const auto first = sent(1);
+            press(down);
+            THEN("the next bank is loaded, then A8 again")
+            {
+                CHECK(after == "B1");
+                CHECK(first == Messages{{0xC0, 8}});
+                CHECK(shown() == "A8");
+                CHECK(sent(2) == Messages{{0xC0, 8}, {0xC0, 7}});
+            }
+        }
+        WHEN("the JX-10 is on H8")
+        {
+            bench.receive(pgr(Target::patch, 63));
+            THEN("the last Patch has a previous one only")
+            {
+                CHECK_FALSE(up.isEnabled());
+                CHECK(down.isEnabled());
+            }
+        }
+        WHEN("NRPN is chosen")
+        {
+            bench.relay->chooseTransport(Transport::nrpn);
+            THEN("the steps stay available")
+            {
+                CHECK(up.isEnabled());
+            }
+        }
+        WHEN("the output is closed")
+        {
+            bench.relay->closePort(editor::PortDirection::output);
+            THEN("no step is available")
+            {
+                CHECK_FALSE(up.isEnabled());
+                CHECK_FALSE(down.isEnabled());
+            }
+        }
+        WHEN("a Tone is edited, and UP is pressed")
+        {
+            bench.edit(Target::toneB);
+            const int children = bench.canvas().getNumChildComponents();
+            press(up);
+            THEN("the question is shown, and nothing changes")
+            {
+                CHECK(bench.canvas().getNumChildComponents() == children + 1);
+                CHECK(shown() == "A1");
+            }
+        }
+        WHEN("a Tone is edited, the confirmation is off, and UP is pressed")
+        {
+            bench.edit(Target::toneB);
+            bench.relay->chooseLossConfirmation(false);
+            press(up);
+            THEN("the next Patch is loaded at once")
+            {
+                CHECK(shown() == "A2");
+            }
+        }
+    }
+    GIVEN("a Patch whose number is not known")
+    {
+        const WindowBench bench;
+        const auto way = GENERATE(StepWay::up, StepWay::down);
+        auto& key = bench.canvas().commands().stepKey(way);
+        REQUIRE(bench.canvas().mainDisplay().number() == "--");
+        WHEN("a key is pressed")
+        {
+            REQUIRE(key.isEnabled());
+            REQUIRE(key.onClick);
+            key.onClick();
+            THEN("A1 is loaded")
+            {
+                CHECK(bench.canvas().mainDisplay().number() == "A1");
+                REQUIRE(bench.ports.waitUntilSent(WindowBench::output.identifier, 1, sendingLimit));
+                CHECK(bench.ports.sent(WindowBench::output.identifier) == Messages{{0xC0, 0}});
+            }
+        }
+    }
+}
+
+SCENARIO("The keys of the steps look like those of the copies", "[RQ-SYC-008][RQ-DSN-012]")
+{
+    GIVEN("the strip of commands")
+    {
+        const WindowBench bench;
+        auto& strip = bench.canvas().commands();
+        const auto up = strip.stepKey(StepWay::up).getBounds();
+        const auto down = strip.stepKey(StepWay::down).getBounds();
+        const auto copy = strip.copyKey(Target::toneA).getBounds();
+        THEN("they have the same size and the same column, UP above DOWN, and both above the copies")
+        {
+            CHECK(up.withPosition(0, 0) == copy.withPosition(0, 0));
+            CHECK(down.withPosition(0, 0) == copy.withPosition(0, 0));
+            CHECK(up.getX() == copy.getX());
+            CHECK(up.getBottom() < down.getY());
+            CHECK(down.getBottom() < copy.getY());
+        }
+        THEN("the titles are on the lines of those of the first three rows")
+        {
+            const float firstRow = design::layoutToneHeaderHeight + design::layoutTitleOffset;
+            CHECK(design::layoutStepOffset == firstRow);
+            CHECK(design::layoutCopyOffset == firstRow + design::layoutRowHeight);
+            CHECK(design::layoutLinkOffset == firstRow + 2 * design::layoutRowHeight);
         }
     }
 }

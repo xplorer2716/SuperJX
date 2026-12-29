@@ -1011,7 +1011,7 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 </details>
 
 <details>
-<summary><b>FTR-SYC-001</b> Program number synchronisation (7 requirements)</summary>
+<summary><b>FTR-SYC-001</b> Program number synchronisation (8 requirements)</summary>
 
 Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC-001-program-numbers.md)
 
@@ -1021,9 +1021,10 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | **RQ-SYC-002** Patch selection from the window | DEC-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-003** Tone selection from the window | DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-004** Following of a selection made elsewhere | DEC-SYC-001 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
+| **RQ-SYC-008** Patch change by step | — | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp` | `ui/NumberMenuTests.cpp` |
 
 </details>
 
