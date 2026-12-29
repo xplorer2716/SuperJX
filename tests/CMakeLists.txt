@@ -51,6 +51,11 @@ add_test(NAME "Generated workflows [DEC-CIN-010]"
     COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/workflows/generate_workflows.py" --check)
 set_tests_properties("Generated workflows [DEC-CIN-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
+# Text, pictures and links of the user manual; its PDF is made by the deliveries
+add_test(NAME "User manual [RQ-DOC-009][RQ-DOC-010]"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/manual/build_manual_tests.py")
+set_tests_properties("User manual [RQ-DOC-009][RQ-DOC-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
 add_executable(superjx_tests_design
     design/Contrast.cpp
     design/ContrastTests.cpp
