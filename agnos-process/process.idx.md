@@ -61,7 +61,7 @@ RQ-DOC-006|72-83||Traceability of the architecture document
 RQ-DOC-007|84-94||Static diagrams drawn from the code
 RQ-DOC-008|95-104||Check of the architecture document
 @agnos-process/1.requirements/FTR-DSN-001-design-system.md
-FTR-DSN-001|1-849||SuperJX design system
+FTR-DSN-001|1-851||SuperJX design system
 RQ-DSN-001|17-25||Single source of visual values
 RQ-DSN-002|26-34||Separation of token tiers
 RQ-DSN-003|35-45||Token names in the source code
@@ -440,7 +440,7 @@ TASK-GUI-015|235-246|Done|Reorder the Lower and Upper parts
 TASK-GUI-017|247-258|Done|Offer the delay in the connection menu
 TASK-GUI-018|259-270|Done|Align the labels of the connection menu
 TASK-GUI-019|271-282|Done|Remove the capitals of the menu titles
-TASK-GUI-020|283-293|In Progress|Name the firmware in the About window
+TASK-GUI-020|283-293|Done|Name the firmware in the About window
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core

@@ -189,6 +189,8 @@
     "type.menu": {"ref": "size.14"},
     "type.title": {"ref": "size.18"},
     "type.wordmarkSpacing": {"ref": "size.2-4"},
+    "type.wordmarkNote": {"ref": "size.9"},
+    "type.wordmarkNoteSpacing": {"ref": "size.1"},
     "type.weightStrong": {"ref": "ratio.weightStrong"},
     "space.tight": {"ref": "size.4"},
     "space.default": {"ref": "size.8"},

@@ -282,12 +282,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-020: Name the firmware in the About window
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Line "for Vecoven 3.x firmware" below the wordmark, in the About window only. New tokens `type.wordmarkNote` 9 and `type.wordmarkNoteSpacing` 1, those of the variant C chosen by the owner on 2026-12-29.
 - **Requirement refs**: RQ-GUI-022, RQ-DSN-003, RQ-DSN-009
 - **ADR refs**: ADR-GUI-002, ADR-DSN-001
 - **Acceptance Criteria**: that of RQ-GUI-022 on this line.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: None yet
+- **Verification**: The test did not compile before the code, for want of the token; then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped.
 - **Assumptions**: None

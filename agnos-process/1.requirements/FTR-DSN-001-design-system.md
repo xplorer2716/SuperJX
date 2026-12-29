@@ -395,6 +395,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.menu` | `size.14` | 14 | Menu bar of the application and all the menus (RQ-DSN-015); asked for by the owner, not on the mockup |
 | `type.title` | `size.18` | 18, `type.weightStrong` | Letter and title of a column |
 | `type.wordmarkSpacing` | `size.2-4` | 2.4 | Added between two letters of the line below the wordmark; value of the mockup |
+| `type.wordmarkNote` | `size.9` | 9 | Line about the firmware in the About window; chosen by the owner on 2026-12-29, not on the mockup |
+| `type.wordmarkNoteSpacing` | `size.1` | 1 | Added between two of its letters; the same |
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |
 
 - **Dynamic-fit bounds**: a key caption shrinks from `type.caption` to `type.captionMinimum` to fit its cap; no other text does.
@@ -725,9 +727,9 @@ A component token refers to the semantic token shown.
 ### About window
 | Field | Value |
 |---|---|
-| Anatomy | About: wordmark with the line below it; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
+| Anatomy | About: wordmark with the line below it, then the line about the firmware; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
 | States implemented | idle, hover, pressed, focused (addresses and key) |
-| Tokens used | `surface.panelDark` for the background, where the addresses have the contrast of a text, `surface.key`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, `stroke.focus` for the line below an address pointed at or focused, the tokens of the component "Wordmark", `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
+| Tokens used | `surface.panelDark` for the background, where the addresses have the contrast of a text, `surface.key`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, `stroke.focus` for the line below an address pointed at or focused, the tokens of the component "Wordmark", `type.wordmarkNote`, `type.wordmarkNoteSpacing`, `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
 | Variants | none; the same in a host and in the standalone application. Not scaled with the canvas, like the settings window |
 | Behaviour owner | RQ-GUI-022, RQ-GUI-023 |
 

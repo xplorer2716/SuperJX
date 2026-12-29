@@ -36,6 +36,7 @@ private:
 
     const std::function<void()> close;
     juce::SharedResourcePointer<ControlLookAndFeel> look;
+    juce::Label firmware;
     juce::Label version;
     juce::Label copyright;
     Link author;

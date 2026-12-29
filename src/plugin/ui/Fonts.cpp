@@ -60,6 +60,13 @@ juce::Font Fonts::labelStrong() const
     return fontOf(strong, design::typeLabel);
 }
 
+// RQ-DSN-009, RQ-GUI-022
+juce::Font Fonts::wordmarkNote() const
+{
+    const auto font = fontOf(regular, design::typeWordmarkNote);
+    return font.withExtraKerningFactor(design::typeWordmarkNoteSpacing / font.getHeight());
+}
+
 // RQ-DSN-009, RQ-DSN-015
 juce::Font Fonts::menu() const
 {
