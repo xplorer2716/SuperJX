@@ -367,7 +367,7 @@ TASK-BLD-008|29-40|Done|Link the static Windows runtime
 TASK-BLD-009|41-52|Done|Generate the component inventory
 TASK-BLD-010|53-64|Done|Draw the program icon
 TASK-DSN-017|65-76|Done|Refine the wordmark letters
-TASK-GUI-016|77-88|In Progress|Add the About window
+TASK-GUI-016|77-88|Done|Add the About window
 TASK-CIN-004|89-100|Done|Write the delivery actions
 TASK-CIN-005|101-112|Done|Generate the delivery workflows
 TASK-DOC-007|113-124|Done|Document the release procedure
@@ -375,7 +375,7 @@ TASK-CIN-007|125-136|Done|Limit the storage of the run archives
 TASK-DOC-008|137-148|Done|Correct the status of the program
 TASK-DOC-009|149-160|Done|Adapt the issue forms
 TASK-DOC-010|161-172|Done|Remove the version typed in the changelog
-TASK-CIN-006|173-183|In Progress|Check the deliveries on GitHub
+TASK-CIN-006|173-183|Done|Check the deliveries on GitHub
 @agnos-process/3.plan/PLAN-CIN-001-continuous-integration.md
 PLAN-CIN-001|1-77||Continuous integration
 TASK-CIN-001|21-45|Done|Write the integration workflow
@@ -385,7 +385,7 @@ TASK-CIN-003|63-77|Done|Correct the tests refused by macOS
 PLAN-DAW-001|1-139||Host integration
 TASK-DAW-001|21-36|Done|Run the VST3 validator
 TASK-DAW-002|37-53|Done|Expose the host parameters
-TASK-DAW-003|54-69|In Progress|Try the plugin in real hosts
+TASK-DAW-003|54-69|Done|Try the plugin in real hosts
 TASK-DAW-004|70-87|Done|Send the changes of the host
 TASK-DAW-005|88-105|Done|Report the changes to the host
 TASK-DAW-006|106-123|Done|Save the sound in the project

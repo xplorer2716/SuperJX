@@ -72,7 +72,7 @@ extended by DEC-CIN-015. The files of Xplorer are cited by path, at commit 33453
 - **Constrained**:
   - The first release needs `dev` merged into `main`, which holds the initial commit only, and the secret `CUT_DEPLOYMENT`.
   - While the repository is private, its releases are visible only to those who can read it, and the branch `main` cannot be protected with GitHub Free.
-  - Prices, from the times of ADR-CIN-001 and supposing that Debug takes as long as Release:
+  - Real price: none, since the repository is public (TASK-CIN-006). Were it private again, estimated prices, from the times of ADR-CIN-001 and supposing that Debug takes as long as Release:
 
 | Event | Workflows | Price |
 |---|---|---|
