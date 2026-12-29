@@ -6,7 +6,6 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/ConnectionMenu.hpp"
 #include "plugin/ui/Light.hpp"
-#include "plugin/ui/MainMenu.hpp"
 
 #include <algorithm>
 #include <utility>

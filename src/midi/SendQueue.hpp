@@ -17,6 +17,9 @@ using Duration = Clock::duration;
 /// Pause after a message that suits a JX-10.
 inline constexpr Duration defaultDelay = std::chrono::milliseconds(20);
 
+/// Shortest pause that can be chosen: 1 or 2 ms can freeze a JX-10 (FACT-GBM-023).
+inline constexpr std::chrono::milliseconds shortestDelay{10};
+
 /// What waits to be sent; the meaning of both numbers belongs to the user of the queue.
 struct Key
 {

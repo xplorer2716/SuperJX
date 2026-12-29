@@ -246,12 +246,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-017: Offer the delay in the connection menu
 - **Tier**: M
-- **Status**: Not Started
+- **Status**: In Progress
 - **Description**: Submenu of the delay between messages in the menu of the connection state, shared with the menu bar, and choice of 10 ms in both and in the window of the settings. A saved delay is accepted from 10 ms instead of 20 ms, or a project saved with 10 ms would be refused as a whole. The initial delay stays 20 ms. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-GUI-014, RQ-STA-016, RQ-STA-003, RQ-DAW-007, RQ-MID-005
 - **ADR refs**: ADR-STA-001 (DEC-STA-002, DEC-STA-004), ADR-GUI-001 (DEC-GUI-005)
 - **Acceptance Criteria**: those of RQ-GUI-014, and those on the delay in RQ-STA-016, RQ-STA-003 and RQ-DAW-007; and, Given a saved delay of 9 ms, When it is read, Then it is refused.
 - **Dependencies**: None
 - **Assignee**: AI, except the trial of 10 ms on the JX-10 (owner)
-- **Verification**: None yet
+- **Verification**: 5 tests seen failing before the code, then `plugin` 415 of 415 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Test "The menu of the connection state sends the sound": the entry expected before "Send sound" is now the delay. Left for the owner: 10 ms on the JX-10, on their own computer.
 - **Assumptions**: The submenu follows that of the control channel. A version older than this one refuses a project or a settings file saved with 10 ms.

@@ -214,7 +214,7 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
             {
                 CHECK(bench.line(PortDirection::output) == "OUT JX-10 OUT");
                 CHECK(bench.lightPixels(design::lightOpen) > 0);
-                CHECK(tickedItems(*bench.relay) == std::vector<juce::String>{"None", output.name, "1"});
+                CHECK(tickedItems(*bench.relay) == std::vector<juce::String>{"None", output.name, "1", "20 ms"});
             }
             AND_WHEN("the window is closed, then opened")
             {
@@ -260,6 +260,37 @@ SCENARIO("The window shows the state of the connection", "[RQ-GUI-012][RQ-MID-01
             {
                 CHECK(bench.relay->session().channel() == 12);
                 CHECK(bench.line(PortDirection::input) == "IN No input CH 12");
+            }
+        }
+    }
+}
+
+SCENARIO("The menu of the connection state offers the delay between messages", "[RQ-GUI-014][RQ-STA-016][RQ-MID-005]")
+{
+    /// Delays of the menu of the connection state, or the ticked one alone (RQ-GUI-014).
+    const auto delays = [](SessionRelay& relay, bool onlyTicked)
+    {
+        std::vector<juce::String> texts;
+        for (const auto& item : itemsOf(connectionMenu(relay)))
+            if (item.text.endsWith(" ms") && (item.isTicked || !onlyTicked))
+                texts.push_back(item.text);
+        return texts;
+    };
+    GIVEN("the window of the plugin")
+    {
+        Bench bench;
+        THEN("its menu offers the delays of the menu bar, with the initial one ticked")
+        {
+            CHECK(delays(*bench.relay, false) == std::vector<juce::String>{"10 ms", "20 ms", "30 ms", "50 ms", "100 ms"});
+            CHECK(delays(*bench.relay, true) == std::vector<juce::String>{"20 ms"});
+        }
+        WHEN("10 ms is chosen")
+        {
+            choose(*bench.relay, "10 ms");
+            THEN("the session uses it, and the menu ticks it alone")
+            {
+                CHECK(bench.relay->session().delay() == midi::Duration{std::chrono::milliseconds{10}});
+                CHECK(delays(*bench.relay, true) == std::vector<juce::String>{"10 ms"});
             }
         }
     }
@@ -333,7 +364,7 @@ SCENARIO("The menu of the connection state sends the sound", "[RQ-DAW-011][RQ-DA
         {
             CHECK_FALSE(isSendingEnabled(*bench.relay));
             CHECK(textsOf(*bench.relay).back() == "Send sound");
-            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "CONTROL CHANNEL");
+            CHECK(textsOf(*bench.relay)[textsOf(*bench.relay).size() - 2] == "DELAY BETWEEN MESSAGES");
         }
         WHEN("a project whose output is refused is loaded, then the output is opened and the command chosen")
         {

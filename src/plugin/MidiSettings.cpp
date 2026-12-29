@@ -27,8 +27,6 @@ constexpr auto sysExName = "sysEx";
 constexpr auto nrpnName = "nrpn";
 constexpr int firstChannel = 1;
 constexpr int lastChannel = 16;
-/// A shorter pause than the initial one can freeze a JX-10 (RQ-MID-005, FACT-GBM-023).
-constexpr auto shortestDelay = std::chrono::duration_cast<Milliseconds>(midi::defaultDelay);
 constexpr Milliseconds longestDelay{1000};
 
 } // namespace
@@ -69,7 +67,7 @@ std::variant<MidiSettings, SettingsRefusal> midiSettingsFromJson(std::string_vie
     if (!transport.isString() || (transport.toString() != sysExName && transport.toString() != nrpnName))
         return SettingsRefusal{wrongValue(transportKey)};
     settings.transport = transport.toString() == sysExName ? Transport::sysEx : Transport::nrpn;
-    const auto delay = numberOf(root, delayKey, static_cast<int>(shortestDelay.count()), static_cast<int>(longestDelay.count()));
+    const auto delay = numberOf(root, delayKey, static_cast<int>(midi::shortestDelay.count()), static_cast<int>(longestDelay.count()));
     if (!delay)
         return SettingsRefusal{wrongValue(delayKey)};
     settings.delay = Milliseconds{*delay};

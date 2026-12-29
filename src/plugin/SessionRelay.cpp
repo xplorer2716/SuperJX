@@ -16,8 +16,8 @@ using editor::PortDirection;
 namespace
 {
 
-/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the shortest pause between two
-/// messages, as when an output is open.
+/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the initial pause between two
+/// messages.
 constexpr auto hostReadingPeriod = std::chrono::duration_cast<std::chrono::milliseconds>(midi::defaultDelay);
 /// Shortest time during which a blocked sending is remembered (RQ-GUI-021).
 constexpr std::chrono::seconds shortestBlock{2};

@@ -13,6 +13,8 @@ constexpr auto inputTitle = "MIDI INPUT";
 constexpr auto outputTitle = "MIDI OUTPUT";
 constexpr auto controllerTitle = "CONTROLLER INPUT";
 constexpr auto channelTitle = "CONTROL CHANNEL";
+constexpr auto delayTitle = "DELAY BETWEEN MESSAGES";
+constexpr auto delayUnit = " ms";
 constexpr auto noPort = "None";
 constexpr int firstChannel = 1;
 constexpr int lastChannel = 16;
@@ -71,6 +73,12 @@ juce::String nameOf(editor::Transport transport)
     return transport == editor::Transport::sysEx ? sysExName : nrpnName;
 }
 
+// RQ-GUI-014, RQ-STA-016
+juce::String textOf(midi::Duration delay)
+{
+    return juce::String(std::chrono::duration_cast<std::chrono::milliseconds>(delay).count()) + delayUnit;
+}
+
 // RQ-MID-010, RQ-STA-001, RQ-DAW-011
 juce::String textOf(const midi::PortFailure& failure)
 {
@@ -112,13 +120,22 @@ juce::PopupMenu transportChoices(SessionRelay& relay)
     return transports;
 }
 
+// RQ-MID-005, RQ-GUI-014, RQ-STA-016, DEC-STA-002, FACT-GBM-023
+juce::PopupMenu delayChoices(SessionRelay& relay)
+{
+    juce::PopupMenu delays;
+    for (const auto delay : offeredDelays)
+        delays.addItem(textOf(delay), true, relay.session().delay() == delay, [&relay, delay] { relay.chooseDelay(delay); });
+    return delays;
+}
+
 // RQ-GUI-014, RQ-GUI-022, RQ-STA-016, DEC-GUI-009
 void addAboutEntry(juce::PopupMenu& menu, const std::function<void()>& showAbout)
 {
     menu.addItem(aboutCommand, showAbout);
 }
 
-// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-DAW-017, RQ-STA-001, DEC-GUI-005: only the application has a controller input
+// RQ-GUI-014, RQ-GUI-015, RQ-MID-001, RQ-MID-005, RQ-DAW-017, RQ-STA-001, DEC-GUI-005: only the application has a controller input
 juce::PopupMenu connectionMenu(SessionRelay& relay)
 {
     juce::PopupMenu menu;
@@ -135,6 +152,7 @@ juce::PopupMenu connectionMenu(SessionRelay& relay)
         menu.addItem(controllerStart + textOf(*failure), false, false, {});
     menu.addSeparator();
     menu.addSubMenu(channelTitle, channelChoices(relay));
+    menu.addSubMenu(delayTitle, delayChoices(relay));
     menu.addSeparator();
     addSending(menu, relay);
     return menu;
