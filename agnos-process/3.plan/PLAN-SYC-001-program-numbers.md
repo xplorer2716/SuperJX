@@ -101,26 +101,26 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-008: Add the Patch step keys
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Group PATCH with the keys UP and DOWN at the top of the strip of commands. COPY and LINK go down to make room. New token `layout.stepOffset` 61; `layout.copyOffset` goes from 141 to 207 and `layout.linkOffset` from 291 to 353, the lines of the titles of the rows. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-SYC-008, RQ-SYC-002, RQ-SYC-005, RQ-DSN-005, RQ-DSN-012
 - **ADR refs**: ADR-SYC-001, ADR-DSN-001, ADR-GUI-001 (DEC-GUI-005)
 - **Acceptance Criteria**: those of RQ-SYC-008.
 - **Dependencies**: None
 - **Assignee**: AI, except the trial on the JX-10 (owner)
-- **Verification**: 2 tests seen failing before the code, then `plugin` 419 of 419 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: the three titles are on the lines of those of the rows. Left for the owner: the keys on the JX-10.
+- **Verification**: 2 tests seen failing before the code, then `plugin` 419 of 419 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: the three titles are on the lines of those of the rows. 2026-12-29: the owner reports the trial of the keys on the JX-10 correct.
 - **Assumptions**: UP goes to the next number, as A1 to A2. A key that can do nothing is greyed, as the other unavailable keys. The picture of the README is made again.
 
 ### TASK-SYC-009: Load A1 once both ports are open
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: The relay chooses the Patch A1 when a choice of the user opens the second of both ports, if the number is not known and nothing is edited. Limits chosen by the owner on 2026-12-29.
 - **Requirement refs**: RQ-SYC-009, RQ-SYC-002, RQ-SYC-005, RQ-DAW-010, RQ-STA-003
 - **ADR refs**: ADR-SYC-001 (DEC-SYC-001), ADR-GUI-001
 - **Acceptance Criteria**: those of RQ-SYC-009.
 - **Dependencies**: TASK-SYC-008
 - **Assignee**: AI, except the trial on the JX-10 (owner)
-- **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped; 88 tests on ports and settings passed 8 times each. Three tests that accept both ports now expect A1, or restore the ports before. `check_document.py`: no fault. Left for the owner: the trial on the JX-10.
+- **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped; 88 tests on ports and settings passed 8 times each. Three tests that accept both ports now expect A1, or restore the ports before. `check_document.py`: no fault. 2026-12-29: the owner reports the trial on the JX-10 correct.
 - **Assumptions**: The confirmation turned off does not change the limits: an edited sound is never replaced by itself.
 
 ### TASK-SYC-010: Place the step keys side by side

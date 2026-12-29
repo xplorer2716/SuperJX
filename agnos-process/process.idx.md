@@ -522,6 +522,6 @@ TASK-SYC-004|52-65|Done|Try the numbers on the JX-10
 TASK-SYC-005|66-77|Done|Ask again after a cut answer
 TASK-SYC-006|78-89|Done|Correct the findings of the verification
 TASK-SYC-007|90-101|Done|Close a name entry when its sound is replaced
-TASK-SYC-008|102-113|In Progress|Add the Patch step keys
-TASK-SYC-009|114-125|In Progress|Load A1 once both ports are open
+TASK-SYC-008|102-113|Done|Add the Patch step keys
+TASK-SYC-009|114-125|Done|Load A1 once both ports are open
 TASK-SYC-010|126-136|Done|Place the step keys side by side
