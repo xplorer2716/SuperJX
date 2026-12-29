@@ -120,5 +120,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-SYC-009.
 - **Dependencies**: TASK-SYC-008
 - **Assignee**: AI, except the trial on the JX-10 (owner)
-- **Verification**: None yet
+- **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped; 88 tests on ports and settings passed 8 times each. Three tests that accept both ports now expect A1, or restore the ports before. `check_document.py`: no fault. Left for the owner: the trial on the JX-10.
 - **Assumptions**: The confirmation turned off does not change the limits: an edited sound is never replaced by itself.

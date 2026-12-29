@@ -127,6 +127,7 @@ bool SessionRelay::choosePort(PortDirection direction, const std::string& identi
 {
     if (isUsedByOtherInput(direction, identifier))
         return false;
+    const bool wasConnected = isConnected();
     const auto& chosen = sideOf(direction).chosen;
     const auto listed = availablePorts(direction);
     const auto found = std::ranges::find(listed, identifier, &midi::PortInfo::identifier);
@@ -136,7 +137,23 @@ bool SessionRelay::choosePort(PortDirection direction, const std::string& identi
         setChosenPort(direction, midi::PortInfo{identifier, {}});
     open(direction, identifier);
     tellChoice();
+    loadFirstPatch(wasConnected);
     return true;
+}
+
+// RQ-SYC-009
+bool SessionRelay::isConnected() const
+{
+    return openPort(PortDirection::input) && openPort(PortDirection::output);
+}
+
+// RQ-SYC-009, RQ-DAW-010, DEC-SYC-001: never for ports restored at a start or by a project
+void SessionRelay::loadFirstPatch(bool wasConnected)
+{
+    constexpr int firstPatch = 0;
+    if (!wasConnected && isConnected() && !editingSession.program(editor::Target::patch)
+        && !editingSession.wouldLoseEdits(editor::Target::patch))
+        juce::ignoreUnused(editingSession.choosePatch(firstPatch));
 }
 
 // RQ-MID-001, RQ-MID-009, RQ-GUI-014, RQ-STA-003
@@ -265,6 +282,7 @@ bool SessionRelay::accept(const MidiSettings& midi, const ControllerSettings& co
 {
     if (midi.input && controller.port && midi.input->identifier == controller.port->identifier)
         return false;
+    const bool wasConnected = isConnected();
     const std::array wanted{std::pair{PortDirection::input, midi.input}, std::pair{PortDirection::controller, controller.port},
                             std::pair{PortDirection::output, midi.output}};
     const auto isKept = [this](PortDirection direction, const std::optional<midi::PortInfo>& port)
@@ -288,6 +306,7 @@ bool SessionRelay::accept(const MidiSettings& midi, const ControllerSettings& co
     }
     tellConnection();
     tellChoice();
+    loadFirstPatch(wasConnected);
     return true;
 }
 

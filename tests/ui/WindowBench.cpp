@@ -24,8 +24,8 @@ WindowBench::WindowBench()
     ports.addInput(input);
     ports.addOutput(output);
     relay = std::make_unique<plugin::SessionRelay>(jx10::ParameterSet::vecoven3(), ports);
-    relay->choosePort(editor::PortDirection::input, input.identifier);
-    relay->choosePort(editor::PortDirection::output, output.identifier);
+    // Restored rather than chosen, which would load A1 (RQ-SYC-009)
+    relay->applySettings({input, output, 1, editor::Transport::sysEx, midi::defaultDelay});
     window = std::make_unique<plugin::ui::EditorWindow>(processor, *relay);
 }
 

@@ -854,7 +854,7 @@ Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DA
 | **RQ-DAW-007** MIDI settings saved in the project | DEC-DAW-006, DEC-STA-004 | `plugin/JsonText.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp`, `plugin/ProjectStateTests.cpp` |
 | **RQ-DAW-008** Sound sent on project reload | DEC-DAW-009 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp` |
 | **RQ-DAW-009** Preservation of the synthesizer memory | — | `editor/SessionCore.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp` |
-| **RQ-DAW-010** Silence without a saved state | — | `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp` |
+| **RQ-DAW-010** Silence without a saved state | — | `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp` |
 | **RQ-DAW-011** Reload without an available output | — | `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProjectSendingTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-DAW-012** Rejection of an unreadable state | DEC-DAW-006 | `plugin/JsonText.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProcessorTests.cpp`, `plugin/ProjectStateTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-DAW-013** Single plugin per MIDI output | DEC-DAW-008 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProjectSendingTests.cpp` |
@@ -917,7 +917,7 @@ Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-0
 | **RQ-GUI-017** Value change with the alpha dial | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/ControlsTests.cpp` |
 | **RQ-GUI-018** Choice of the transport | — | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionPanel.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-021** Warning of a blocked sending | DEC-GUI-005, DEC-GUI-007 | `plugin/SessionRelay.cpp`, `plugin/ui/Canvas.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/DisplaysTests.cpp` |
-| **RQ-GUI-022** About window | DEC-GUI-009 | `plugin/ui/AboutView.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/InfoWindow.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/Wordmark.cpp` | `ui/AboutTests.cpp`, `ui/WordmarkTests.cpp` |
+| **RQ-GUI-022** About window | DEC-GUI-009 | `plugin/ui/AboutView.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/InfoWindow.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/Wordmark.cpp` | `ui/AboutTests.cpp`, `ui/WordmarkTests.cpp` |
 | **RQ-GUI-023** List of the third-party components | ADR-GUI-002 | `plugin/ComponentList.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/DependenciesView.cpp`, `plugin/ui/InfoWindow.cpp` | `ui/AboutTests.cpp`, `ui/ComponentListTests.cpp` |
 | **RQ-GUI-016** Update time of the window | DEC-DSN-010, DEC-GUI-004 | `plugin/ui/CharacterPainter.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/EnvelopeDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/window_timing/CMakeLists.txt`, `tools/window_timing/Main.cpp` | `ui/EditorWindowTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/WindowBench.{cpp,hpp}` |
 
@@ -1011,7 +1011,7 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 </details>
 
 <details>
-<summary><b>FTR-SYC-001</b> Program number synchronisation (8 requirements)</summary>
+<summary><b>FTR-SYC-001</b> Program number synchronisation (9 requirements)</summary>
 
 Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC-001-program-numbers.md)
 
@@ -1025,6 +1025,7 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
 | **RQ-SYC-008** Patch change by step | — | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp` | `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-009** First Patch once both ports are open | — | `plugin/SessionRelay.cpp` | `plugin/SessionRelayTests.cpp`, `ui/WindowBench.cpp` |
 
 </details>
 

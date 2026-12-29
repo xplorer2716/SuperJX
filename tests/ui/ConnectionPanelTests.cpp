@@ -480,6 +480,7 @@ SCENARIO("A light brightens when a message passes", "[RQ-STA-014][DEC-STA-016]")
         Bench bench;
         bench.ports.addInput(keyboard);
         bench.relay->offerController();
+        bench.relay->applySettings({input, output, 1, Transport::sysEx, midi::defaultDelay}); // no Patch is then loaded (RQ-SYC-009)
         REQUIRE(bench.relay->accept({input, output, 1, Transport::sysEx, midi::defaultDelay}, {keyboard, {}, false, {}}));
         bench.open();
         midi::TimePoint now{std::chrono::hours(1)};

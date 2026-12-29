@@ -28,6 +28,7 @@ tell what changed since the previous one.
   Patch or Tone. A question comes first if an edit would be lost; the list, and the menu "Options" of the standalone program, can turn
   it off. If the answer of the JX-10 to a Patch chosen in the window is cut, SuperJX asks for this Patch a second time.
 - Keys "UP" and "DOWN" of the group PATCH, between the Tones, which load the next and the previous Patch.
+- Patch A1 loaded once both MIDI ports have been chosen and opened, if no sound is known nor edited.
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 - Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,
   delay between messages and size of the window.
@@ -45,7 +46,7 @@ tell what changed since the previous one.
   clock are sent to the JX-10 at once, on a channel of their own if needed. The SysEx and NRPN parameter messages of a controller
   change the sound, the window and the JX-10.
 - About window, from the menu "Help" of the standalone program and from the end of the menu of the connection state: version,
-  addresses, licence, and the list of the third-party components.
+  addresses, licence, and the list of the third-party components. It names the Vecoven 3.x firmware.
 - Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
 - Icon of the standalone program.
 - Archives for Windows, macOS (Apple silicon) and Linux, with the plugin and the program, in the releases of GitHub.

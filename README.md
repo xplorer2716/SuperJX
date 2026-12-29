@@ -95,8 +95,9 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 
 1. Connect the MIDI IN and the MIDI OUT of the JX-10 to your interface. In its MIDI menus, our trials had `17 TONE CC`,
    `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.
-2. Start SuperJX. Choose the input, the output and the control channel, which must be the one of the JX-10. They are in the
+2. Start SuperJX. Choose the control channel, which must be the one of the JX-10, then the input and the output. They are in the
    MIDI lines at the top right, and in the menu "MIDI" of the standalone program.
+   Once both ports are open, SuperJX loads the Patch A1 of the JX-10: write an edited sound into its memory first.
 3. Choose the transport: SysEx carries everything. NRPN is for a connection that lets no SysEx through, and carries the Tones only;
    what is then not sent is written on the main display.
 4. Move a control. The main display shows the parameter and its value.
