@@ -444,7 +444,7 @@ TASK-GUI-017|247-258|Done|Offer the delay in the connection menu
 TASK-GUI-018|259-270|Done|Align the labels of the connection menu
 TASK-GUI-019|271-282|Done|Remove the capitals of the menu titles
 TASK-GUI-020|283-294|Done|Name the firmware in the About window
-TASK-GUI-021|295-305|In Progress|Show help texts on the captions
+TASK-GUI-021|295-305|Done|Show help texts on the captions
 @agnos-process/3.plan/PLAN-IDX-001-fact-index.md
 PLAN-IDX-001|1-90||Source fact index
 TASK-IDX-001|15-30|Done|Build fact registry core

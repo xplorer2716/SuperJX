@@ -294,12 +294,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-GUI-021: Show help texts on the captions
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Help text of each parameter in the description file, with its facts; one component that shows them after 1 second, on the captions, the displays and the commands; its look from the design system.
 - **Requirement refs**: RQ-GUI-024, RQ-PRM-007
 - **ADR refs**: ADR-GUI-001 (DEC-GUI-012), ADR-PRM-001, ADR-DSN-001
 - **Acceptance Criteria**: those of RQ-GUI-024 and RQ-PRM-007.
 - **Dependencies**: None
 - **Assignee**: AI, the texts being read by the owner
-- **Verification**: The 4 tests of the window fail when the code is disabled; `plugin` 424 of 424 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Text looked at in the component sheet. Left for the owner: the texts with a real pointer, in the standalone program and in a host.
+- **Verification**: The 4 tests of the window fail when the code is disabled; `plugin` 424 of 424 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Text looked at in the component sheet. 2026-12-29: the owner reports the trial of the texts correct.
 - **Assumptions**: The titles of the sections, such as VCF, have no text.
