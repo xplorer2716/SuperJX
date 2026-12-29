@@ -115,8 +115,10 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
 
 ### In a VST3 host
 
-SuperJX opens the MIDI ports of the JX-10 itself: its SysEx messages do not go through the host. The host sees the controls that you
-move in the window of SuperJX, and lists all the parameters, so that you can automate them.
+Not every host passes SysEx messages: Cubase does, FL Studio does not. So as not to depend on it, SuperJX opens the MIDI ports of the
+JX-10 itself, whatever the host, and exchanges its messages with the JX-10 directly.
+
+The host sees the controls that you move in the window of SuperJX, and lists all the parameters, so that you can automate them.
 
 **FL Studio**: in its MIDI settings, turn off the ports that you choose in SuperJX. SuperJX then talks to the JX-10 directly, and FL Studio
 does not intercept the messages. This setup is for FL Studio only.
