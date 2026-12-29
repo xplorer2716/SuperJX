@@ -256,16 +256,19 @@ void ControlLookAndFeel::drawKey(juce::Graphics& g, Rectangle area, const KeyFig
         g.setFont(fonts->labelStrong());
     else
         g.setFont(fonts->caption(fonts->captionSizeFitting(figure.text, room.getWidth()).value_or(design::typeCaptionMinimum)));
-    if (figure.afterArrow.isEmpty())
+    if (figure.afterArrow.isEmpty() && !figure.isArrowAlone)
     {
         g.drawText(figure.text, room, juce::Justification::centred, false);
         return;
     }
     // The arrow is as wide and as high as the space between two controls
     const auto arrow = circleIn(cap, design::spaceDefault);
-    g.drawText(figure.text, room.withRight(arrow.getX() - design::spaceTight), juce::Justification::centredRight, false);
-    g.drawText(figure.afterArrow, room.withLeft(arrow.getRight() + design::spaceTight), juce::Justification::centredLeft,
-               false);
+    if (!figure.isArrowAlone)
+    {
+        g.drawText(figure.text, room.withRight(arrow.getX() - design::spaceTight), juce::Justification::centredRight, false);
+        g.drawText(figure.afterArrow, room.withLeft(arrow.getRight() + design::spaceTight), juce::Justification::centredLeft,
+                   false);
+    }
     juce::Path path;
     const float base = figure.isArrowLeft ? arrow.getRight() : arrow.getX();
     const float tip = figure.isArrowLeft ? arrow.getX() : arrow.getRight();

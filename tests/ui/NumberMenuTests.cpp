@@ -5,12 +5,14 @@
 #include "editor/SoundMessages.hpp"
 #include "plugin/MidiSettings.hpp"
 #include "plugin/ProjectState.hpp"
+#include "plugin/ui/Colours.hpp"
 #include "plugin/ui/NumberMenu.hpp"
 #include "plugin/ui/SoundText.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 
+#include <algorithm>
 #include <chrono>
 #include <functional>
 #include <optional>
@@ -570,18 +572,39 @@ SCENARIO("The keys of the steps look like those of the copies", "[RQ-SYC-008][RQ
 {
     GIVEN("the strip of commands")
     {
-        const WindowBench bench;
+        WindowBench bench;
         auto& strip = bench.canvas().commands();
         const auto up = strip.stepKey(StepWay::up).getBounds();
         const auto down = strip.stepKey(StepWay::down).getBounds();
         const auto copy = strip.copyKey(Target::toneA).getBounds();
-        THEN("they have the same size and the same column, UP above DOWN, and both above the copies")
+        THEN("they are side by side in the strip, DOWN on the left, above the copies and as high as them")
         {
-            CHECK(up.withPosition(0, 0) == copy.withPosition(0, 0));
-            CHECK(down.withPosition(0, 0) == copy.withPosition(0, 0));
-            CHECK(up.getX() == copy.getX());
-            CHECK(up.getBottom() < down.getY());
-            CHECK(down.getBottom() < copy.getY());
+            CHECK(down.getY() == up.getY());
+            CHECK(down.getRight() < up.getX());
+            CHECK(down.getX() == strip.getWidth() - up.getRight());
+            CHECK(strip.getLocalBounds().contains(down.getUnion(up)));
+            CHECK(up.getHeight() == copy.getHeight());
+            CHECK(up.getBottom() < copy.getY());
+            CHECK(std::min(up.getWidth(), up.getHeight()) >= static_cast<int>(design::sizeTargetMinimum));
+        }
+        THEN("the arrow of DOWN points left and that of UP points right, in the colour of the copies")
+        {
+            // Rows of the colour on each side of the middle of a key: the base of a triangle has more of them
+            const auto coloured = [](KeyButton& key, int side)
+            {
+                constexpr float scale = 4;
+                const auto image = key.createComponentSnapshot(key.getLocalBounds(), true, scale);
+                const int x = image.getWidth() / 2 + side * (static_cast<int>(design::spaceDefault * scale) / 2 - 2);
+                int found = 0;
+                for (int y = 0; y < image.getHeight(); ++y)
+                    found += image.getPixelAt(x, y) == toJuce(design::accentTransfer) ? 1 : 0;
+                return found;
+            };
+            bench.receive(pgr(Target::patch, 7));
+            auto& downKey = strip.stepKey(StepWay::down);
+            auto& upKey = strip.stepKey(StepWay::up);
+            CHECK(coloured(downKey, 1) > coloured(downKey, -1));
+            CHECK(coloured(upKey, -1) > coloured(upKey, 1));
         }
         THEN("the titles are on the lines of those of the first three rows")
         {

@@ -109,7 +109,7 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
 - **Load another Patch or Tone**: click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX
   asks before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of the answer of the
   JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
-- **Go through the Patches**: "UP" and "DOWN", between the Tones, load the next and the previous Patch, from A1 to H8. If the number is `--`,
+- **Go through the Patches**: "DOWN" and "UP", between the Tones, load the previous and the next Patch, from A1 to H8. If the number is `--`,
   they load A1.
 - **Rename the Patch or a Tone**: double-click on its name, type, then press Enter. Escape gives up, and so does loading another sound
   before Enter. Names need SysEx.

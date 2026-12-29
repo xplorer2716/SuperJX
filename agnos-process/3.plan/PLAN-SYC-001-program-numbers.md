@@ -125,12 +125,12 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-SYC-010: Place the step keys side by side
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: DOWN on the left and UP on the right, on one line, with the arrow of the copy keys inside and the caption above. Asked by the owner on 2026-12-29.
 - **Requirement refs**: RQ-SYC-008, RQ-DSN-005, RQ-DSN-012
 - **ADR refs**: ADR-DSN-001
 - **Acceptance Criteria**: that of RQ-SYC-008 on the drawing.
 - **Dependencies**: TASK-SYC-008
 - **Assignee**: AI
-- **Verification**: None yet
+- **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: captions and keys are on the lines of those of the first row.
 - **Assumptions**: Width of the on/off keys (`size.toggleWidth`), so that both fit in the strip, and height of the copy keys. Captions on the line of those of the first row.

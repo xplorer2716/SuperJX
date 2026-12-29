@@ -5,8 +5,6 @@
 #include "plugin/ui/CopyMenu.hpp"
 #include "plugin/ui/NumberMenu.hpp"
 
-#include <utility>
-
 namespace superjx::plugin::ui
 {
 
@@ -38,10 +36,12 @@ KeyFigure copyFigure(Target source)
     return {"B", "A", design::accentTransfer, LightPlace::none, false, true, source == Target::toneA};
 }
 
-/// Key of a step, which looks like that of a copy (RQ-SYC-008).
-KeyFigure stepFigure(const char* label)
+/// Key of a step, with the arrow of a copy alone (RQ-SYC-008).
+KeyFigure stepFigure(const char* label, bool isLeft)
 {
-    return {label, {}, design::accentTransfer, LightPlace::none, false, true};
+    KeyFigure figure{label, {}, design::accentTransfer, LightPlace::none, false, true, isLeft};
+    figure.isArrowAlone = true;
+    return figure;
 }
 
 /// Title in the middle of a line at a height of the strip (RQ-GUI-005, RQ-GUI-006).
@@ -55,16 +55,16 @@ juce::Rectangle<float> titleArea(float y)
 
 // RQ-GUI-005, RQ-GUI-006, RQ-SYC-008, section 2.3 of FTR-DSN-001
 CommandStrip::CommandStrip(SessionRelay& sessionRelay)
-    : relay(sessionRelay), stepUp(stepFigure(upLabel)), stepDown(stepFigure(downLabel)), copyFromA(copyFigure(Target::toneA)), copyFromB(copyFigure(Target::toneB)),
+    : relay(sessionRelay), stepUp(stepFigure(upLabel, false)), stepDown(stepFigure(downLabel, true)), copyFromA(copyFigure(Target::toneA)), copyFromB(copyFigure(Target::toneB)),
       link({linkLabel, {}, design::accentTransfer, LightPlace::above, sessionRelay.session().isLinked(), true})
 {
     setBounds(units(design::spaceLoose + design::layoutColumnWidth + design::spaceDefault), units(design::layoutHeaderHeight),
               units(design::layoutCommandWidth),
               units(design::canvasHeight - design::layoutPatchHeight - design::layoutHeaderHeight));
-    placeKey(stepUp, design::layoutStepOffset, 0, [this] { step(StepWay::up); });
-    placeKey(stepDown, design::layoutStepOffset, 1, [this] { step(StepWay::down); });
-    placeKey(copyFromA, design::layoutCopyOffset, 0, [this] { askForCopy(copyFromA, Target::toneA); });
-    placeKey(copyFromB, design::layoutCopyOffset, 1, [this] { askForCopy(copyFromB, Target::toneB); });
+    placeStepKey(stepDown, StepWay::down);
+    placeStepKey(stepUp, StepWay::up);
+    placeCopyKey(copyFromA, Target::toneA, 0);
+    placeCopyKey(copyFromB, Target::toneB, 1);
 
     // The light is above the frame, which the area of the key exceeds by an edge on each side
     const int width = units(design::sizeCommandKeyWidth + 2 * design::strokeBorder);
@@ -97,10 +97,11 @@ KeyButton& CommandStrip::stepKey(StepWay way) noexcept
 void CommandStrip::refreshSteps()
 {
     const bool isOutputOpen = relay.portState(editor::PortDirection::output).status == PortStatus::open;
-    const bool wasAvailable = isStepAvailable();
+    const bool wasUp = stepUp.isEnabled();
+    const bool wasDown = stepDown.isEnabled();
     stepUp.setEnabled(isOutputOpen && numberAfter(StepWay::up).has_value());
     stepDown.setEnabled(isOutputOpen && numberAfter(StepWay::down).has_value());
-    if (isStepAvailable() != wasAvailable) // the title
+    if (stepUp.isEnabled() != wasUp || stepDown.isEnabled() != wasDown) // the title and the captions
         repaint();
 }
 
@@ -118,19 +119,37 @@ void CommandStrip::refreshAvailability()
 void CommandStrip::paint(juce::Graphics& g)
 {
     look->drawSectionTitle(g, stepTitle, titleArea(design::layoutStepOffset), isStepAvailable());
+    for (const auto* const key : {&stepDown, &stepUp})
+    {
+        const auto area = key->getBounds().toFloat();
+        look->drawCaption(g, key->getName(), area.withY(area.getY() - design::spaceLoose).withHeight(design::spaceLoose), key->isEnabled());
+    }
     look->drawSectionTitle(g, copyTitle, titleArea(design::layoutCopyOffset), copyFromA.isEnabled());
     look->drawSectionTitle(g, linkTitle, titleArea(design::layoutLinkOffset), true);
 }
 
-// RQ-GUI-006, RQ-SYC-008, section 2.3 of FTR-DSN-001
-void CommandStrip::placeKey(KeyButton& key, float titleOffset, int position, std::function<void()> action)
+// RQ-SYC-008, section 2.3 of FTR-DSN-001: on each side of the middle, on the line of the controls of the first row
+void CommandStrip::placeStepKey(KeyButton& key, StepWay way)
+{
+    const int width = units(design::sizeToggleWidth);
+    const int gap = units(design::spaceTight);
+    const int left = (getWidth() - 2 * width - gap) / 2;
+    key.setBounds(way == StepWay::down ? left : left + width + gap,
+                  units(design::layoutStepOffset + design::layoutControlOffset - design::layoutTitleOffset), width,
+                  units(design::sizeCopyKeyHeight));
+    key.onClick = [this, way] { step(way); };
+    addAndMakeVisible(key);
+}
+
+// RQ-GUI-006, section 2.3 of FTR-DSN-001
+void CommandStrip::placeCopyKey(KeyButton& key, Target source, int position)
 {
     const int width = units(design::sizeCommandKeyWidth);
     const int height = units(design::sizeCopyKeyHeight);
     key.setBounds((getWidth() - width) / 2,
-                  units(titleOffset + design::layoutCopyKeyOffset) + position * (height + units(design::spaceDefault)),
+                  units(design::layoutCopyOffset + design::layoutCopyKeyOffset) + position * (height + units(design::spaceDefault)),
                   width, height);
-    key.onClick = std::move(action);
+    key.onClick = [this, &key, source] { askForCopy(key, source); };
     addAndMakeVisible(key);
 }
 

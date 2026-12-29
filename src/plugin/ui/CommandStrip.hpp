@@ -4,7 +4,6 @@
 #include "plugin/SessionRelay.hpp"
 #include "plugin/ui/Controls.hpp"
 
-#include <functional>
 #include <optional>
 
 namespace superjx::plugin::ui
@@ -40,7 +39,8 @@ public:
     void paint(juce::Graphics& g) override;
 
 private:
-    void placeKey(KeyButton& key, float titleOffset, int position, std::function<void()> action);
+    void placeStepKey(KeyButton& key, StepWay way);
+    void placeCopyKey(KeyButton& key, editor::Target source, int position);
     [[nodiscard]] bool isStepAvailable() const;
     [[nodiscard]] std::optional<int> numberAfter(StepWay way) const;
     void step(StepWay way);

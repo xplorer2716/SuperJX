@@ -1025,7 +1025,7 @@ Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC
 | **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
 | **RQ-SYC-008** Patch change by step | — | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp` | `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-009** First Patch once both ports are open | — | `plugin/SessionRelay.cpp` | `plugin/SessionRelayTests.cpp`, `ui/WindowBench.cpp` |
+| **RQ-SYC-009** First Patch once both ports are open | — | `plugin/SessionRelay.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/WindowBench.cpp` |
 
 </details>
 
