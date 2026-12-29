@@ -196,7 +196,7 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel, the delay between messages among those of RQ-STA-016 and, in the standalone application, the controller input, and to open the About window (RQ-GUI-022).
+- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel, the delay between messages among those of RQ-STA-016, the confirmation of RQ-SYC-006 and, in the standalone application, the controller input, and to open the About window (RQ-GUI-022).
 - **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them. The delay was asked by the owner on 2026-12-29: the plugin has no menu bar, hence no other place to choose it. The labels are those of the menu bar, without capitals, at the request of the owner on 2026-12-29.
 - **Priority**: Must
 - **Acceptance Criteria**:

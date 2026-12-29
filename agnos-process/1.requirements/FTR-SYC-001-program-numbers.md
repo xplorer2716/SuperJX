@@ -90,11 +90,12 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
 ### RQ-SYC-006: Choice of the confirmation
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user chooses "Confirm the loss of edits" in a list of numbers or in the menu Options of the standalone application, SuperJX SHALL turn the confirmation on or off and keep this choice with the MIDI settings.
-- **Rationale**: Asked by the owner on 2026-12-28; it is on at first. The plugin has no menu bar (RQ-STA-018), so that the entry is in the lists of numbers too. The MIDI settings are kept in the settings file of the application (RQ-STA-003) or in the project (RQ-DAW-007). A file or a project of an earlier version does not hold this choice.
+- **Statement**: WHEN the user chooses "Confirm the loss of edits" in a list of numbers, in the menu of the connection state or in the menu Options of the standalone application, SuperJX SHALL turn the confirmation on or off and keep this choice with the MIDI settings.
+- **Rationale**: Asked by the owner on 2026-12-28; it is on at first. The plugin has no menu bar (RQ-STA-018), so that the entry is in the lists of numbers too, and, asked by the owner on 2026-12-30, in the menu of the connection state, where the other settings are. The MIDI settings are kept in the settings file of the application (RQ-STA-003) or in the project (RQ-DAW-007). A file or a project of an earlier version does not hold this choice.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a first start, When a list of numbers is opened, Then this entry is ticked.
+  - Given a first start, When a list of numbers or the menu of the connection state is opened, Then this entry is ticked.
+  - Given the plugin, When the entry of the menu of the connection state is chosen, Then the confirmation is off, and the entry is ticked neither there nor in the lists of numbers.
   - Given the confirmation turned off, When a number is chosen after an edit, Then it is sent without a question.
   - Given the confirmation turned off, When the application is closed then started, or the project saved then loaded, Then it is off.
   - Given a file or a project without this choice, When it is read, Then it is accepted and the confirmation is on.

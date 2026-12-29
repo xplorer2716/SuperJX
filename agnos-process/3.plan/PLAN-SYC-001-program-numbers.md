@@ -134,3 +134,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 1 test seen failing before the code, then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Picture of the README made again and looked at: captions and keys are on the lines of those of the first row.
 - **Assumptions**: Width of the on/off keys (`size.toggleWidth`), so that both fit in the strip, and height of the copy keys. Captions on the line of those of the first row.
+
+### TASK-SYC-011: Offer the confirmation in the connection menu
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: Entry "Confirm the loss of edits" in the menu of the connection state, the same as in the lists of numbers and in the menu Options. Asked by the owner on 2026-12-30.
+- **Requirement refs**: RQ-SYC-006, RQ-SYC-005, RQ-GUI-014
+- **ADR refs**: ADR-SYC-001 (DEC-SYC-005), ADR-GUI-001 (DEC-GUI-005)
+- **Acceptance Criteria**: those of RQ-SYC-006 on this menu.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: None yet
+- **Assumptions**: The entry is below the delay between messages, in both modes. The user manual, being read by the owner, is completed afterwards.

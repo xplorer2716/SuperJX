@@ -147,5 +147,5 @@ This plan implements the tasks in the format specified below.
 - **Acceptance Criteria**: those of RQ-DAW-018 to RQ-DAW-020.
 - **Dependencies**: TASK-DAW-003
 - **Assignee**: AI, except the trial in FL Studio and Cubase with the JX-10 (owner)
-- **Verification**: 7 tests seen failing before the code, then `plugin` 432 of 432, VST3 validator included, and clean copy of `core` 231 of 231, none skipped. The first run of the copy failed one test of a real delay (RQ-STA-015) while the plugin was being compiled; alone, it passed 15 times. `check_document.py`: no fault. Left for the owner: FL Studio and Cubase with the JX-10.
+- **Verification**: 7 tests seen failing before the code, then `plugin` 432 of 432, VST3 validator included, and clean copy of `core` 231 of 231, none skipped. The first run of the copy failed one test of a real delay (RQ-STA-015) while the plugin was being compiled; alone, it passed 15 times. `check_document.py`: no fault. 2026-12-30: the owner reports that the plugin plays the JX-10 with what it is given. Not reported yet: the pedal and the pitch bend, and the names of the hosts tried.
 - **Assumptions**: The program changes of the host are not sent. The control channel is used, as by the controller input at first.
