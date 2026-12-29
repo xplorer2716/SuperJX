@@ -27,7 +27,9 @@ class Source(unittest.TestCase):
     def test_given_the_manual_then_its_pictures_and_links_exist(self):
         """RQ-DOC-010"""
         build_manual.check_links(self.text)
-        self.assertGreaterEqual(len(build_manual.pictures_of(self.text, FOLDER, ROOT)), 5)
+        text = build_manual.with_markdown_pictures(self.text)
+        self.assertNotIn("<img", text)
+        self.assertEqual(9, len(build_manual.pictures_of(text, FOLDER, ROOT)))
 
     def test_given_a_text_of_the_interface_then_the_program_has_it(self):
         """RQ-DOC-009"""
@@ -77,6 +79,11 @@ class Faults(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             with self.assertRaisesRegex(build_manual.ManualError, "images/none.svg"):
                 build_manual.pictures_of("![Nothing](images/none.svg)", FOLDER, pathlib.Path(root))
+
+    def test_given_a_picture_with_a_width_then_the_pdf_has_it_too(self):
+        """RQ-DOC-010"""
+        self.assertEqual("![A menu](images/menu.png)",
+                         build_manual.with_markdown_pictures('<img alt="A menu" src="images/menu.png" width="300">'))
 
     def test_given_a_link_to_a_missing_chapter_then_it_is_named(self):
         """RQ-DOC-010"""

@@ -36,6 +36,8 @@ INDEX = {
     "WRITE": r"\*\*WRITE\*\*",
 }
 PICTURE = re.compile(r"!\[[^\]]*\]\(([^)\s]+)\)")
+# Form of a picture whose width on GitHub is chosen; the PDF has its own widths
+SIZED_PICTURE = re.compile(r'<img alt="([^"]*)" src="([^"\s]+)" width="\d+">')
 CHAPTER_LINK = re.compile(r"\]\(#([^)\s]+)\)")
 # What comes before the text of a line: the sign of a list, or the edge of a row
 LINE_START = re.compile(r"\s*(?:[-*] +|\d+\. +|\| *|: +)?")
@@ -50,6 +52,11 @@ def anchor_of(heading: str) -> str:
     """Name that GitHub and Pandoc give to a heading (RQ-DOC-010)."""
     kept = re.sub(r"[^\w\s-]", "", heading.strip().lower())
     return re.sub(r"\s", "-", kept)
+
+
+def with_markdown_pictures(text: str) -> str:
+    """The same text whose pictures are all in Markdown, as Pandoc puts them into the PDF (RQ-DOC-010)."""
+    return SIZED_PICTURE.sub(r"![\1](\2)", text)
 
 
 def pictures_of(text: str, folder: pathlib.PurePosixPath, root: pathlib.Path) -> list[pathlib.PurePosixPath]:
@@ -124,7 +131,7 @@ def build(version: str, output: pathlib.Path, root: pathlib.Path = ROOT) -> None
     import pypandoc
     import typst
 
-    text = (root / SOURCE).read_text(encoding="utf-8")
+    text = with_markdown_pictures((root / SOURCE).read_text(encoding="utf-8"))
     check_links(text)
     pictures = pictures_of(text, SOURCE.parent, root)
     body = pypandoc.convert_text(with_index_marks(with_root_pictures(without_title(text), SOURCE.parent, root)), "typst", format="markdown-smart",

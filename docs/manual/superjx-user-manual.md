@@ -7,7 +7,7 @@
 SuperJX is an editor for the Roland Super JX-10 with the Vecoven 3.x firmware. It shows the whole sound of the synthesizer in one
 window. You move a slider with the mouse, and the JX-10 follows. You change something on the JX-10, and the window follows.
 
-![The window of SuperJX: the Lower Tone on the left, the Upper Tone on the right, the Patch below](../images/superjx-window.jpg)
+<img alt="The window of SuperJX: the Lower Tone on the left, the Upper Tone on the right, the Patch below" src="../images/superjx-window.jpg" width="720">
 
 With SuperJX, you can:
 
@@ -200,12 +200,12 @@ JX-10 does not listen.
 As soon as both ports are open, SuperJX loads the Patch A1 of the JX-10, and the window shows its sound. **If you have an edited sound on
 the JX-10 that you want to keep, write it into its memory first.**
 
-![The MIDI lines, at the top right of the window, once the three ports are chosen](images/midi-lines.png)
+<img alt="The MIDI lines, at the top right of the window, once the three ports are chosen" src="images/midi-lines.png" width="328">
 
 The MIDI lines at the top right show your ports: **IN** is the Input, **OUT** the Output, and **CTRL** the Controller input. A light in front of each one brightens when a message passes. You can also click these
 lines to choose the ports: a tick shows the port in use.
 
-![The menu of the MIDI lines in the standalone program: the JX-10 is on the Babyface, the ReMOTE SL plays](images/menu-standalone.png)
+<img alt="The menu of the MIDI lines in the standalone program: the JX-10 is on the Babyface, the ReMOTE SL plays" src="images/menu-standalone.png" width="357">
 
 SuperJX remembers your choices for the next start. It then opens the same ports but loads nothing: press **UP** or **DOWN**, or choose
 a Patch, to fill the window.
@@ -217,7 +217,7 @@ a Patch, to fill the window.
 3. Leave **Playing channel** on "Same as control channel".
 4. Click **OK**, then play: the JX-10 sounds.
 
-![The settings of the standalone program, with the ReMOTE SL as Controller input](images/settings.png)
+<img alt="The settings of the standalone program, with the ReMOTE SL as Controller input" src="images/settings.png" width="656">
 
 If your controller has knobs, the table of the same window links each parameter to a knob: choose the number of the knob, called CC, on the
 line of the parameter.
@@ -241,7 +241,7 @@ leave these two ports alone. If it uses them, SuperJX shows **FAILED** in the MI
 4. Choose the **Control channel** first, then the **Output** and the **Input** of the JX-10.
 5. Play on the track: the JX-10 sounds.
 
-![The menu of the MIDI lines in the plugin: there is no Controller input](images/menu-plugin.png)
+<img alt="The menu of the MIDI lines in the plugin: there is no Controller input" src="images/menu-plugin.png" width="344">
 
 Your ports are saved with your project, together with the whole sound. When you open the project again, SuperJX sends this sound to
 the JX-10. It does not change the memory of the JX-10.
@@ -326,7 +326,7 @@ replaced. To write to another place, choose WRITE PATCH, WRITE UPPER or WRITE LO
 | **No input**, **No output** | No port is chosen | Click the line and choose one |
 | **FAILED** | The port cannot be used | Click the line: the menu may tell why. See below |
 
-![Both ports have failed: another program uses them](images/ports-failed.png)
+<img alt="Both ports have failed: another program uses them" src="images/ports-failed.png" width="328">
 
 The reason can be:
 
