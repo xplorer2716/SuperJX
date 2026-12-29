@@ -421,8 +421,8 @@ TASK-DOC-003|27-38|Done|Build the document tools
 TASK-DOC-004|39-49|Done|Correct the defects found by the verification
 @agnos-process/3.plan/PLAN-DOC-003-user-manual.md
 PLAN-DOC-003|1-51||User manual
-TASK-DOC-011|17-28|In Progress|Write the user manual
-TASK-DOC-012|29-40|In Progress|Make the PDF of the manual
+TASK-DOC-011|17-28|Done|Write the user manual
+TASK-DOC-012|29-40|Done|Make the PDF of the manual
 TASK-CIN-008|41-51|Not Started|Deliver the manual
 @agnos-process/3.plan/PLAN-DSN-001-design-system.md
 PLAN-DSN-001|1-265||Design system tokens with drawn components

@@ -37,9 +37,9 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 ## State of the project
 
 - **Windows**: main target, tested with a real JX-10: choice of the Patch and of the Tones, and changes in both directions.
-- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10. No other host was tried.
+- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10, playing from a track included. In Cubase, the window and
+  the automation were tried.
 - **macOS and Linux**: built and checked by the automatic tests at each change, but not tried with a MIDI device.
-- **Releases**: none yet, see [Installation](#installation).
 
 ## Installation
 
@@ -48,7 +48,7 @@ You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected
 ### Download
 
 The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
-standalone program. There is none yet: until the first one, [build SuperJX from its source code](#build).
+standalone program. You can also [build SuperJX from its source code](#build).
 
 1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
 2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
@@ -92,6 +92,8 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 - `VST3/` holds `SuperJX.vst3`. Install it as [above](#download).
 
 ## Use
+
+The [user manual](docs/manual/superjx-user-manual.md) explains the installation and the MIDI ports step by step. In short:
 
 1. Connect the MIDI IN and the MIDI OUT of the JX-10 to your interface. In its MIDI menus, our trials had `17 TONE CC`,
    `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.

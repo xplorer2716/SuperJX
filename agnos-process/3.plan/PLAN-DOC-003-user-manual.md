@@ -16,26 +16,26 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DOC-011: Write the user manual
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Text of the manual and its drawings. Pictures of the choice of the ports, made by a tool without a pointer nor a MIDI device, title and index: asked by the owner on 2026-12-30, after reading it. The README no longer says that there is no release.
 - **Requirement refs**: RQ-DOC-009, RQ-DOC-001
 - **ADR refs**: ADR-DOC-002 (DEC-DOC-006)
 - **Acceptance Criteria**: those of RQ-DOC-009.
 - **Dependencies**: TASK-DAW-008 for the chapter of the plugin
 - **Assignee**: AI, the text being read by the owner
-- **Verification**: None yet
+- **Verification**: Read by the owner on 2026-12-30, before the title, the pictures of the ports, the table of their names and the index were added. The main texts of the interface that it quotes are found in the source code by a test. Pictures made by `superjx_manual_pictures`, with the names that Windows gives to the devices of the owner. Not verified: the menus of FL Studio and of Cubase, written without these programs, and the steps for macOS and Linux beyond those of the release notes.
 - **Assumptions**: None
 
 ### TASK-DOC-012: Make the PDF of the manual
 - **Tier**: L
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Command that makes the PDF, its template and its tests.
 - **Requirement refs**: RQ-DOC-010
 - **ADR refs**: ADR-DOC-002
 - **Acceptance Criteria**: those of RQ-DOC-010.
 - **Dependencies**: None
 - **Assignee**: AI
-- **Verification**: None yet
+- **Verification**: 9 tests of the source, the pictures, the links, the marks and the refusals; `plugin` 435 of 435 and clean copy of `core` 232 of 232, none skipped. PDF of 15 pages made on Windows and looked at, before a last sentence was changed on page 4. Each of the 101 references of the index leads to a page that has its word. A picture removed on purpose: named, exit code 1. macOS and Linux: not tried yet, seen with TASK-CIN-008.
 - **Assumptions**: A4 pages.
 
 ### TASK-CIN-008: Deliver the manual
