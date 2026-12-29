@@ -113,3 +113,20 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
   - Given a cut answer, When a parameter is edited, a Tone chosen, the whole sound sent, or another Patch chosen in the window, on the panel or by the controller within the 500 ms, before or after the beginning of the answer, Then the first Patch is not sent again.
   - Given a Patch chosen on the panel or by the controller, When the answer is cut, Then nothing is sent again.
 - **Dependencies**: RQ-SYC-002, RQ-SYC-005, RQ-MID-013, ADR-SYC-001
+
+### RQ-SYC-008: Patch change by step
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses the key "UP" or "DOWN" of the group PATCH, SuperJX SHALL choose the next or the previous Patch between A1 and H8, or A1 if the number is not known, in the same way as a choice in the list of RQ-SYC-002.
+- **Rationale**: Asked by the owner on 2026-12-29. The program change counts the 64 Patches of the internal memory from 0, A1, to 63, H8 (FACT-VEC-193, FACT-HWT-203). The group is at the top of the strip of commands, above COPY, and its keys look like the copy keys; the main display already shows the number, so the group does not. A1 for an unknown number is the choice of the owner: the keys work from the start, but the first press replaces the sound of the JX-10. An edited sound is confirmed first (RQ-SYC-005).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given control channel 1 and the Patch A8, When "UP" is pressed, Then `C0 08` leaves and the display holds `B1`; and when "DOWN" is then pressed, Then `C0 07` leaves and the display holds `A8`.
+  - Given the Patch H8, When the keys are read, Then "UP" is greyed and sends nothing; and the same for "DOWN" with the Patch A1.
+  - Given an unknown number, When "UP" or "DOWN" is pressed, Then `C0 00` leaves and the display holds `A1`.
+  - Given the Patch A1, When "UP" is pressed three times before any answer of the JX-10, Then the display holds `A4`.
+  - Given an edited sound and the confirmation on, When a key is pressed, Then the question of RQ-SYC-005 is shown and nothing is sent; when the user accepts, Then the Patch is chosen; and when the user refuses, Then nothing changes.
+  - Given no open output, When the keys are read, Then both are greyed; and given NRPN chosen with an open output, Then they can be pressed.
+  - Given a Patch chosen in the list, on the JX-10 or by the controller, When a key is pressed, Then the step starts from this Patch.
+  - Given the window, When it is drawn, Then the titles PATCH, COPY and LINK are on the lines of the titles of the first three rows of the Tones, and the keys have the size and the colour of the copy keys.
+- **Dependencies**: RQ-SYC-001, RQ-SYC-002, RQ-SYC-004, RQ-SYC-005, RQ-SYC-006, RQ-GUI-006, RQ-DSN-005, RQ-DSN-012, ADR-SYC-001, ADR-DSN-001

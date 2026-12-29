@@ -5,7 +5,7 @@ Numbers of the Patch and of both Tones shown and chosen in the window, and follo
 of the owner, made first. The owner gave the choices on 2026-12-28, then asked for the work to go on without waiting for an approval.
 
 ## References
-- **Requirements**: RQ-SYC-001 to RQ-SYC-007
+- **Requirements**: RQ-SYC-001 to RQ-SYC-008
 - **ADRs**: ADR-SYC-001, ADR-STA-002, ADR-MID-001, ADR-GUI-001, ADR-DSN-001
 
 This plan implements the tasks in the format specified below.
@@ -98,3 +98,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: Before the code, the new scenario of the window failed for the three displays (9 assertions); that of the session already passed: with the Enter key, the name received was shown. After it, `ctest` core 217 of 217, also in a clean copy; plugin 385 of 385; none skipped. JX-10, 2026-12-28: the owner repeated the fault with the corrected program and reports that the name received is shown.
 - **Assumptions**: The typed text is given up, as with Escape: it was meant for the earlier sound. A name alone received during the entry does not close it, as before.
+
+### TASK-SYC-008: Add the Patch step keys
+- **Tier**: M
+- **Status**: In Progress
+- **Description**: Group PATCH with the keys UP and DOWN at the top of the strip of commands. COPY and LINK go down to make room. New token `layout.stepOffset` 61; `layout.copyOffset` goes from 141 to 207 and `layout.linkOffset` from 291 to 353, the lines of the titles of the rows. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-SYC-008, RQ-SYC-002, RQ-SYC-005, RQ-DSN-005, RQ-DSN-012
+- **ADR refs**: ADR-SYC-001, ADR-DSN-001, ADR-GUI-001 (DEC-GUI-005)
+- **Acceptance Criteria**: those of RQ-SYC-008.
+- **Dependencies**: None
+- **Assignee**: AI, except the trial on the JX-10 (owner)
+- **Verification**: None yet
+- **Assumptions**: UP goes to the next number, as A1 to A2. A key that can do nothing is greyed, as the other unavailable keys. The picture of the README is made again.
