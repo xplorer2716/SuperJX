@@ -19,6 +19,9 @@ public:
     ValueSlider(const ControlPlace& place, int minimum, int maximum);
     ~ValueSlider() override;
 
+    /// Area of the caption, above the slider.
+    [[nodiscard]] juce::Rectangle<int> captionArea() const;
+
     void paint(juce::Graphics& g) override;
     void mouseDown(const juce::MouseEvent& event) override;
     void focusGained(FocusChangeType cause) override;
@@ -64,6 +67,9 @@ public:
     [[nodiscard]] int shownStep() const noexcept;
 
     [[nodiscard]] const std::vector<std::unique_ptr<KeyButton>>& keys() const noexcept;
+
+    /// Area of the caption: above the keys, or the whole key that holds its own.
+    [[nodiscard]] juce::Rectangle<int> captionArea() const;
 
     /// Told of the step that the user chooses. The light changes with show() only.
     std::function<void(int step)> onChoice;

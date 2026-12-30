@@ -123,6 +123,14 @@ SCENARIO("The About window tells the version, the author, the address and the li
                 }
             }
         }
+        THEN("the firmware is named below the wordmark, smaller than the line above it")
+        {
+            auto& firmware = child<juce::Label>(view, "firmware");
+            CHECK(firmware.getText() == "for Vecoven 3.x firmware");
+            CHECK(firmware.getFont().getHeightInPoints() == design::typeWordmarkNote);
+            CHECK(design::typeWordmarkNote < design::typeLabel);
+            CHECK(firmware.getBottom() <= child<juce::Label>(view, "version").getY());
+        }
         THEN("no part covers another")
         {
             const auto& parts = view.getChildren();
@@ -140,7 +148,7 @@ SCENARIO("The About window tells the version, the author, the address and the li
                 drawWordmark(g, {design::spaceLoose, design::spaceLoose});
             }
             int different = 0;
-            const int bottom = child<juce::Label>(view, "version").getY();
+            const int bottom = child<juce::Label>(view, "firmware").getY();
             for (int y = 0; y < bottom; ++y)
                 for (int x = 0; x < shown.getWidth(); ++x)
                     different += shown.getPixelAt(x, y) == expected.getPixelAt(x, y) ? 0 : 1;

@@ -55,8 +55,11 @@ SCENARIO("The settings of both sides are accepted together", "[RQ-STA-001][RQ-ST
         WHEN("the settings are accepted")
         {
             REQUIRE(bench.relay->accept(Bench::midiSettings(), Bench::controllerSettings()));
+            REQUIRE(bench.ports.waitUntilSent(output.identifier, 2, timeLimit)); // the first Patch, after the held notes (RQ-SYC-009, RQ-STA-012)
             THEN("the three ports are open, everything is used, and one choice is told")
             {
+                CHECK(bench.ports.sent(output.identifier).at(0) == midi::Bytes{0xB2, 123, 0});
+                CHECK(bench.ports.sent(output.identifier).at(1) == midi::Bytes{0xC4, 0});
                 CHECK(bench.choices == 1);
                 CHECK(bench.relay->settings() == Bench::midiSettings());
                 CHECK(bench.relay->controllerSettings() == Bench::controllerSettings());
@@ -64,8 +67,8 @@ SCENARIO("The settings of both sides are accepted together", "[RQ-STA-001][RQ-ST
                 CHECK(bench.relay->portState(PortDirection::input) == PortState{PortStatus::open, input});
                 REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0x90, 60, 100}));
                 REQUIRE(bench.ports.receive(keyboard.identifier, midi::Bytes{0xB0, 20, 64}));
-                REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, timeLimit));
-                CHECK(bench.ports.sent(output.identifier).front() == midi::Bytes{0x92, 60, 100});
+                REQUIRE(bench.ports.waitUntilSent(output.identifier, 3, timeLimit));
+                CHECK(bench.ports.sent(output.identifier).at(2) == midi::Bytes{0x92, 60, 100});
                 runPendingMessages();
                 CHECK(bench.relay->session().value(cutoffA) == 64);
             }
@@ -82,7 +85,7 @@ SCENARIO("The settings of both sides are accepted together", "[RQ-STA-001][RQ-ST
                 THEN("no port was closed, and the change leaves")
                 {
                     CHECK(isAccepted);
-                    REQUIRE(bench.ports.waitUntilSent(output.identifier, 2, timeLimit));
+                    REQUIRE(bench.ports.waitUntilSent(output.identifier, 4, timeLimit));
                     CHECK(bench.ports.sent(output.identifier).back() == ipr(cutoffA, 2, 4));
                     CHECK(bench.relay->controllerSettings() == changed);
                 }
@@ -254,6 +257,7 @@ SCENARIO("The user is warned of what a controller cannot send by NRPN", "[RQ-GUI
         Bench bench;
         auto settings = Bench::midiSettings();
         settings.transport = Transport::nrpn;
+        bench.relay->applySettings(settings); // no Patch is then loaded (RQ-SYC-009)
         REQUIRE(bench.relay->accept(settings, Bench::controllerSettings()));
         WHEN("a whole Tone or a Patch parameter arrives on it")
         {

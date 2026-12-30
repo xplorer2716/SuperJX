@@ -63,6 +63,12 @@ juce::Component& ParameterControl::component() const noexcept
     return *selector;
 }
 
+// RQ-GUI-024
+juce::Rectangle<int> ParameterControl::captionArea() const
+{
+    return slider ? slider->captionArea() : selector->captionArea();
+}
+
 // RQ-GUI-003
 const jx10::Parameter& ParameterControl::parameter() const noexcept
 {

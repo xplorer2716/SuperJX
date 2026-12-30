@@ -27,6 +27,8 @@ tell what changed since the previous one.
 - Numbers of the Patch and of both Tones at the right of their names, which follow the JX-10. A click opens the list, to load another
   Patch or Tone. A question comes first if an edit would be lost; the list, and the menu "Options" of the standalone program, can turn
   it off. If the answer of the JX-10 to a Patch chosen in the window is cut, SuperJX asks for this Patch a second time.
+- Keys "UP" and "DOWN" of the group PATCH, between the Tones, which load the next and the previous Patch.
+- Patch A1 loaded once both MIDI ports have been chosen and opened, if no sound is known nor edited.
 - Copy of a Tone to the other one, after a confirmation, and link that gives the same changes to both.
 - Standalone program without any audio device nor audio setting, with a menu bar: MIDI ports, control channel, transport,
   delay between messages and size of the window.
@@ -36,6 +38,8 @@ tell what changed since the previous one.
   and the changes of the window and of the JX-10 are given to the host.
 - The project of the host holds the whole sound and the MIDI settings, and gives them back: the sound is then
   sent to the JX-10. If its output cannot be opened, the menu of the connection state says why.
+- Delay between messages also in the menu of the connection state, hence in the plugin, with a choice of 10 ms in all the menus.
+- Notes, controllers, pitch bend and aftertouch of the track of the host sent to the JX-10 by the plugin.
 - Command "Send sound" in the menu of the connection state: sends the whole sound to the JX-10.
 - With NRPN chosen, no SysEx message leaves: what needs it, a project included, is kept and not sent. The main display then says
   "NOT SENT: NEEDS SYSEX", and the menu of the connection state gives the reason.
@@ -43,8 +47,10 @@ tell what changed since the previous one.
   clock are sent to the JX-10 at once, on a channel of their own if needed. The SysEx and NRPN parameter messages of a controller
   change the sound, the window and the JX-10.
 - About window, from the menu "Help" of the standalone program and from the end of the menu of the connection state: version,
-  addresses, licence, and the list of the third-party components.
+  addresses, licence, and the list of the third-party components. It names the Vecoven 3.x firmware.
 - Version of each build derived from its commit, the same in the About window and in the properties of the Windows files.
+- Help texts on the captions, the names, the numbers and the lines of the ports, when the pointer rests on them for one second.
+- User manual, also as a PDF in each archive and beside the archives of each release.
 - Icon of the standalone program.
 - Archives for Windows, macOS (Apple silicon) and Linux, with the plugin and the program, in the releases of GitHub.
 - On Windows, no Microsoft runtime to install.

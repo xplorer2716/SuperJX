@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 #include "HostBench.hpp"
+#include "plugin/HostNotes.hpp"
 
 #include <catch2/catch_test_macros.hpp>
 
@@ -124,6 +125,25 @@ SCENARIO("The audio callback neither waits nor allocates", "[RQ-DAW-014][DEC-DAW
                 CHECK(bench.ports.waitUntilSent(hostOutput.identifier, 1 + 115 + 2 + 2, wholeSoundLimit));
                 CHECK(bench.relay.session().value(resonanceB) == 0);
             }
+        }
+    }
+}
+
+SCENARIO("The notes of the host cost no allocation to the audio thread", "[RQ-DAW-014][RQ-DAW-018]")
+{
+    GIVEN("a block of 100 notes")
+    {
+        HostNotes notes;
+        juce::MidiBuffer block;
+        for (int note = 0; note < 100; ++note)
+            REQUIRE(block.addEvent(juce::MidiMessage::noteOn(1, note, 1.0F), note));
+        const auto before = allocationCount;
+        for (int count = 0; count < 100; ++count)
+            notes.add(block);
+        const auto after = allocationCount;
+        THEN("nothing is allocated, even once the line is full")
+        {
+            CHECK(after == before);
         }
     }
 }

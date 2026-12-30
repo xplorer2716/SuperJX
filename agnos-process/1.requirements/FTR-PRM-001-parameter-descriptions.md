@@ -72,6 +72,17 @@ that knows parameter numbers, ranges and value names. Source: `spec_jx10_editor_
   - Given "LPF Cutoff" received as `41H`, When it is shown then sent, Then `50` is shown and `41H` is sent.
 - **Dependencies**: RQ-PRM-001, RQ-PRM-004, RQ-SYX-010
 
+### RQ-PRM-007: Help text of each parameter
+- **Category**: Functional
+- **EARS Type**: Ubiquitous
+- **Statement**: The description of each parameter that has a control SHALL hold a help text in English of at most 220 characters, with the facts on which it rests.
+- **Rationale**: Asked by the owner on 2026-12-29 for RQ-GUI-024, with the manuals as the source: the tables of the Vecoven manual (FACT-VEC-065 to FACT-VEC-091, FACT-VEC-099 to FACT-VEC-106), completed by an article of Roland's product specialist on the sound (FACT-PRG-004 to FACT-PRG-006, FACT-PRG-010, FACT-PRG-014, OCR text). The text stays with the other data of the parameter (RQ-PRM-001). The two extensions share the control, hence the text, of the key mode and of the bend range; the two Tone numbers have no control.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the descriptions, When they are read, Then each parameter that has a control has a text, and none exceeds the limit.
+  - Given a description whose text is empty or too long, When it is read, Then it is refused, as in RQ-PRM-005.
+- **Dependencies**: RQ-PRM-001, RQ-PRM-005, RQ-GUI-015
+
 ### RQ-PRM-005: Rejection of an invalid description
 - **Category**: Functional
 - **EARS Type**: Unwanted-behavior

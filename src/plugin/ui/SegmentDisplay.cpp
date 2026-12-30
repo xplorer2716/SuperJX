@@ -92,6 +92,13 @@ juce::Rectangle<int> SegmentDisplay::numberArea() const
         .toNearestInt();
 }
 
+// RQ-GUI-011, RQ-GUI-024
+juce::Rectangle<int> SegmentDisplay::nameArea() const
+{
+    const auto number = numberArea();
+    return number.withLeft(0).withRight(number.getX());
+}
+
 // RQ-SYC-001
 juce::String SegmentDisplay::shownLine(int line) const
 {

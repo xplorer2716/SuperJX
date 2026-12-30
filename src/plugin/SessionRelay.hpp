@@ -68,7 +68,7 @@ public:
     /// The descriptions, the ports and the host, if there is one, must live longer. No port is used before the first choice of
     /// one of them.
     SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host = nullptr,
-                 std::function<midi::TimePoint()> clock = midi::Clock::now);
+                 std::function<midi::TimePoint()> clock = midi::Clock::now, editor::HostPlaying* hostPlaying = nullptr);
 
     /// Replaces the listener; null for none.
     void setListener(RelayListener* newListener);
@@ -197,6 +197,12 @@ private:
     void noteSending(const editor::SoundChange& change);
     void tellConnection();
     void tellChoice();
+    /// Whether both ports of the synthesizer are open.
+    [[nodiscard]] bool isConnected() const;
+
+    /// Loads the first Patch if a choice of the user has just opened both ports, and nothing is known nor edited.
+    void loadFirstPatch(bool wasConnected);
+
     void open(editor::PortDirection direction, const std::string& identifier);
     void close(editor::PortDirection direction);
     void restore(editor::PortDirection direction, const std::optional<midi::PortInfo>& saved);

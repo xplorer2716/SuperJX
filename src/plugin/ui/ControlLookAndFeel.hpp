@@ -51,6 +51,7 @@ struct KeyFigure
     bool isLit = false;
     bool isCommand = false;   ///< Larger caption.
     bool isArrowLeft = false; ///< The arrow points to the text before it.
+    bool isArrowAlone = false; ///< The arrow is printed in place of the text, which then only names the key.
     std::span<const PlotPoint> wave{}; ///< Corners of the wave above the text; empty for a key without wave.
 };
 

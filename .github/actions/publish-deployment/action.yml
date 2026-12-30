@@ -6,6 +6,10 @@ inputs:
   archive:
     description: Output archive of package-deployment
     required: true
+  manual:
+    description: Output manual of make-manual, for the one workflow that adds it to the release
+    required: false
+    default: ""
   version-display:
     description: Output display of resolve-version
     required: true
@@ -25,6 +29,7 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.token }}
         ARCHIVE: ${{ inputs.archive }}
+        MANUAL: ${{ inputs.manual }}
         DISPLAY_VERSION: ${{ inputs.version-display }}
         FULL_VERSION: ${{ inputs.version-full }}
         STAGE: ${{ inputs.stage }}

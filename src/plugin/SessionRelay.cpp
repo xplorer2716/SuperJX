@@ -16,8 +16,8 @@ using editor::PortDirection;
 namespace
 {
 
-/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the shortest pause between two
-/// messages, as when an output is open.
+/// Time between two readings of the changes of the host while no output is open (DEC-DAW-005): the initial pause between two
+/// messages.
 constexpr auto hostReadingPeriod = std::chrono::duration_cast<std::chrono::milliseconds>(midi::defaultDelay);
 /// Shortest time during which a blocked sending is remembered (RQ-GUI-021).
 constexpr std::chrono::seconds shortestBlock{2};
@@ -59,9 +59,9 @@ void SessionRelay::HostReader::timerCallback()
 
 // RQ-DAW-004, DEC-GUI-001, DEC-MID-002: no port is used here, since hosts create plugins only to list them
 SessionRelay::SessionRelay(const jx10::ParameterSet& parameterSet, midi::Ports& systemPorts, editor::HostChanges* host,
-                           std::function<midi::TimePoint()> clock)
+                           std::function<midi::TimePoint()> clock, editor::HostPlaying* hostPlaying)
     : parameters(parameterSet), ports(systemPorts), now(std::move(clock)), dispatcher([this] { editingSession.dispatch(); }),
-      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host)
+      editingSession(parameterSet, systemPorts, *this, [this] { dispatcher.request(); }, host, hostPlaying)
 {
     if (host != nullptr)
         hostReader.emplace([this] { editingSession.readHostChanges(); });
@@ -127,6 +127,7 @@ bool SessionRelay::choosePort(PortDirection direction, const std::string& identi
 {
     if (isUsedByOtherInput(direction, identifier))
         return false;
+    const bool wasConnected = isConnected();
     const auto& chosen = sideOf(direction).chosen;
     const auto listed = availablePorts(direction);
     const auto found = std::ranges::find(listed, identifier, &midi::PortInfo::identifier);
@@ -136,7 +137,23 @@ bool SessionRelay::choosePort(PortDirection direction, const std::string& identi
         setChosenPort(direction, midi::PortInfo{identifier, {}});
     open(direction, identifier);
     tellChoice();
+    loadFirstPatch(wasConnected);
     return true;
+}
+
+// RQ-SYC-009
+bool SessionRelay::isConnected() const
+{
+    return openPort(PortDirection::input) && openPort(PortDirection::output);
+}
+
+// RQ-SYC-009, RQ-DAW-010, DEC-SYC-001: never for ports restored at a start or by a project
+void SessionRelay::loadFirstPatch(bool wasConnected)
+{
+    constexpr int firstPatch = 0;
+    if (!wasConnected && isConnected() && !editingSession.program(editor::Target::patch)
+        && !editingSession.wouldLoseEdits(editor::Target::patch))
+        juce::ignoreUnused(editingSession.choosePatch(firstPatch));
 }
 
 // RQ-MID-001, RQ-MID-009, RQ-GUI-014, RQ-STA-003
@@ -265,6 +282,7 @@ bool SessionRelay::accept(const MidiSettings& midi, const ControllerSettings& co
 {
     if (midi.input && controller.port && midi.input->identifier == controller.port->identifier)
         return false;
+    const bool wasConnected = isConnected();
     const std::array wanted{std::pair{PortDirection::input, midi.input}, std::pair{PortDirection::controller, controller.port},
                             std::pair{PortDirection::output, midi.output}};
     const auto isKept = [this](PortDirection direction, const std::optional<midi::PortInfo>& port)
@@ -288,6 +306,7 @@ bool SessionRelay::accept(const MidiSettings& midi, const ControllerSettings& co
     }
     tellConnection();
     tellChoice();
+    loadFirstPatch(wasConnected);
     return true;
 }
 

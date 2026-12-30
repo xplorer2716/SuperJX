@@ -15,7 +15,10 @@ on:
       - agnos-process/_sessionstate/**
       - agnos-process/process.idx.md
       - agnos-process/project-rules.md
-      - docs/**
+      - docs/architecture.md
+      - docs/host-trial.md
+      - docs/images/architecture/**
+      - docs/mockup/**
       - AGENTS.md
       - CHANGELOG.md
       - CLAUDE.md
@@ -36,7 +39,10 @@ on:
       - agnos-process/_sessionstate/**
       - agnos-process/process.idx.md
       - agnos-process/project-rules.md
-      - docs/**
+      - docs/architecture.md
+      - docs/host-trial.md
+      - docs/images/architecture/**
+      - docs/mockup/**
       - AGENTS.md
       - CHANGELOG.md
       - CLAUDE.md
@@ -70,6 +76,11 @@ jobs:
       - id: version
         uses: ./.github/actions/resolve-version
 
+      - id: manual
+        uses: ./.github/actions/make-manual
+        with:
+          version: ${{ steps.version.outputs.full }}
+
       - id: build
         uses: ./.github/actions/build-app
         with:
@@ -86,6 +97,7 @@ jobs:
           system: windows
           architecture: x64
           configuration: release
+          manual: ${{ steps.manual.outputs.manual }}
 
       - name: Keep the archive with this run
         if: github.event_name == 'pull_request'

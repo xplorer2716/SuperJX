@@ -42,7 +42,7 @@ function(superjx_add_script_test name tests script)
 endfunction()
 superjx_add_script_test("Version script [RQ-BLD-009]" ResolveVersionTests.sh resolve-version/resolve-version.sh)
 superjx_add_script_test("Archive script [RQ-CIN-010]" PackageDeploymentTests.sh package-deployment/package-deployment.sh)
-superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011]" PublishDeploymentTests.sh
+superjx_add_script_test("Publication script [RQ-CIN-008][RQ-CIN-009][RQ-CIN-011][RQ-CIN-014]" PublishDeploymentTests.sh
     publish-deployment/publish-deployment.sh)
 
 # The workflows are those that their script writes (RQ-CIN-001, DEC-CIN-010)
@@ -50,6 +50,11 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME "Generated workflows [DEC-CIN-010]"
     COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tools/workflows/generate_workflows.py" --check)
 set_tests_properties("Generated workflows [DEC-CIN-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
+
+# Text, pictures and links of the user manual; its PDF is made by the deliveries
+add_test(NAME "User manual [RQ-DOC-009][RQ-DOC-010]"
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/manual/build_manual_tests.py")
+set_tests_properties("User manual [RQ-DOC-009][RQ-DOC-010]" PROPERTIES TIMEOUT ${SUPERJX_TEST_TIMEOUT})
 
 add_executable(superjx_tests_design
     design/Contrast.cpp
@@ -108,6 +113,7 @@ add_executable(superjx_tests_editor
     editor/EditorSessionTests.cpp
     editor/EncoderTests.cpp
     editor/HostChangesTests.cpp
+    editor/HostPlayingTests.cpp
     editor/NrpnReaderTests.cpp
     editor/NrpnReceptionTests.cpp
     editor/PatchEditingTests.cpp
@@ -158,6 +164,7 @@ if(SUPERJX_BUILD_PLUGIN)
         editor/SoundMessages.cpp
         plugin/ControllerSettingsTests.cpp
         plugin/HostAutomationTests.cpp
+        plugin/HostNotesTests.cpp
         plugin/HostParametersTests.cpp
         plugin/HostReportTests.cpp
         plugin/InventoryTests.cpp
@@ -185,6 +192,7 @@ if(SUPERJX_BUILD_PLUGIN)
         editor/SoundMessages.cpp
         ui/AboutTests.cpp
         ui/AlphaDialTests.cpp
+        ui/HelpTipTests.cpp
         ui/CommandStripTests.cpp
         ui/ComponentListTests.cpp
         ui/ConnectionPanelTests.cpp

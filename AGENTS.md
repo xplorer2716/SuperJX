@@ -40,7 +40,7 @@ Guidance for AI coding agents working in this repository.
 - **Name:** SuperJX
 - **Purpose:** VST3 and standalone editor/librarian for the Roland JX-10 with Vecoven 3.x ROM.
 - **Stack:** C++ / JUCE
-- **Status:** Tested with a real JX-10 on Windows; no release yet
+- **Status:** Tested with a real JX-10 on Windows; first release on 2026-12-28
 
 ## Commands
 

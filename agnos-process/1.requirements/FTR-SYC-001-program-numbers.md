@@ -90,11 +90,12 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
 ### RQ-SYC-006: Choice of the confirmation
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user chooses "Confirm the loss of edits" in a list of numbers or in the menu Options of the standalone application, SuperJX SHALL turn the confirmation on or off and keep this choice with the MIDI settings.
-- **Rationale**: Asked by the owner on 2026-12-28; it is on at first. The plugin has no menu bar (RQ-STA-018), so that the entry is in the lists of numbers too. The MIDI settings are kept in the settings file of the application (RQ-STA-003) or in the project (RQ-DAW-007). A file or a project of an earlier version does not hold this choice.
+- **Statement**: WHEN the user chooses "Confirm the loss of edits" in a list of numbers, in the menu of the connection state or in the menu Options of the standalone application, SuperJX SHALL turn the confirmation on or off and keep this choice with the MIDI settings.
+- **Rationale**: Asked by the owner on 2026-12-28; it is on at first. The plugin has no menu bar (RQ-STA-018), so that the entry is in the lists of numbers too, and, asked by the owner on 2026-12-30, in the menu of the connection state, where the other settings are. The MIDI settings are kept in the settings file of the application (RQ-STA-003) or in the project (RQ-DAW-007). A file or a project of an earlier version does not hold this choice.
 - **Priority**: Must
 - **Acceptance Criteria**:
-  - Given a first start, When a list of numbers is opened, Then this entry is ticked.
+  - Given a first start, When a list of numbers or the menu of the connection state is opened, Then this entry is ticked.
+  - Given the plugin, When the entry of the menu of the connection state is chosen, Then the confirmation is off, and the entry is ticked neither there nor in the lists of numbers.
   - Given the confirmation turned off, When a number is chosen after an edit, Then it is sent without a question.
   - Given the confirmation turned off, When the application is closed then started, or the project saved then loaded, Then it is off.
   - Given a file or a project without this choice, When it is read, Then it is accepted and the confirmation is on.
@@ -113,3 +114,35 @@ other. No edit is lost without a question. Asked by the owner on 2026-12-28.
   - Given a cut answer, When a parameter is edited, a Tone chosen, the whole sound sent, or another Patch chosen in the window, on the panel or by the controller within the 500 ms, before or after the beginning of the answer, Then the first Patch is not sent again.
   - Given a Patch chosen on the panel or by the controller, When the answer is cut, Then nothing is sent again.
 - **Dependencies**: RQ-SYC-002, RQ-SYC-005, RQ-MID-013, ADR-SYC-001
+
+### RQ-SYC-008: Patch change by step
+- **Category**: Functional
+- **EARS Type**: Event-driven
+- **Statement**: WHEN the user presses the key "UP" or "DOWN" of the group PATCH, SuperJX SHALL choose the next or the previous Patch between A1 and H8, or A1 if the number is not known, in the same way as a choice in the list of RQ-SYC-002.
+- **Rationale**: Asked by the owner on 2026-12-29. The program change counts the 64 Patches of the internal memory from 0, A1, to 63, H8 (FACT-VEC-193, FACT-HWT-203). The group is at the top of the strip of commands, above COPY, and its keys have the arrow and the colour of the copy keys. They are side by side, DOWN on the left and UP on the right, with their captions above as those of the sliders: the owner chose this order on 2026-12-29, after a first version one above the other. The main display already shows the number, so the group does not. A1 for an unknown number is the choice of the owner: the keys work from the start, but the first press replaces the sound of the JX-10. An edited sound is confirmed first (RQ-SYC-005).
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given control channel 1 and the Patch A8, When "UP" is pressed, Then `C0 08` leaves and the display holds `B1`; and when "DOWN" is then pressed, Then `C0 07` leaves and the display holds `A8`.
+  - Given the Patch H8, When the keys are read, Then "UP" is greyed and sends nothing; and the same for "DOWN" with the Patch A1.
+  - Given an unknown number, When "UP" or "DOWN" is pressed, Then `C0 00` leaves and the display holds `A1`.
+  - Given the Patch A1, When "UP" is pressed three times before any answer of the JX-10, Then the display holds `A4`.
+  - Given an edited sound and the confirmation on, When a key is pressed, Then the question of RQ-SYC-005 is shown and nothing is sent; when the user accepts, Then the Patch is chosen; and when the user refuses, Then nothing changes.
+  - Given no open output, When the keys are read, Then both are greyed; and given NRPN chosen with an open output, Then they can be pressed.
+  - Given a Patch chosen in the list, on the JX-10 or by the controller, When a key is pressed, Then the step starts from this Patch.
+  - Given the window, When it is drawn, Then the titles PATCH, COPY and LINK are on the lines of the titles of the first three rows of the Tones, and the captions DOWN, on the left, and UP, on the right, are above two keys of the height and colour of the copy keys, whose arrows point left and right.
+- **Dependencies**: RQ-SYC-001, RQ-SYC-002, RQ-SYC-004, RQ-SYC-005, RQ-SYC-006, RQ-GUI-006, RQ-DSN-005, RQ-DSN-012, ADR-SYC-001, ADR-DSN-001
+
+### RQ-SYC-009: First Patch once both ports are open
+- **Category**: Functional
+- **EARS Type**: Complex
+- **Statement**: WHILE the number of the Patch is not known and the sound is not edited, WHEN a choice of ports by the user makes both the input and the output of the synthesizer open, SuperJX SHALL choose the Patch A1, as in RQ-SYC-002.
+- **Rationale**: Asked by the owner on 2026-12-29, so that the window shows a real sound at once: the JX-10 answers with the whole Patch (FACT-HWT-200). It is an exception to RQ-DAW-010, limited by the owner to a choice made in the menus or in the window of the settings: ports restored at a start, given by a project or found again after a failure send nothing. The JX-10 loses an edit of its panel made before, which SuperJX cannot know. The sound of a project counts as an edit (RQ-SYC-005), so it is never replaced. The program change leaves on the control channel in use, which the user may set only afterwards: the window of the settings applies the channel first, the menus do not, and a JX-10 on another channel ignores it or changes the Tone of a part.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given no port, When an input then an output are chosen, or an output then an input, Then `C0 00` leaves once, after the second one, and the display holds `A1`.
+  - Given no port, When both ports and the channel 5 are accepted in the window of the settings, Then `C4 00` alone leaves.
+  - Given one port open, When the other one cannot be opened, Then nothing leaves; and when another one that opens is then chosen, Then `A1` is chosen.
+  - Given both ports open, When another output is chosen, Then nothing leaves.
+  - Given a known number, an edited sound or a loaded project, When both ports become open, Then nothing leaves.
+  - Given saved ports, When the application starts or a project is loaded, Then no program change leaves.
+- **Dependencies**: RQ-SYC-001, RQ-SYC-002, RQ-SYC-005, RQ-GUI-014, RQ-STA-003, RQ-STA-013, RQ-STA-016, RQ-MID-001, RQ-DAW-010, ADR-SYC-001

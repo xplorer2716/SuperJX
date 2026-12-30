@@ -44,7 +44,7 @@ UPLOAD_ACTION = "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd
 ATTEST_ACTION = "actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2"
 
 # Files that neither the build nor the tests read (RQ-CIN-001, DEC-CIN-003). Not agnos-process/0.facts nor
-# agnos-process/1.requirements nor DEPENDENCIES.md: tests read them.
+# agnos-process/1.requirements nor DEPENDENCIES.md: tests read them; nor docs/manual and its pictures, which are delivered (RQ-CIN-014).
 IGNORED_PATHS = [
     ".claude/**",
     ".github/ISSUE_TEMPLATE/**",
@@ -55,7 +55,10 @@ IGNORED_PATHS = [
     "agnos-process/_sessionstate/**",
     "agnos-process/process.idx.md",
     "agnos-process/project-rules.md",
-    "docs/**",
+    "docs/architecture.md",
+    "docs/host-trial.md",
+    "docs/images/architecture/**",
+    "docs/mockup/**",
     "AGENTS.md",
     "CHANGELOG.md",
     "CLAUDE.md",
@@ -112,6 +115,14 @@ TAG_CHECK = """
           fi
 """
 
+# Before the build, which is much longer: a manual that cannot be made stops the delivery at once (RQ-CIN-014, DEC-DOC-008)
+MANUAL = """
+      - id: manual
+        uses: ./.github/actions/make-manual
+        with:
+          version: ${{ steps.version.outputs.full }}
+"""
+
 BUILD = """
       - id: build
         uses: ./.github/actions/build-app
@@ -129,6 +140,7 @@ BUILD = """
           system: @SYSTEM@
           architecture: @ARCHITECTURE@
           configuration: @CONFIGURATION@
+          manual: ${{ steps.manual.outputs.manual }}
 """
 
 # The archive is already compressed: it is kept as it is, under its own name
@@ -156,11 +168,13 @@ PUBLISH = """
 @CONDITION@        uses: ./.github/actions/publish-deployment
         with:
           archive: ${{ steps.package.outputs.archive }}
-          version-display: ${{ steps.version.outputs.display }}
+@MANUAL@          version-display: ${{ steps.version.outputs.display }}
           version-full: ${{ steps.version.outputs.full }}
           stage: ${{ steps.version.outputs.stage }}
           token: ${{ github.token }}
 """
+
+MANUAL_INPUT = "          manual: ${{ steps.manual.outputs.manual }}\n"
 
 # A program can be built without a fault and stop at its start (RQ-CIN-013)
 START = """
@@ -217,7 +231,7 @@ def workflow(system: str, architecture: str, image: str, configuration: str, sta
     steps = checkout(stage) + VERSION
     if stage == "prod":
         steps += TAG_CHECK
-    steps += BUILD + deliver(stage)
+    steps += MANUAL + BUILD + deliver(stage)
     if (system, configuration, stage) == ("macos", "debug", "canary"):
         steps += START
     values = {
@@ -228,6 +242,8 @@ def workflow(system: str, architecture: str, image: str, configuration: str, sta
         "@UPLOAD@": UPLOAD_ACTION,
         "@ATTEST@": ATTEST_ACTION,
         "@RETENTION@": str(RETENTION_DAYS),
+        # One workflow only adds the manual to the release (DEC-DOC-008)
+        "@MANUAL@": MANUAL_INPUT if (system, configuration) == ("linux", "release") else "",
     }
     for mark, value in values.items():
         steps = steps.replace(mark, value)

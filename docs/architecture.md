@@ -137,6 +137,7 @@ Four interfaces turn the dependencies around, so that the low layers know nothin
 | `Ports`, `InputPort`, `OutputPort` | `src/midi` | `JucePorts`, `SimulatedPorts` | Tests without a device (DEC-MID-001) |
 | `MessageSource` | `src/midi` | `SessionCore` | The thread does not know what it sends |
 | `HostChanges` | `src/editor` | `HostParameters` | The session does not know the host (DEC-DAW-005) |
+| `HostPlaying` | `src/editor` | `HostNotes` | The same for what the host plays (DEC-DAW-013) |
 | `SessionObserver`, `RelayListener` | `src/editor`, `src/plugin` | `SessionRelay`, `EditorWindow` | The window can come and go (DEC-GUI-002) |
 
 ### 3.2 Session, sending and ports
@@ -244,7 +245,7 @@ lock (DEC-MID-006).
 **Order of closing** in `EditorSession`: controller input, output with its thread, synthesizer input, then the state. The last played
 messages have 100 ms at most to leave (RQ-STA-012, DEC-STA-015).
 
-**Timers of the message thread**: 20 ms in `SessionRelay::HostReader`, useful only without an open output (DEC-DAW-005); 25 times per
+**Timers of the message thread**: 20 ms in `SessionRelay::HostReader`, useful only without an open output (DEC-DAW-005); 10 times per second in `HelpTip`, which reads the pointer (DEC-GUI-012); 25 times per
 second for the lights of the ports, while the window is open (DEC-STA-016); 500 ms after the last change of size of the program
 (DEC-STA-006); one retry after 100 ms when the program quits with a menu open.
 
@@ -539,6 +540,10 @@ sequenceDiagram
 RQ-DAW-001 to RQ-DAW-005, RQ-DAW-014, RQ-DAW-015; DEC-DAW-005, DEC-DAW-010, DEC-DAW-012. A change that has no host parameter, such as a
 name, only marks the project as modified (`Processor::tellModified()`). Without an open output there is no sending thread: `SessionRelay::HostReader` calls `EditorSession::readHostChanges()` every 20 ms.
 
+The notes, controllers, pitch bend and aftertouch of the track take another way: `Processor::processBlock()` gives them to `HostNotes::add()`,
+a line without a lock, and `SessionCore::next()` reads it every millisecond on the sending thread. They then leave before the parameter
+changes, like what the controller input plays (RQ-DAW-018, RQ-DAW-020, DEC-DAW-013).
+
 ### 6.5 Reload of a project
 
 ```mermaid
@@ -766,8 +771,8 @@ Some names and details of the ADR diagrams, drawn before the code, are not those
 
 Points that the architecture leaves open:
 
-- **One host tried**: the plugin works with a JX-10 in FL Studio on Windows; the infinite tail, the keyboard focus and the other hosts are to be confirmed
-  (TASK-DAW-003, RQ-DAW-016).
+- **Two hosts tried**: the plugin works in FL Studio and in Cubase on Windows; the keyboard focus and the other hosts are to be confirmed
+  (TASK-DAW-003).
 - **Reservation inside one process only**: a host that gives each plugin its own process hides it (ADR-DAW-001).
 - **A device that leaves and comes back in less than about 500 ms** is not seen, and its ports stay dead until they are opened again (ADR-MID-001).
 
@@ -816,7 +821,7 @@ Source: [FTR-BLD-001-project-build.md](../agnos-process/1.requirements/FTR-BLD-0
 </details>
 
 <details>
-<summary><b>FTR-CIN-001</b> Continuous integration (13 requirements)</summary>
+<summary><b>FTR-CIN-001</b> Continuous integration (14 requirements)</summary>
 
 Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/FTR-CIN-001-continuous-integration.md)
 
@@ -833,13 +838,14 @@ Source: [FTR-CIN-001-continuous-integration.md](../agnos-process/1.requirements/
 | **RQ-CIN-011** Notes of a release | — | `.github/actions/publish-deployment/action.yml`, `.github/actions/publish-deployment/publish-deployment.sh`, `tools/workflows/generate_workflows.py` | `CMakeLists.txt`, `workflows/PublishDeploymentTests.sh` |
 | **RQ-CIN-012** Provenance of a published archive | DEC-CIN-015 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 | **RQ-CIN-013** Start check of the macOS program | — | `.github/actions/screenshot-macos-app/action.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
+| **RQ-CIN-014** User manual beside the archives | ADR-DOC-002 | — | — |
 | **RQ-CIN-006** Highest price of a check | DEC-CIN-003, DEC-CIN-007 | `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 | **RQ-CIN-007** Rights of the workflows | DEC-CIN-009, DEC-CIN-015 | `.github/workflows/cut-deployment.yml`, `tools/workflows/generate_workflows.py` | `structure/IntegrationWorkflowTests.cpp` |
 
 </details>
 
 <details>
-<summary><b>FTR-DAW-001</b> Host integration (17 requirements)</summary>
+<summary><b>FTR-DAW-001</b> Host integration (20 requirements)</summary>
 
 Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DAW-001-host-integration.md)
 
@@ -847,21 +853,24 @@ Source: [FTR-DAW-001-host-integration.md](../agnos-process/1.requirements/FTR-DA
 |---|---|---|---|
 | **RQ-DAW-001** Automation of Tone parameters | DEC-DAW-003, DEC-STA-012 | `editor/SoundChoices.cpp`, `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp` | `editor/SoundChoicesTests.cpp`, `jx10/ParameterSetTests.cpp`, `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp` |
 | **RQ-DAW-002** Automation of Patch parameters | DEC-DAW-003 | `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `editor/SoundChoicesTests.cpp`, `jx10/ParameterSetTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostParametersTests.cpp` |
-| **RQ-DAW-003** Permanence of automation identifiers | DEC-DAW-004 | `editor/SoundChoices.cpp` | `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp`, `plugin/host_parameters.txt` |
+| **RQ-DAW-003** Permanence of automation identifiers | DEC-DAW-004, DEC-DAW-014 | `editor/SoundChoices.cpp` | `plugin/HostBench.hpp`, `plugin/HostParametersTests.cpp`, `plugin/host_parameters.txt` |
 | **RQ-DAW-004** Sending of host changes | DEC-MID-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `editor/SoundChoices.cpp`, `plugin/HostParameters.cpp`, `plugin/SessionRelay.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostBench.hpp` |
 | **RQ-DAW-005** Report of changes to the host | DEC-DAW-010 | `editor/SoundChoices.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp` | `plugin/HostBench.hpp`, `plugin/HostReportTests.cpp`, `plugin/ProjectStateTests.cpp` |
 | **RQ-DAW-006** Sound saved in the project | DEC-DAW-006 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/HostParameters.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/ProjectStateTests.cpp` |
 | **RQ-DAW-007** MIDI settings saved in the project | DEC-DAW-006, DEC-STA-004 | `plugin/JsonText.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp`, `plugin/ProjectStateTests.cpp` |
 | **RQ-DAW-008** Sound sent on project reload | DEC-DAW-009 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp` |
 | **RQ-DAW-009** Preservation of the synthesizer memory | — | `editor/SessionCore.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp` |
-| **RQ-DAW-010** Silence without a saved state | — | `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp` |
+| **RQ-DAW-010** Silence without a saved state | — | `plugin/SessionRelay.cpp` | `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp` |
 | **RQ-DAW-011** Reload without an available output | — | `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProjectSendingTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-DAW-012** Rejection of an unreadable state | DEC-DAW-006 | `plugin/JsonText.cpp`, `plugin/Processor.cpp`, `plugin/ProjectState.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProcessorTests.cpp`, `plugin/ProjectStateTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-DAW-013** Single plugin per MIDI output | DEC-DAW-008 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `plugin/ProjectSendingTests.cpp` |
 | **RQ-DAW-017** Sound sending on request | — | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp` | `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `ui/ConnectionPanelTests.cpp` |
-| **RQ-DAW-014** Audio thread load | DEC-DAW-005, DEC-DAW-012 | `plugin/HostMailbox.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp` |
+| **RQ-DAW-018** Transmission of the playing of the host | DEC-DAW-001, DEC-DAW-003 | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp`, `plugin/Processor.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostAutomationTests.cpp`, `plugin/HostNotesTests.cpp` |
+| **RQ-DAW-019** End of the notes held by the host | DEC-DAW-013 | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostNotesTests.cpp` |
+| **RQ-DAW-014** Audio thread load | DEC-DAW-005, DEC-DAW-012 | `plugin/HostMailbox.cpp`, `plugin/HostNotes.cpp`, `plugin/HostParameters.cpp` | `editor/HostChangesTests.cpp`, `plugin/HostAutomationTests.cpp` |
 | **RQ-DAW-015** Delay of automated changes | DEC-DAW-005, DEC-DAW-012 | `editor/SessionCore.cpp` | `editor/HostChangesTests.cpp` |
 | **RQ-DAW-016** Acceptance by VST3 hosts | DEC-DAW-001, DEC-DAW-011 | `CMakeLists.txt`, `plugin/Processor.cpp` | `CMakeLists.txt` |
+| **RQ-DAW-020** Delay of the playing of the host | — | `editor/SessionCore.cpp`, `plugin/HostNotes.cpp` | `editor/HostPlayingTests.cpp`, `plugin/HostNotesTests.cpp` |
 
 </details>
 
@@ -876,11 +885,11 @@ Source: [FTR-DSN-001-design-system.md](../agnos-process/1.requirements/FTR-DSN-0
 | **RQ-DSN-002** Separation of token tiers | DEC-DSN-002 | `cmake/DesignTokens.cmake` | `design/TokenScriptTest.cmake`, `design/TokensTests.cpp` |
 | **RQ-DSN-003** Token names in the source code | DEC-DSN-003 | `cmake/DesignTokens.cmake`, `design/CMakeLists.txt`, `design/Colour.hpp`, `plugin/ui/AboutView.cpp`, `plugin/ui/Colours.hpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/DependenciesView.cpp`, `plugin/ui/SettingsView.cpp` | `design/TokenScriptTest.cmake`, `design/TokensTests.cpp`, `ui/CommandStripTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-004** Rejection of an invalid token | DEC-DSN-003 | `cmake/DesignTokens.cmake` | `CMakeLists.txt`, `design/TokenScriptTest.cmake` |
-| **RQ-DSN-005** Shared control states | DEC-DSN-005 | `plugin/ui/AboutView.cpp`, `plugin/ui/AlphaDial.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/MainMenuTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/SegmentDisplayTests.cpp` |
+| **RQ-DSN-005** Shared control states | DEC-DSN-005 | `plugin/ui/AboutView.cpp`, `plugin/ui/AlphaDial.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/HelpTip.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SettingsView.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/MainMenuTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-006** Visual identity of each Tone | — | `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/ControlsTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-DSN-007** Appearance of the fluorescent display | DEC-DSN-008 | `data/design-tokens.json`, `plugin/ui/Blur.cpp`, `plugin/ui/CharacterPainter.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp` | `design/LayoutTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-DSN-008** Uniform scaling of the window | DEC-DSN-007, DEC-DSN-008, DEC-STA-003 | `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Blur.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CharacterPainter.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Panel.cpp`, `plugin/ui/PixelImage.cpp`, `plugin/ui/SegmentDisplay.cpp` | `design/LayoutTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SegmentDisplayTests.cpp` |
-| **RQ-DSN-009** Typeface independent of the system | DEC-DSN-009 | `.claude/skills/linux-checks/scripts/checks.sh`, `.claude/skills/linux-checks/scripts/compare_edges.py`, `plugin/CMakeLists.txt`, `plugin/ui/AboutView.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/SettingsView.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/FontsTests.cpp` |
+| **RQ-DSN-009** Typeface independent of the system | DEC-DSN-009 | `.claude/skills/linux-checks/scripts/checks.sh`, `.claude/skills/linux-checks/scripts/compare_edges.py`, `plugin/CMakeLists.txt`, `plugin/ui/AboutView.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/HelpTip.cpp`, `plugin/ui/SettingsView.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/FontsTests.cpp`, `ui/HelpTipTests.cpp` |
 | **RQ-DSN-013** Appearance of the JX-10 panel | DEC-DSN-010 | `data/design-tokens.json`, `plugin/ui/AboutView.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/Grain.cpp`, `plugin/ui/Light.cpp`, `plugin/ui/Panel.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/Wordmark.cpp` | `ui/EditorWindowTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/WordmarkTests.cpp` |
 | **RQ-DSN-014** Distinction between controls and marks | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/Glass.cpp`, `plugin/ui/PlotDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/ToneColumn.cpp` | `design/LayoutTests.cpp`, `ui/AlphaDialTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-DSN-010** Raw visual value count | DEC-DSN-006 | `plugin/ui/Colours.hpp` | `design/RawValues.{cpp,hpp}`, `design/RawValuesTests.cpp`, `ui/SegmentDisplayTests.cpp` |
@@ -891,7 +900,7 @@ Source: [FTR-DSN-001-design-system.md](../agnos-process/1.requirements/FTR-DSN-0
 </details>
 
 <details>
-<summary><b>FTR-GUI-001</b> Editor window (23 requirements)</summary>
+<summary><b>FTR-GUI-001</b> Editor window (24 requirements)</summary>
 
 Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-001-editor-window.md)
 
@@ -909,16 +918,17 @@ Source: [FTR-GUI-001-editor-window.md](../agnos-process/1.requirements/FTR-GUI-0
 | **RQ-GUI-008** Names on the fluorescent display | — | `plugin/ui/Canvas.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/DisplaysTests.cpp`, `ui/NumberMenuTests.cpp`, `ui/SegmentDisplayTests.cpp` |
 | **RQ-GUI-009** Last edited value on the display | — | `plugin/ui/Canvas.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/SoundText.cpp` | `ui/AlphaDialTests.cpp`, `ui/DisplaysTests.cpp` |
 | **RQ-GUI-010** Character coverage of the display | DEC-DSN-008 | `plugin/ui/CharacterPainter.cpp`, `plugin/ui/SegmentShapes.cpp` | `ui/SegmentDisplayTests.cpp` |
-| **RQ-GUI-011** Name entry on the display | DEC-GUI-006 | `plugin/ui/Canvas.cpp`, `plugin/ui/NameEntry.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/NameEntryTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-GUI-011** Name entry on the display | DEC-GUI-006 | `plugin/ui/Canvas.cpp`, `plugin/ui/NameEntry.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SegmentShapes.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/HelpTipTests.cpp`, `ui/NameEntryTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-012** Connection state | DEC-GUI-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/component_sheet/Main.cpp` | `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/ControlsTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-013** Unavailable functions greyed | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/CommandStripTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
-| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
-| **RQ-GUI-015** Language of the interface | ADR-GUI-001, ADR-GUI-002 | `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-GUI-014** Choice of MIDI settings | DEC-GUI-005, DEC-STA-002 | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ControlLookAndFeel.cpp` | `plugin/ProjectStateTests.cpp`, `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-GUI-015** Language of the interface | ADR-GUI-001, ADR-GUI-002 | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/ConnectionText.cpp`, `plugin/ui/CopyMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/EditorWindowTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-GUI-017** Value change with the alpha dial | — | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/component_sheet/Main.cpp` | `ui/AlphaDialTests.cpp`, `ui/ControlsTests.cpp` |
 | **RQ-GUI-018** Choice of the transport | — | `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionPanel.cpp`, `tools/component_sheet/Main.cpp` | `ui/ConnectionPanelTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-GUI-021** Warning of a blocked sending | DEC-GUI-005, DEC-GUI-007 | `plugin/SessionRelay.cpp`, `plugin/ui/Canvas.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/DisplaysTests.cpp` |
-| **RQ-GUI-022** About window | DEC-GUI-009 | `plugin/ui/AboutView.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/InfoWindow.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/Wordmark.cpp` | `ui/AboutTests.cpp`, `ui/WordmarkTests.cpp` |
+| **RQ-GUI-022** About window | DEC-GUI-009 | `plugin/ui/AboutView.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/EditorWindow.cpp`, `plugin/ui/Fonts.cpp`, `plugin/ui/InfoWindow.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/Wordmark.cpp` | `ui/AboutTests.cpp`, `ui/WordmarkTests.cpp` |
 | **RQ-GUI-023** List of the third-party components | ADR-GUI-002 | `plugin/ComponentList.cpp`, `plugin/ui/AboutWindow.cpp`, `plugin/ui/DependenciesView.cpp`, `plugin/ui/InfoWindow.cpp` | `ui/AboutTests.cpp`, `ui/ComponentListTests.cpp` |
+| **RQ-GUI-024** Help texts on the captions | DEC-GUI-012 | `plugin/ui/AlphaDial.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/Controls.cpp`, `plugin/ui/HelpTip.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/ToneColumn.cpp`, `tools/component_sheet/Main.cpp` | `ui/HelpTipTests.cpp` |
 | **RQ-GUI-016** Update time of the window | DEC-DSN-010, DEC-GUI-004 | `plugin/ui/CharacterPainter.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/EnvelopeDisplay.cpp`, `plugin/ui/SegmentDisplay.cpp`, `tools/window_timing/CMakeLists.txt`, `tools/window_timing/Main.cpp` | `ui/EditorWindowTests.cpp`, `ui/EnvelopeDisplayTests.cpp`, `ui/SegmentDisplayTests.cpp`, `ui/WindowBench.{cpp,hpp}` |
 
 </details>
@@ -934,7 +944,7 @@ Source: [FTR-MID-001-midi-communication.md](../agnos-process/1.requirements/FTR-
 | **RQ-MID-002** Choice of editing transport | DEC-MID-005 | `editor/EditorSession.cpp`, `editor/Encoder.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `tools/hardware_check/CMakeLists.txt`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EditorSessionTests.cpp`, `editor/EncoderTests.cpp`, `editor/SessionCoreTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/HardwareCheckTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-MID-003** NRPN number for each target | DEC-STA-009 | `editor/Encoder.cpp`, `editor/NrpnReader.cpp`, `editor/SessionCore.cpp`, `tools/hardware_check/CMakeLists.txt`, `tools/hardware_check/Describe.cpp`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EncoderTests.cpp`, `editor/NrpnReaderTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/HardwareCheckTests.cpp` |
 | **RQ-MID-004** Report of functions without transport | DEC-MID-005 | `editor/EditorSession.cpp`, `editor/Encoder.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlSections.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/ParameterControl.cpp`, `plugin/ui/PatchArea.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp` | `editor/EditorSessionTests.cpp`, `editor/EncoderTests.cpp`, `editor/PatchEditingTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `editor/WholeSoundTests.cpp`, `plugin/ProjectSendingTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/CommandStripTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/NameEntryTests.cpp`, `ui/PatchAreaTests.cpp` |
-| **RQ-MID-005** Delay between outgoing messages | DEC-STA-007 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `midi/SendingThread.cpp`, `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `tools/window_timing/Main.cpp` | `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PlayedMessagesTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendQueueTests.cpp`, `midi/SendingThreadTests.cpp` |
+| **RQ-MID-005** Delay between outgoing messages | DEC-STA-007 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `midi/SendingThread.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `tools/window_timing/Main.cpp` | `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PlayedMessagesTests.cpp`, `editor/SessionCoreTests.cpp`, `midi/SendQueueTests.cpp`, `midi/SendingThreadTests.cpp`, `ui/ConnectionPanelTests.cpp` |
 | **RQ-MID-006** Replacement of outdated waiting values | DEC-DAW-005, DEC-MID-003, DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `tools/hardware_check/HardwareCheck.cpp` | `editor/EditorSessionTests.cpp`, `editor/HostChangesTests.cpp`, `editor/PatchEditingTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `midi/SendQueueTests.cpp` |
 | **RQ-MID-007** Following of changes made on the synthesizer | ADR-GUI-001, ADR-SYC-001 | `editor/Change.cpp`, `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp`, `tools/hardware_check/Describe.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp`, `tools/hardware_check/Main.cpp`, `tools/hardware_check/RecordingPorts.cpp` | `editor/ChangeTests.cpp`, `editor/CoreBench.hpp`, `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/ProgramSelectionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/CheckBench.cpp`, `hardware_check/DescribeTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `plugin/HostBench.hpp`, `plugin/SessionRelayTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp`, `ui/WindowBench.cpp` |
 | **RQ-MID-008** Loop prevention | DEC-GUI-004, DEC-MID-004 | `editor/Change.cpp`, `editor/SessionCore.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp`, `tools/hardware_check/HardwareCheck.cpp`, `tools/hardware_check/Journal.cpp` | `editor/EditorSessionTests.cpp`, `editor/NrpnReceptionTests.cpp`, `editor/SessionCoreTests.cpp`, `editor/ToneEditingTests.cpp`, `hardware_check/HardwareCheckTests.cpp`, `hardware_check/JournalTests.cpp`, `plugin/HostReportTests.cpp`, `ui/ToneColumnTests.cpp` |
@@ -964,7 +974,7 @@ Source: [FTR-PAT-001-patch-editing.md](../agnos-process/1.requirements/FTR-PAT-0
 </details>
 
 <details>
-<summary><b>FTR-PRM-001</b> JX-10 parameter descriptions (6 requirements)</summary>
+<summary><b>FTR-PRM-001</b> JX-10 parameter descriptions (7 requirements)</summary>
 
 Source: [FTR-PRM-001-parameter-descriptions.md](../agnos-process/1.requirements/FTR-PRM-001-parameter-descriptions.md)
 
@@ -975,6 +985,7 @@ Source: [FTR-PRM-001-parameter-descriptions.md](../agnos-process/1.requirements/
 | **RQ-PRM-003** Patch parameter coverage | ADR-PRM-001 | `jx10/ParameterSet.cpp` | `jx10/ParameterFactsTests.cpp`, `jx10/ParameterSetTests.cpp` |
 | **RQ-PRM-004** Position of stepped values | — | `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp` | `jx10/ParameterSetTests.cpp`, `ui/PatchAreaTests.cpp`, `ui/ToneColumnTests.cpp` |
 | **RQ-PRM-006** Displayed scale of continuous values | DEC-PRM-005 | `jx10/ParameterSet.cpp`, `plugin/HostParameters.cpp`, `plugin/ui/ParameterControl.cpp` | `jx10/ParameterSetTests.cpp`, `plugin/HostParametersTests.cpp`, `ui/AlphaDialTests.cpp`, `ui/DisplaysTests.cpp` |
+| **RQ-PRM-007** Help text of each parameter | — | `jx10/ParameterSet.cpp` | `ui/HelpTipTests.cpp` |
 | **RQ-PRM-005** Rejection of an invalid description | ADR-PRM-001 | `jx10/ParameterSet.cpp`, `jx10/Protocol.cpp`, `jx10/SysEx.cpp` | `jx10/ParameterSetTests.cpp`, `jx10/ProtocolTests.cpp` |
 
 </details>
@@ -1002,7 +1013,7 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 | **RQ-STA-012** Release of held notes | DEC-STA-015 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/SessionRelay.cpp` | `editor/ControllerPortTests.cpp`, `editor/PlayedMessagesTests.cpp`, `plugin/ControllerSettingsTests.cpp` |
 | **RQ-STA-013** MIDI settings window | ADR-STA-001 | `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/SettingsView.cpp` | `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsViewTests.cpp` |
 | **RQ-STA-014** Display of the port activity | DEC-STA-016 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/Light.cpp` | `ui/ConnectionPanelTests.cpp` |
-| **RQ-STA-016** Menu bar of the application | DEC-STA-014 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp` | `editor/EditorSessionTests.cpp`, `ui/AboutTests.cpp`, `ui/JuceLifetime.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-STA-016** Menu bar of the application | DEC-STA-014 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `midi/SendQueue.cpp`, `plugin/CMakeLists.txt`, `plugin/Processor.cpp`, `plugin/SessionRelay.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/ControlLookAndFeel.cpp`, `plugin/ui/MainMenu.cpp` | `editor/EditorSessionTests.cpp`, `ui/AboutTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/JuceLifetime.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-017** Absence of audio | ADR-STA-001 | `plugin/CMakeLists.txt`, `plugin/StandaloneApp.cpp` | `ui/MainMenuTests.cpp` |
 | **RQ-STA-018** Separation from the hosted plugin | DEC-GUI-005, DEC-STA-005, DEC-STA-013 | `plugin/CMakeLists.txt`, `plugin/SessionRelay.cpp`, `plugin/SettingsFile.cpp`, `plugin/ui/ApplicationContent.cpp`, `plugin/ui/ConnectionPanel.cpp`, `plugin/ui/SettingsView.cpp` | `CMakeLists.txt`, `structure/StandaloneSourcesTests.cpp`, `ui/MainMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-STA-019** Restoration of the window size | DEC-STA-006 | `plugin/SettingsFile.cpp`, `plugin/StandaloneApp.cpp`, `plugin/ui/ApplicationContent.cpp` | `ui/SettingsTests.cpp` |
@@ -1011,19 +1022,21 @@ Source: [FTR-STA-001-standalone-operation.md](../agnos-process/1.requirements/FT
 </details>
 
 <details>
-<summary><b>FTR-SYC-001</b> Program number synchronisation (7 requirements)</summary>
+<summary><b>FTR-SYC-001</b> Program number synchronisation (9 requirements)</summary>
 
 Source: [FTR-SYC-001-program-numbers.md](../agnos-process/1.requirements/FTR-SYC-001-program-numbers.md)
 
 | Requirement | Decisions | Code (in `src/`) | Tests (in `tests/`) |
 |---|---|---|---|
 | **RQ-SYC-001** Display of the program numbers | — | `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/DisplayLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp`, `plugin/ui/SoundText.cpp`, `plugin/ui/ToneColumn.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-002** Patch selection from the window | DEC-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-003** Tone selection from the window | DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-002** Patch selection from the window | DEC-SYC-001 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/Canvas.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/HelpTipTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-003** Tone selection from the window | DEC-SYC-002 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/ControlLayout.cpp`, `plugin/ui/NumberMenu.cpp`, `plugin/ui/SegmentDisplay.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/HelpTipTests.cpp`, `ui/NumberMenuTests.cpp` |
 | **RQ-SYC-004** Following of a selection made elsewhere | DEC-SYC-001 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
-| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
+| **RQ-SYC-005** Confirmation before a loss of edits | DEC-SYC-003, DEC-SYC-004 | `editor/EditorSession.cpp`, `editor/SessionCore.cpp`, `plugin/ui/CommandStrip.cpp`, `plugin/ui/NumberMenu.cpp` | `editor/HostChangesTests.cpp`, `editor/ProgramSelectionTests.cpp`, `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-006** Choice of the confirmation | DEC-SYC-005 | `plugin/MidiSettings.cpp`, `plugin/SessionRelay.cpp`, `plugin/ui/ConnectionMenu.cpp`, `plugin/ui/MainMenu.cpp`, `plugin/ui/NumberMenu.cpp` | `ui/NumberMenuTests.cpp`, `ui/SettingsTests.cpp` |
 | **RQ-SYC-007** Second request after a cut answer | DEC-SYC-006 | `editor/SessionCore.cpp` | `editor/ProgramSelectionTests.cpp` |
+| **RQ-SYC-008** Patch change by step | — | `plugin/ui/Canvas.cpp`, `plugin/ui/CommandStrip.cpp` | `ui/NumberMenuTests.cpp` |
+| **RQ-SYC-009** First Patch once both ports are open | — | `plugin/SessionRelay.cpp` | `plugin/ControllerSettingsTests.cpp`, `plugin/SessionRelayTests.cpp`, `ui/ConnectionPanelTests.cpp`, `ui/WindowBench.cpp` |
 
 </details>
 

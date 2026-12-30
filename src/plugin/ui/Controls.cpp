@@ -53,6 +53,12 @@ ValueSlider::~ValueSlider()
     setLookAndFeel(nullptr);
 }
 
+// RQ-GUI-024
+juce::Rectangle<int> ValueSlider::captionArea() const
+{
+    return getLocalBounds().withHeight(juce::roundToInt(design::spaceLoose));
+}
+
 // RQ-GUI-003, RQ-DSN-005
 void ValueSlider::paint(juce::Graphics& g)
 {
@@ -157,14 +163,20 @@ const std::vector<std::unique_ptr<KeyButton>>& StepSelector::keys() const noexce
     return buttons;
 }
 
+// RQ-GUI-003, RQ-GUI-024: above the keys, not above the lights
+juce::Rectangle<int> StepSelector::captionArea() const
+{
+    if (isSingleKey)
+        return getLocalBounds();
+    return getLocalBounds().withTrimmedLeft(juce::roundToInt(design::sizeLightSpace)).withHeight(juce::roundToInt(design::spaceLoose));
+}
+
 // RQ-GUI-003, RQ-DSN-005: the keys draw themselves over their frames.
 void StepSelector::paint(juce::Graphics& g)
 {
     if (isSingleKey)
         return;
-    // The caption is above the keys, not above the lights
-    const auto keysOnly = getLocalBounds().toFloat().withTrimmedLeft(design::sizeLightSpace);
-    look->drawCaption(g, caption, keysOnly.withHeight(design::spaceLoose), isEnabled());
+    look->drawCaption(g, caption, captionArea().toFloat(), isEnabled());
     for (const auto& column : columns)
         look->drawKeyFrame(g, column.toFloat());
 }

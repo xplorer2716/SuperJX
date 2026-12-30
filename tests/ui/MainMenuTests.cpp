@@ -183,7 +183,7 @@ SCENARIO("The menu bar has the menus and the entries of the settings", "[RQ-STA-
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Control channel")).size() == 16);
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Transport")) == Texts{"SysEx", "NRPN"});
             CHECK(textsOf(submenu(*bench.menu, midiIndex, "Delay between messages")) ==
-                  Texts{"20 ms", "30 ms", "50 ms", "100 ms"});
+                  Texts{"10 ms", "20 ms", "30 ms", "50 ms", "100 ms"});
             CHECK(textsOf(submenu(*bench.menu, optionsIndex, "Window size")) ==
                   Texts{"75 %", "100 %", "125 %", "150 %", "175 %", "200 %"});
         }

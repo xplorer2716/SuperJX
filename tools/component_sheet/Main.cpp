@@ -14,6 +14,7 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/ConnectionPanel.hpp"
 #include "plugin/ui/EnvelopeDisplay.hpp"
+#include "plugin/ui/HelpTip.hpp"
 #include "plugin/ui/Glass.hpp"
 #include "plugin/ui/Panel.hpp"
 #include "plugin/ui/SegmentDisplay.hpp"
@@ -163,6 +164,7 @@ public:
         addDisplays();
         addConnections();
         addEnvelopes();
+        addHelp();
     }
 
     void paintOverChildren(juce::Graphics& g) override
@@ -295,6 +297,15 @@ private:
         }
     }
 
+    /// Help text, as shown after its delay (RQ-GUI-024).
+    void addHelp()
+    {
+        addChildComponent(help);
+        const juce::Point<int> place{getWidth() / 2, static_cast<int>(envelopeRow)};
+        help.update(place, {});
+        help.update(place, midi::TimePoint{std::chrono::seconds{1}});
+    }
+
     /// What never changes, in the image of the panel (DEC-DSN-010).
     void drawMarks(juce::Graphics& g) const
     {
@@ -313,6 +324,8 @@ private:
     std::vector<std::unique_ptr<Connection>> connections;
     std::vector<std::unique_ptr<EnvelopeDisplay>> envelopes;
     std::vector<std::pair<juce::String, Rectangle>> names;
+    HelpTip help{*this, [](juce::Point<int>)
+                 { return juce::String("Cutoff of the low-pass filter. Lower it for a darker sound; at the bottom, the sound fades out."); }};
 };
 
 /// Writes an image as PNG in place of the earlier file; false if it cannot (TASK-DSN-007).

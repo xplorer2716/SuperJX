@@ -27,8 +27,8 @@ bool isMissing(const midi::PortInfo& port, const std::vector<midi::PortInfo>& li
 
 // RQ-MID-009, DEC-MID-002: the ports are left alone, since a host also creates the plugin to list it
 EditorSession::EditorSession(const jx10::ParameterSet& descriptions, midi::Ports& systemPorts, SessionObserver& sessionObserver,
-                             std::function<void()> dispatchRequest, HostChanges* hostChanges)
-    : ports(systemPorts), observer(sessionObserver), core(descriptions, std::move(dispatchRequest), hostChanges)
+                             std::function<void()> dispatchRequest, HostChanges* hostChanges, HostPlaying* hostPlaying)
+    : ports(systemPorts), observer(sessionObserver), core(descriptions, std::move(dispatchRequest), hostChanges, hostPlaying)
 {
 }
 
