@@ -363,7 +363,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `accent.toneB` | `sky.400` | Keys of Tone B and of the part LOWER [B] |
 | `accent.patch` | `metal.100` | Keys of the Patch |
 | `accent.function` | `metal.100` | Keys of KEY MODE, CHASE PLAY and transport |
-| `accent.transfer` | `coral.400` | Keys that copy a Tone, and link |
+| `accent.transfer` | `coral.400` | Keys that copy a Tone, link, and step to another Patch |
 | `light.off` | `metal.700` | Light off |
 | `light.on` | `red.500` | Light of a chosen step |
 | `light.onCore` | `red.200` | Its bright centre |
@@ -395,6 +395,8 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `type.menu` | `size.14` | 14 | Menu bar of the application and all the menus (RQ-DSN-015); asked for by the owner, not on the mockup |
 | `type.title` | `size.18` | 18, `type.weightStrong` | Letter and title of a column |
 | `type.wordmarkSpacing` | `size.2-4` | 2.4 | Added between two letters of the line below the wordmark; value of the mockup |
+| `type.wordmarkNote` | `size.9` | 9 | Line about the firmware in the About window; chosen by the owner on 2026-12-29, not on the mockup |
+| `type.wordmarkNoteSpacing` | `size.1` | 1 | Added between two of its letters; the same |
 | `type.weightStrong` | `ratio.weightStrong` | 700 | Weight of captions and of titles; section titles and the name of the dial use the regular weight |
 
 - **Dynamic-fit bounds**: a key caption shrinks from `type.caption` to `type.captionMinimum` to fit its cap; no other text does.
@@ -424,6 +426,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.patchHeight` | 178 | Patch area |
 | `layout.patchOffset` | 12 | Space between the groove above the Patch area and its row; value of the mockup |
 | `layout.connectionWidth` | 312 | Connection state with its lights and the transport keys; value of the mockup |
+| `layout.helpWidth` | 312 | Widest help text, with its frame; chosen for two to five lines, not on the mockup |
 | `layout.headerTitleOffset` | 18 | From the top of the window to the line of the title MIDI; value of the mockup |
 | `layout.stateOffset` | 38 | From the top of the window to the first line of the connection state; value of the mockup |
 | `layout.portLabelInset` | 20 | From the left of the connection state to the captions of its lines; mockup of 2026-12-26 |
@@ -444,9 +447,10 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `layout.toneTitleOffset` | 13 | From the top of a column to its title; value of the mockup |
 | `layout.titleGap` | 15 | Between the title of a column and the start of its line; value of the mockup |
 | `layout.nameInset` | 12 | From the name of a Tone to the right of its column; value of the mockup |
-| `layout.copyOffset` | 141 | From the top of the strip of commands to the line of the title COPY; value of the mockup |
+| `layout.stepOffset` | 61 | From the top of the strip of commands to the line of the title PATCH, that of the titles of the first row; not on the mockup, accepted by the owner on 2026-12-29 |
+| `layout.copyOffset` | 207 | The same to the title COPY, that of the second row; 141 on the mockup, moved to make room for PATCH |
 | `layout.copyKeyOffset` | 15 | From this line to the first copy key; value of the mockup |
-| `layout.linkOffset` | 291 | From the top of the strip of commands to the line of the title LINK; value of the mockup |
+| `layout.linkOffset` | 353 | The same to the title LINK, that of the third row; 291 on the mockup |
 | `layout.envelopeOffset` | 22 | From the top of a row to its envelopes; value of the mockup |
 | `layout.envelopeInset` | 2 | From each end of the controls of a section to its envelope; value of the mockup |
 | `size.targetMinimum` | 24 | Smallest pointer target |
@@ -457,7 +461,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.stepNarrowWidth` | 42 | Column of keys with at most three characters |
 | `size.stepWidth` | 58 | Column of keys |
 | `size.stepWideWidth` | 78 | Column of keys with long labels (key mode) |
-| `size.toggleWidth` | 36 | On/off key |
+| `size.toggleWidth` | 36 | On/off key, and Patch step key |
 | `size.transportWidth` | 66 | Key of the transport, with its light; value of the mockup |
 | `size.toggleHeight` | 28 | On/off key with its frame; value of the mockup |
 | `size.dialDiameter` | 92 | Alpha dial |
@@ -484,7 +488,7 @@ In the next table, `metal.500` stands for `colour.metal.500`, and so on.
 | `size.envelopeMargin` | 7 | Glass above and below the line of an envelope; value of the mockup |
 | `size.wordmarkHeight` | 22.8 | Letters of the wordmark; value of the mockup |
 | `size.commandKeyWidth` | 54 | Copy key and link key with their frame; value of the mockup |
-| `size.copyKeyHeight` | 46 | Copy key with its frame; value of the mockup |
+| `size.copyKeyHeight` | 46 | Patch step key or copy key with its frame; value of the mockup |
 | `size.linkKeyHeight` | 40 | Link key with its frame, without its light; value of the mockup |
 | `size.toneTitleHeight` | 28 | Height of the title of a column; value of the mockup |
 
@@ -670,11 +674,11 @@ A component token refers to the semantic token shown.
 ### Command key
 | Field | Value |
 |---|---|
-| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B |
+| Anatomy | key alone in its frame; light above for the link; a copy reads A, an arrow, B, the arrow pointing left for the copy of B; a step of the Patch has this arrow alone, pointing left for DOWN and right for UP, with its caption above |
 | States implemented | idle, hover, pressed, focused, selected (link only), disabled |
 | Tokens used | those of the step selector; caption = `accent.transfer` |
 | Variants | none |
-| Behaviour owner | RQ-GUI-005, RQ-GUI-006 |
+| Behaviour owner | RQ-GUI-005, RQ-GUI-006, RQ-SYC-008 |
 
 ### Alpha dial
 | Field | Value |
@@ -712,6 +716,15 @@ A component token refers to the semantic token shown.
 | Variants | two lines in a host, three in the standalone application; FAILED at the end of the line, in place of the channel. The port name alone is cut, by its width, with "…"; it is complete in the menu |
 | Behaviour owner | RQ-GUI-012, RQ-GUI-014, RQ-GUI-018, RQ-STA-014 |
 
+### Help text
+| Field | Value |
+|---|---|
+| Anatomy | text on one or more lines in a frame, below the pointer, or above it near the bottom of the window |
+| States implemented | shown after one second, hidden |
+| Tokens used | `surface.key`, `border.control`, `stroke.border`, `text.primary`, `type.menu`, `space.default` around the text, `size.targetMinimum` from the pointer, `layout.helpWidth` |
+| Variants | none; scaled with the canvas |
+| Behaviour owner | RQ-GUI-024 |
+
 ### Settings window
 | Field | Value |
 |---|---|
@@ -724,9 +737,9 @@ A component token refers to the semantic token shown.
 ### About window
 | Field | Value |
 |---|---|
-| Anatomy | About: wordmark with the line below it; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
+| Anatomy | About: wordmark with the line below it, then the line about the firmware; version, copyright, address, key "Dependencies...", line, licence notice, address. Dependencies: headings, line, scrolled rows of four columns; or one message |
 | States implemented | idle, hover, pressed, focused (addresses and key) |
-| Tokens used | `surface.panelDark` for the background, where the addresses have the contrast of a text, `surface.key`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, `stroke.focus` for the line below an address pointed at or focused, the tokens of the component "Wordmark", `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
+| Tokens used | `surface.panelDark` for the background, where the addresses have the contrast of a text, `surface.key`, `border.control`, `text.primary`, `text.disabled` for the headings, `accent.toneB` for the addresses, `stroke.focus` for the line below an address pointed at or focused, the tokens of the component "Wordmark", `type.wordmarkNote`, `type.wordmarkNoteSpacing`, `type.menu`, `size.targetMinimum`, `size.controlHeight` for the width of the key, `space.tight`, `space.default`, `space.loose`, `stroke.border`, `layout.columnWidth` for the width |
 | Variants | none; the same in a host and in the standalone application. Not scaled with the canvas, like the settings window |
 | Behaviour owner | RQ-GUI-022, RQ-GUI-023 |
 

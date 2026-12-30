@@ -27,6 +27,9 @@ public:
     /// What the window shows, placed on the canvas at first.
     [[nodiscard]] juce::Component& component() const noexcept;
 
+    /// Area of its caption, in the coordinates of its component.
+    [[nodiscard]] juce::Rectangle<int> captionArea() const;
+
     /// Its parameter; the first one, if it has two.
     [[nodiscard]] const jx10::Parameter& parameter() const noexcept;
 

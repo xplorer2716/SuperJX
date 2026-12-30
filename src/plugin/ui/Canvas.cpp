@@ -14,6 +14,11 @@ namespace
 
 constexpr int nameLine = 0;
 constexpr int editedValueLine = 1;
+constexpr auto patchNameHelp = "Double-click to change the name of the Patch. Enter applies it, Escape gives up.";
+constexpr auto toneNameHelp = "Double-click to change the name of the Tone. Enter applies it, Escape gives up.";
+constexpr auto patchNumberHelp = "Click to load another Patch, from A1 to H8.";
+constexpr auto toneNumberHelp = "Click to load another Tone in this Patch, from 1 to 100.";
+constexpr auto dialHelp = "Changes step by step the value of the last control that you moved.";
 constexpr auto blockedSending = "NOT SENT: NEEDS SYSEX";
 
 } // namespace
@@ -22,7 +27,7 @@ constexpr auto blockedSending = "NOT SENT: NEEDS SYSEX";
 Canvas::Canvas(SessionRelay& sessionRelay)
     : relay(sessionRelay), panel([this](juce::Graphics& g) { drawMarks(g); }), connectionPanel(sessionRelay),
       columnA(sessionRelay, editor::Target::toneA), columnB(sessionRelay, editor::Target::toneB), commandStrip(sessionRelay),
-      patchArea(sessionRelay)
+      patchArea(sessionRelay), helpTip(*this, [this](juce::Point<int> place) { return helpAt(place); })
 {
     setLookAndFeel(&look.get()); // for the menus, which are its children (DEC-GUI-005)
     display.setTopLeftPosition(static_cast<int>(design::layoutDisplayInset), static_cast<int>(design::layoutDisplayOffset));
@@ -38,6 +43,7 @@ Canvas::Canvas(SessionRelay& sessionRelay)
     addAndMakeVisible(columnB);
     addAndMakeVisible(commandStrip);
     addAndMakeVisible(patchArea);
+    addChildComponent(helpTip);
     connectDial();
     setSize(panel.getWidth(), panel.getHeight());
 }
@@ -122,6 +128,39 @@ PatchArea& Canvas::patch() noexcept
     return patchArea;
 }
 
+// RQ-GUI-024
+HelpTip& Canvas::help() noexcept
+{
+    return helpTip;
+}
+
+// RQ-GUI-024, RQ-GUI-015, DEC-GUI-012
+juce::String Canvas::helpAt(juce::Point<int> place) const
+{
+    const auto isOn = [this, place](const juce::Component& part, juce::Rectangle<int> area)
+    { return area.contains(part.getLocalPoint(this, place)); };
+    for (const auto target : {editor::Target::toneA, editor::Target::toneB, editor::Target::patch})
+        for (const auto& control : controls(target))
+            if (isOn(control->component(), control->captionArea()))
+                return juce::String::fromUTF8(control->parameter().help.c_str());
+    if (isOn(display, display.nameArea()))
+        return patchNameHelp;
+    if (isOn(display, display.numberArea()))
+        return patchNumberHelp;
+    for (const auto* const each : {&columnA, &columnB})
+    {
+        const auto& name = each->nameDisplay();
+        if (isOn(name, name.nameArea()))
+            return toneNameHelp;
+        if (isOn(name, name.numberArea()))
+            return toneNumberHelp;
+    }
+    if (dial.nameArea().contains(place))
+        return dialHelp;
+    const auto command = commandStrip.helpAt(commandStrip.getLocalPoint(this, place));
+    return command.isNotEmpty() ? command : connectionPanel.helpAt(connectionPanel.getLocalPoint(this, place));
+}
+
 // RQ-DSN-013, DEC-DSN-010
 void Canvas::drawMarks(juce::Graphics& g) const
 {
@@ -130,11 +169,12 @@ void Canvas::drawMarks(juce::Graphics& g) const
     drawWordmark(g, {design::layoutWordmarkInset, design::layoutWordmarkOffset});
 }
 
-// RQ-GUI-008, RQ-SYC-001: the same name and number again ask for no drawing.
+// RQ-GUI-008, RQ-SYC-001, RQ-SYC-008: the same name and number again ask for no drawing.
 void Canvas::showPatchName()
 {
     display.setLine(nameLine, nameOf(relay.session(), relay.descriptions(), editor::Target::patch));
     display.setNumber(juce::String{numberText(editor::Target::patch, relay.session().program(editor::Target::patch))});
+    commandStrip.refreshSteps();
 }
 
 // RQ-GUI-011, RQ-GUI-013: the display goes on showing the edited values with NRPN, so only the entry is refused; the reason is

@@ -46,6 +46,9 @@ public:
     [[nodiscard]] juce::PopupMenu::Options menuOptions();
     [[nodiscard]] KeyButton& transportKey(editor::Transport transport) noexcept;
 
+    /// Help text of a place of the panel; empty if there is none.
+    [[nodiscard]] juce::String helpAt(juce::Point<int> place) const;
+
     /// Called when the user asks for the About window.
     std::function<void()> onAbout;
 
@@ -73,6 +76,7 @@ private:
     [[nodiscard]] juce::Rectangle<float> areaOf(const Line& line) const;
     [[nodiscard]] juce::Rectangle<float> roomOf(const Line& line) const;
     [[nodiscard]] juce::Rectangle<int> keyColumn() const;
+    [[nodiscard]] juce::Rectangle<float> captionOfKeys() const;
 
     SessionRelay& relay;
     juce::SharedResourcePointer<ControlLookAndFeel> look;

@@ -46,6 +46,15 @@ void AlphaDial::paintSurroundings(juce::Graphics& g) const
                          static_cast<int>(design::layoutDialNameOffset));
 }
 
+// RQ-GUI-024
+juce::Rectangle<int> AlphaDial::nameArea() const
+{
+    const float width = juce::GlyphArrangement::getStringWidth(fonts->label(), juce::String::fromUTF8(dialName));
+    return juce::Rectangle<float>{design::layoutDialNameInset, design::layoutDialNameOffset - design::typeLabel, width, design::typeLabel}
+        .expanded(design::spaceTight)
+        .getSmallestIntegerContainer();
+}
+
 // RQ-GUI-017, RQ-DSN-005
 void AlphaDial::paint(juce::Graphics& g)
 {

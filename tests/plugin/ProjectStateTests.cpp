@@ -114,6 +114,28 @@ SCENARIO("A project text with a fault is refused", "[RQ-DAW-012][DEC-DAW-006]")
     }
 }
 
+SCENARIO("A project keeps the shortest delay offered", "[RQ-DAW-007][RQ-GUI-014]")
+{
+    GIVEN("a project saved with a delay of 10 ms")
+    {
+        constexpr std::chrono::milliseconds shortest{10};
+        HostBench first;
+        first.relay.chooseDelay(shortest);
+        const auto text = first.relay.projectText();
+        WHEN("a new plugin loads it")
+        {
+            HostBench second;
+            const bool isLoaded = second.relay.loadProject(text);
+            THEN("the project is accepted, with this delay")
+            {
+                CHECK(isLoaded);
+                CHECK(second.relay.projectFault().empty());
+                CHECK(second.relay.session().delay() == midi::Duration{shortest});
+            }
+        }
+    }
+}
+
 SCENARIO("A project is saved and loaded by a new plugin", "[RQ-DAW-006][RQ-DAW-007][DEC-DAW-006]")
 {
     GIVEN("a plugin whose sound comes from the synthesizer and from the user")

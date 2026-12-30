@@ -4,9 +4,9 @@
   "classes-overview": {
     "title": "Main classes, from the program to the devices",
     "groups": {
-      "plugin": ["StandaloneApp", "SettingsKeeper", "SettingsFile", "Processor", "HostParameters", "HostMailbox", "SessionRelay", "RelayListener"],
+      "plugin": ["StandaloneApp", "SettingsKeeper", "SettingsFile", "Processor", "HostParameters", "HostMailbox", "HostNotes", "SessionRelay", "RelayListener"],
       "plugin/ui": ["ApplicationContent", "MainMenu", "EditorWindow", "Canvas"],
-      "editor": ["SessionObserver", "EditorSession", "SessionCore", "HostChanges"],
+      "editor": ["SessionObserver", "EditorSession", "SessionCore", "HostChanges", "HostPlaying"],
       "midi": ["MessageSource", "SendingThread", "SendQueue", "Ports"],
       "midi_juce": ["JucePorts", "ListWatch"],
       "jx10": ["ParameterSet"]
@@ -25,7 +25,7 @@
     "title": "Window",
     "groups": {
       "plugin": ["StandaloneWindow", "SettingsWindow", "SessionRelay", "RelayListener"],
-      "plugin/ui": ["SettingsView", "ApplicationContent", "MainMenu", "WindowSize", "InfoWindow", "AboutWindow", "AboutView", "DependenciesView", "EditorWindow", "Canvas", "Panel", "AlphaDial", "ConnectionPanel", "CommandStrip", "PatchArea", "ToneColumn", "ControlSections", "ParameterControl", "ValueSlider", "StepSelector", "ControlPlace", "EnvelopeDisplay", "PlotDisplay", "SegmentDisplay", "NameEntry", "CharacterPainter"],
+      "plugin/ui": ["SettingsView", "ApplicationContent", "MainMenu", "WindowSize", "InfoWindow", "AboutWindow", "AboutView", "DependenciesView", "EditorWindow", "Canvas", "Panel", "AlphaDial", "ConnectionPanel", "CommandStrip", "PatchArea", "ToneColumn", "ControlSections", "HelpTip", "ParameterControl", "ValueSlider", "StepSelector", "ControlPlace", "EnvelopeDisplay", "PlotDisplay", "SegmentDisplay", "NameEntry", "CharacterPainter"],
       "editor": ["EditorSession"]
     }
   }

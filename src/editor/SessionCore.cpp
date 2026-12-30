@@ -91,6 +91,13 @@ constexpr int programChange = 0xC0;
 constexpr int channelPressure = 0xD0;
 constexpr int systemStart = 0xF0;
 constexpr int allNotesOffController = 123;
+constexpr int noteOn = 0x90;
+constexpr int controllerStatus = 0xB0;
+constexpr int holdPedal = 64;
+constexpr int pedalDown = 64;
+constexpr int usualRelease = 64;
+/// Time between two readings of what the host plays (RQ-DAW-020, DEC-DAW-013).
+constexpr std::chrono::milliseconds playingPeriod{1};
 
 /// Number of bytes of a message with this first byte; 0 for one that MIDI does not define, a SysEx message included
 /// (RQ-STA-005, RQ-STA-011).
@@ -132,8 +139,9 @@ bool isPlayable(std::span<const std::uint8_t> bytes)
 
 // RQ-MID-009, RQ-MID-014, DEC-MID-006: the starting sound has a value for each number of its level, so that no message can
 // hold a number too high (RQ-MID-007), and the numbers without a description are kept too (RQ-SYX-007)
-SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges)
-    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), nrpnEncoder(descriptions),
+SessionCore::SessionCore(const jx10::ParameterSet& descriptions, std::function<void()> dispatchRequest, HostChanges* hostChanges,
+                         HostPlaying* hostPlaying)
+    : parameters(descriptions), requestDispatch(std::move(dispatchRequest)), host(hostChanges), hostPlayer(hostPlaying), nrpnEncoder(descriptions),
       inputNumbers(descriptions), controllerNumbers(descriptions)
 {
     for (const auto target : {Target::toneA, Target::toneB, Target::patch})
@@ -438,7 +446,10 @@ bool SessionCore::chooseChannel(int number)
         return false;
     const std::lock_guard lock(mutex);
     if (!chosenPlayingChannel && number != channel + lowestChannel)
+    {
         releaseNotes();
+        endHostNotes();
+    }
     channel = number - lowestChannel;
     return true;
 }
@@ -451,7 +462,10 @@ bool SessionCore::choosePlayingChannel(std::optional<int> number)
     const std::lock_guard lock(mutex);
     const auto chosen = number ? std::optional(*number - lowestChannel) : std::nullopt;
     if (chosen.value_or(channel) != usedPlayingChannel())
+    {
         releaseNotes();
+        endHostNotes();
+    }
     chosenPlayingChannel = chosen;
     return true;
 }
@@ -498,7 +512,7 @@ void SessionCore::holdParameter(std::optional<ParameterId> parameter)
     heldParameter = parameter;
 }
 
-// RQ-MID-001, RQ-MID-009, RQ-STA-005, DEC-STA-008
+// RQ-MID-001, RQ-MID-009, RQ-STA-005, RQ-DAW-018, DEC-STA-008
 void SessionCore::startOutput(std::function<void()> wakeSending)
 {
     const std::lock_guard lock(mutex);
@@ -506,14 +520,19 @@ void SessionCore::startOutput(std::function<void()> wakeSending)
     isOutputOpen = true;
     acceptsPlayed = true;
     wake = std::move(wakeSending);
+    notesOfHost.reset();
+    isPedalOfHostDown = false;
+    if (hostPlayer != nullptr)
+        hostPlayer->forget();
 }
 
-// RQ-STA-012, DEC-STA-015: failed() ends the wait too
+// RQ-STA-012, RQ-DAW-019, DEC-STA-015: failed() ends the wait too
 void SessionCore::finishOutput(midi::Duration limit)
 {
     std::unique_lock lock(mutex);
     queue.removeIf([](const midi::Key&) { return true; });
     releaseNotes();
+    endHostNotes();
     acceptsPlayed = false;
     playedHasLeft.wait_for(lock, limit, [this] { return played.empty() && !isPlayedLeaving; });
 }
@@ -710,6 +729,7 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
 {
     std::unique_lock lock(mutex);
     applyHost();
+    const auto nextOfHost = playHost(now);
     judgeAnswer(now);
     midi::NextMessages answer;
     if (played.empty())
@@ -725,6 +745,8 @@ midi::NextMessages SessionCore::next(midi::TimePoint now)
         answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), *awaitedAnswer->limit);
     if (host != nullptr)
         answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), now + queue.delay());
+    if (nextOfHost)
+        answer.askAgainAt = std::min(answer.askAgainAt.value_or(midi::TimePoint::max()), *nextOfHost);
     if (!untoldHostChanges.empty())
         askDispatch(std::move(lock));
     return answer;
@@ -825,6 +847,48 @@ void SessionCore::releaseNotes()
 {
     if (isReleaseOn && isControllerOpen)
         play({controllerMessage(usedPlayingChannel(), {allNotesOffController, 0})});
+}
+
+// RQ-DAW-018, RQ-DAW-020, DEC-DAW-013: gives the time of the next reading
+std::optional<midi::TimePoint> SessionCore::playHost(midi::TimePoint now)
+{
+    if (hostPlayer == nullptr || !acceptsPlayed || !hostPlayer->isCalled())
+        return std::nullopt;
+    auto taken = hostPlayer->take();
+    if (taken.isIncomplete)
+        endHostNotes();
+    for (auto& message : taken.messages)
+    {
+        followHostNote(message);
+        message.front() = static_cast<std::uint8_t>((message.front() & ~channelMask) | usedPlayingChannel());
+        play({std::move(message)});
+    }
+    return now + playingPeriod;
+}
+
+// RQ-DAW-019
+void SessionCore::followHostNote(const midi::Bytes& message)
+{
+    if (message.size() < 3)
+        return;
+    const int kind = message[0] & ~channelMask;
+    if (kind == noteOn || kind == noteOff)
+        notesOfHost.set(message[1], kind == noteOn && message[2] > 0);
+    else if (kind == controllerStatus && message[1] == holdPedal)
+        isPedalOfHostDown = message[2] >= pedalDown;
+}
+
+// RQ-DAW-019: one message for each note, since the JX-10 may not know "all notes off"
+void SessionCore::endHostNotes()
+{
+    const auto channelBits = usedPlayingChannel();
+    for (std::size_t note = 0; note < notesOfHost.size(); ++note)
+        if (notesOfHost.test(note))
+            play({{static_cast<std::uint8_t>(noteOff | channelBits), static_cast<std::uint8_t>(note), usualRelease}});
+    if (isPedalOfHostDown)
+        play({controllerMessage(channelBits, {holdPedal, 0})});
+    notesOfHost.reset();
+    isPedalOfHostDown = false;
 }
 
 // RQ-STA-007

@@ -31,6 +31,9 @@ public:
     /// Caption of a command key and line below the wordmark.
     [[nodiscard]] juce::Font labelStrong() const;
 
+    /// Line about the firmware in the About window, with the space between its letters.
+    [[nodiscard]] juce::Font wordmarkNote() const;
+
     /// Menu bar and menus.
     [[nodiscard]] juce::Font menu() const;
 

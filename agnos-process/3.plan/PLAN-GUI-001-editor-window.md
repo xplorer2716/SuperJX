@@ -243,3 +243,63 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 5 tests failed before the code, 4 before the first corrections of the owner and 1 before the order of the split points; then `plugin` 364 of 364, clean copy of `core` 206 of 206, none skipped. Window of the standalone program and component sheet read at 100 %. `set_example_sound.sh` follows the new places, but was not run: the picture of the README is to be made again on Linux.
 - **Assumptions**: The colours follow their Tone. The text "A + B", the short names of the main display and of the copy question, the host parameters and the messages do not change. The upper copy key still copies A to B.
+
+### TASK-GUI-017: Offer the delay in the connection menu
+- **Tier**: M
+- **Status**: Done
+- **Description**: Submenu of the delay between messages in the menu of the connection state, shared with the menu bar, and choice of 10 ms in both and in the window of the settings. A saved delay is accepted from 10 ms instead of 20 ms, or a project saved with 10 ms would be refused as a whole. The initial delay stays 20 ms. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-014, RQ-STA-016, RQ-STA-003, RQ-DAW-007, RQ-MID-005
+- **ADR refs**: ADR-STA-001 (DEC-STA-002, DEC-STA-004), ADR-GUI-001 (DEC-GUI-005)
+- **Acceptance Criteria**: those of RQ-GUI-014, and those on the delay in RQ-STA-016, RQ-STA-003 and RQ-DAW-007; and, Given a saved delay of 9 ms, When it is read, Then it is refused.
+- **Dependencies**: None
+- **Assignee**: AI, except the trial of 10 ms on the JX-10 (owner)
+- **Verification**: 5 tests seen failing before the code, then `plugin` 415 of 415 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Test "The menu of the connection state sends the sound": the entry expected before "Send sound" is now the delay. 2026-12-29: the owner reports the trial of 10 ms on the JX-10 correct.
+- **Assumptions**: The submenu follows that of the control channel. A version older than this one refuses a project or a settings file saved with 10 ms.
+
+### TASK-GUI-018: Align the labels of the connection menu
+- **Tier**: M
+- **Status**: Done
+- **Description**: The menu of the connection state uses the labels of the menu bar, "Input", "Output", "Control channel" and "Delay between messages", and "Controller input" as the window of the settings, in place of capitals. Both menus share the same constants. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-014, RQ-STA-016, RQ-GUI-015
+- **ADR refs**: ADR-STA-001 (DEC-STA-002), ADR-GUI-001 (DEC-GUI-005)
+- **Acceptance Criteria**: that of RQ-GUI-014 on the labels.
+- **Dependencies**: TASK-GUI-017
+- **Assignee**: AI
+- **Verification**: 2 tests seen failing before the code, then `plugin` 416 of 416 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault.
+- **Assumptions**: The capitals of the other menus, those of the numbers and of the copy, do not change: the owner only named this one.
+
+### TASK-GUI-019: Remove the capitals of the menu titles
+- **Tier**: M
+- **Status**: Done
+- **Description**: The titles of the lists of the numbers, and the questions of a copy and of a loss of edits, are written as in a sentence. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-015, RQ-GUI-006, RQ-SYC-002, RQ-SYC-003, RQ-SYC-005
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-005), ADR-SYC-001 (DEC-SYC-004)
+- **Acceptance Criteria**: that of RQ-GUI-015 on the titles.
+- **Dependencies**: TASK-GUI-018
+- **Assignee**: AI
+- **Verification**: 3 tests seen failing before the code, then `plugin` 417 of 417 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault.
+- **Assumptions**: The question of the loss of edits, a menu of the same file as the list of the numbers, follows it.
+
+### TASK-GUI-020: Name the firmware in the About window
+- **Tier**: M
+- **Status**: Done
+- **Description**: Line "for Vecoven 3.x firmware" below the wordmark, in the About window only. New tokens `type.wordmarkNote` 9 and `type.wordmarkNoteSpacing` 1, those of the variant C chosen by the owner on 2026-12-29.
+- **Requirement refs**: RQ-GUI-022, RQ-DSN-003, RQ-DSN-009
+- **ADR refs**: ADR-GUI-002, ADR-DSN-001
+- **Acceptance Criteria**: that of RQ-GUI-022 on this line.
+- **Dependencies**: None
+- **Assignee**: AI
+- **Verification**: The test did not compile before the code, for want of the token; then `plugin` 420 of 420 and clean copy of `core` 228 of 228, none skipped.
+- **Assumptions**: None
+
+### TASK-GUI-021: Show help texts on the captions
+- **Tier**: L
+- **Status**: Done
+- **Description**: Help text of each parameter in the description file, with its facts; one component that shows them after 1 second, on the captions, the displays and the commands; its look from the design system.
+- **Requirement refs**: RQ-GUI-024, RQ-PRM-007
+- **ADR refs**: ADR-GUI-001 (DEC-GUI-012), ADR-PRM-001, ADR-DSN-001
+- **Acceptance Criteria**: those of RQ-GUI-024 and RQ-PRM-007.
+- **Dependencies**: None
+- **Assignee**: AI, the texts being read by the owner
+- **Verification**: The 4 tests of the window fail when the code is disabled; `plugin` 424 of 424 and clean copy of `core` 228 of 228, none skipped. `check_document.py`: no fault. Text looked at in the component sheet. 2026-12-29: the owner reports the trial of the texts correct.
+- **Assumptions**: The titles of the sections, such as VCF, have no text.

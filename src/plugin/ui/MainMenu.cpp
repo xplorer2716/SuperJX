@@ -5,7 +5,6 @@
 #include "plugin/ui/NumberMenu.hpp"
 
 #include <array>
-#include <chrono>
 
 namespace superjx::plugin::ui
 {
@@ -18,14 +17,9 @@ using editor::PortDirection;
 constexpr auto midiTitle = "MIDI";
 constexpr auto optionsTitle = "Options";
 constexpr auto helpTitle = "Help";
-constexpr auto inputTitle = "Input";
-constexpr auto outputTitle = "Output";
-constexpr auto channelTitle = "Control channel";
 constexpr auto transportTitle = "Transport";
-constexpr auto delayTitle = "Delay between messages";
 constexpr auto settingsTitle = "Settings...";
 constexpr auto sizeTitle = "Window size";
-constexpr auto delayUnit = " ms";
 constexpr auto sizeUnit = " %";
 constexpr int midiIndex = 0;
 constexpr int optionsIndex = 1;
@@ -33,12 +27,6 @@ constexpr int optionsIndex = 1;
 constexpr std::array sizes{75, 100, 125, 150, 175, 200};
 
 } // namespace
-
-// RQ-STA-016, FACT-GBM-023
-juce::String textOf(midi::Duration delay)
-{
-    return juce::String(std::chrono::duration_cast<std::chrono::milliseconds>(delay).count()) + delayUnit;
-}
 
 // DEC-STA-002
 MainMenu::MainMenu(SessionRelay& sessionRelay, WindowSize& size) : relay(sessionRelay), windowSize(size) {}
@@ -64,20 +52,15 @@ void MainMenu::menuItemSelected(int, int) {}
 juce::PopupMenu MainMenu::midiMenu() const
 {
     juce::PopupMenu menu;
-    for (const auto& [direction, title] : {std::pair{PortDirection::input, inputTitle}, {PortDirection::output, outputTitle}})
+    for (const auto& [direction, title] : {std::pair{PortDirection::input, inputLabel}, {PortDirection::output, outputLabel}})
     {
         juce::PopupMenu ports;
         addPortChoices(ports, relay, direction);
         menu.addSubMenu(title, ports);
     }
-    menu.addSubMenu(channelTitle, channelChoices(relay));
+    menu.addSubMenu(channelLabel, channelChoices(relay));
     menu.addSubMenu(transportTitle, transportChoices(relay));
-
-    juce::PopupMenu pauses;
-    for (const auto delay : offeredDelays)
-        pauses.addItem(textOf(delay), true, relay.session().delay() == delay,
-                       [&target = relay, delay] { target.chooseDelay(delay); });
-    menu.addSubMenu(delayTitle, pauses);
+    menu.addSubMenu(delayLabel, delayChoices(relay));
     menu.addItem(settingsTitle, onSettings);
     return menu;
 }

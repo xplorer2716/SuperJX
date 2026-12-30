@@ -44,9 +44,9 @@ commit() { # <date> <subject>
 }
 
 # RQ-CIN-008: runs the script for the current commit
-publish() { # <display version> <stage> [release] [failing command]
+publish() { # <display version> <stage> [release] [failing command] [manual]
     : >"$GH_LOG" && rm -f "$GH_NOTES"
-    GH_RELEASE="${3:-}" GH_FAILS="${4:-}" ARCHIVE=/archives/one.zip DISPLAY_VERSION="$1" FULL_VERSION="$1${2:+-$2}" STAGE="$2" \
+    GH_RELEASE="${3:-}" GH_FAILS="${4:-}" ARCHIVE=/archives/one.zip MANUAL="${5:-}" DISPLAY_VERSION="$1" FULL_VERSION="$1${2:+-$2}" STAGE="$2" \
         GITHUB_SHA="$(git rev-parse HEAD)" RUNNER_TEMP="$work" bash "$script" >"$work/output" 2>&1
 }
 
@@ -89,6 +89,17 @@ check "THEN the archive is added" 1 "$(asked 'release upload')"
 echo "GIVEN another workflow that makes the release at the same time"
 publish 2026.01.03-1000 preprod '' create
 check "THEN the archive is added all the same" "0 1" "$? $(asked 'release upload')"
+
+echo "GIVEN the workflow that also gives the manual"
+echo manual >"$work/SuperJX-User-Manual.pdf"
+publish 2026.01.03-1000 preprod exists '' "$work/SuperJX-User-Manual.pdf"
+check "THEN it succeeds" 0 "$?"
+check "THEN the archive and the manual, with its version, are added together" 1 \
+    "$(grep -c '^release upload 2026.01.03-1000-preprod /archives/one.zip .*/SuperJX-2026.01.03-1000-User-Manual.pdf --clobber$' "$GH_LOG")"
+
+echo "GIVEN a manual that is missing"
+publish 2026.01.03-1000 preprod exists '' "$work/none.pdf"
+check "THEN it fails, and nothing is asked to GitHub" "1 0" "$? $(wc -l <"$GH_LOG" | tr -d ' ')"
 
 echo "GIVEN an archive that cannot be added"
 if publish 2026.01.03-1000 preprod '' upload; then result=succeeds; else result=fails; fi

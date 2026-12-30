@@ -104,3 +104,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: 62 lines. With `PYTHONUTF8=1`, `draw_views.py` writes « » as in the committed picture.
 - **Assumptions**: None
+
+### TASK-PRC-008: Require a result read before its announcement
+- **Tier**: S
+- **Status**: Done
+- **Description**: Tests of TASK-SYC-009 were announced as passing while two failed: rule chosen by the owner on 2026-12-30 (counters: 3 recoveries, 4 discrepancies).
+- **Requirement refs**: RQ-BLD-001
+- **ADR refs**: None
+- **Acceptance Criteria**: Given the project rules, When their size is measured, Then they stay within their budget of 100 lines.
+- **Dependencies**: TASK-PRC-007
+- **Assignee**: AI
+- **Verification**: 64 lines.
+- **Assumptions**: None

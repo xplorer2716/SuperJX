@@ -4,6 +4,7 @@
 #include "plugin/ui/AlphaDial.hpp"
 #include "plugin/ui/CommandStrip.hpp"
 #include "plugin/ui/ConnectionPanel.hpp"
+#include "plugin/ui/HelpTip.hpp"
 #include "plugin/ui/Panel.hpp"
 #include "plugin/ui/PatchArea.hpp"
 #include "plugin/ui/ToneColumn.hpp"
@@ -41,6 +42,10 @@ public:
     [[nodiscard]] CommandStrip& commands() noexcept;
     [[nodiscard]] PatchArea& patch() noexcept;
 
+    /// Help text of a place of the canvas; empty if there is none.
+    [[nodiscard]] juce::String helpAt(juce::Point<int> place) const;
+    [[nodiscard]] HelpTip& help() noexcept;
+
 private:
     void drawMarks(juce::Graphics& g) const;
     void showPatchName();
@@ -60,6 +65,7 @@ private:
     CommandStrip commandStrip;
     PatchArea patchArea;
     AlphaDial dial;
+    HelpTip helpTip;
     std::string lastEditedLine; ///< Shown again after the warning of a blocked sending.
     ParameterControl* lastEdited = nullptr; ///< One of the controls, which live as long as the canvas.
 

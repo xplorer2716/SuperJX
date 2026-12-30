@@ -160,8 +160,8 @@ SCENARIO("A copy is confirmed first", "[RQ-GUI-006][RQ-TON-002][RQ-GUI-015][DEC-
         makeTonesDifferent(bench);
         const auto earlier = bench.values();
         const auto [source, destination, question] =
-            GENERATE(std::tuple{Target::toneA, Target::toneB, "REPLACE TONE B WITH TONE A?"},
-                     std::tuple{Target::toneB, Target::toneA, "REPLACE TONE A WITH TONE B?"});
+            GENERATE(std::tuple{Target::toneA, Target::toneB, "Replace Tone B with Tone A?"},
+                     std::tuple{Target::toneB, Target::toneA, "Replace Tone A with Tone B?"});
         const MenuContent menu(copyMenu(*bench.relay, source));
         THEN("the question names the Tone that is replaced, before two answers")
         {

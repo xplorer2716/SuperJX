@@ -53,7 +53,7 @@ This plan implements the tasks in the format specified below.
 
 ### TASK-DAW-003: Try the plugin in real hosts
 - **Tier**: M
-- **Status**: In Progress
+- **Status**: Done
 - **Description**: Short procedure for FL Studio and Cubase on Windows, without a JX-10: a virtual MIDI port and a MIDI monitor take its place. Done by the owner after TASK-DAW-002, then again after TASK-DAW-007.
 - **Requirement refs**: RQ-DAW-001, RQ-DAW-004 to RQ-DAW-007, RQ-DAW-013, RQ-DAW-016
 - **ADR refs**: ADR-DAW-001 (DEC-DAW-001, DEC-DAW-002, DEC-DAW-007), ADR-MID-001 (DEC-MID-002)
@@ -64,7 +64,7 @@ This plan implements the tasks in the format specified below.
   - Given the second trial, When automation is played after one minute of silence, then the project is saved, closed and opened again, Then the monitor shows the automated values, then the three messages of the sound.
 - **Dependencies**: TASK-DAW-002; TASK-DAW-007 for the last criterion
 - **Assignee**: Human (procedure written by the AI)
-- **Verification**: Procedure written: `docs/host-trial.md`. 2026-12-28: the owner reports that the plugin works in FL Studio 20.8 Producer Edition on Windows, with the JX-10, once FL Studio does not use the MIDI ports of SuperJX, and that FL Studio sees the moves made in its window. The rest of the procedure, Cubase included, waits for the owner.
+- **Verification**: Procedure written: `docs/host-trial.md`. 2026-12-28: the owner reports that the plugin works in FL Studio 20.8 Producer Edition on Windows, with the JX-10, once FL Studio does not use the MIDI ports of SuperJX, and that FL Studio sees the moves made in its window. 2026-12-29: the owner reports the whole task done and correct.
 - **Assumptions**: The tasks of the code being done, one trial replaces both. The owner has both hosts on Windows. A virtual port is shared by several programs, which a real one may not be: the port taken by the host is not covered.
 
 ### TASK-DAW-004: Send the changes of the host
@@ -137,3 +137,15 @@ This plan implements the tasks in the format specified below.
 - **Assignee**: AI
 - **Verification**: `ctest`: `plugin` 318 of 318 (VST3 validator included), `core` 181 of 181, clean copy of `core` 181 of 181, none skipped. `WholeSoundTests.cpp`, `ProjectSendingTests.cpp` and `ConnectionPanelTests.cpp` check each criterion with simulated ports, and failed before the code. Windows: 318 of 318 for `f105fdd`, VST3 validator included (run 51818915686), after two corrections of what MSVC refuses. Not checked on a JX-10 nor in a real host.
 - **Assumptions**: Unknown values of the Patch become 0 when it is sent, as in RQ-PAT-004. The menu uses the existing components and tokens. A project without an output reports nothing. If the output disappears while the three messages leave, the connection state says so, but the menu does not say that the sound is incomplete.
+
+### TASK-DAW-008: Send the playing of the host
+- **Tier**: L
+- **Status**: Done
+- **Description**: Notes, controllers, pitch bend and aftertouch of the host sent to the JX-10 as soon as the host gives them, and end of the held notes. Asked by the owner on 2026-12-29.
+- **Requirement refs**: RQ-DAW-018, RQ-DAW-019, RQ-DAW-020, RQ-DAW-014, RQ-DAW-016
+- **ADR refs**: ADR-DAW-001 (DEC-DAW-013, DEC-DAW-014), ADR-STA-002 (DEC-STA-007)
+- **Acceptance Criteria**: those of RQ-DAW-018 to RQ-DAW-020.
+- **Dependencies**: TASK-DAW-003
+- **Assignee**: AI, except the trial in FL Studio and Cubase with the JX-10 (owner)
+- **Verification**: 7 tests seen failing before the code, then `plugin` 432 of 432, VST3 validator included, and clean copy of `core` 231 of 231, none skipped. The first run of the copy failed one test of a real delay (RQ-STA-015) while the plugin was being compiled; alone, it passed 15 times. `check_document.py`: no fault. 2026-12-30: the owner reports that the plugin plays the JX-10 with what it is given. Tried by the owner in FL Studio, the pedal and the pitch bend included. In Cubase, a port that Cubase uses is shown as FAILED in SuperJX; the playing from a track of Cubase was not reported.
+- **Assumptions**: The program changes of the host are not sent. The control channel is used, as by the controller input at first.

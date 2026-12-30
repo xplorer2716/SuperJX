@@ -6,7 +6,6 @@
 #include "plugin/ui/Colours.hpp"
 #include "plugin/ui/ConnectionMenu.hpp"
 #include "plugin/ui/Light.hpp"
-#include "plugin/ui/MainMenu.hpp"
 
 #include <algorithm>
 #include <utility>
@@ -125,9 +124,9 @@ SettingsView::SettingsView(SessionRelay& sessionRelay, std::function<void()> clo
     const auto settings = relay.settings();
     inputs = addPortField("input", "Input from the JX-10", PortDirection::input, settings.input);
     outputs = addPortField("output", "Output to the JX-10", PortDirection::output, settings.output);
-    controllers = addPortField("controller", "Controller input", PortDirection::controller, controller.port);
+    controllers = addPortField("controller", controllerLabel, PortDirection::controller, controller.port);
 
-    juce::ignoreUnused(addField("channel", "Control channel", channelNames(), settings.channel - editor::lowestChannel));
+    juce::ignoreUnused(addField("channel", channelLabel, channelNames(), settings.channel - editor::lowestChannel));
     auto playing = channelNames();
     playing.insert(0, sameChannel);
     juce::ignoreUnused(addField("playingChannel", "Playing channel", playing, controller.playingChannel.value_or(0)));
@@ -141,7 +140,7 @@ SettingsView::SettingsView(SessionRelay& sessionRelay, std::function<void()> clo
     juce::StringArray pauses;
     for (const auto delay : delays)
         pauses.add(textOf(delay));
-    juce::ignoreUnused(addField("delay", "Delay between messages", pauses,
+    juce::ignoreUnused(addField("delay", delayLabel, pauses,
                                 static_cast<int>(std::ranges::find(delays, settings.delay) - delays.begin())));
     juce::ignoreUnused(addField("releasesNotes", "Release held notes (all notes off)", {no, yes}, controller.releasesNotes ? 1 : 0));
 

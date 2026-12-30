@@ -23,6 +23,9 @@ public:
     /// Draws its name, which never changes, on the canvas.
     void paintSurroundings(juce::Graphics& g) const;
 
+    /// Area of its name on the canvas.
+    [[nodiscard]] juce::Rectangle<int> nameArea() const;
+
     void paint(juce::Graphics& g) override;
     bool hitTest(int x, int y) override;
     void mouseDown(const juce::MouseEvent& event) override;

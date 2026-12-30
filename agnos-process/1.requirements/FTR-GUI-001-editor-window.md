@@ -196,19 +196,25 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-014: Choice of MIDI settings
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel and, in the standalone application, the controller input, and to open the About window (RQ-GUI-022).
-- **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them.
+- **Statement**: WHEN the user clicks the lines of the connection state, SuperJX SHALL open a menu to choose the MIDI input, the MIDI output, the control channel, the delay between messages among those of RQ-STA-016, the confirmation of RQ-SYC-006 and, in the standalone application, the controller input, and to open the About window (RQ-GUI-022).
+- **Rationale**: Specification M1 and M2 make them configurable; the place that shows them is the natural one to change them. The delay was asked by the owner on 2026-12-29: the plugin has no menu bar, hence no other place to choose it. The labels are those of the menu bar, without capitals, at the request of the owner on 2026-12-29.
 - **Priority**: Must
-- **Acceptance Criteria**: Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
-- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-GUI-012, RQ-DSN-003, ADR-DSN-001
+- **Acceptance Criteria**:
+  - Given the menu open, When another output is chosen, Then RQ-MID-001 is applied and the connection state shows the new port.
+  - Given the plugin, When its menu is opened, Then it offers the same delays as RQ-STA-016, with the one in use ticked.
+  - Given the menu open, When a delay of 10 ms is chosen, Then the session uses it, and the menu ticks it alone when it is opened again.
+  - Given the standalone application, When the menu is opened, Then its settings are named "Input", "Output", "Controller input", "Control channel" and "Delay between messages", as in the menu bar and in the window of RQ-STA-013.
+- **Dependencies**: RQ-MID-001, RQ-MID-002, RQ-MID-005, RQ-STA-016, RQ-GUI-012, RQ-DSN-003, ADR-DSN-001
 
 ### RQ-GUI-015: Language of the interface
 - **Category**: Functional
 - **EARS Type**: Ubiquitous
-- **Statement**: SuperJX SHALL show all its texts in English, whatever the language of the system.
-- **Rationale**: Specification N5.
+- **Statement**: SuperJX SHALL show all its texts in English, whatever the language of the system, and write those of its menus as in a sentence, not in capitals.
+- **Rationale**: Specification N5. The menus had both forms; the owner asked for a single one, without capitals, on 2026-12-29. The words "Tone" and "Patch" keep their capital letter, as in the rest of the texts.
 - **Priority**: Must
-- **Acceptance Criteria**: Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
+- **Acceptance Criteria**:
+  - Given a French system, When the window, its menus and its questions are shown, Then all their texts are in English, except the port names given by the system.
+  - Given the lists of the numbers and the questions of a copy or of a loss, When they are opened, Then their titles are "Patch", "Tone A", "Replace Tone B with Tone A?", "Lose the edits of the sound?" and "Lose the edits of Tone B?", with the letter of the Tone concerned.
 - **Dependencies**: None
 
 ### RQ-GUI-017: Value change with the alpha dial
@@ -255,11 +261,12 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
 ### RQ-GUI-022: About window
 - **Category**: Functional
 - **EARS Type**: Event-driven
-- **Statement**: WHEN the user chooses "About SuperJX...", SuperJX SHALL open one window with the wordmark and the line below it, as drawn at the top left of the editor window, its full version, its copyright, the address of the project, the notice of the licence AGPL v3 with its address, and a key "Dependencies...".
-- **Rationale**: Asked by the owner on 2026-12-28, after the About window of Xplorer (FACT-XPR-225, FACT-XPR-227). Also offered in the plugin by choice of the owner: a user of the plugin must be able to give the version too. A host has no menu of SuperJX, hence the menu of the connection state. The owner chose the wordmark in place of an icon on 2026-12-28.
+- **Statement**: WHEN the user chooses "About SuperJX...", SuperJX SHALL open one window with the wordmark and the line below it, as drawn at the top left of the editor window, the line "for Vecoven 3.x firmware", its full version, its copyright, the address of the project, the notice of the licence AGPL v3 with its address, and a key "Dependencies...".
+- **Rationale**: Asked by the owner on 2026-12-28, after the About window of Xplorer (FACT-XPR-225, FACT-XPR-227). Also offered in the plugin by choice of the owner: a user of the plugin must be able to give the version too. A host has no menu of SuperJX, hence the menu of the connection state. The owner chose the wordmark in place of an icon on 2026-12-28, and on 2026-12-29 the line about the firmware, smaller, in this window only.
 - **Priority**: Must
 - **Acceptance Criteria**:
   - Given the About window, When its wordmark is compared with that of the editor window, Then the letters and the line below are the same.
+  - Given both windows, When they are read, Then "for Vecoven 3.x firmware" is below these lines in the About window, in `type.wordmarkNote`, and is not in the editor window.
   - Given the standalone application, When Help > "About SuperJX..." is chosen, Then the window is shown.
   - Given SuperJX in a host, When "About SuperJX..." is chosen at the end of the menu of the connection state, Then the same window is shown and the host goes on working.
   - Given a build of `dev`, When the window is read, Then the version is the full form of RQ-BLD-009.
@@ -282,6 +289,23 @@ FTR-DSN-001. Source: `spec_jx10_editor_vst3.md` E1, E3 to E5, P1, M1 to M3, M6, 
   - Given more components than the window can show, When it is opened, Then the list scrolls.
   - Given an inventory that cannot be read, When the window is opened, Then it says so instead of showing an empty list.
 - **Dependencies**: RQ-BLD-006, RQ-BLD-011, RQ-GUI-022, RQ-DSN-003, RQ-DSN-005, ADR-DSN-001
+
+### RQ-GUI-024: Help texts on the captions
+- **Category**: Functional
+- **EARS Type**: State-driven
+- **Statement**: WHILE the pointer has rested for 1 second on the caption of a control, on a key that holds its own caption, on the title or caption of a command, or on a name, a number or the lines of the ports, SuperJX SHALL show a short text that tells what the setting does or what a click does.
+- **Rationale**: Asked by the owner on 2026-12-29: many captions are short, such as BAL or DYN. The sliders and the keys below a caption show nothing, so that no text hides a value being changed. The texts of the parameters are those of RQ-PRM-007.
+- **Priority**: Should
+- **Acceptance Criteria**:
+  - Given the pointer at rest on the caption CUT, When less than 1 second has passed, Then nothing is shown; and after 1 second, Then the text of the cutoff is shown.
+  - Given a text shown, When the pointer leaves the caption or a button is pressed, Then the text goes.
+  - Given the pointer on a slider or on a key below a caption, When 2 seconds pass, Then nothing is shown.
+  - Given the keys HOLD, PORTA, BEND and PLAY, which have no caption above, When the pointer rests on them, Then their text is shown.
+  - Given the names and the numbers of the Patch and of both Tones, When the pointer rests on them, Then the text gives the double click or the click that acts on them.
+  - Given a control that is greyed, When the pointer rests on its caption, Then its text is shown too.
+  - Given any text, at 75 %, 100 % and 200 %, When it is shown, Then it is whole, inside the window, with the colours and the size of the design system.
+  - Given SuperJX in a host, When a text is shown, Then it belongs to the window of SuperJX.
+- **Dependencies**: RQ-PRM-007, RQ-GUI-003, RQ-GUI-011, RQ-GUI-014, RQ-GUI-015, RQ-SYC-002, RQ-SYC-003, RQ-SYC-008, RQ-DSN-003, RQ-DSN-005, RQ-DSN-009, ADR-DSN-001
 
 ---
 

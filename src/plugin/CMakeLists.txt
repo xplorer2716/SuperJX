@@ -26,6 +26,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ComponentList.cpp
     ControllerSettings.cpp
     HostMailbox.cpp
+    HostNotes.cpp
     HostParameters.cpp
     Inventory.cpp
     JsonText.cpp
@@ -36,6 +37,7 @@ set(SUPERJX_PLUGIN_SOURCES
     ui/AboutView.cpp
     ui/AboutWindow.cpp
     ui/AlphaDial.cpp
+    ui/HelpTip.cpp
     ui/Blur.cpp
     ui/Canvas.cpp
     ui/CharacterPainter.cpp
@@ -126,7 +128,7 @@ set_source_files_properties(${SUPERJX_PLUGIN_SOURCES} ${SUPERJX_STANDALONE_SOURC
 
 target_compile_definitions(SuperJX PUBLIC
     JUCE_VST3_CAN_REPLACE_VST2=0
-    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=0)
+    JUCE_VST3_EMULATE_MIDI_CC_WITH_PARAMETERS=1)
 target_link_libraries(SuperJX
     PRIVATE
         juce::juce_audio_utils

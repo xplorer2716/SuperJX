@@ -16,13 +16,13 @@ namespace
 
 using editor::Target;
 
-constexpr auto patchTitle = "PATCH";
-constexpr auto toneTitle = "TONE ";
+constexpr auto patchTitle = "Patch";
+constexpr auto toneTitle = "Tone ";
 constexpr auto needsOutput = "It needs an open MIDI output";
 constexpr auto needsSysEx = "It needs SysEx";
 constexpr auto confirmationTitle = "Confirm the loss of edits";
-constexpr auto patchQuestion = "LOSE THE EDITS OF THE SOUND?";
-constexpr auto toneQuestion = "LOSE THE EDITS OF TONE ";
+constexpr auto patchQuestion = "Lose the edits of the sound?";
+constexpr auto toneQuestion = "Lose the edits of Tone ";
 constexpr auto loadPatch = "Load Patch ";
 constexpr auto loadTone = "Load Tone ";
 constexpr auto refuseLabel = "Cancel";

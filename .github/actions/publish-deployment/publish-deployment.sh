@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Adds an archive to the GitHub release of the commit, which the first workflow to end makes (RQ-CIN-008, RQ-CIN-009, RQ-CIN-011,
-# DEC-CIN-013).
+# Adds an archive, and the user manual if it is given, to the GitHub release of the commit, which the first workflow to end makes
+# (RQ-CIN-008, RQ-CIN-009, RQ-CIN-011, RQ-CIN-014, DEC-CIN-013, DEC-DOC-008).
 # Adapted from the Xplorer editor, same owner and licence: .github/actions/publish-deployment/ of XplorerEditor, commit 3345327.
 #
-# Reads: ARCHIVE; DISPLAY_VERSION; FULL_VERSION, the tag; STAGE, empty for a release; GITHUB_SHA; GH_TOKEN.
+# Reads: ARCHIVE; DISPLAY_VERSION; FULL_VERSION, the tag; STAGE, empty for a release; MANUAL, the PDF
+# or nothing; GITHUB_SHA; GH_TOKEN.
 # shellcheck disable=SC2016 # The quotes of Markdown in the notes
 set -euo pipefail
 
@@ -58,10 +59,18 @@ case "$STAGE" in
         ;;
 esac
 
+# RQ-CIN-014: one workflow only gives the manual, which then has the version in its name
+files=("$ARCHIVE")
+if [ -n "${MANUAL:-}" ]; then
+    named="$(dirname "$notes")/SuperJX-$DISPLAY_VERSION-User-Manual.pdf"
+    cp "$MANUAL" "$named"
+    files+=("$named")
+fi
+
 if ! gh release view "$FULL_VERSION" >/dev/null 2>&1; then
     write_notes >"$notes"
     # Another workflow of this commit can make it at the same time: the next command tells whether there is a release
     gh release create "$FULL_VERSION" --target "$GITHUB_SHA" "${kind[@]}" --notes-file "$notes" ||
         echo "::notice::the release was not made here; another workflow may have made it"
 fi
-gh release upload "$FULL_VERSION" "$ARCHIVE" --clobber
+gh release upload "$FULL_VERSION" "${files[@]}" --clobber

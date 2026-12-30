@@ -373,7 +373,7 @@ SCENARIO("The settings have a JSON text with the number of its format", "[RQ-STA
     {
         THEN("their text gives them back")
         {
-            for (const auto& settings : {chosen, MidiSettings{}})
+            for (const auto& settings : {chosen, MidiSettings{}, MidiSettings{std::nullopt, std::nullopt, 1, Transport::sysEx, 10ms}})
             {
                 const auto result = midiSettingsFromJson(toJson(settings));
                 REQUIRE(std::holds_alternative<MidiSettings>(result));
@@ -394,7 +394,7 @@ SCENARIO("The settings have a JSON text with the number of its format", "[RQ-STA
             replaced("\"format\":1,", ""), replaced("\"channel\":2", "\"channel\":17"),
             replaced("\"channel\":2", "\"channel\":0"), replaced("\"channel\":2", "\"channel\":\"2\""),
             replaced("\"channel\":2", "\"channel\":2.5"), replaced("nrpn", "midi"), replaced("\"nrpn\"", "1"),
-            replaced("\"delayMs\":30", "\"delayMs\":-1"), replaced("\"delayMs\":30", "\"delayMs\":19"),
+            replaced("\"delayMs\":30", "\"delayMs\":-1"), replaced("\"delayMs\":30", "\"delayMs\":9"),
             replaced("\"delayMs\":30", "\"delayMs\":1001"), replaced("\"delayMs\":30", "\"delayMs\":99999999999"),
             replaced("\"input\":null,", ""), replaced("\"input\":null", "\"input\":3"),
             replaced("\"identifier\":\"a\"", "\"identifier\":\"\""), replaced("\"name\":\"b\"", "\"name\":4"),

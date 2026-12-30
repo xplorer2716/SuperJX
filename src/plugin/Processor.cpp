@@ -18,7 +18,8 @@ constexpr int programCount = 1;
 // create plugins only to list them.
 Processor::Processor()
     : AudioProcessor(BusesProperties().withOutput("Output", juce::AudioChannelSet::stereo(), true)),
-      hostParameters(jx10::ParameterSet::vecoven3(), *this), relay(jx10::ParameterSet::vecoven3(), ports, &hostParameters)
+      hostParameters(jx10::ParameterSet::vecoven3(), *this),
+      relay(jx10::ParameterSet::vecoven3(), ports, &hostParameters, midi::Clock::now, &hostNotes)
 {
     relay.onSoundChange(
         [this](const editor::SoundChange& change)
@@ -53,9 +54,12 @@ bool Processor::isBusesLayoutSupported(const BusesLayout& layout) const
     return layout.inputBuses.isEmpty() && layout.getMainOutputChannelSet() == juce::AudioChannelSet::stereo();
 }
 
-// DEC-DAW-001: what the host left in the buffers must not be heard nor sent back.
+// RQ-DAW-018, DEC-DAW-001, DEC-DAW-013: what the host left in the buffers must not be heard nor sent back. An export goes faster than
+// the JX-10 can play.
 void Processor::processBlock(juce::AudioBuffer<float>& audio, juce::MidiBuffer& midi)
 {
+    if (!isNonRealtime())
+        hostNotes.add(midi);
     audio.clear();
     midi.clear();
 }

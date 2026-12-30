@@ -48,6 +48,10 @@ update by event and no permanent timer (FACT-XPR-684). Its window is the whole a
 - **Statement**: The relay SHALL use one mark, set when a change or a sound stays unsent because of NRPN and removed when SysEx is chosen or, after 2 seconds, when a change is sent, for the warning of RQ-GUI-021.
 - **Rationale**: The project is often loaded before the window exists: the mark must live as long as the session (DEC-GUI-001). The canvas reads it with each change and each window that opens, and writes its warning over the edited value, which it keeps to show it again. Without an open output, NRPN is not the cause: the connection state tells it.
 
+### DEC-GUI-012: Help text shown by a component of the canvas
+- **Statement**: The canvas SHALL use one component of its own, which reads the pointer ten times per second and asks the canvas for the text at this place, for showing the help texts of RQ-GUI-024.
+- **Rationale**: The captions are drawn by their controls or by the panel: they are not components, and a place on the canvas tells them all apart in one function that the tests can call. `juce::TooltipWindow` shows the next text without its delay when the pointer goes from one text to another, against the second asked for by the owner, and its delay cannot be tested without a real pointer. As a child of the canvas, the text has its scale and its look, and no host can hide it behind its window (DEC-GUI-005).
+
 ## Consequences
 - **Easier**: testing places, relay and name entry without a screen; adding a parameter in the description only; adding the host parameters later as another user of the relay.
 - **Harder**: the window must read everything again when it opens, since it was told nothing while closed.

@@ -4,6 +4,7 @@
 #include "design/Tokens.hpp"
 #include "plugin/Version.hpp"
 #include "plugin/ui/Colours.hpp"
+#include "plugin/ui/Fonts.hpp"
 #include "plugin/ui/Wordmark.hpp"
 
 #include <algorithm>
@@ -15,6 +16,7 @@ namespace superjx::plugin::ui
 namespace
 {
 
+constexpr auto firmwareText = "for Vecoven 3.x firmware";
 constexpr auto versionStart = "Version ";
 constexpr auto copyrightText = "Copyright (c) 2026";
 constexpr auto authorAddress = "https://github.com/xplorer2716";
@@ -61,6 +63,9 @@ AboutView::AboutView(std::function<void()> closeWindow, std::function<void()> sh
     : close(std::move(closeWindow)), author(authorAddress), project(projectAddress), licence(licenceAddress)
 {
     setLookAndFeel(&look.get());
+    const juce::SharedResourcePointer<Fonts> fonts;
+    addText(firmware, "firmware", firmwareText);
+    firmware.setFont(fonts->wordmarkNote());
     addText(version, "version", juce::String(versionStart) + fullVersion());
     addText(copyright, "copyright", copyrightText);
     addLink(author, "author");
@@ -122,7 +127,10 @@ void AboutView::placeParts()
 {
     const auto font = look->getPopupMenuFont();
     const int width = units(design::layoutColumnWidth) - 2 * margin;
-    int top = margin + units(design::layoutWordmarkLineOffset - design::layoutWordmarkOffset) + margin;
+    int top = margin + units(design::layoutWordmarkLineOffset - design::layoutWordmarkOffset) + units(design::spaceTight);
+    firmware.setBounds(margin, top, widthOf(firmware.getFont(), firmware.getText()) + units(design::spaceTight),
+                       units(design::spaceLoose));
+    top = firmware.getBottom() + units(design::spaceDefault);
     const auto place = [&](juce::Component& part, const juce::String& text, int left)
     { part.setBounds(left, top, widthOf(font, text) + units(design::spaceTight), rowHeight); };
 

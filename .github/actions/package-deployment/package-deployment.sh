@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Puts the plugin, the program and the licence of one build in one archive (RQ-CIN-010, DEC-CIN-011, DEC-CIN-016).
+# Puts the plugin, the program, the licence and the user manual of one build in one archive (RQ-CIN-010, DEC-CIN-011, DEC-CIN-016).
 # Adapted from the Xplorer editor, same owner and licence: .github/actions/package-deployment/ of XplorerEditor, commit 3345327.
 #
-# Reads: ARTEFACTS, folder with VST3 and Standalone; VERSION; SYSTEM; ARCHITECTURE; CONFIGURATION; APPIMAGETOOL, on Linux.
+# Reads: ARTEFACTS, folder with VST3 and Standalone; VERSION; SYSTEM; ARCHITECTURE; CONFIGURATION; MANUAL, the PDF; APPIMAGETOOL, on Linux.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -50,11 +50,13 @@ case "$SYSTEM" in
 esac
 require "$plugin"
 require "$program"
+require "$MANUAL"
 
 # Copied by name: the folder of a build also holds libraries and debugging files
 rm -rf "$content" "$archive"
 mkdir -p "$content"
 cp "$root/LICENSE" "$content/"
+cp "$MANUAL" "$content/SuperJX-User-Manual.pdf"
 case "$SYSTEM" in
     macos)
         # The tool of macOS, which keeps the bundles as they were built; without the attributes, which would add a folder

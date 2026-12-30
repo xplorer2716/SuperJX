@@ -21,6 +21,7 @@ public:
     [[nodiscard]] const std::vector<std::unique_ptr<EnvelopeDisplay>>& envelopes() const noexcept;
 
     [[nodiscard]] SegmentDisplay& nameDisplay() noexcept;
+    [[nodiscard]] const SegmentDisplay& nameDisplay() const noexcept;
 
     /// Shows the new values of a change of this Tone.
     void refresh(const editor::SoundChange& change);

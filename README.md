@@ -16,6 +16,13 @@ and you can move anything in it.
 > SuperJX does not save the memory of your JX-10: back it up with another tool first. See
 > [with what SuperJX was tested](#state-of-the-project).
 
+## User manual
+
+**[Read the user manual](docs/manual/superjx-user-manual.md)**: installation, standalone program or plugin, MIDI ports step by step, first sounds, and
+help when something does not work.
+
+It is also given as a PDF with each release after `2026.12.28-2353`: in every archive, and alone as `SuperJX-<version>-User-Manual.pdf`.
+
 ## Features
 
 - Every parameter of the Lower [B] and Upper [A] Tones side by side, and the whole Patch.
@@ -37,9 +44,9 @@ ROM, the Kiwi-SJX and the MKS-70 are not supported.
 ## State of the project
 
 - **Windows**: main target, tested with a real JX-10: choice of the Patch and of the Tones, and changes in both directions.
-- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10. No other host was tried.
+- **VST3**: tested in FL Studio 20.8 Producer Edition on Windows, with a real JX-10, playing from a track included. In Cubase, the window and
+  the automation were tried.
 - **macOS and Linux**: built and checked by the automatic tests at each change, but not tried with a MIDI device.
-- **Releases**: none yet, see [Installation](#installation).
 
 ## Installation
 
@@ -47,8 +54,8 @@ You need a Roland JX-10 with the Vecoven 3.x ROM, and a MIDI interface connected
 
 ### Download
 
-The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin and the
-standalone program. There is none yet: until the first one, [build SuperJX from its source code](#build).
+The [releases](https://github.com/xplorer2716/SuperJX/releases) hold one archive for each system, with the VST3 plugin, the
+standalone program and the [user manual](#user-manual). You can also [build SuperJX from its source code](#build).
 
 1. Take the archive of your system whose name ends in `release`: `windows-x64`, `macos-arm64` (Apple silicon) or `linux-x64`.
 2. Start the program from any folder. Copy `SuperJX.vst3` whole to the VST3 folder of your system, then scan the plugins again in
@@ -93,10 +100,13 @@ The first command of CMake downloads the dependencies, at fixed versions. The re
 
 ## Use
 
+In short; the [user manual](docs/manual/superjx-user-manual.md) explains each step:
+
 1. Connect the MIDI IN and the MIDI OUT of the JX-10 to your interface. In its MIDI menus, our trials had `17 TONE CC`,
    `21 SYSTEM EXCLUSIVE`, `22 SYSEX APR` and `23 SYSEX IPR` on ON.
-2. Start SuperJX. Choose the input, the output and the control channel, which must be the one of the JX-10. They are in the
+2. Start SuperJX. Choose the control channel, which must be the one of the JX-10, then the input and the output. They are in the
    MIDI lines at the top right, and in the menu "MIDI" of the standalone program.
+   Once both ports are open, SuperJX loads the Patch A1 of the JX-10: write an edited sound into its memory first.
 3. Choose the transport: SysEx carries everything. NRPN is for a connection that lets no SysEx through, and carries the Tones only;
    what is then not sent is written on the main display.
 4. Move a control. The main display shows the parameter and its value.
@@ -105,21 +115,32 @@ On Windows, a MIDI port may be used by one program at a time: if a port cannot b
 
 ### Edit the sound
 
+- **Know what a control does**: leave the pointer on its caption for one second.
 - **Load another Patch or Tone**: click on its number, at the right of its name; `--` means that the JX-10 has not told it yet. SuperJX
   asks before it loses an edited sound, unless "Confirm the loss of edits" is not ticked in the list. If a part of the answer of the
   JX-10 is lost on its way, SuperJX asks for the Patch a second time, once.
+- **Go through the Patches**: "DOWN" and "UP", between the Tones, load the previous and the next Patch, from A1 to H8. If the number is `--`,
+  they load A1.
 - **Rename the Patch or a Tone**: double-click on its name, type, then press Enter. Escape gives up, and so does loading another sound
   before Enter. Names need SysEx.
 - **Change a value step by step**: turn the alpha dial, which acts on the last parameter that you moved in the window.
 - **Send the whole sound again**: "Send sound", in the menu of the MIDI lines. It needs SysEx.
+- **Choose the delay between messages**: "Delay between messages", in the menu of the MIDI lines. 20 ms suits a JX-10; if a sound arrives
+  damaged, choose a longer one.
 
 ### In a VST3 host
 
-SuperJX opens the MIDI ports of the JX-10 itself: its SysEx messages do not go through the host. The host sees the controls that you
-move in the window of SuperJX, and lists all the parameters, so that you can automate them.
+Not every host passes SysEx messages: Cubase does, FL Studio does not. So as not to depend on it, SuperJX opens the MIDI ports of the
+JX-10 itself, whatever the host, and exchanges its messages with the JX-10 directly.
+
+The host sees the controls that you move in the window of SuperJX, and lists all the parameters, so that you can automate them.
 
 **FL Studio**: in its MIDI settings, turn off the ports that you choose in SuperJX. SuperJX then talks to the JX-10 directly, and FL Studio
 does not intercept the messages. This setup is for FL Studio only.
+
+**Play the JX-10 from a track**: SuperJX sends it at once the notes, the pedal, the pitch bend and the other controllers of its track, on the control
+channel. The channels of both parts of the JX-10 must therefore be the same as its control channel. A short audio buffer,
+such as 256 samples, gives the best timing.
 
 Two SuperJX plugins cannot use the same MIDI output: the second one says that it is in use, and sends nothing.
 

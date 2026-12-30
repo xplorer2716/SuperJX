@@ -447,6 +447,18 @@ SCENARIO("An invalid file is refused and names its fault", "[RQ-PRM-005]")
             refused(descriptionWith("\"value\": 64, ", ""), "tone.second", "value");
         }
     }
+    GIVEN("a help text that is empty or too long")
+    {
+        THEN("the entry is named")
+        {
+            const auto withHelp = [](std::size_t length)
+            { return descriptionWith("\"caption\": \"ONE\"", "\"caption\": \"ONE\", \"help\": \"" + std::string(length, 'x') + "\""); };
+            refused(withHelp(0), "tone.first", "help");
+            refused(withHelp(221), "tone.first", "help");
+            CHECK(ParameterSet::fromJson(withHelp(220)).find("tone.first")->help.size() == 220);
+            CHECK(ParameterSet::fromJson(descriptionWith()).find("tone.first")->help.empty());
+        }
+    }
     GIVEN("a value that is not possible")
     {
         THEN("the entry is named")

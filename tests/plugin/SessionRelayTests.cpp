@@ -241,6 +241,96 @@ SCENARIO("The window is told of the channel and of the transport", "[RQ-MID-001]
     }
 }
 
+SCENARIO("The first Patch is loaded once the user has opened both ports", "[RQ-SYC-009][RQ-DAW-010]")
+{
+    GIVEN("a relay without a port")
+    {
+        Bench bench;
+        auto& relay = *bench.relay;
+        const auto number = [&relay] { return relay.session().program(Target::patch); };
+        const auto sent = [&bench]
+        {
+            REQUIRE(bench.ports.waitUntilSent(output.identifier, 1, std::chrono::seconds(5)));
+            return bench.ports.sent(output.identifier);
+        };
+        using Messages = std::vector<midi::Bytes>;
+
+        WHEN("both ports are chosen one after the other")
+        {
+            const bool isInputFirst = GENERATE(true, false);
+            relay.choosePort(isInputFirst ? PortDirection::input : PortDirection::output,
+                             isInputFirst ? input.identifier : output.identifier);
+            const auto before = number();
+            relay.choosePort(isInputFirst ? PortDirection::output : PortDirection::input,
+                             isInputFirst ? output.identifier : input.identifier);
+            THEN("A1 is loaded after the second one")
+            {
+                CHECK_FALSE(before.has_value());
+                CHECK(number() == 0);
+                CHECK(sent() == Messages{{0xC0, 0}});
+            }
+        }
+        WHEN("both ports and a channel are accepted in the window of the settings")
+        {
+            REQUIRE(relay.accept({input, output, otherChannel, Transport::sysEx, midi::defaultDelay}, {}));
+            THEN("A1 is loaded on this channel")
+            {
+                CHECK(number() == 0);
+                CHECK(sent() == Messages{{0xC4, 0}});
+            }
+        }
+        WHEN("the settings restore both ports")
+        {
+            relay.applySettings({input, output, 1, Transport::sysEx, midi::defaultDelay});
+            THEN("nothing is loaded, even if a port is then chosen again")
+            {
+                CHECK_FALSE(number().has_value());
+                relay.choosePort(PortDirection::output, output.identifier);
+                CHECK_FALSE(number().has_value());
+                CHECK(bench.ports.sent(output.identifier).empty());
+            }
+        }
+        WHEN("the sound is edited, then both ports are chosen")
+        {
+            const bool isConfirming = GENERATE(true, false);
+            relay.chooseLossConfirmation(isConfirming);
+            REQUIRE(relay.session().change(resonanceB, newValue, Origin::user));
+            relay.choosePort(PortDirection::input, input.identifier);
+            relay.choosePort(PortDirection::output, output.identifier);
+            THEN("the sound stays, whatever the choice of the confirmation")
+            {
+                CHECK_FALSE(number().has_value());
+            }
+        }
+        WHEN("the JX-10 gives its number, then the output is chosen")
+        {
+            relay.choosePort(PortDirection::input, input.identifier);
+            REQUIRE(bench.ports.receive(input.identifier, pgr(Target::patch, 12)));
+            runPendingMessages();
+            relay.choosePort(PortDirection::output, output.identifier);
+            THEN("the number stays")
+            {
+                CHECK(number() == 12);
+            }
+        }
+        WHEN("the output is refused, then another one is chosen")
+        {
+            const midi::PortInfo other{"out-2", "Second"};
+            bench.ports.addOutput(other);
+            bench.ports.refuseOutput(output.identifier, midi::FailureReason::alreadyUsed);
+            relay.choosePort(PortDirection::input, input.identifier);
+            relay.choosePort(PortDirection::output, output.identifier);
+            const auto before = number();
+            relay.choosePort(PortDirection::output, other.identifier);
+            THEN("A1 is loaded with the one that opens")
+            {
+                CHECK_FALSE(before.has_value());
+                CHECK(number() == 0);
+            }
+        }
+    }
+}
+
 SCENARIO("What NRPN prevents from being sent is remembered", "[RQ-GUI-021][RQ-MID-004][DEC-GUI-007]")
 {
     GIVEN("a relay with NRPN, an open output and a clock")
